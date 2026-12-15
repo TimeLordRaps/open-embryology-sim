@@ -288,6 +288,8 @@ function piecePool(graph,time,speed,ratio){
 }
 // Sparse uniformization on concentrations, with a separate integrated loss at each node.
 function sparsePiecePool(graph,time,speed,ratio,joint=null){
+ // Tunable weights (see src/parameters.js registry; values hand-verified by dose sweep).
+ const BALANCE_TOLERANCE=1e-9,POISSON_TAIL=1e-16,POISSON_MAX_TERMS=128,MAX_INTERVALS=1024;
  const {codes,sizes,regions,left,right,weights,target}=graph,n=codes.length;
  if(![time,speed,ratio].every(x=>Number.isFinite(x)&&x>=0&&x<=100)||!n||sizes.length!==n||
     regions.length!==n||left.length!==right.length||left.length!==weights.length)throw Error("Invalid pool");
@@ -312,7 +314,7 @@ function sparsePiecePool(graph,time,speed,ratio,joint=null){
  if(!sizes.every(v=>Number.isSafeInteger(v)&&v>0))throw Error("Invalid volume");
  const peak=exit.reduce((x,y)=>Math.max(x,y),0)||1;
  const intervals=Math.max(1,Math.ceil(peak*time/16));
- if(!Number.isFinite(intervals)||intervals>1024)return {rateLimited:true};
+ if(!Number.isFinite(intervals)||intervals>MAX_INTERVALS)return {rateLimited:true};
  for(let e=0;e<a.length;e++){a[e]/=peak;b[e]/=peak}
  for(let i=0;i<n;i++){exit[i]=1-exit[i]/peak;loss[i]/=peak}
  function run(steps){
@@ -324,7 +326,7 @@ function sparsePiecePool(graph,time,speed,ratio,joint=null){
      let weight=Math.exp(-h);
      v.set(c);integral.fill(0);
      for(let i=0;i<n;i++)c[i]=weight*v[i];
-     for(let k=1;k<=128;k++){
+     for(let k=1;k<=POISSON_MAX_TERMS;k++){
        for(let i=0;i<n;i++){
          integral[i]+=loss[i]*v[i];
          next[i]=exit[i]*v[i];
@@ -337,14 +339,14 @@ function sparsePiecePool(graph,time,speed,ratio,joint=null){
        weight*=h/k;
        for(let i=0;i<n;i++){c[i]+=weight*v[i];used[i]+=weight*integral[i]}
        // Geometric majorant of the remaining Poisson probability.
-       if(k>h&&weight*h/(k+1)/(1-h/(k+2))<1e-16)break;
-       if(k===128)throw Error("Poisson tail unresolved");
+       if(k>h&&weight*h/(k+1)/(1-h/(k+2))<POISSON_TAIL)break;
+       if(k===POISSON_MAX_TERMS)throw Error("Poisson tail unresolved");
      }
    }
    const groups=new Map(),local=[];
    let total=0,remaining=0,selected=0,amount=0,volume=0,residual=0;
    for(let i=0;i<n;i++){
-     if(!(c[i]>=0&&c[i]<=1+1e-9&&used[i]>=0&&Number.isFinite(used[i])))throw Error("Invalid state");
+     if(!(c[i]>=0&&c[i]<=1+BALANCE_TOLERANCE&&used[i]>=0&&Number.isFinite(used[i])))throw Error("Invalid state");
      const size=sizes[i],group=groups.get(regions[i])||[0,0];
      total+=size;remaining+=size*c[i];
      group[0]+=size;group[1]+=size*(c[i]+used[i]);groups.set(regions[i],group);
@@ -353,7 +355,7 @@ function sparsePiecePool(graph,time,speed,ratio,joint=null){
      }
    }
    for(const [before,after] of groups.values())residual=Math.max(residual,Math.abs(after/before-1));
-   if(!volume||volume!==graph.initial||!(residual<1e-9))throw Error("Invalid regional balance");
+   if(!volume||volume!==graph.initial||!(residual<BALANCE_TOLERANCE))throw Error("Invalid regional balance");
    if(joint)return {c,used,total,steps,residual,remaining:remaining/total};
    return {steps,local,residual,count:local.length,concentration:amount/volume,remaining:remaining/total,selected:selected/total};
  }
@@ -376,7 +378,7 @@ function sparsePiecePool(graph,time,speed,ratio,joint=null){
      return {count:x.local.length,local:x.local,delta:x.delta,concentration:x.amount/x.volume,selected:x.use/fine.total};
    });
    const background=other/fine.total;
-   if(Math.abs(results.reduce((s,x)=>s+x.selected,background+fine.remaining)-1)>1e-9)throw Error("Joint balance");
+   if(Math.abs(results.reduce((s,x)=>s+x.selected,background+fine.remaining)-1)>BALANCE_TOLERANCE)throw Error("Joint balance");
    return results.map(x=>({...x,change,background,remaining:fine.remaining,steps:fine.steps,residual:fine.residual,sparse:true,joint:true}));
  }
  const delta=fine.local.map((v,i)=>Math.abs(v-coarse.local[i]));
