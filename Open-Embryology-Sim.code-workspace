@@ -120,11 +120,12 @@
         "command": "python",
         "args": [
           "-B",
-          "run_tests.py",
-          "--tier",
-          "fast",
+          "tests/run_suite.py",
+          "--offline",
+          "--jobs",
+          "4",
           "--timeout",
-          "120"
+          "300"
         ],
         "options": {
           "cwd": "${workspaceFolder}"
@@ -137,9 +138,9 @@
         "command": "python",
         "args": [
           "-B",
-          "run_tests.py",
-          "--tier",
-          "browser",
+          "tests/run_suite.py",
+          "--jobs",
+          "4",
           "--timeout",
           "600"
         ],
