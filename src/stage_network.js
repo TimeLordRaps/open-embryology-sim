@@ -252,6 +252,8 @@ function pieceRefinement(model,target,t,k,record=false,uptake=[0,0],supply=[0,0]
  return {frames,coarse,sensitivity,supplied:answer.supplied,unused:answer.unused,consumed:answer.consumed,remaining:answer.remaining,removed:answer.removed,mass:answer.mass,residual:answer.residual,count:graph.codes.length,edges:graph.left.length,changes};
 }
 function piecePool(graph,time,speed,ratio){
+ // Tunable weight (see src/parameters.js registry; dose-swept in tests/parameter_sweep_test.js).
+ const ELIGIBILITY_CHANGE=1e-6;
  const fraction=graph.initial/graph.sizes.reduce((a,b)=>a+b,0);
  const count=graph.codes.filter(id=>id===graph.target).length;
  if(!(fraction>0&&fraction<=1&&count))throw Error("Missing target");
@@ -271,13 +273,13 @@ function piecePool(graph,time,speed,ratio){
    const values=[state.remaining,concentration,state.consumed[graph.target]];
    if(previous){
      const change=Math.max(...values.map((x,i)=>Math.abs(x-previous[i])));
-     if(change<=1e-6||steps===16384){
+     if(change<=ELIGIBILITY_CHANGE||steps===16384){
        const local=[],delta=[];
        for(let i=0;i<graph.codes.length;i++)if(graph.codes[i]===graph.target){
          local.push(state.c[i]);delta.push(Math.abs(state.c[i]-prior[i]));
        }
-       const eligible=delta.filter(x=>x<=1e-6).length;
-       if(!baseline&&change<=1e-6)baseline={steps,eligible};
+       const eligible=delta.filter(x=>x<=ELIGIBILITY_CHANGE).length;
+       if(!baseline&&change<=ELIGIBILITY_CHANGE)baseline={steps,eligible};
        // Require local stability too. Never combine pieces from different resolutions.
        if((eligible===count&&steps>=minimum)||steps===16384)
          return {count,steps,change,remaining:values[0],concentration,selected:values[2],residual:state.residual,local,delta,baseline};

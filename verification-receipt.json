@@ -1,5 +1,5 @@
 {
-  "digest_sha256": "e9fae0c9f5fa68116e54da1f92c363abd1340e0b7d70e180d8d4409456a1a4ec",
+  "digest_sha256": "905a41c86f933694ff37938c62a7c8eb2491b987a408762756b225a1ee7c9f4a",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
     "clinical_validation": "NOT_ESTABLISHED",
@@ -7,8 +7,18 @@
     "physical_validation": "UNKNOWN"
   },
   "falsification": "A replay mismatch, an invariant violation on any retained state, or a digest mismatch on any bound source file falsifies this receipt.",
+  "parameter_registry": {
+    "balanceTolerance": 1e-09,
+    "eligibilityChange": 1e-06,
+    "maxIntervals": 1024.0,
+    "maxStepsSequential": 16384.0,
+    "minCellCount": 20.0,
+    "poissonMaxTerms": 128.0,
+    "poissonTailBound": 1e-16,
+    "priorStrength": 50.0
+  },
   "schema": "open-embryology-sim.verification-receipt.v1",
-  "scope": "Bounded numerical identities on synthetic scenarios: the declared closed-pool transition replays the retained trajectory exactly and conservation holds on every retained state. Solver correctness against independent matrix-exponential references is established by the recorded test suites, whose sources are digest-bound above; this receipt does not upgrade that evidence. No metabolic rates, elapsed hours, or physiological requirements are measured or claimed.",
+  "scope": "Bounded numerical identities on synthetic scenarios: the declared closed-pool transition replays the retained trajectory exactly and conservation holds on every retained state. Solver correctness against independent matrix-exponential references is established by the recorded test suites, whose sources are digest-bound above; this receipt does not upgrade that evidence. Adopted model weights are bound in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed hours, or physiological requirements are measured or claimed.",
   "sim_certificate": {
     "certificate_digest": "sha256:2ad4b9ecdc4757579f653dc55c9941da17a01762e4daebcdcf662845f1882782",
     "evidence": {
@@ -667,8 +677,13 @@
   },
   "source_digests": {
     "pages/stage_view.html": "fb1f9a3c0d8b01ca20004513d3e0d15ea66244b85584c1710a54ddb33811dae4",
+    "src/parameters.js": "d8fcd9716b4e4a9db4c3f881b5f025080f32a65f0fb21e2d830bf8c29b27415d",
+    "src/regional_calibration.py": "94a3b4577d285629e3af1543025a5dc7018a3b6fc9d0645b525788ca0d25c51e",
     "src/specimen3512.js": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07",
-    "src/stage_network.js": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885",
+    "src/stage_network.js": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b",
+    "tests/calibration_sweep_test.py": "db8daf42c6acf5942b1a6e56b97db6410a29e6a77bdbf3da5872e736a43ccd2e",
+    "tests/parameter_sweep_test.js": "d077a5da0f1afdff27c35e163b13f95bcb777e988d7fc3b0dee07246132d6070",
+    "tests/regional_calibration_test.py": "69f7eff02734603561df8aff3f17cc3e10c59dfa94e9352ff0953e8d3452cec7",
     "tests/specimen3512_test.py": "08d9d602c254ec4cad2cd04449708da5704e84e61a008495ef087104f5e596f2",
     "tests/stage_network_test.py": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19",
     "tests/stage_pool_test.js": "b72e40be4374c8943cc4ce32568848ecf1dd9a189429881be5b89090c90704b8",

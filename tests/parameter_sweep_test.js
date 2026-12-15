@@ -48,4 +48,27 @@ const capped = sparsePiecePool({ ...graph, weights: [1e7, 1e7, 1e7] }, 100, 0.1,
 assert.equal(capped.rateLimited, true, "extreme load must rate-limit");
 console.log("interval cap dose: rateLimited=true at adopted MAX_INTERVALS=" + PARAMETERS.maxIntervals.value);
 
+// 5. Eligibility dose-response: rebuild piecePool with swept ELIGIBILITY_CHANGE
+//    values (same serialization the browser workers use) and record the cost.
+const { piecePool } = require("../src/stage_network");
+assert.ok(source.includes("ELIGIBILITY_CHANGE=1e-6"), "eligibility constant drifted from registry");
+const stiffGraph = { codes: [1, 1, 2, 1, 2], sizes: [2, 3, 4, 5, 6], regions: [0, 1, 0, 1, 0],
+                     left: [0, 2], right: [2, 4], weights: [2, 3], target: 1, initial: 10, labels: 3 };
+const { pieceStep } = require("../src/stage_network");
+function sweptPiecePool(dose) {
+  const fnSrc = piecePool.toString().replace("ELIGIBILITY_CHANGE=1e-6", "ELIGIBILITY_CHANGE=" + dose);
+  return new Function("pieceStep", "return " + fnSrc)(pieceStep);
+}
+console.log("eligibility dose-response (threshold -> steps used, eligible pieces):");
+for (const dose of [1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8]) {
+  const fn = sweptPiecePool(dose);
+  const r = fn(stiffGraph, 1, 0.7, 2);
+  const eligible = r.delta.filter(x => x <= dose).length;
+  console.log("  " + dose.toExponential(0) + " -> steps " + r.steps + ", eligible " + eligible + "/" + r.count +
+              ", change " + r.change.toExponential(2));
+}
+const adopted = piecePool(stiffGraph, 1, 0.7, 2);
+assert.ok(adopted.steps < 16384, "adopted dose must converge before the step cap on this graph");
+console.log("adopted dose 1e-6 converges at steps", adopted.steps);
+
 console.log("PASS parameter sweep: registry agreement, tolerance headroom, tail and cap behaviour recorded");

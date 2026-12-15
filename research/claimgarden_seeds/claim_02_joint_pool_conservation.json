@@ -1,5 +1,5 @@
 {
-  "canonical_hash_sha256": "1ea2a6fd55f5fa730202a50c14b79ea383f2d51cb94465be990f40a699a87693",
+  "canonical_hash_sha256": "06adbcadf0c4902e0bd2df48b4d8680ebf8b488231f7568d2677758294b31e82",
   "claim_id": "claim_02_joint_pool_conservation",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
@@ -22,5 +22,5 @@
   "scope": "Synthetic dimensionless scenarios on small graphs and six atlas specimens (stages 13-23). No measured metabolic rates, elapsed hours, or physiological requirements are claimed.",
   "statement": "In joint mode the eleven named uses plus background use plus whole-pool remaining sum to 1 within 1e-9 (enforced by a hard throw in sparsePiecePool); the browser gate verified all six specimen balances and zero consumption at rate 0.",
   "title": "Joint closed-pool runs conserve the initial pool to 1e-9 per specimen",
-  "verification_receipt_digest": "e9fae0c9f5fa68116e54da1f92c363abd1340e0b7d70e180d8d4409456a1a4ec"
+  "verification_receipt_digest": "905a41c86f933694ff37938c62a7c8eb2491b987a408762756b225a1ee7c9f4a"
 }

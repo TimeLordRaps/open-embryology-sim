@@ -22,11 +22,16 @@ SCHEMA = "open-embryology-sim.verification-receipt.v1"
 SOURCE_FILES = [
     "src/stage_network.js",
     "src/specimen3512.js",
+    "src/parameters.js",
+    "src/regional_calibration.py",
     "pages/stage_view.html",
     "tests/stage_network_test.py",
     "tests/stage_pool_test.js",
     "tests/tissue_series_test.py",
     "tests/specimen3512_test.py",
+    "tests/parameter_sweep_test.js",
+    "tests/calibration_sweep_test.py",
+    "tests/regional_calibration_test.py",
 ]
 
 
@@ -149,6 +154,16 @@ def source_digests() -> dict[str, str]:
     return {name: sha256_digest((ROOT / name).read_bytes()) for name in SOURCE_FILES}
 
 
+def registry_values() -> dict:
+    """Parse adopted weights from src/parameters.js (single source of truth)."""
+    import re
+    text = (ROOT / "src/parameters.js").read_text(encoding="utf-8")
+    values = {}
+    for name, raw in re.findall(r"(\w+):\s*\{\s*value:\s*([0-9.eE+-]+)", text):
+        values[name] = float(raw)
+    return values
+
+
 def build_receipt() -> dict:
     evidence = build_sim_evidence()
     request = domain_request(evidence)
@@ -160,6 +175,7 @@ def build_receipt() -> dict:
         "status": "PASS_BOUNDED",
         "sim_certificate": certificate,
         "source_digests": source_digests(),
+        "parameter_registry": registry_values(),
         "epistemic": {
             "biological_validation": "NOT_ESTABLISHED",
             "clinical_validation": "NOT_ESTABLISHED",
@@ -171,7 +187,9 @@ def build_receipt() -> dict:
             "transition replays the retained trajectory exactly and conservation holds on "
             "every retained state. Solver correctness against independent matrix-exponential "
             "references is established by the recorded test suites, whose sources are digest-bound "
-            "above; this receipt does not upgrade that evidence. No metabolic rates, elapsed "
+            "above; this receipt does not upgrade that evidence. Adopted model weights are bound "
+            "in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in "
+            "tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed "
             "hours, or physiological requirements are measured or claimed."
         ),
         "falsification": (
