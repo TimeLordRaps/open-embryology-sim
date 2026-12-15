@@ -107,6 +107,11 @@ def fit_pack(
     # Pooled within-cell spread proxy from cell means (conservative).
     var_v = sum(c.n * (c.mean_velocity - local_velocity) ** 2 for c in usable) / max(n_total - 1, 1)
     var_s = sum(c.n * (c.mean_size - local_size) ** 2 for c in usable) / max(n_total - 1, 1)
+    # A single cell (or identical cell means) yields zero variance and a
+    # degenerate zero-width interval. Floor the spread at 5% of the global
+    # mean so intervals stay honest when between-cell spread is unobserved.
+    var_v = max(var_v, (0.05 * global_velocity) ** 2)
+    var_s = max(var_s, (0.05 * global_size) ** 2)
 
     est_v, int_v = _shrunk_estimate(local_velocity, global_velocity, n_total, math.sqrt(var_v))
     est_s, int_s = _shrunk_estimate(local_size, global_size, n_total, math.sqrt(var_s))

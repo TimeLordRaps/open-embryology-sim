@@ -28,7 +28,7 @@ function fit(localMean, priorMean, n, sd) {
   return { mult: estimate / priorMean, lo: (estimate - 1.96 * postSd) / priorMean, hi: (estimate + 1.96 * postSd) / priorMean };
 }
 const cases = [[52, 200], [260, 200], [40, 25], [300, 1000]];
-console.log(JSON.stringify(cases.map(([m, n]) => fit(m, 50, n, 2))));
+console.log(JSON.stringify(cases.map(([m, n]) => fit(m, 50, n, 2.5))));
 """
 js = json.loads(subprocess.check_output(["node", "-e", script], cwd=ROOT, text=True))
 for (local_mean, n), got in zip([(52, 200), (260, 200), (40, 25), (300, 1000)], js):
@@ -37,4 +37,5 @@ for (local_mean, n), got in zip([(52, 200), (260, 200), (40, 25), (300, 1000)], 
     assert abs(got["mult"] - pack.velocity_multiplier) < 1e-12, (got, pack.velocity_multiplier)
     assert abs(got["lo"] - pack.velocity_interval[0]) < 1e-9, (got, pack.velocity_interval)
     assert abs(got["hi"] - pack.velocity_interval[1]) < 1e-9, (got, pack.velocity_interval)
+    assert pack.velocity_interval[1] > pack.velocity_interval[0], "interval must never collapse to a point"
 print("PASS calibration panel math matches Python layer (4 cases, intervals included)")
