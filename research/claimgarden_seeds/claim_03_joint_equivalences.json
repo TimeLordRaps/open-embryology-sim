@@ -1,5 +1,5 @@
 {
-  "canonical_hash_sha256": "206bb5c11734969ca148f94a764305544782fc98a73fa00256529242609b4881",
+  "canonical_hash_sha256": "4edc561bd385463329e4f44af03881c183c114793fb6a7c5b28f931f21775ad2",
   "claim_id": "claim_03_joint_equivalences",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
@@ -21,5 +21,5 @@
   "scope": "Synthetic dimensionless scenarios on small graphs and six atlas specimens (stages 13-23). No measured metabolic rates, elapsed hours, or physiological requirements are claimed.",
   "statement": "180 joint-single-rate cases match the individual solver (maximum absolute difference 5.9e-15); 300 uniform-rate cases match exp(-rate*time) on every piece (maximum absolute difference 1.0e-14) with zero background use.",
   "title": "Joint mode reduces to the individual solver at one non-background rate and to uniform exponential decay at equal rates",
-  "verification_receipt_digest": "e34e021e41335b3792fd64bc67eb1c268e9c45c303871d398aa007434e7cecde"
+  "verification_receipt_digest": "91ca37fc7fa914ae57e2ab4b0ee6f3f01a34c6c4ee0fe43596e499b77d6f7827"
 }

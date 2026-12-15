@@ -1,5 +1,5 @@
 {
-  "digest_sha256": "e34e021e41335b3792fd64bc67eb1c268e9c45c303871d398aa007434e7cecde",
+  "digest_sha256": "91ca37fc7fa914ae57e2ab4b0ee6f3f01a34c6c4ee0fe43596e499b77d6f7827",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
     "clinical_validation": "NOT_ESTABLISHED",
@@ -678,7 +678,7 @@
   "source_digests": {
     "pages/stage_view.html": "fb1f9a3c0d8b01ca20004513d3e0d15ea66244b85584c1710a54ddb33811dae4",
     "src/parameters.js": "d8fcd9716b4e4a9db4c3f881b5f025080f32a65f0fb21e2d830bf8c29b27415d",
-    "src/regional_calibration.py": "94a3b4577d285629e3af1543025a5dc7018a3b6fc9d0645b525788ca0d25c51e",
+    "src/regional_calibration.py": "5dea622f4ef2aed58d348c295ec80a6202de73dbd7e2543e3f558fdc9b57395e",
     "src/specimen3512.js": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07",
     "src/stage_network.js": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b",
     "tests/calibration_sweep_test.py": "3afb775f2547f1d3c3fa8e0ba564df2766690333dcd46ba9743b86339b26a19f",
