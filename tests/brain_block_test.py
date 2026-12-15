@@ -6,7 +6,7 @@ from brain_time_test import template,root
 script=r"""
 const fs=require("fs"),vm=require("vm"),assert=require("node:assert/strict");
 for(const name of ["brain_weeks","brain_centres","brain_warp","brain_points"])
- vm.runInThisContext(fs.readFileSync("src/"+name+".js","utf8"));
+ vm.runInThisContext(fs.readFileSync('src/'+name+'.js',"utf8"));
 const w=Number(process.argv[1]),raw=fs.readFileSync(0),half=raw.length/2;
 const from=atlasMarginals(raw.subarray(0,half)),to=atlasMarginals(raw.subarray(half));
 const ref=i=>brainCentres[i]??brainWeeks[i];

@@ -5,7 +5,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "research" / "outreach"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "research"))
 from federated_aggregate_calculator import aggregate, canonical, sha256
 
 rows = []

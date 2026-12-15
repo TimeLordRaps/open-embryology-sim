@@ -68,7 +68,8 @@ not on PyPI yet.
 |---|---|
 | `pages/` | HTML entry points (viewer, clinic pages) |
 | `src/` | JavaScript and Python sources |
-| `tests/` | Node and Python test suites |
+| `tests/` | Node and Python test suites (run via `run_tests.py` tiers) |
+| `fixtures/` | Shared JSON fixtures required by both `src/` and `tests/` |
 | `offline/` | Single-file clinic bundles + pack index |
 | `receipts/` | verifier-standard generic-run receipt bundles |
 | `research/` | ClaimGarden seed claims and study notes |
