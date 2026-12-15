@@ -1,7 +1,7 @@
 {
-  "canonical_digest": "db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416",
+  "canonical_digest": "24dd6ae547dca4732574fdb9eca9baf15e8c669fbc62bdc0a764f52a1f9d149b",
   "files": {
-    "receipt.json": "c8b2a44b1eac47815d08861909247899f87078791f1e287b726cb76e1c874e17"
+    "receipt.json": "95910eebf24808288ee97c87368ff9501ed80cd93627f8970a4512b7d9b08504"
   },
   "receipt_id": "EMBRYO-NET-000001",
   "receipt_kind": "generic_computational_run",

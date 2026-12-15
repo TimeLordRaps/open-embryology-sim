@@ -14,7 +14,7 @@ reproducibility and clinical safety throughout.
 
 PROJECT IDENTITY
 
-Repository: E:\open-embryology-sim
+Repository: open-embryology-sim (this repository)
 Project: Open Embryology Sim
 Ecosystem: Open-X-Sims
 Creator: TimeLordRaps / Tyler Roost

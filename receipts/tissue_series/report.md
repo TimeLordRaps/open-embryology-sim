@@ -1,6 +1,6 @@
 # VSTD Generic Run Receipt — EMBRYO-TISSUE-000001
 
-> **Canonical Digest:** `0ded02009b5c2e6011fc6e3f289dc6d0289f18cfc3314f47dfbf7183644947fa`
+> **Canonical Digest:** `68150cdee57100b72e1932217ebb358f7d79da129455056dc1b65b1ae66df255`
 > **Schema:** `VSTD-1` (`receipt_kind=generic_computational_run`)
 > **Execution Outcome:** `COMPLETED`
 
@@ -44,7 +44,7 @@ _(no external evaluation evidence declared — this run makes no claim about any
 
 ## 4. Execution Record
 
-- **Command:** `C:\Users\tyler\miniforge3\python.exe -B vstd_capture.py tissue_series_stdout.txt -- C:\Users\tyler\miniforge3\python.exe -B tests/tissue_series_test.py`
+- **Command:** `python -B vstd_capture.py tissue_series_stdout.txt -- python -B tests/tissue_series_test.py`
 - **CWD:** `.`
 - **Exit code:** `0`
 - **Determinism declared:** `UNKNOWN`
@@ -61,7 +61,7 @@ _(no external evaluation evidence declared — this run makes no claim about any
 | `src/intermediate_grids.js` | primary_input | present | `167fb067afda5350` | 5531 |
 | `pages/stage_view.html` | primary_input | present | `fb1f9a3c0d8b01ca` | 76179 |
 | `src/specimen3512.js` | primary_input | present | `8d188691f9f8e420` | 119434 |
-| `src/stage_network.js` | primary_input | present | `1557829452558f15` | 38018 |
+| `src/stage_network.js` | primary_input | present | `f06ce6f01c914eca` | 38458 |
 | `src/atlas_spacing.js` | primary_input | present | `5bd8557c824b746d` | 40646 |
 | `src/contact_lens.js` | primary_input | present | `7261bd8eccdeeaf8` | 17229 |
 | `src/contact_locator.js` | primary_input | present | `ad57468a11fd3c97` | 3711 |

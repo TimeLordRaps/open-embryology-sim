@@ -8,7 +8,7 @@ Open Open-Embryology-Sim.code-workspace. In GitHub Copilot Chat, select Agent an
 
 ## Protect this checkout
 
-Work from E:\open-embryology-sim on Windows. The main branch has no commits and no remote. The untracked files ARE the project. No reset, clean, stash, blanket staging, commit, push, publication, external messages, paid work or permission changes. Inspect applicable local instructions before editing. The workspace hides .before_* snapshots from ordinary browsing and search. They remain on disk. E drive space fluctuated below 100 megabytes and a previous write truncated a page that was subsequently restored. Check free space, preserve originals, write a separate temporary file, verify contents, then replace atomically. Avoid duplicate atlas downloads and concurrent edits.
+Work from the repository root on Windows. No reset, clean, stash, blanket staging, commit, push, publication, external messages, paid work or permission changes without explicit approval. Inspect applicable local instructions before editing. Pre-edit snapshots live under snapshots/ (gitignored, preserved on disk). Check free space before large writes, preserve originals, write a separate temporary file, verify contents, then replace atomically. Avoid duplicate atlas downloads and concurrent edits.
 
 ## First gate
 

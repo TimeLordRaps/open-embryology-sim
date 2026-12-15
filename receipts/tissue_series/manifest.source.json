@@ -11,12 +11,12 @@
     "title": "Tissue series, pool, replenished-liver, and finite-supply scenarios compute over the six atlas specimens"
   },
   "command": [
-    "C:\\Users\\tyler\\miniforge3\\python.exe",
+    "python",
     "-B",
     "vstd_capture.py",
     "tissue_series_stdout.txt",
     "--",
-    "C:\\Users\\tyler\\miniforge3\\python.exe",
+    "python",
     "-B",
     "tests/tissue_series_test.py"
   ],

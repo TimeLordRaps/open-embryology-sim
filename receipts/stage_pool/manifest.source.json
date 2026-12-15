@@ -11,7 +11,7 @@
     "title": "Closed-pool, replenishment, finite-reserve, and simultaneous-exchange checks pass"
   },
   "command": [
-    "C:\\Users\\tyler\\miniforge3\\python.exe",
+    "python",
     "-B",
     "vstd_capture.py",
     "stage_pool_stdout.txt",

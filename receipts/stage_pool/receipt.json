@@ -13,10 +13,10 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:aa9df69ec1e7aa3d152d127476cc458755353cc1f065dc49876c3af1dff4d80b",
+        "inner_digest": "sha256:169a73408928b60b96d826bd3e9c663983108f4f30b4f0e25d3ee5931be8a8d8",
         "launch": {
           "argv": [
-            "C:\\Users\\tyler\\miniforge3\\python.exe",
+            "python",
             "-B",
             "vstd_capture.py",
             "stage_pool_stdout.txt",
@@ -28,7 +28,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "0b43c5612bfb7c44bc74c33fb371624256656013c9297aa485ce791a64fd9fe9",
+          "launch_identity": "c05b699797d36743ea530b15f496917cb508a2c4f168c8bcab2dd106ef7197bf",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -107,7 +107,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "e1563dfe8424c3976c082575a879151854d173e596e9acc1cd285d3add8ef370",
+  "canonical_digest": "f09c0fc304564978982bad11d7b847020ae406eefd9a3acb8655a2e314ce128c",
   "claim_limitations": [
     "Synthetic fixtures only.",
     "Convergence is demonstrated on the declared fixtures, not proven for arbitrary graphs."
@@ -124,7 +124,7 @@
   },
   "execution": {
     "command": [
-      "C:\\Users\\tyler\\miniforge3\\python.exe",
+      "python",
       "-B",
       "vstd_capture.py",
       "stage_pool_stdout.txt",
@@ -134,14 +134,14 @@
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 356.3759999960894,
-    "ended_at_utc": "2026-12-15T08:15:21.323844+00:00",
+    "elapsed_ms": 213.1081000006816,
+    "ended_at_utc": "2026-12-15T14:50:33.341540+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": null,
-    "started_at_utc": "2026-12-15T08:15:20.966205+00:00",
+    "started_at_utc": "2026-12-15T14:50:33.128431+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "9ee7ce4197a2bc95cd11846b49aa37d46472632d7931992f7bff799fa18208b4",
@@ -157,11 +157,11 @@
       "sha256": "b72e40be4374c8943cc4ce32568848ecf1dd9a189429881be5b89090c90704b8"
     },
     {
-      "byte_size": 38018,
+      "byte_size": 38458,
       "path": "src/stage_network.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885"
+      "sha256": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b"
     },
     {
       "byte_size": 847,
@@ -200,8 +200,8 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-15T08:15:21.628132+00:00",
-    "command_executed": "C:\\Users\\tyler\\miniforge3\\python.exe -B vstd_capture.py stage_pool_stdout.txt -- node tests/stage_pool_test.js",
+    "captured_at_utc": "2026-12-15T14:50:33.411964+00:00",
+    "command_executed": "python -B vstd_capture.py stage_pool_stdout.txt -- node tests/stage_pool_test.js",
     "git": {
       "branch": "UNKNOWN",
       "commit_sha": "NOT_A_GIT_REPO",
@@ -222,7 +222,7 @@
     },
     "source_file_hashes": {
       "open-embryology-sim/src/specimen3512.js": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07",
-      "open-embryology-sim/src/stage_network.js": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885",
+      "open-embryology-sim/src/stage_network.js": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b",
       "open-embryology-sim/tests/stage_pool_test.js": "b72e40be4374c8943cc4ce32568848ecf1dd9a189429881be5b89090c90704b8",
       "open-embryology-sim/vstd_capture.py": "a5484f23164264387c2b256e4e24b3f6284d6c94e9737514ae1e19893926772a"
     },

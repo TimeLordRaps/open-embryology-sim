@@ -14,15 +14,15 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:f8d2b5d4c186266cdfb99d657ff382879114bf1cf694c3b375ba756e3e8668eb",
+        "inner_digest": "sha256:8bc99e4dee84650cbaa69e163956b6d9764bd9ea6bd1e07aad095a50e62cc892",
         "launch": {
           "argv": [
-            "C:\\Users\\tyler\\miniforge3\\python.exe",
+            "python",
             "-B",
             "vstd_capture.py",
             "tissue_series_stdout.txt",
             "--",
-            "C:\\Users\\tyler\\miniforge3\\python.exe",
+            "python",
             "-B",
             "tests/tissue_series_test.py"
           ],
@@ -30,7 +30,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "98b0d6f19dfa5cba9274826a47782cb0a0047f57295890f0e26ffc67ede2e4ed",
+          "launch_identity": "c884b65aac80c1ee65c7e796fc22ae3006ce461668dfcfd21e75230308b8ef32",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -109,7 +109,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "0ded02009b5c2e6011fc6e3f289dc6d0289f18cfc3314f47dfbf7183644947fa",
+  "canonical_digest": "68150cdee57100b72e1932217ebb358f7d79da129455056dc1b65b1ae66df255",
   "claim_limitations": [
     "Atlas inputs are pinned local files; their redistribution terms are inventoried separately and are not granted by this receipt.",
     "All rates are hypothetical and dimensionless."
@@ -126,25 +126,25 @@
   },
   "execution": {
     "command": [
-      "C:\\Users\\tyler\\miniforge3\\python.exe",
+      "python",
       "-B",
       "vstd_capture.py",
       "tissue_series_stdout.txt",
       "--",
-      "C:\\Users\\tyler\\miniforge3\\python.exe",
+      "python",
       "-B",
       "tests/tissue_series_test.py"
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 44347.704700005124,
-    "ended_at_utc": "2026-12-15T08:17:03.556975+00:00",
+    "elapsed_ms": 8463.828199997806,
+    "ended_at_utc": "2026-12-15T14:51:31.055499+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": null,
-    "started_at_utc": "2026-12-15T08:16:19.209022+00:00",
+    "started_at_utc": "2026-12-15T14:51:22.591524+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "09f7108be0ff0e3846dc9ce89cffcd4b552a7d0ae99102955d4456403b0a8f06",
@@ -195,11 +195,11 @@
       "sha256": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07"
     },
     {
-      "byte_size": 38018,
+      "byte_size": 38458,
       "path": "src/stage_network.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885"
+      "sha256": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b"
     },
     {
       "byte_size": 40646,
@@ -623,8 +623,8 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-15T08:17:03.737671+00:00",
-    "command_executed": "C:\\Users\\tyler\\miniforge3\\python.exe -B vstd_capture.py tissue_series_stdout.txt -- C:\\Users\\tyler\\miniforge3\\python.exe -B tests/tissue_series_test.py",
+    "captured_at_utc": "2026-12-15T14:51:31.355946+00:00",
+    "command_executed": "python -B vstd_capture.py tissue_series_stdout.txt -- python -B tests/tissue_series_test.py",
     "git": {
       "branch": "UNKNOWN",
       "commit_sha": "NOT_A_GIT_REPO",
@@ -690,7 +690,7 @@
       "open-embryology-sim/src/stage_materials.js": "23c40bbe0c6dec66264b65300f1a183c4b9dd764ebf611dab526670f9c0239ff",
       "open-embryology-sim/src/stage_names.js": "20fe54ec5da5fae57521c19aa6f20f065256e101217e50567a17b41a55311fda",
       "open-embryology-sim/src/stage_native.js": "8a5876cceb425cd4c23814f545cff634f516a983ed68b66b1f6041c01c9ddc0f",
-      "open-embryology-sim/src/stage_network.js": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885",
+      "open-embryology-sim/src/stage_network.js": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b",
       "open-embryology-sim/src/stage_oblique.js": "d7ac0a253f17bc13a0b459cc971bd45b8b557bcf7004f5a813996bdf11daaab3",
       "open-embryology-sim/src/stage_pairs.js": "7a525e742be6016687d8e2b46109bf1dc53f7375e9cfa0f5cb6f1dd8624d6cf8",
       "open-embryology-sim/src/stage_palette_audit.js": "97fc5c71da46111a1280659ff3bb530e4fce8a214967ac5ad5970818a98ee7f0",

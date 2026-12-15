@@ -1,6 +1,6 @@
 # VSTD Generic Run Receipt — EMBRYO-POOL-000001
 
-> **Canonical Digest:** `e1563dfe8424c3976c082575a879151854d173e596e9acc1cd285d3add8ef370`
+> **Canonical Digest:** `f09c0fc304564978982bad11d7b847020ae406eefd9a3acb8655a2e314ce128c`
 > **Schema:** `VSTD-1` (`receipt_kind=generic_computational_run`)
 > **Execution Outcome:** `COMPLETED`
 
@@ -44,7 +44,7 @@ _(no external evaluation evidence declared — this run makes no claim about any
 
 ## 4. Execution Record
 
-- **Command:** `C:\Users\tyler\miniforge3\python.exe -B vstd_capture.py stage_pool_stdout.txt -- node tests/stage_pool_test.js`
+- **Command:** `python -B vstd_capture.py stage_pool_stdout.txt -- node tests/stage_pool_test.js`
 - **CWD:** `.`
 - **Exit code:** `0`
 - **Determinism declared:** `UNKNOWN`
@@ -56,7 +56,7 @@ _(no external evaluation evidence declared — this run makes no claim about any
 | Path | Role | Status | SHA-256 (prefix) | Bytes |
 | :--- | :--- | :--- | :--- | :--- |
 | `tests/stage_pool_test.js` | entrypoint_source | present | `b72e40be4374c894` | 8249 |
-| `src/stage_network.js` | primary_input | present | `1557829452558f15` | 38018 |
+| `src/stage_network.js` | primary_input | present | `f06ce6f01c914eca` | 38458 |
 | `vstd_capture.py` | entrypoint_source | present | `a5484f2316426438` | 847 |
 | `src/specimen3512.js` | primary_input | present | `8d188691f9f8e420` | 119434 |
 

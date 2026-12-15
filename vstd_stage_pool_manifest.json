@@ -11,7 +11,7 @@
     "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing PASS line falsifies the recorded claim."
   },
   "command": [
-    "C:\\Users\\tyler\\miniforge3\\python.exe",
+    "python",
     "-B",
     "vstd_capture.py",
     "stage_pool_stdout.txt",
