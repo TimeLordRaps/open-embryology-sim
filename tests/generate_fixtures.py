@@ -37,6 +37,17 @@ def needed_fixtures():
     return names
 
 
+# Generators that need a command-line flag to write a given fixture.
+ARGS = {"allocation_calendar_draw.json": ["--calendar"]}
+
+# Fixtures that only come from runs on the private atlas volumes; they cannot be
+# built from a fresh clone, so the tests that read them report SKIP.
+ATLAS_ONLY = {
+    "middle_tail.json": "src/middle_tail.py on the CS18-6524 atlas volume",
+    "middle_exception_panel.json": "src/middle_exception_panel.py on the CS18-6524 atlas volume",
+}
+
+
 def writers():
     """Map fixture name -> (generator file, mode)."""
     found = {}
@@ -47,6 +58,8 @@ def writers():
                     found.setdefault(name, []).append((path.name, "file"))
     plan = {}
     for name in needed_fixtures():
+        if name in ATLAS_ONLY:
+            continue
         candidates = found.get(name, [])
         stem = name[:-5]
         # Prefer the generator whose stem matches the fixture name.
@@ -108,7 +121,10 @@ def main():
     args = ap.parse_args()
     plan = writers()
     targets = set(args.names) or set(plan)
-    unknown = sorted(t for t in targets if t not in plan)
+    atlas = sorted(t for t in targets if t in ATLAS_ONLY)
+    for name in atlas:
+        print(f"ATLAS {name}: built by {ATLAS_ONLY[name]}, not from a fresh clone")
+    unknown = sorted(t for t in targets if t not in plan and t not in ATLAS_ONLY)
     if unknown:
         print("No generator found for:", ", ".join(unknown))
     sequence = [n for n in order(targets & set(plan), plan)]
@@ -119,7 +135,7 @@ def main():
         if target.exists() and not args.force:
             continue
         if args.list:
-            print(f"{name:45s} <- node src/{gen} ({mode})")
+            print(f"{name:45s} <- node src/{gen} {' '.join(ARGS.get(name, []))} ({mode})")
             continue
         outputs = {n for n, (g, _) in plan.items() if g == gen}
         missing = [d for d in json_inputs(gen) - outputs if not (SRC / d).exists()]
@@ -127,16 +143,17 @@ def main():
             print(f"SKIP {name}: inputs missing {missing}")
             failed.append(name)
             continue
-        if gen in ran and target.exists():
+        flags = ARGS.get(name, [])
+        if (gen, *flags) in ran and target.exists():
             continue
         start = time.time()
         try:
-            proc = subprocess.run(["node", str(SRC / gen)], cwd=ROOT, capture_output=True, text=True, timeout=args.timeout)
+            proc = subprocess.run(["node", str(SRC / gen), *flags], cwd=ROOT, capture_output=True, text=True, timeout=args.timeout)
         except subprocess.TimeoutExpired:
             print(f"TIMEOUT {name} after {args.timeout}s (node src/{gen})")
             failed.append(name)
             continue
-        ran.add(gen)
+        ran.add((gen, *flags))
         if proc.returncode != 0:
             print(f"FAIL {name} (node src/{gen}): {proc.stderr.strip().splitlines()[-1:] }")
             failed.append(name)

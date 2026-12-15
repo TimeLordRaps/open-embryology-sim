@@ -46,7 +46,7 @@ def check_local(a,b,i,axes):
     js=r"""
     const fs=require('fs'),vm=require('vm');
     for(const name of ['brain_points','brain_centres','brain_weeks'])
-        vm.runInThisContext(fs.readFileSync(name+'.js','utf8'));
+        vm.runInThisContext(fs.readFileSync('src/'+name+'.js','utf8'));
     const [week,left,right,faces]=JSON.parse(fs.readFileSync(0,'utf8'));
     const ref=w=>brainCentres[w]??brainWeeks[w];
     const rows=[];

@@ -4,7 +4,7 @@ from brain_time_test import root,manifest,template,json,np,subprocess
 script="""
 const fs=require('fs'),vm=require('vm');
 for(const file of ['brain_centres','brain_weeks','brain_trend','brain_scale'])
- vm.runInThisContext(fs.readFileSync(file+'.js','utf8'));
+ vm.runInThisContext(fs.readFileSync('src/'+file+'.js','utf8'));
 const w=+process.argv[1],h=+process.argv[2],input=new Uint8Array(fs.readFileSync(0));
 for(const mode of [false,true]){
  const r=forecastTissue(input,i=>{

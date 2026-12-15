@@ -39,8 +39,8 @@ THIRD_PARTY = {"PIL", "bs4", "docx", "fitz", "nibabel", "numba", "numpy", "playw
 
 SKIP_RULES = [
     ("browser unavailable", re.compile(r"No module named 'playwright'|Executable doesn't exist|BrowserType\.launch|Chromium distribution '[^']+' is not found|Looks like Playwright")),
+    ("atlas data not supplied", re.compile(r"--atlas|provide two local Amira|Supply label and grayscale paths|middle_tail\.json|middle_exception_panel\.json")),
     ("generated fixture missing", re.compile(r"Cannot find module '[^']*(?:allocation|observation|middle)_[a-z0-9_]+\.json'|No such file or directory: '[^']*(?:allocation|observation|middle)_[a-z0-9_]+\.json'")),
-    ("atlas data not supplied", re.compile(r"--atlas|provide two local Amira|Supply label and grayscale paths")),
     ("network unavailable", re.compile(r"URLError|getaddrinfo|Temporary failure in name resolution|HTTP Error 403|Tunnel connection failed|ECONNREFUSED|ENOTFOUND|fetch failed|RemoteDisconnected|ConnectionResetError")),
 ]
 

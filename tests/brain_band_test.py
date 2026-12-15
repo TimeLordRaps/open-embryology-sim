@@ -26,7 +26,7 @@ def edge(x):
 data=json.loads((root/'src/brain_band_data.js').read_text().split('=',1)[1].strip()[:-1])
 js=r"""
 const fs=require('fs'),vm=require('vm');
-for(const f of ['brain_band_data','brain_band'])vm.runInThisContext(fs.readFileSync(f+'.js','utf8'));
+for(const f of ['brain_band_data','brain_band'])vm.runInThisContext(fs.readFileSync('src/'+f+'.js','utf8'));
 const assert=require("node:assert/strict");
 const result=[];
 assert.equal(boundaryCheck(i=>i===26?[1]:null,27,1),null);

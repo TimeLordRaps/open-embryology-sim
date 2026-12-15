@@ -7,7 +7,7 @@ from brain_time_test import template,root,dice
 script=r"""
 const fs=require('fs'),vm=require('vm');
 for(const name of ['brain_centres','brain_weeks','brain_trend','brain_scale','brain_field','brain_points','brain_constrain'])
- vm.runInThisContext(fs.readFileSync(name+'.js','utf8'));
+ vm.runInThisContext(fs.readFileSync('src/'+name+'.js','utf8'));
 const w=+process.argv[1],h=+process.argv[2];
 const result=forecastTissue(new Uint8Array(fs.readFileSync(0)),i=>{
  if(i>w)throw Error('Future access');
