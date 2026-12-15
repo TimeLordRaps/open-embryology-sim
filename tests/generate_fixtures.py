@@ -38,7 +38,10 @@ def needed_fixtures():
 
 
 # Generators that need a command-line flag to write a given fixture.
-ARGS = {"allocation_calendar_draw.json": ["--calendar"]}
+ARGS = {"allocation_calendar_draw.json": ["--calendar"], "observation_blend.json": ["--blend"]}
+
+# Fixtures whose generator is not named after them (docs/scenarios.md).
+OVERRIDES = {"observation_blend.json": ("observation_switch.js", "stdout")}
 
 # Fixtures that only come from runs on the private atlas volumes; they cannot be
 # built from a fresh clone, so the tests that read them report SKIP.
@@ -59,6 +62,9 @@ def writers():
     plan = {}
     for name in needed_fixtures():
         if name in ATLAS_ONLY:
+            continue
+        if name in OVERRIDES:
+            plan[name] = OVERRIDES[name]
             continue
         candidates = found.get(name, [])
         stem = name[:-5]
