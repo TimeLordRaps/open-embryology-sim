@@ -51,6 +51,8 @@ a{color:#9debc8} svg{width:100%;display:block} .control{display:grid;grid-templa
 .waitTrack span{display:block;height:100%;background:#84dbbe}
 .waitTrack i{position:absolute;height:16px;top:-3px;border-left:2px solid #ffc289}
 @media(max-width:520px){#rosterCompare{padding:8px}#rosterCompare table{font-size:12px}#rosterCompare td,#rosterCompare th{padding-right:2px}}
+footer{border-top:1px solid #395154;margin-top:28px;padding-top:14px;color:#8bdbbd;font-size:14px}
+footer .purpose{color:#bed0cf}
 
 </style>
 <style>
@@ -63,7 +65,7 @@ a{color:#9debc8} svg{width:100%;display:block} .control{display:grid;grid-templa
 section{margin-bottom:18px}button:disabled{opacity:.4}caption{text-align:left;color:#bed0cf;padding-bottom:10px}
 </style>
 <header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL NETWORK · 0.59.0</small></header>
-<nav><a href="cohort.html">Forecast laboratory</a><a href="capacity.html">Shared capacity</a><a href="pregnancy.html">Pregnancy timeline</a><a href="index.html">Supply desk</a></nav>
+<nav><a href="cohort-offline.html">Forecast laboratory</a><a href="capacity-offline.html">Shared capacity</a><a href="pregnancy-offline.html">Pregnancy timeline</a><a href="index-offline.html">Supply desk</a></nav>
 <h1>Diagnostic surge</h1>
 <p>Compare queues across three fictional sites. Each encounter requests a blood pressure check, a blood count and ultrasound. This is a logistics exercise with no clinical triage or real bookings.</p>
 <nav><button id="wave">100 arrivals</button><button id="large">1,000 arrivals</button><button id="example">Three-case tradeoff</button><button id="save">Export exercise</button></nav>
@@ -94,7 +96,7 @@ section{margin-bottom:18px}button:disabled{opacity:.4}caption{text-align:left;co
 <details id="priorVisits"><summary>Earlier visits and report delays</summary>
 <p>The selected encounter arrives at the start of its gestational week. Earlier visits use independent queues. Change scan holds in weeks or remove access for an earlier visit. The current queue and supply experiment remain separate.</p>
 <div id="priorFields"></div>
-<p><label>Load a fictional snapshot from <a href="encounter.html">visit replay</a> <input type="file" accept=".json" id="importPrior" style="max-width:100%"></label></p>
+<p><label>Load a fictional snapshot from <a href="encounter-offline.html">visit replay</a> <input type="file" accept=".json" id="importPrior" style="max-width:100%"></label></p>
 <button id="resetPrior">Reset this history</button><p id="priorMessage" role="status"></p>
 </details>
 <div id="earlierResults"></div>
@@ -7479,3 +7481,4 @@ preset(100);
 
 
 
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>

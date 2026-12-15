@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surge exercise · open-embryology-sim</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+.controls,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:16px}
+.controls label{display:grid;gap:6px;color:#bed0cf}
+.controls input,.controls select{width:100%;min-width:0}
+.cards{margin:20px 0}article{background:#163136;padding:18px;border-radius:10px}
+.bar{background:#0d2023;min-width:84px;height:12px;border-radius:3px}
+.bar div{background:#ffc289;height:100%;border-radius:3px}
+section{margin-bottom:18px}button:disabled{opacity:.4}caption{text-align:left;color:#bed0cf;padding-bottom:10px}
+</style>
+<header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL NETWORK · 0.59.0</small></header>
+<nav><a href="cohort.html">Forecast laboratory</a><a href="capacity.html">Shared capacity</a><a href="pregnancy.html">Pregnancy timeline</a><a href="index.html">Supply desk</a></nav>
+<h1>Diagnostic surge</h1>
+<p>Compare queues across three fictional sites. Each encounter requests a blood pressure check, a blood count and ultrasound. This is a logistics exercise with no clinical triage or real bookings.</p>
+<nav><button id="wave">100 arrivals</button><button id="large">1,000 arrivals</button><button id="example">Three-case tradeoff</button><button id="save">Export exercise</button></nav>
+<section>
+<div class="controls" id="controls">
+<label>Encounters<input id="count" type="number" min="1" max="1000"></label>
+<label>Arrival span in hours<input id="span" type="number" min="1" max="169"></label>
+<label>Origin<select id="origin"><option>Harbor</option><option>Valley</option><option>Ridge</option><option>Rotate sites</option></select></label>
+<label>Result window in hours<input id="deadline" type="number" min="1" max="168"></label>
+<label>Budget per encounter<input id="budget" type="number" min="0" max="999"></label>
+<label>Outage<select id="outage"><option value="">None</option><option>Harbor</option><option>Valley</option><option>Ridge</option></select></label>
+<label>Starts per service per hour at each site<input id="lanes" type="number" min="1" max="4"></label>
+<label>Extra referral hours<input id="delay" type="number" min="0" max="168"></label>
+</div><div id="fixed" hidden>Fixed requests in arrival order, with hours measured from exercise start. Valley at hour 0 has an 8-hour window and 30 units. At hour 1, Valley has 40 units and Harbor has 30, each with a 12-hour window. Choose an arrivals preset to resume editing.</div>
+</section>
+<section><label><input style="width:auto" type="checkbox" id="protect"> Keep every previously on-time encounter on time during refinement</label><p>This protects the best initial schedule. The exhaustive comparison remains unconstrained.</p></section>
+<section id="individual">
+<small>INDIVIDUAL REPLAY · FICTIONAL SCANS</small>
+<h2>When does the projection change?</h2>
+<p>Place one fictional scan history in an existing queue position. Both schedules use the same earlier readings. The current ultrasound becomes visible only when its report returns.</p>
+<div class="controls" id="projectionFields">
+<label>Encounter number<input type="number" id="position" min="1" value="100"></label>
+<label>History<select id="profile"></select></label>
+<label>Visit<select id="visit"></select></label>
+<label>Measurement<select id="dimension"></select></label>
+<label>Hours since arrival<input type="number" id="elapsed" min="0" max="168" value="47"></label>
+</div>
+<details id="priorVisits"><summary>Earlier visits and report delays</summary>
+<p>The selected encounter arrives at the start of its gestational week. Earlier visits use independent queues. Change scan holds in weeks or remove access for an earlier visit. The current queue and supply experiment remain separate.</p>
+<div id="priorFields"></div>
+<p><label>Load a fictional snapshot from <a href="encounter.html">visit replay</a> <input type="file" accept=".json" id="importPrior" style="max-width:100%"></label></p>
+<button id="resetPrior">Reset this history</button><p id="priorMessage" role="status"></p>
+</details>
+<div id="earlierResults"></div>
+<details id="stockHistory"><summary>Compare blood count inventory across visits</summary>
+<p>This separate experiment delivers the same number of packs to each site when each visit queue opens. All scheduled blood counts compete for local packs. Keep usable leftovers or discard them at the next delivery. Other departments draw from the same stock without using the scheduled testing lanes. Their first requests arrive one interval after the first queue opens. The clock continues across visits. No other deliveries or storage limits apply. A missed start is lost.</p>
+<div class="controls" id="stockFields">
+<label>New packs per site per visit<input type="number" id="visitPacks" min="0" max="1000" value="6"></label>
+<label>Lifetime in hours from delivery<input type="number" id="visitLife" min="1" max="10000" value="5000"></label>
+<label>Hours between other requests<input type="number" id="otherInterval" min="1" max="1680" value="168"></label>
+<label>Harbor packs per interval<input type="number" id="otherHarbor" min="0" max="1000" value="0"></label>
+<label>Valley packs per interval<input type="number" id="otherValley" min="0" max="1000" value="0"></label>
+<label>Ridge packs per interval<input type="number" id="otherRidge" min="0" max="1000" value="0"></label>
+</div>
+<div id="stockComparison" aria-live="polite"></div>
+<h3>What if competing demand varies?</h3>
+<label><input type="checkbox" id="varyDemand"> Compare 128 paired demand histories</label>
+<div id="variableControls" hidden>
+<p>Every interval, each site may request extra packs on top of its fixed amount. Both inventory policies see exactly the same requests in each run. Use the same seed to repeat the experiment.</p>
+<div class="controls">
+<label>Chance per interval in percent<input id="demandChance" type="number" min="0" max="100" value="20"></label>
+<label>Extra packs per event<input id="demandExtra" type="number" min="0" max="1000" value="1"></label>
+<label>Random seed<input id="demandSeed" type="number" min="0" max="4294967295" value="42"></label>
+</div>
+<label><input id="sharedDemand" type="checkbox"> Make all sites experience extra demand together</label>
+</div>
+<div id="variableResult" aria-live="polite"></div>
+</details>
+<div id="projectionResult" aria-live="polite"></div>
+<details id="scanDelays"><summary>How does a late ultrasound report change the forecast?</summary>
+<label>Scan spread in millimetres<input type="number" min="0" max="10" step="any" value="0" id="scanSpread"></label>
+<label><input type="checkbox" id="combineScans"> Combine visible scans in measurement order</label>
+<p>With this option, each new reading updates a growth estimate carried forward from earlier visible readings. The simulation assumes independent errors and independent growth increments. Only reports available by review enter the estimate. A late report can revise the estimate at review while the forecast weeks stay on the original grid.</p>
+<p>Each path starts with one normally distributed offset around the estimated starting value or, by default, the latest reading. Spread is the assumed standard deviation in millimetres. Zero keeps that reading fixed. These settings are hypothetical and uncalibrated.</p>
+<label>Maximum extra reporting delay in hours<input type="number" min="0" max="168" value="24" id="reportDelay"></label>
+<label>Extra hold for earlier scans in weeks<input type="number" min="0" max="16" value="0" id="priorDelayWeeks"></label>
+<label><input type="checkbox" id="sharedPriorDelay"> Hold earlier readings together</label>
+<p>Each current delay from zero through the maximum gets equal weight in whole hours. Each available earlier reading gets either no additional hold or the chosen hold, with equal weight. Choose independent holds or one shared disruption. Both schedules face the same combinations. These fictional delays affect information at review, leaving queues and growth unchanged.</p>
+<label>Future spacing in weeks<select id="futureSpacing"><option>4</option><option>5</option><option>6</option></select></label>
+<label>Calendar growth generator<select id="historyGenerator"><option value="increments">Growth increments</option><option value="logistic">Logistic curves</option></select></label>
+<label>Generated reading error in millimetres (standard deviation)<select id="historyNoise"><option value="match">Match forecast scan spread</option><option>0</option><option>2</option><option>5</option><option>10</option></select></label>
+<label>History seed<input type="number" id="historySeed" min="0" max="4294967295" value="42"></label>
+<label>Weekly pairs of synthetic schedules<input id="calendarPairs" type="number" min="1" max="20" value="1"></label>
+<label><input type="checkbox" id="calendarNetwork"> Reserve other network scan appointments (requires shared starts)</label>
+<label><input type="checkbox" id="calendarQueue"> Share hourly scan starts between profiles using the site limits above</label>
+<label>Clover start relative to Aster in weeks (negative starts earlier)<input type="number" id="calendarOffset" min="-20" max="20" value="0"></label>
+<div id="delayResults" aria-live="polite"></div></details>
+<p>Each available projection uses 2,000 hypothetical paths. Values show the model center and middle 80 percent in millimetres. Individual coverage is unknown. The schedule changes information timing only. Earlier readings enter the replay at their report times. Pack shortages affect blood counts only.</p>
+<h3>Maternal blood count · selected schedule</h3>
+<p>Change <a href="#supply">pack inventory and roads</a> to replay the first shipment. Later replenishment rounds are separate. Hours below start at this encounter’s arrival.</p>
+<div id="individualBloodResult" aria-live="polite"></div>
+<div id="networkTiming" aria-live="polite"></div>
+<div id="bloodReviewResult" aria-live="polite"></div>
+<div id="bloodLimitResult" aria-live="polite"></div>
+<div id="bloodTransportResult" aria-live="polite"></div>
+<button id="saveProjection">Export individual replay</button>
+</section>
+<div id="output" aria-live="polite"></div>
+<section id="supply" hidden><small>SELECTED SCHEDULE · FICTIONAL INVENTORY</small>
+<h2>Can each blood count start on time?</h2>
+<p>One sealed pack per blood count. The schedule above assumes unlimited supplies. Replay it with limited stock below. All times count from the start of the exercise.</p>
+<div class="controls" id="supplyInputs">
+<label>Opening packs per site<input type="number" id="opening" min="0" max="1000" value="5"></label>
+<label>Shared depot packs<input type="number" id="depot" min="0" max="1000" value="80"></label>
+<label>Dispatch hour<input type="number" id="dispatch" min="0" max="168" value="12"></label>
+<div style="grid-column:1/-1" id="routeInputs"></div>
+</div>
+<div id="supplyResults" aria-live="polite"></div>
+<button id="saveSupply">Export pack replay</button>
+<details><summary>Allocation assumptions</summary><p>Each site consumes its own stock first. The depot reserves packs by planned start, then eligibility and case number. One shipment takes one hour to Harbor, four to Valley and three to Ridge. Packs remain usable throughout. Extra road hours add to these times. A capacity of zero closes that route. Each route has one shipment and no transport cost. The minimum total plan favors earlier deliveries when several allocations work. It assumes complete advance knowledge of demand. Blood counts retain their order and hourly start limits. Other services stay fixed. A missing pack leaves completion unknown. Schedule protection applies before this replay only.</p></details></section>
+<section id="demand" hidden>
+<small>DEMAND STRESS TEST · FICTIONAL NETWORK</small>
+<h2>What if demand changes after stock is committed?</h2>
+<p>Freeze the current opening stock and planned shipments above. Compare them with one split sized for all listed scenarios. Each scenario starts over with the same commitments. No transfers or extra shipments.</p>
+<div class="controls" id="demandControls">
+<label>Additional blood count requests at one site<input type="number" min="0" max="500" id="extraRequests" value="20"></label>
+<label>Chance per active site (%)<input type="number" min="0" max="100" id="burstChance" value="20"></label>
+<label>Chance of a shared draw (%)<input type="number" min="0" max="100" id="burstShared" value="50"></label>
+<label>Hour of additional requests<input type="number" min="0" max="168" id="burstHour" value="0"></label>
+</div>
+<div id="demandResults" aria-live="polite"></div>
+<button id="saveDemand">Export fixed shipments</button>
+<details><summary>What counts as a miss?</summary><p>Each scenario rebuilds the hourly blood count queue before applying inventory. Earlier arrivals move up to six hours earlier, stopping at hour zero. Referral durations stay fixed. Each burst adds local requests at one active blood count site. Other services and unassigned encounters are excluded.</p>
+<p>A miss counts a delayed or unfilled start. Delayed jobs can occupy later slots even after delivery. A pack arriving at that hour counts. Unused packs include opening and shipped stock remaining at sites after demand, excluding the depot. The first table of scenarios covers these examples only. It assigns no probabilities and makes no claim about clinical outcomes.</p></details>
+</section>
+<section id="dispatchPanel" hidden>
+<small>CHANGING DEMAND · FICTIONAL NETWORK</small>
+<h2>Could a second shipment help?</h2>
+<p>Start from the current inventory replay. Keep the opening stock and depot total fixed. Hold back part of each planned shipment and use the reserve to cover requests visible at the second dispatch.</p>
+<div class="controls" id="dispatchControls">
+<label>Share held back (percent)<input type="number" id="holdPercent" value="25" min="0" max="100"></label>
+<label>Hours between dispatches<input type="number" id="dispatchGap" value="8" min="1" max="168"></label>
+</div>
+<p>Read the first two measures from left to right. The middle value uses only depot leftovers for a second shipment. Gained and lost starts and wait changes compare one dispatch with the selected holdback.</p>
+<div id="dispatchResults" aria-live="polite"></div>
+<button id="saveDispatch">Export shipment comparison</button>
+<details><summary>Timing and allocation assumptions</summary>
+<p>The first split uses the existing schedule as a forecast. Only requests eligible by the second dispatch hour affect that dispatch. Opening packs and all first shipments, even in transit, count toward visible demand. Remaining requests compete by earliest eligibility, with ties in Harbor, Valley, Ridge order. Unused depot packs remain there. Each route capacity applies across both shipments combined. Both use the same travel times.</p>
+<p>A delayed start occurs after the start planned with unlimited stock. An unfilled request has no start. Wait changes compare requests filled under both plans. This separate experiment leaves the budget search below unchanged.</p></details>
+</section>
+<section id="replenishPanel" hidden>
+<small>REPLENISHMENT · FICTIONAL NETWORK</small>
+<h2>What happens after the second dispatch?</h2>
+<p>Replay the two commitments above. Compare periodic reviews using leftover stock against the same reviews with one additional depot delivery.</p>
+<div class="controls" id="replenishControls">
+<label>Additional reviews<input id="rounds" type="number" min="1" max="24" value="4"></label>
+<label>Hours between reviews<input id="intervalHours" type="number" min="1" max="168" value="4"></label>
+<label>New packs at depot<input id="delivery" type="number" min="0" max="1000" value="25"></label>
+<label>Review receiving new packs<input id="deliveryRound" type="number" min="1" max="24" value="2"></label>
+</div>
+<div id="replenishResults" aria-live="polite"></div>
+<button id="saveReplenish">Export review history</button>
+<details><summary>Reading the review history</summary><p>Visible demand includes all requests eligible through the review hour. Committed packs include opening stock, consumed packs and shipments still in transit. The depot receives replenishment before allocating by earliest uncovered eligibility, then site order. Route capacity is cumulative across all trips. The review window limits dispatch decisions. Results include later arrivals and service starts. Newly filled requests can increase the number of delayed starts.</p></details>
+</section>
+<section id="expiryPanel" hidden>
+<small>EXPIRATION · FICTIONAL PACKS</small>
+<h2>Will supplies last until service starts?</h2>
+<p>Keep the planned trips and quantities from the replenished schedule. Vary how long each lot remains usable. These illustrative hours have no connection to a real product.</p>
+<div class="controls" id="expiryControls">
+<label>Site stock · hours from start<input type="number" id="localLife" min="1" max="10000" value="24"></label>
+<label>Depot stock · hours from start<input type="number" id="depotLife" min="1" max="10000" value="48"></label>
+<label>New stock · hours from receipt<input type="number" id="freshLife" min="1" max="10000" value="24"></label>
+</div>
+<div id="expiryResults" aria-live="polite"></div>
+<button id="saveExpiry">Export both expiration policies</button>
+<details><summary>Accounting rules</summary><p>Use the earliest expiring available lot first. A pack expires at the start of its expiry hour. Travel never resets its lifetime. A shipment can expire on the road. Unsent counts planned packs unavailable at departure. Those counts are excluded from the physical stock total. The first table adds no replacement trips. Only the comparison below it revises allocations. All scenarios share a conservative audit hour. It includes the final review and enough time to clear each entire queue after its last planned start or delivery, whichever comes later. Some unused stock can expire after service ends.</p></details></section>
+<section id="storagePanel" hidden>
+<small>RECEIVING CAPACITY · FICTIONAL NETWORK</small>
+<h2>Will the deliveries fit?</h2>
+<p>Set storage space in whole packs. The first comparison keeps shipment decisions from both expiration policies fixed. Refused packs leave the simulation without rerouting or replacement.</p>
+<div id="storageControls" class="controls">
+<label>Harbor capacity<input type="number" id="spaceHarbor" min="0" max="3000" value="30"></label>
+<label>Valley capacity<input type="number" id="spaceValley" min="0" max="3000" value="30"></label>
+<label>Ridge capacity<input type="number" id="spaceRidge" min="0" max="3000" value="30"></label>
+</div>
+<div id="storageResults" aria-live="polite"></div>
+<button id="saveStorage">Export storage replay</button>
+<details><summary>How receiving works</summary><p>At each hour remove expired stock, receive usable deliveries, then start service. Existing stock keeps its space. Simultaneous arrivals with earlier expiration enter first. The required capacity is the peak before service when nothing is refused. A smaller capacity can still serve the same requests if the refused packs would have expired unused.</p></details>
+</section>
+<section id="transportPanel" hidden>
+<small>UNEXPECTED DELAY · FICTIONAL NETWORK</small>
+<h2>What if one shipment arrives late?</h2>
+<p>Delay one departure's arrival after the storage checks above. Keep all dispatch decisions fixed to isolate the disruption. Later trips can arrive first. A trip arriving at expiration loses its packs in transit.</p>
+<div class="controls" id="transportControls">
+<label>Destination<select id="tripSite"><option>Harbor</option><option>Valley</option><option>Ridge</option></select></label>
+<label>Departure<select id="tripHour"></select></label>
+<label>Extra travel hours<input type="number" id="tripDelay" min="0" max="48" value="16"></label>
+<label>Scenario to chart<select id="tripScenario"></select></label>
+</div>
+<div id="transportResults" aria-live="polite"></div>
+<button id="saveTransport">Export delay comparison</button>
+<details><summary>Reading the curve</summary><p>The line counts unfilled network requests at each whole-hour delay. Gold marks the selected delay. The curve can fall when a later trip overtakes the delayed one and changes which packs fit. Existing stock has priority over arriving packs. Among simultaneous receipts the earliest expiration enters first. The site audit extends the original horizon by 48 hours for every delay. These examples have no assigned probabilities.</p></details></section>
+<section id="recoveryPanel" hidden>
+<small>DELAY NOTIFICATION · FICTIONAL NETWORK</small>
+<h2>What changes when the depot learns of a delay?</h2>
+<p>Use the destination, shipment, delay and scenario selected above. Choose whether the reported delay matches the actual delay. Only subsequent departures and scheduled reviews at or after notification can respond.</p>
+<div id="noticeControls">
+<label><input type="checkbox" id="exactNotice" checked> Report the actual delay</label>
+<div class="controls">
+<label>Reported extra travel hours<input type="number" id="reportedDelay" min="0" max="48" disabled></label>
+<label>Report lag in hours from departure <input id="noticeLag" type="number" min="0" max="168" value="0"></label>
+</div></div>
+<p>A zero-hour estimate triggers no change. The first comparison uses a single report without receipt confirmation. The comparison below uses the same physical trip for both estimates.</p>
+<div id="correctionControls">
+<label><input type="checkbox" id="enableCorrection"> Compare a follow-up report</label>
+<div class="controls" id="correctionFields" style="display:none">
+<label>Hours after first report<input type="number" min="0" max="168" value="16" id="correctionLag"></label>
+<label>Revised extra travel hours<input type="number" min="0" max="48" value="17" id="correctionEstimate"></label>
+</div></div>
+<div id="correctionResults" aria-live="polite"></div>
+<div id="recoveryResults" aria-live="polite"></div>
+<h3>What if the receiving site confirms arrival?</h3>
+<label>Hours from arrival to confirmation<input id="receiptLag" type="number" min="0" max="168" value="0"></label>
+<div id="receiptResults" aria-live="polite"></div>
+<button id="saveRecovery">Export delay response</button>
+<details><summary>How the two responses work</summary>
+<p>The space check holds back packs that would increase projected refusals, accounting for shipments already on the road. The service check sends the full candidate lot if holding some back would remove a projected start or increase a visible request’s wait. Both skip packs that cannot arrive before expiry.</p>
+<p>Only requests eligible at the decision hour enter the projection. Each lot becomes available at its originally planned departure. Held packs stay earmarked for this site until a later departure or review, or until expiration. Other sites keep their shipments. Decisions can still worsen later shortages. The experiment assumes unchanged travel times for subsequent trips. The exact-report comparison is retrospective.</p></details>
+</section>
+<section id="stockBudget" hidden>
+<small>FIXED SHIPMENTS · FICTIONAL NETWORK</small>
+<h2>Where could the same opening stock prevent more misses?</h2>
+<p>Redistribute opening packs before demand is known. The current depot shipments above stay fixed across every scenario. The budget counts local packs only.</p>
+<div id="budgetControls">
+<label><input type="checkbox" id="sameBudget" checked> Keep the current total opening stock</label><br>
+<label>Opening pack limit across all sites <input id="openingLimit" type="number" min="0" max="3000" disabled></label><br>
+<label><input type="checkbox" id="keepBaseline" checked> Keep scheduled misses at or below the current count</label><br>
+<label><input type="checkbox" id="guardUnfilled" checked> Prevent any scenario from gaining more unfilled requests</label><br>
+<label><input type="checkbox" id="guardSites"> Keep misses and unfilled requests from increasing at each site in every scenario</label>
+</div>
+<div id="budgetResults" aria-live="polite"></div>
+<button id="saveBudget">Export budget comparison</button>
+<details><summary>How the split is chosen</summary><p>Minimize the largest number of delayed or unfilled starts in any listed scenario. Break ties by the worst unfilled count, summed misses, then scheduled misses. A scheduled count limit does not protect individual requests. Other scenarios can worsen. The exercise assumes free placement before the start and no storage limits.</p></details></section>
+<details><summary>How the exercise works</summary>
+<p>Arrivals are spread evenly over whole hours. Each encounter may use its origin and one partner. Services queue separately, with earlier eligible jobs first. Ties follow case number. Each start occupies one lane for one hour. Reporting can take longer.</p>
+<p>Separate plans ignore contention at selection time. Four alternatives estimate slots using arrival order, deadline order, earliest finish or the smallest sum of times until service starts. Refinement tests individual changes and, for groups up to 32, pairs after individual changes stall. It stops after at most three passes or 2,400 trials. Every candidate is replayed using the same queue rules. The comparison favors smaller worst delay, then lower total cost, then shorter summed elapsed time. The number late is reported separately. No clinical priority is inferred.</p>
+<p>Encounters without an affordable complete assignment are excluded from the queues and counted separately. Empty slots, costs and delays are assumptions. The search can miss better schedules. The exhaustive comparison runs only for up to four fully assignable encounters.</p></details>
+<script src="../src/trajectory.js"></script><script src="../src/access_plan.js"></script><script src="../src/capacity.js"></script><script src="../src/surge.js"></script><script src="../src/supply_replay.js"></script><script src="../src/demand.js"></script><script src="../src/budget.js"></script><script src="../src/waits.js"></script><script src="../src/waits_view.js"></script><script src="../src/budget_view.js"></script><script src="../src/dispatch.js"></script><script src="../src/replenish.js"></script><script src="../src/expiry.js"></script><script src="../src/storage.js"></script><script src="../src/receiving.js"></script><script src="../src/receiving_view.js"></script><script src="../src/transport.js"></script><script src="../src/recovery.js"></script><script src="../src/recovery_view.js"></script><script src="../src/transport_view.js"></script><script src="../src/storage_view.js"></script><script src="../src/expiry_view.js"></script><script src="../src/replenish_view.js"></script><script src="../src/dispatch_view.js"></script><script src="../src/demand_view.js"></script><script src="../src/supply_replay_view.js"></script><script src="../src/growth.js"></script><script src="../src/velocity.js"></script><script src="../src/encounter.js"></script><script src="../src/maternal.js"></script><script src="../src/blood_reviews.js"></script><script src="../src/individual_blood.js"></script><script src="../src/forecast_review.js"></script><script src="../src/continuity.js"></script><script src="../src/surge_projection.js"></script><script src="../src/prior_visits_view.js"></script><script src="../src/visit_stock.js"></script><script src="../src/scan_calendar.js"></script><script src="../src/joint_growth.js"></script><script src="../src/calendar_histories.js"></script><script src="../src/calendar_bias.js"></script><script src="../src/surge_projection_view.js"></script><script src="../src/surge_view.js"></script></html>
+
+
+
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>

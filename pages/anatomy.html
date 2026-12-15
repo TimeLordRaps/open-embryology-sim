@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomy studio · Open Embryology Sim</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src blob:; style-src 'unsafe-inline'">
+<style>
+[hidden]{display:none!important}
+#mode{margin:18px 0}#mode button[aria-pressed=true]{background:#81e4da;color:#08151e}
+#status{overflow-wrap:anywhere}
+#sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:15px}
+#sections canvas{height:240px;object-fit:contain;image-rendering:pixelated;cursor:crosshair;touch-action:auto}
+#surface section{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:10px;align-items:center}
+#surface canvas{grid-column:1;grid-row:1/10;cursor:auto;touch-action:auto}
+#surface section>:not(canvas){grid-column:2;margin:4px 0}
+#surface details{min-width:0;overflow-wrap:anywhere}
+#surface p{overflow-wrap:anywhere}
+@media(max-width:760px){#surface section{display:block}}
+
+*{box-sizing:border-box}body{margin:auto;max-width:1250px;background:#08151e;color:#e6f2f1;font:16px/1.5 system-ui;padding:3vw}
+nav,main,footer{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav{border-bottom:1px solid #29404c;padding-bottom:15px}a,small,output{color:#81e4da}small{letter-spacing:2px}nav strong{margin-right:auto}
+figure{margin:0;flex:2 1 480px;position:relative;background:radial-gradient(#244352,transparent 69%)}canvas{width:100%;display:block;touch-action:none;cursor:grab}aside{flex:1 1 280px;padding:24px;background:#112630;border-radius:18px}p,figcaption{color:#b5cdd2}select,button{color:inherit;background:#183843;border:1px solid #41737c;padding:9px;border-radius:6px;font:inherit}label{display:block;margin:14px 0}input,select{accent-color:#77dfcd;width:100%}input[type=checkbox]{width:auto}footer{margin-top:22px}footer label{flex:1}h1{margin:8px 0;font-weight:500}figcaption{text-align:center}
+#anchors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}#anchors label{min-width:0}#specimens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px}
+#specimens section{background:#112630;padding:16px;border-radius:14px;min-width:0;overflow-wrap:anywhere}
+#candidateEvidence{padding:16px;border:1px solid #29404c;border-radius:14px;margin-top:14px;overflow-wrap:anywhere}
+#candidateSources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px}
+#candidateSources p{background:#112630;border-radius:10px;margin:0;padding:12px}
+.shapeBars{display:block;margin-top:12px;font-variant-numeric:tabular-nums}
+.shapeBars span{display:grid;grid-template-columns:5em minmax(0,1fr) 4em;gap:8px;align-items:center}
+.shapeBars i{height:7px;background:#68e4da;border-radius:4px}
+#candidateSources p:nth-child(2) i{background:#ffc375}
+#candidateContacts button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#candidateContacts p{border-top:1px solid #29404c;padding-top:10px;font-variant-numeric:tabular-nums}
+#specimens canvas{cursor:auto;touch-action:auto}
+#influencePanel table{width:100%;font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse}
+#influencePanel td,#influencePanel th{border-bottom:1px solid #29404c;padding:6px}
+#influencePanel th:first-child{text-align:left}
+#influencePanel button{padding:4px 8px;overflow-wrap:anywhere}
+#pathScene,#demoPathScene{max-width:720px;margin:16px auto;padding:16px;border:1px solid #325568;border-radius:14px;background:#102633}
+#pathCanvas,#demoPathCanvas{cursor:default;touch-action:auto;border-radius:10px;height:auto}
+#pathScene output,#demoPathScene output{display:block;font-variant-numeric:tabular-nums}
+</style>
+<nav><strong>Open Embryology Sim</strong><a href="section_view.html">Section sampling</a><a href="label_stack.html">Label sections</a><a href="pregnancy.html">Pregnancy timeline</a><a href="research.html">Sandbox</a><a href="kidney.html">Kidney replay</a></nav>
+<div id="mode"><button id="illustrate" aria-pressed="true">Illustration</button>
+<button id="reconstruct" aria-pressed="false">Local reconstruction</button>
+<button id="compare" aria-pressed="false">Compare specimens</button></div>
+<div id="model"><a href="#gapDemo">Try a synthetic section replay ↓</a><main><figure><canvas width="640" height="600" aria-label="Illustrative embryo. Drag to orbit or use rotation control. Select parts from the list."></canvas>
+<figcaption>Drag to orbit · Select a region to inspect its geometry</figcaption></figure>
+<aside><small>ILLUSTRATIVE ONLY</small><h1>Anatomy studio</h1>
+<p>Hand-built ellipsoids in arbitrary model units. No human measurements or age mapping.</p>
+<label>Region<select id="part"></select></label>
+<label><input id="solo" type="checkbox"> Isolate region</label>
+<output id="readout"></output>
+<p>Full region volume includes overlap. Sectioning changes visibility only.</p>
+<label>Rotation (degrees)<input id="angle" type="range" min="-180" max="180" value="0"></label>
+<label>Cut from front (percent of scene depth)<input id="cut" type="range" step="0.1" min="0" max="100" value="0"></label>
+<label><input id="followSection" type="checkbox"> Keep cut through region centre</label>
+<output id="sectionMeasure" style="display:block;border-left:3px solid #66e1d0;padding:6px 12px;font-variant-numeric:tabular-nums"></output>
+<p>At the cut plane the selected region takes priority over overlapping shapes.</p>
+<button id="reset">Reset view</button></aside></main>
+<footer><label>Shape progression · synthetic <output id="phase"></output><input id="time" type="range" value="65"></label><button id="play">Play</button></footer>
+<p>Source · <a href="anatomy.js">Procedural geometry</a>. The slider changes curvature, scale and limb extension. Biological timing and physiological requirements remain unknown.</p>
+<div id="gapDemo">
+<h2>Two possible interiors</h2>
+<p>Both synthetic stacks have identical end faces. Reveal the interior to see when a continuous path can be established or ruled out. These invented shapes are independent of the embryo illustration.</p>
+<label>Example<select id="gapChoice"><option value="whole">Continuous passage</option><option value="broken">Missing middle layer</option></select></label>
+<p>Hypothetical cells measure 2 by 2 by 3 micrometres. The tracer diffuses at 10 square micrometres per second with reflecting boundaries. The range describes the fraction on the far face after one second.</p>
+</div>
+</div>
+<div id="local" hidden>
+<small>LOCAL LABEL GEOMETRY · UNVERIFIED</small>
+<h1>Reconstructed surface</h1>
+<p>Use authorized non-patient stacks only. Species, stage, orientation and tissue identity remain unknown. No registration to the illustration.</p>
+<details id="middleStudy">
+<summary>Guided sections and tracer survey / Carnegie stages 13, 18 and 23</summary>
+<p>Open original Amira labels for specimen 836, 6524 or 9226. Each is a different specimen. Only the label grid is used. Processing stays local. This view shows sampled sections only. Candidate names follow atlas table positions and remain unverified.</p>
+<input type="file" id="middleFile" accept=".am" aria-label="Guided specimen Amira label file">
+<button type="button" id="middleClear">Release study</button>
+<p id="middleStatus" role="status"></p>
+<div id="middleReady" hidden>
+<label>Candidate <select id="middleLabel"></select></label>
+<label>Guidance <select id="middleMode"><option value="aligned">Aligned</option><option value="spread">Broadened</option></select></label>
+<label>Offset within regions <input id="middlePhase" type="range" min="0" max="999" value="500"></label>
+<label>Follow-up <select id="middleFollow"><option value="none">Four planes</option><option value="miss">Four more after a miss</option><option value="always">Eight planes</option></select></label>
+<p id="middleReadout" aria-live="polite"></p>
+<input id="middleStackEnabled" type="checkbox" checked hidden>
+<div id="middleStackPanel">
+<canvas width="900" height="540" style="width:100%;height:auto" id="middleStackCanvas" role="img" aria-label="Selected atlas label sections" aria-describedby="middleStackStatus"></canvas>
+<label>Viewing angle <input id="middleStackTilt" type="range" min="5" max="85" value="58"></label>
+<select id="middleStackJump" aria-label="Highlight sampled plane"></select>
+<button type="button" id="middleStackPage" hidden>Next group</button>
+<p id="middleStackStatus"></p>
+<p>Teal marks occupied cells, amber outlines misses and white marks the highlighted plane. Grid steps have equal display lengths before projection. Pixels combine cells. Unsampled gaps are left empty.</p>
+<details id="middleExchange">
+<summary>Synthetic tracer · closed network</summary>
+<p>Each face-connected region is well mixed. The pooled comparison merges disconnected fragments of each label and can create artificial paths. Only shared faces between these labels exchange tracer. Other boundaries are sealed. The selected label starts at one micromole per litre, all others at zero. No consumption. Physiological rates and calibration are unknown.</p>
+<label><input type="checkbox" id="middlePool"> Compare by pooling disconnected regions</label>
+<label>Exchange speed in micrometres per second <input id="middleSpeed" type="range" min="0" max="10" step="0.1" value="1"></label>
+<label>Elapsed seconds <input id="middleSeconds" type="range" min="0" max="60" value="5"></label>
+<label>Local interface by neighbouring label and component pair <select id="middleInterface" style="width:100%;max-width:100%"></select></label>
+<label>Shared face in traversal order <input type="range" id="middleFace" min="1" max="1" value="1" disabled></label>
+<label>Exact face number <input type="number" id="middleFaceNumber" min="1" max="1" step="1" value="1" required disabled></label>
+<output id="middleFaceReadout" for="middleFace middleFaceNumber"></output>
+<p>The separate random check uses up to 299 additional faces. Its size is fixed before sampling to target a 1% upper limit if no possible exceptions occur. The limit applies to one survey.</p>
+<button type="button" id="middleSurvey" disabled>Cover interface within 250 micrometres (up to 128 sites)</button>
+<div id="middleSurveyResult" aria-live="polite"></div>
+<button type="button" id="middleTail" disabled>Search for extremes after interface survey</button>
+<div id="middleTailResult" aria-live="polite"></div>
+<button type="button" id="middleExtend" disabled>Extend incomplete survey to 250 micrometres</button>
+<div id="middleExtended" aria-live="polite"></div>
+<button type="button" id="middleScan" disabled>Check every interface face</button>
+<p id="middleScanHint"></p>
+<div id="middleScanResult" aria-live="polite"></div>
+<div id="middleTransfer" aria-live="polite"></div>
+</details>
+<button id="middleSave" type="button">Save measurement record</button>
+</div></div></details>
+<input type="file" id="file" aria-label="Local packed stack or Amira label volume" accept=".oes,.am">
+<p id="status" role="status">See <a href="anatomy_sources.md">stack preparation</a>.</p>
+<div id="viewer" hidden>
+<label>Label number <select id="label"></select></label><output id="count"></output><p id="cursorScore"></p>
+<details id="sectionTrial">
+<summary>Estimate this label from sparse sections</summary>
+<p>Uses the selected numeric label across the original grid. Surface clipping, context and grouped labels do not change the experiment. All distances are grid indices.</p>
+<div id="guidePanel" hidden>
+<label>Section plan <select id="guideMode"><option value="cyclic">Even spacing</option><option value="aligned">Four aligned regions</option><option value="spread">Four broadened regions</option></select></label>
+<div id="guideSettings" hidden>
+<label>Position within each region <input type="range" id="guidePhase" min="0" max="999" value="500"></label>
+<label>Additional sections <select id="guideFollow">
+<option value="none">Four planes only</option>
+<option value="miss">Check four more after a miss</option>
+<option value="always">Always use eight planes</option>
+</select></label>
+<p id="guideInfo"></p><p id="guideAudit"></p>
+<p>Retrospective atlas comparison. The second pass shifts the position by half a region, wrapping within each region. The chart includes the full reference profile. Equal-spacing contact, oxygen and tracer experiments are unavailable for this plan.</p>
+</div></div>
+<div id="cyclicSettings"><label>Section axis <select id="sampleAxis"><option value="0">X</option><option value="1">Y</option><option value="2" selected>Z</option></select></label>
+<label>Plane budget <input type="range" id="sampleBudget" min="1" max="128" value="8"></label>
+<label>Starting plane <input type="range" id="sampleStart" min="0" max="127" value="0"></label>
+</div><canvas id="samplePlot" width="960" height="150" style="width:100%;height:140px" aria-label="Selected label cell counts by plane"></canvas>
+<p>Bar height shows cell count. Teal marks a sampled hit, amber a miss and white the current section.</p>
+<p id="sampleStats" aria-live="polite"></p>
+<button id="sampleNext" type="button"></button>
+<label><input type="checkbox" id="stackEnabled"> Show sampled tissue in three dimensions</label>
+<div id="stackPanel" hidden>
+<canvas width="900" height="540" id="stackCanvas" style="width:100%;height:auto" role="img" aria-label="Sampled tissue only, in grid coordinates" aria-describedby="stackStatus"></canvas>
+<label>Viewing angle <input id="stackTilt" type="range" min="5" max="85" value="58"></label>
+<select id="stackJump" aria-label="Visit a visible section"></select>
+<button id="stackPage" type="button">Next group of planes</button>
+<p id="stackStatus" aria-live="polite"></p>
+<p>Teal marks selected cells. Amber frames indicate misses. White outlines the current plane if sampled. Gaps remain unobserved. Each grid step has equal display length before projection. Large sections combine cells into display pixels.</p>
+</div>
+<div id="cyclicExperiments"><h3>How does volume error affect the oxygen model?</h3>
+<p>Open Experimental oxygen balance below with two nonzero labels and sourced spacing. This synthetic test varies only the selected volume. Context volume, contact area and model settings remain fixed. Endpoint examples are not uncertainty bounds. Human oxygen requirements remain unknown.</p>
+<p id="sampleOxygen" aria-live="polite"></p>
+<h3>Measure both regions and their contact</h3>
+<label><input type="checkbox" id="contactEnabled"> Recalculate oxygen from sampled cells and shared faces</label>
+<label><input type="checkbox" id="contactPairs" disabled> Add the next plane after each sample</label>
+<p>Added planes count toward the total and wrap to the first plane. Opposite ends of the grid never count as touching. The chart and volume-only comparison above keep the original budget.</p>
+<output id="contactResult" aria-live="polite"></output>
+<h3>Can a tracer cross the gap?</h3>
+<p>Place the cursor between two sampled planes containing this label. The base budget applies without added neighbours. Compare the original grid with filling each missing plane from its nearer neighbour. At equal distances try both choices.</p>
+<p>The window extends five cells on each side of the cursor across the section. Its edges and missing faces reflect tracer. Start at one micromole per litre on the lower plane and zero elsewhere. Diffusivity is ten square micrometres per second. No consumption. Spacing must be supplied above.</p>
+<button id="pathRun" type="button">Compare one second of diffusion</button>
+<div id="pathScene" hidden>
+<h3>Reconstruct the gap</h3>
+<output id="pathSceneStatus" aria-live="polite"></output>
+<canvas id="pathCanvas" width="900" height="600" role="img"></canvas>
+<p>Amber marks the starting face. Blue marks the far face. Green shows revealed cells. Dashed planes are unobserved. Colors indicate geometry only.</p>
+<label>Additional planes revealed<input id="pathStep" type="range" min="0" max="1" value="0"></label>
+<output id="pathPlanes"></output>
+<label>Rotation in degrees<input id="pathAngle" type="range" min="-180" max="180" value="34"></label>
+<label><input type="checkbox" id="pathUnits" checked> Use supplied spacing for proportions</label>
+<p>Unchecked shows equal cell widths. Display proportions do not change the calculation. Replay stops when the path is determined. The comparison below uses the complete grid.</p>
+</div>
+<p id="pathResult" aria-live="polite"></p>
+<p>Percentages show the fraction of initial tracer on the upper plane. A path means face connectivity inside this window. The synthetic result cannot establish biological transport.</p>
+<p>Multiply the sampled count by the ratio of total planes to sampled planes. The estimate can miss the label entirely. Open this panel to include the plan in the measurement record.</p></div>
+</details>
+<div id="surface"></div><details id="oxygen"></details><details id="network"></details><details id="transport"></details>
+<label id="paletteControl" hidden><input id="paletteToggle" type="checkbox"> Show unique palette matches · same-source evidence only, tissue identity unknown</label><button id="receipt">Save measurement record</button>
+<p>Amber marks the optional context. Teal marks the selection. Click any section to move the crosshairs. Section axes use sample indices.</p>
+<div id="sections"></div></div></div>
+<div id="pair" hidden>
+<h1>Specimen comparison</h1>
+<p><a href="stage_view.html">Compare three atlas stages and inspect landmark sensitivity</a></p>
+<p>Choose two authorized non-patient Amira label files. By default each view fits its own grid. Shared camera angles and slice fractions do not establish anatomical alignment, growth or common scale.</p>
+<label>Orbit in degrees <input id="turnPair" type="range" min="-180" max="180" value="32"></label>
+<label>Depth retained <output id="retain"></output><input id="depthPair" type="range" min="1" max="100" value="100"></label>
+<details><summary>Experimental alignment by label centers</summary>
+<p>Choose three distinct shared names. The first two set the origin, direction and unit distance. The third sets the plane. This changes the cameras only. Relative shape and orientation can differ between specimens. Depth cuts remain in each original grid.</p>
+<label><input type="checkbox" style="width:auto" id="multiFit"> Fit all shared centers and test each in turn</label>
+<p id="multiHelp" hidden>The cameras use all centers. Each reported test omits one center before estimating position, scale and rotation. One unit is the root mean square distance of training centers from their mean in each specimen. The comparison skips rotation. At least four shared centers are required.</p>
+<div id="anchors"><label>Origin<select></select></label><label>Axis<select></select></label><label>Plane<select></select></label></div>
+<button id="clearAnchors">Clear alignment</button>
+</details>
+<p id="alignment" role="status"></p>
+<details id="influencePanel" hidden>
+<summary>How much does each training label affect the fit?</summary>
+<p>Each row removes one more label before refitting. All four scores test the same remaining targets, one at a time. Values are root mean square distances in the original target fold’s specimen B training radius. Lower is closer. Choose a row to highlight its omitted label. Cameras retain the full fit.</p>
+<div style="overflow:auto"><table><thead><tr><th>Omitted label</th><th>Original with rotation</th><th>Original without rotation</th><th>Refit with rotation</th><th>Refit without rotation</th></tr></thead><tbody id="influenceRows"></tbody></table></div>
+</details>
+<details id="residualPanel" hidden><summary>Unused label centers · separation in origin-to-axis distances</summary><ol id="residuals"></ol></details>
+<label id="mappingControl" hidden>Conflicting material dictionaries
+<select id="mappingMode"><option value="numeric">Numeric only (default)</option><option value="declared">Hypothesis · explicit identifiers</option><option value="ordered">Hypothesis · zero-based file order</option><option value="palette">Unique palette matches · unverified</option></select></label>
+<div id="relations" hidden>
+<button id="scanPairs">Compare shared boundaries</button>
+<button id="showAll" hidden>Restore full volumes</button>
+<p id="pairSummary" role="status"></p>
+<button id="stressPairs" hidden>Test sampling and smoothing</button>
+<p id="stressSummary" role="status"></p>
+<div id="pairOptions" hidden>
+<p>Counts are full-grid shared cell faces. Different resolutions prevent direct area comparisons. Edge and corner contact is excluded. Segmentation and name uncertainty apply. Choose a pair to isolate it in teal and amber.</p>
+<output id="stressReadout"></output>
+<p id="stressDetails" hidden>Each grid is sampled every second cell from eight starting offsets. A separate smoothing pass replaces an interior cell when at least four of six face neighbors agree, including background. Counts show contact frequency across offsets and contact after smoothing. Sampling can bridge gaps. These tests are not probabilities. The images always show original labels.</p>
+<label>Boundary pair <select id="neighbors"></select></label>
+</div></div>
+
+<div id="pairSensitivity"></div>
+<div id="specimens"></div>
+<p>Zero and explicitly named Exterior labels are transparent. Colors identify local numeric labels only. Select a common declared name to highlight in teal. Matching names do not establish tissue equivalence.</p>
+<label>Shared name <select id="common"></select></label>
+<section id="candidateEvidence" hidden>
+<h3>Shared-name evidence</h3>
+<p id="candidateTitle"></p>
+<div id="candidateSources"></div>
+<p id="shapeComparison" hidden></p>
+<p>Bars show the spread of the whole label along its principal axes, divided by its longest spread. These unitless ratios use the file’s relative spacing and include cell interiors. Separate fragments contribute together. Choose Test sampling and smoothing after comparing boundaries to check the ratios. They do not measure growth.</p>
+<button id="testCoverage" type="button">Test alignment without the selected label</button>
+<div id="coverageResult" role="status"></div>
+<p id="candidateSummary" role="status"></p>
+<div id="candidateContacts"></div>
+<p>Only names present once in each selected mapping are compared. Contact means sharing a cell face. Missing names are excluded. Shared names and contacts cannot establish tissue identity, growth or a continuous developmental trajectory.</p>
+</section>
+</div>
+<script src="../src/anatomy.js"></script><script src="../src/amira_volume.js"></script><script src="../src/label_assembly.js"></script><script src="../src/landmark.js"></script><script src="../src/palette_evidence.js"></script><script src="../src/adjacency.js"></script><script src="../src/specimen_pair.js"></script><script src="../src/label_surface.js"></script><script src="../src/oxygen_balance.js"></script><script src="../src/oxygen_network.js"></script><script src="../src/voxel_transport.js"></script><script src="../src/section_path.js"></script><script src="../src/section_contact.js"></script><script src="../src/section_scene.js"></script><script src="../src/guided_catalog.js"></script><script src="../src/guided_sampling.js"></script><script src="../src/plane_stack.js"></script><script src="../src/local_sampling.js"></script><script src="../src/label_stack.js"></script><script src="../src/section_demo.js"></script>
+
+<script src="../src/slice_decode.js"></script><script src="../src/middle_index.js"></script><script src="../src/guided_middle.js"></script><script src="../src/atlas_convention.js"></script><script src="../src/middle_components.js"></script><script src="../src/middle_bounds.js"></script><script src="../src/middle_gradient.js"></script><script src="../src/middle_holdout.js"></script><script src="../src/middle_survey.js"></script><script src="../src/middle_tail.js"></script><script src="../src/middle_tail_view.js"></script><script src="../src/coverage_extension.js"></script><script src="../src/coverage_view.js"></script><script src="../src/envelope_scan.js"></script><script src="../src/envelope_view.js"></script><script src="../src/middle_view.js"></script>
+</html>

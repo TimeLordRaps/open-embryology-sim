@@ -35,6 +35,9 @@ def inline_page(page: Path) -> str:
         return f"<script>\n{js}\n</script>"
 
     html = re.sub(r'<script src="([^"]+)"></script>', js_repl, html)
+    # Point navigation at the sibling offline bundles so the pack works
+    # as a folder of single files with no server.
+    html = re.sub(r'href="([A-Za-z0-9_-]+)\.html"', r'href="\1-offline.html"', html)
     # The hosted layout's CSP forbids inline scripts; the single-file bundle
     # is a local file, so relax script-src for the bundled copy only.
     html = html.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
@@ -58,5 +61,5 @@ def main(pages: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    targets = sys.argv[1:] or ["pregnancy.html"]
+    targets = sys.argv[1:] or ["pages/pregnancy.html"]
     raise SystemExit(main(targets))

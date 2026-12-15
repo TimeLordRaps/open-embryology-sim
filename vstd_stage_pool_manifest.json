@@ -17,7 +17,7 @@
     "stage_pool_stdout.txt",
     "--",
     "node",
-    "stage_pool_test.js"
+    "tests/stage_pool_test.js"
   ],
   "cwd": ".",
   "repo_dir": "../..",
@@ -25,11 +25,11 @@
   "portable_repository_id": "local/open-embryology-sim",
   "inputs": [
     {
-      "path": "stage_pool_test.js",
+      "path": "tests/stage_pool_test.js",
       "role": "entrypoint_source"
     },
     {
-      "path": "stage_network.js",
+      "path": "src/stage_network.js",
       "role": "primary_input"
     },
     {
@@ -37,7 +37,7 @@
       "role": "entrypoint_source"
     },
     {
-      "path": "specimen3512.js",
+      "path": "src/specimen3512.js",
       "role": "primary_input"
     }
   ],

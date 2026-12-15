@@ -39,7 +39,7 @@ figure{margin:0;flex:2 1 480px;position:relative;background:radial-gradient(#244
 #pathCanvas,#demoPathCanvas{cursor:default;touch-action:auto;border-radius:10px;height:auto}
 #pathScene output,#demoPathScene output{display:block;font-variant-numeric:tabular-nums}
 </style>
-<nav><strong>Open Embryology Sim</strong><a href="section_view.html">Section sampling</a><a href="label_stack.html">Label sections</a><a href="pregnancy.html">Pregnancy timeline</a><a href="research.html">Sandbox</a><a href="kidney.html">Kidney replay</a></nav>
+<nav><strong>Open Embryology Sim</strong><a href="section_view-offline.html">Section sampling</a><a href="label_stack-offline.html">Label sections</a><a href="pregnancy-offline.html">Pregnancy timeline</a><a href="research-offline.html">Sandbox</a><a href="kidney-offline.html">Kidney replay</a></nav>
 <div id="mode"><button id="illustrate" aria-pressed="true">Illustration</button>
 <button id="reconstruct" aria-pressed="false">Local reconstruction</button>
 <button id="compare" aria-pressed="false">Compare specimens</button></div>
@@ -182,7 +182,7 @@ figure{margin:0;flex:2 1 480px;position:relative;background:radial-gradient(#244
 <div id="sections"></div></div></div>
 <div id="pair" hidden>
 <h1>Specimen comparison</h1>
-<p><a href="stage_view.html">Compare three atlas stages and inspect landmark sensitivity</a></p>
+<p><a href="stage_view-offline.html">Compare three atlas stages and inspect landmark sensitivity</a></p>
 <p>Choose two authorized non-patient Amira label files. By default each view fits its own grid. Shared camera angles and slice fractions do not establish anatomical alignment, growth or common scale.</p>
 <label>Orbit in degrees <input id="turnPair" type="range" min="-180" max="180" value="32"></label>
 <label>Depth retained <output id="retain"></output><input id="depthPair" type="range" min="1" max="100" value="100"></label>

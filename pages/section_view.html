@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self'">
+<title>Section sampling · Open Embryology Sim</title>
+<style>
+body{background:#071722;color:#e2eff4;font:16px/1.55 system-ui;max-width:850px;padding:clamp(14px,4vw,55px);margin:auto}
+a,small{color:#83e5d6}h1{font-size:clamp(32px,5vw,48px);line-height:1.08}
+section{background:#112b39;border-radius:18px;padding:clamp(14px,3vw,28px);margin:18px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+label{min-width:0}select{width:100%;padding:10px;font:inherit;color:inherit;background:#193d4d;border:1px solid #538495;border-radius:8px}
+article{margin:20px 0;font-variant-numeric:tabular-nums}article p{margin:5px 0}
+.track{background:#071722;height:12px;border-radius:6px;overflow:hidden;margin:9px 0}
+.track div{height:100%;background:#ffbd76}.track i{display:block;height:100%;background:#72e0cc}
+output{display:block;font-size:19px;font-weight:600}code{overflow-wrap:anywhere}
+table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;text-align:right}
+table th,table td{padding:9px 2px;border-bottom:1px solid #325261}
+table td:last-child{color:#83e5d6}
+table td.penalty{color:#ffbd76}
+@media(max-width:540px){table{font-size:13px}}
+#pathCanvas{width:100%;height:auto;border-radius:12px}
+#pathScene input[type=range],#atlasLocal{width:100%}
+#atlasMessage{overflow-wrap:anywhere}
+#pathScene label{display:block;margin:12px 0}
+[hidden]{display:none!important}
+#extraExceptions button{background:#193d4d;color:#ffc987;font:inherit;text-align:left;border:1px solid #538495;border-radius:8px;margin:3px;padding:6px 10px;cursor:pointer;max-width:100%}
+</style>
+<a href="anatomy.html">← Anatomy</a>
+<h1>What slips between sections?</h1>
+<p>Estimate a structure’s volume using only some planes of a labeled human embryo. Change the sampling interval and compare every possible starting offset against the full grid.</p>
+<section class="controls">
+<label>Carnegie stage · specimen<select id="specimen"></select></label>
+<label>Atlas label candidate<select id="structure"></select></label>
+<label>Spacing assumption<select id="method"><option value="indices">Equal grid intervals</option><option value="centres">Bounds at cell centres</option><option value="edges">Bounds at cell edges</option><option value="published">Published depth spacing</option></select></label>
+<label id="distanceLabel" hidden>Target in micrometres<select id="distance"></select></label>
+<label id="strideLabel">Sampling interval<select id="stride"></select></label>
+</section>
+<section aria-live="polite">
+<output id="headline"></output>
+<p id="grid"></p>
+<p id="warning" hidden>Calibration unknown. One file unit is assumed to equal one micrometre. Published depth uses the calculated section spacing for Z and cell centres for X and Y. Each axis uses the nearest whole grid interval, with a minimum of one. Read the achieved distances below.</p>
+<small>Teal shows mean absolute percentage error. Amber extends to the largest absolute error. All bars share a scale.</small>
+<div id="chart"></div>
+<p id="scale"></p>
+</section>
+<section>
+<h2>How far does one section budget go?</h2>
+<p id="transferTitle"></p>
+<p>For each budget, select the axis with the lowest mean absolute percentage error on the first specimen. Keep that axis on the second. The last column shows what was possible with hindsight.</p>
+<table id="budgetRows"><thead><tr><th>Planes</th><th>First</th><th>Second</th><th>Best on second</th></tr></thead><tbody></tbody></table>
+<p id="transferSummary" aria-live="polite"></p>
+<p>Amber marks a higher error than the best axis on the second specimen. The comparison uses the structure and specimen above. Spacing controls only affect the first chart.</p>
+<p>Each plan uses exactly the stated number of evenly distributed planes. All starting positions have equal weight. Plane count is a proxy for effort. Plane area, physical spacing and acquisition time can differ. Grid axes have no confirmed anatomical alignment across specimens.</p>
+</section>
+<section>
+<small>CARNEGIE STAGE 18 · SPECIMEN 6524</small>
+<h2>Does the choice hold on a third grid?</h2>
+<p>For each plane budget, choose the axis with the smallest worst error across specimens 836 and 9226. Only then measure its error on 6524. The last column uses 6524 to choose the best axis in hindsight.</p>
+<p id="middleLabel"></p>
+<table id="middleRows"><thead><tr><th>Planes</th><th>Worst of two</th><th>On 6524</th><th>Best on 6524</th></tr></thead><tbody></tbody></table>
+<p id="middleSummary" aria-live="polite"></p>
+<p id="middleOverall"></p><p id="middleBaseline"></p>
+<p>Only the structure selector changes this comparison. Matching names and unique palette colours suggest correspondence. These are different individuals and file axes may differ in anatomical orientation.</p>
+</section>
+<section id="rotation">
+<h2>Does the result depend on the specimen?</h2>
+<p>Each column holds one specimen out. The other two choose an axis for each structure and plane budget by minimizing either the worst error or the mean error. A simpler rule learns one axis across all structures and budgets.</p>
+<p>Each cell shows the average absolute percentage error across equally weighted comparisons. <small>The second line shows the largest of those errors.</small> Lower is better.</p>
+<table id="foldRows"><thead><tr><th>Rule</th><th>836</th><th>9226</th><th>6524</th></tr></thead><tbody></tbody></table>
+<p id="foldPeak" aria-live="polite"></p>
+<p>Letters denote file axes. Ties prefer X, then Y, then Z. Each specimen represents a different developmental stage. This retrospective comparison cannot separate individual variation from stage or orientation effects.</p>
+</section>
+<section id="target">
+<small>FOUR PLANES PER STRUCTURE</small>
+<h2>Can other specimens guide section placement?</h2>
+<p>Keep the axis chosen by the worst-of-two rule. Compare evenly spaced planes with four regions guided by the other specimens. Half the weight covers the whole axis uniformly. Each training specimen supplies a quarter from its relative distribution of labelled cells.</p>
+<label>Structure <select id="targetLabel"><option value="">Average across structures</option></select></label>
+<label>Comparison <select id="alignment"><option value="plain">Even spacing to guided regions</option><option value="aligned">Landmark alignment</option><option value="resample">Resampling alone</option><option value="matched">Matched alignment</option><option value="1">Landmark noise up to 1%</option><option value="5">Landmark noise up to 5%</option><option value="bias">Shared landmark shift</option><option value="spread">Broadened guidance</option></select></label>
+<div id="biasControls" hidden><label>Shift along selected axis
+<select id="biasOffset"><option value="-5">-5%</option><option value="-3">-3%</option><option value="-1">-1%</option><option value="0">0%</option><option value="1">+1%</option><option value="3">+3%</option><option value="5" selected>+5%</option></select></label>
+<p>All landmark centres move together by the selected fraction of the file axis. The target stays fixed. Each structure uses its own selected axis. This is a synthetic measurement error.</p></div>
+<p id="sensitivityInfo" hidden></p>
+<p>Each pair reads <strong id="targetOrder">even spacing &#8594; guided regions</strong>. Lower is better. A miss means all four sections contain zero cells of the label.</p>
+<table id="targetRows"><thead><tr><th>Specimen</th><th>Mean absolute<br>volume error</th><th>Chance<br>of miss</th></tr></thead><tbody></tbody></table>
+<div id="locations" hidden>
+<h3>How accurate was the predicted centre?</h3>
+<p>Distances use straight lines in a unit cube. Each file axis spans zero to one. The last column shows the largest fraction of a source profile mapped outside the grid and assigned to its edge.</p>
+<table><thead><tr><th>Specimen</th><th>Centre error<br>before &#8594; after</th><th>Outside<br>grid</th></tr></thead><tbody id="locationRows"></tbody></table>
+<p>Alignment requires eight or nine additional landmark centres from the evaluation specimen. The fit can exchange or reverse axes and translate positions. The target label is withheld, along with its paired label for heart and neural structures. This experiment assumes those other centres are known.</p>
+</div>
+<p id="targetNote" aria-live="polite"></p>
+<p>One section per region at a common random fractional offset. Each section represents its region width. Each structure uses a separate plan. The original guidance scales file positions by axis length.</p>
+</section>
+<section id="shared">
+<small>ONE SET OF PLANES · TEN STRUCTURES</small>
+<h2>What if every structure shares the same sections?</h2>
+<p>Choose a test specimen. The other two grids determine a single axis for each budget. We minimize the larger fraction of starts that miss any label, then the larger mean volume error. Ties follow X, Y, Z order.</p>
+<div class="controls">
+<label>Test specimen<select id="held"><option>836</option><option selected>6524</option><option>9226</option></select></label>
+<label>Inspect plane budget<select id="inspect"></select></label>
+</div>
+<p id="training"></p>
+<table id="sharedRows"><thead><tr><th>Planes</th><th>Axis</th><th>Any miss</th><th>Mean error</th><th>Best miss rate</th></tr></thead><tbody></tbody></table>
+<p>Each row scores the selected axis on the test specimen. The last column uses hindsight. Mean absolute volume error gives all ten labels equal weight.</p>
+<output id="jointResult" aria-live="polite"></output>
+<div id="missChart"></div>
+<p id="jointError"></p><p id="sameAxis" hidden></p>
+<h3 id="adaptive">What happens if we stop early?</h3>
+<p>Use the selected budget as a ceiling. Lock its axis before starting. Begin with four planes and double by adding sections between earlier ones. Stop when every label appears on enough distinct planes or the ceiling is reached.</p>
+<label>Minimum planes containing each label
+<select id="repeatPlanes"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></label>
+<div aria-live="polite">
+<output id="effort"></output>
+<div id="stopChart"></div>
+<p id="earlyError"></p>
+<p id="earlyBias"></p>
+</div>
+<p>Each plane needs just one cell of the label to count. Unfinished starts use the full budget and remain in every average. Signed error averages to zero with a fixed budget because each plane is sampled equally often. Stopping based on what is visible can change that balance.</p>
+<h3 id="completion">Can a random follow-up remove bias?</h3>
+<p>After an early stop, randomly finish the remaining planes for some starts. One decision covers all ten labels. The figures below average both possible decisions over every starting position.</p>
+<label>Chance of finishing after an early stop
+<select id="completionRule"><option value="safe">Fraction of planes remaining</option><option value="25">25 percent</option><option value="50">50 percent</option><option value="75">75 percent</option></select></label>
+<div aria-live="polite">
+<output id="completionCost"></output>
+<p id="completionAccuracy"></p>
+<p id="completionRisk"></p>
+<p id="completionMethod"></p>
+</div>
+<p>Average signed bias cancels over repeated starts and decisions. Individual estimates can still be inaccurate. Plans that reach the ceiling already use all planes.</p>
+<h3 id="partial">Keep the early measurements</h3>
+<p>Compare two nonnegative estimates at equal expected cost. The first uses either the early planes or the remaining planes. The second always uses the early planes, then adds all or half of the remaining planes. This comparison uses the specimen, budget and minimum sightings above, independently of the completion selector.</p>
+<table id="partialRows"><thead><tr><th>Plan</th><th>Mean planes</th><th>Mean absolute error</th></tr></thead><tbody></tbody></table>
+<output id="partialResult" aria-live="polite"></output>
+<p>For an early stop, split the remaining planes into two groups by alternating new planes at each doubling. Each group alone has a selection probability equal to the fraction of the budget already used. Otherwise take both groups. When only one group is added, count its cells twice. Average signed bias cancels across uniformly distributed starts and random choices.</p>
+<p>All labels share a starting position. A miss means the retained planes contain zero cells of that label. A single cell counts as a hit. These are grid sampling results with no clinical detection threshold. The controls above this section do not affect this experiment.</p>
+</section>
+<section id="paths">
+<small>RETROSPECTIVE GRID EXPERIMENT</small>
+<h2>Can a missing section invent a path?</h2>
+<p>Compare the complete label grid with a reconstruction that copies the nearest retained plane. A path joins the two ends through cells sharing faces inside an 11 by 11 window. Paths outside the window are invisible.</p>
+<div class="controls">
+<label>Carnegie stage (CS) and specimen<select id="pathCase"></select></label>
+<label>Depth intervals<select id="pathGap"></select></label>
+<label>Candidate label<select id="pathLabel"></select></label>
+</div>
+<h3>Where does this label come from?</h3>
+<output id="pathIdentity"></output>
+<p id="pathConvention"></p>
+<label>Color tolerance in channel levels · <span id="pathToleranceValue">1</span> of 255
+<input type="range" min="1" max="255" value="1" id="pathTolerance" style="width:100%"></label>
+<output id="pathAmbiguity" aria-live="polite"></output>
+<small>Each material must match a different palette entry. Background stays fixed. The tolerance applies to each red, green and blue channel separately. Changing it tests the evidence for the name. It never changes the selected geometry. Tissue identity remains unverified.</small>
+<h3>Which numbering fits the reported volumes?</h3>
+<output id="volumeScore"></output>
+<p id="volumeRow"></p>
+<label>Compare the selected candidate with<select id="volumeOther"></select></label>
+<p id="volumeDetail" aria-live="polite"></p>
+<small>Each ratio divides two whole-grid counts or two reported volumes. A common cell volume cancels. Discrepancy is the larger ratio divided by the smaller, so 1× means agreement. Both methods use the same positive pairs. Pairs reuse labels. The <a href="https://pure.uva.nl/ws/files/20042724/Supplementary_materials_chapter_2.2.zip">supplementary workbook</a> shares the atlas source. Agreement cannot establish tissue identity.</small>
+<h3>Does the pattern extend to other structures?</h3>
+<p>This second comparison excludes the original ten columns. It matches names without using color or volume, ignoring only case, underscores and whitespace. Qualifiers such as “including lumen” stay in the name.</p>
+<output id="extraScore" aria-live="polite"></output>
+<p id="extraCoverage"></p>
+<label>Additional workbook pair<select id="extraPair"></select></label>
+<p id="extraResult"></p>
+<div id="extraExceptions"></div>
+<small>Each entry below identifies a cell on the Absolute volumes sheet. Exclusions apply to this comparison only. A missing exact match does not establish that the structure is absent.</small>
+<div id="extraExcluded"></div>
+<div id="boundaryPanel" hidden>
+<h3>Could a boundary shift account for the difference?</h3>
+<p>Specimen 9226 · This experiment uses the whole label grid. The reference supplies a common volume per grid cell. No labels are changed.</p>
+<div class="controls">
+<label>Candidate<select id="boundaryLabel"><option value="Y36">Lung mesenchyme</option><option value="AY36">Cushion tissue</option></select></label>
+<label>Reference structure<select id="boundaryRef"></select></label>
+</div>
+<output id="boundaryCount"></output><p id="boundaryComponents"></p>
+<label>Boundary layers · <span id="boundaryLevel"></span><input style="width:100%" type="range" min="0" max="12" value="1" id="boundaryDepth"></label>
+<div aria-live="polite"><p id="boundaryOpen"></p><p id="boundaryPartner"></p><p id="boundaryTotal"></p></div>
+<h4>How far can the label change travel?</h4>
+<label>Spacing assumption <select id="boundaryPitch"><option value="centres">Header centres</option><option value="edges">Header edges</option><option value="table">Table</option></select></label>
+<p id="boundaryScale"></p>
+<label>Travel budget <input type="range" min="0" max="500" value="100" id="boundaryBudget"></label>
+<div aria-live="polite" id="boundaryDistance"></div>
+<p>Shortest paths between grid centres across shared faces. All distances assume micrometres. This estimates capacity to change a label. It cannot establish actual tissue motion or explain the discrepancy.</p>
+
+<small>One layer moves across shared cell faces. The extremes remove or add every reachable cell within that many steps. A target inside the interval passes a size check only. Grid steps have unequal physical lengths. Transfers within a group leave its combined count unchanged. The cause of disagreement is unknown.</small>
+</div>
+<p id="pathCounts"></p><h3>Nearest plane</h3><output id="pathOutcome"></output>
+<h3>Signed distance</h3><output id="pathComparison"></output>
+<p id="pathCells"></p>
+<small>Blend distances to the opposite label class on the end planes in grid units. The rim outside the window counts as background. Exact zero counts as inside. A correction or new error refers to connectivity relative to the nearest plane method.</small>
+<h3>What can one more section establish?</h3>
+<p>With only the two end planes, every eligible path here is uncertain. Reveal one additional plane from the original stack. Try filling every remaining hidden cell first as background, then as the candidate label. If the answers differ, the path remains unknown.</p>
+<div id="pathEvidence"></div>
+<small>Offsets count from the lower plane. Each row starts over. A ruled-out bridge is a nearest-plane connection disproved by the extra section inside this window. These bounds apply only to grid connectivity.</small>
+<h3>Spend a section budget</h3>
+<p>Starting with both ends, advance from the side with fewer labeled cells on its exposed face. Compare with alternating ends and repeated midpoint sampling. Each window gets its own budget. Stop when every possible filling agrees.</p>
+<label>Additional planes per window<select id="pathBudget"></select></label>
+<div id="pathReplay" aria-live="polite"></div>
+<small>Counts include both confirmed connections and confirmed disconnections. With any missing plane only disconnection can be certain. The same physical section may be counted in multiple windows.</small>
+<h3>Share each section across structures</h3>
+<p>Use the same budget above once per depth interval group. All eligible windows in a group see the same section. Each window votes to advance from the side with fewer labeled cells. Equal faces abstain. A tied vote starts from the lower side.</p>
+<p>Two planners choose a schedule per group from the resolution rates on the other two specimens at this budget. One weights every window equally. The other gives each label equal total weight across the specimen. Each budget is a fresh experiment.</p>
+<small>The label mean averages the resolved fraction across labels with eligible windows. These specimens informed the design. Performance on new specimens is unknown.</small>
+<output id="pathGroups"></output>
+<div id="pathShared" aria-live="polite"></div>
+<small>Bars show the fraction of all eligible windows resolved. Costs count distinct extra sections within this specimen and gap, excluding the two starting faces per group. Stop when every window in a group is resolved. Changing the candidate label filters the reported subset and leaves votes unchanged.</small>
+<h3>How much could schedule selection improve?</h3>
+<p>With hindsight, choose among the three recorded schedules after seeing the answers. One comparison uses a single schedule for the specimen. The other allows a separate choice for each depth group.</p>
+<output id="pathCeiling" aria-live="polite"></output>
+<p id="pathBalance"></p>
+<small>These limits use hidden results. They apply only to this budget and these schedules. The label mean and total windows are maximized separately and may require different choices.</small>
+<h3>Try every section combination</h3>
+<p>Keep the same specimen, gap and budget. Apply the selected offsets to every group and count all candidate labels. Offset 1 is the first hidden section after the lower face.</p>
+<label>Section offsets<select id="subsetChoice"></select></label>
+<output id="subsetResult" aria-live="polite"></output>
+<p id="subsetTraining"></p>
+<h4>Limits with hindsight</h4>
+<output id="subsetLimits"></output>
+<p id="subsetReasons"></p>
+<small>The per-window maximum allows conflicting choices within a group. It diagnoses the cost of sharing. The offsets selected from other specimens use their average resolved fraction at this budget. These are overlapping grid windows, not independent cases.</small>
+<h3>Nearest plane example in scan order</h3>
+<label>Path outcome<select id="pathKind"></select></label>
+<p id="pathExample"></p>
+<small>Illustrative tracer only. All axes use an invented spacing of 2 micrometres. Diffusivity is 10 square micrometres per second with reflecting boundaries. The lower face starts at 1 micromole per litre in labeled cells. Percentages show the share reaching the upper plane after one second. Human transport is unknown.</small>
+<h3>How much tracer could reach the far side?</h3>
+<p>Start with both end planes. Reveal one more section at a time from the side with fewer labeled cells. This replay uses the selected example alone and stops when connectivity is settled.</p>
+<output id="pathTransfer"></output>
+<p id="pathReference"></p>
+<div id="pathTrace"></div>
+<small>Each bar compares the numerical upper estimate in amber with one possible filling in teal, relative to the first upper estimate. The teal calculation treats all hidden cells as labeled. Other fillings can give different results. The numbers refer to the fraction present on the far plane at one second. The complete grid is a retrospective comparison.</small>
+<h3>How much does the distance scale matter?</h3>
+<p>Calibration remains <strong>UNKNOWN</strong>. The atlas header gives a span without an explicit unit. Two scenarios treat each file unit as one micrometre. A third replaces only the depth step with the calculated resolution in <a href="https://pure.uva.nl/ws/files/20042030/Chapter_2.2.pdf#page=41">Supplementary Table 1</a>.</p>
+<output id="pathAlignment"></output>
+<label>Elapsed time for spacing comparison<select id="pathSeconds"><option value="1">1 second</option><option value="60">60 seconds</option></select></label>
+<h4>Missing sections and spacing together</h4>
+<label>Observed sections in this example<select id="pathReveal"></select></label>
+<output id="pathJoint" aria-live="polite"></output>
+<div id="pathScenario"></div>
+<small>Bars compare conservative upper estimates on the same scale, relative to the largest initial estimate. A hidden section could be empty, so the lower limit stays zero until all sections are visible. These estimates cover only the three stated spacing assumptions.</small>
+<h4>View the observed anatomy</h4>
+<p>Choose the matching Amira labels file from an authorized local copy of the atlas. The viewer checks its fingerprint, compares each cropped label mask with the image stack fingerprint and keeps the crops in memory. Nothing is uploaded.</p>
+<label>Local Amira labels file<input id="atlasLocal" type="file" accept=".am"></label>
+<button type="button" id="atlasClear">Clear local geometry</button>
+<output id="atlasMessage" aria-live="polite"></output>
+<div id="pathScene" hidden>
+<label>Spacing for this view<select id="atlasPitch"><option value="centres">Centre span</option><option value="edges">Edge span</option><option value="table">Published depth</option></select></label>
+<output id="pathSceneStatus"></output>
+<canvas id="pathCanvas" width="900" height="600" role="img"></canvas>
+<output id="pathPlanes"></output>
+<input id="pathStep" type="range" min="0" hidden>
+<label>Rotation in degrees<input id="pathAngle" type="range" min="-180" max="180" value="34"></label>
+<label><input id="pathUnits" type="checkbox"> Use assumed spacing for proportions</label>
+<small>Change observed sections above to reveal more planes. Amber and blue mark the ends, green shows revealed label cells and dashed frames mark hidden planes. Equal cell widths are the default. The share uses the chosen spacing and time regardless of display proportions. Tissue identity remains uncertain.</small>
+</div>
+<h4>Complete grid for comparison</h4>
+<div id="pathScale" aria-live="polite"></div>
+<small>All three scenarios use the same complete label window and hypothetical diffusivity of 10 square micrometres per second. Steps run horizontally, vertically and in depth. Percentages measure the initial tracer share present on the far plane. Very small results can be sensitive to solver precision. These scenarios do not establish a biological range.</small>
+<p>Window origins repeat every 22 cells across and 16 in depth from zero. Only windows with the label on both end planes qualify. Candidate tissue identities remain unconfirmed. <a href="anatomy_sources.md">Methods and limitations</a></p>
+</section>
+<script src="../src/section_errors.js"></script><script src="../src/section_middle.js"></script><script src="../src/section_target.js"></script><script src="../src/section_registration.js"></script><script src="../src/section_sensitivity.js"></script><script src="../src/section_bias.js"></script><script src="../src/atlas_paths.js"></script><script src="../src/shared_paths.js"></script><script src="../src/shared_selection.js"></script><script src="../src/subset_paths.js"></script><script src="../src/subset_view.js"></script><script src="../src/atlas_transport.js"></script><script src="../src/atlas_spacing.js"></script><script src="../src/atlas_joint.js"></script><script src="../src/slice_decode.js"></script><script src="../src/section_scene.js"></script><script src="../src/atlas_crop_hashes.js"></script><script src="../src/atlas_convention.js"></script><script src="../src/atlas_extension.js"></script><script src="../src/atlas_boundary.js"></script><script src="../src/atlas_distance.js"></script><script src="../src/boundary_view.js"></script><script src="../src/volume_convention.js"></script><script src="../src/atlas_identity.js"></script><script src="../src/atlas_scene.js"></script><script src="../src/path_view.js"></script>
+<details><summary>Calculation and source fingerprints</summary>
+<p>Count labeled cells on retained planes, multiply by the sampling interval and divide by the full label count. Absolute percentage error is the distance of that ratio from one, multiplied by 100. A miss means zero labeled cells were sampled. All offsets have equal weight. Across all offsets the signed errors cancel exactly.</p>
+<p>For a fixed budget, scale the sampled cell count by the number of planes in the grid divided by the budget. Ties at six decimal places use the first axis in X, Y, Z order. Each direction is a retrospective comparison of the same two known grids.</p>
+<p>Centre spacing divides the file span by the number of cells minus one. Edge spacing divides by the number of cells. <a href="https://pure.uva.nl/ws/files/20042030/Chapter_2.2.pdf#page=41">Supplementary Table 1</a> gives calculated depth spacing of 15 micrometres for specimen 836 and 120 for 9226. Section thickness is 15 and 12 respectively. The mapping from these distances to file coordinates is unresolved.</p>
+<p id="source"></p><p>Specimen 6524 · Amira and image stack fingerprints</p><code id="middleHashes"></code>
+</details>
+<p>Grid axes are file coordinates. Equal index intervals may span different physical distances. These two specimens are different individuals. Label sampling does not model ultrasound, diagnostic sensitivity or true anatomical volume.</p>
+<a href="anatomy_sources.md">Source registry</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/27884980/">de Bakker and colleagues, 2016</a>
+<script src="../src/section_shared.js"></script><script src="../src/section_view.js"></script></html>

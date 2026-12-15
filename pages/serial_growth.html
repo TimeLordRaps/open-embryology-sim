@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serial growth laboratory · open-embryology-sim</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}select{width:100%;margin-bottom:12px}
+@media(max-width:520px){svg{font-size:25px}table{font-size:13px}th,td{padding:7px 3px}}
+#guide{width:100%;display:block;background:radial-gradient(#275058,transparent 70%)}
+#spatial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;margin:20px 0}
+#spatial input{width:100%}#dimensions{color:#9af5d6;font-variant-numeric:tabular-nums}
+@media(max-width:700px){#spatial{grid-template-columns:1fr}}
+#headLab:not([hidden]),#brainLab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));align-items:center;gap:20px;margin-bottom:20px}
+#brainView,#headView,#headLab input{width:100%}#headValues{color:#9af5d6}
+#atlasLab{margin:20px 0}#atlasLab label:not([hidden]){display:block;margin:10px 0}#atlasLab input:not([type=checkbox]){width:100%}
+#atlasLab input[type=checkbox]{width:auto}
+#atlasLab canvas{width:100%;background:#0e242b;border-radius:12px}
+.atlasGrid{display:grid;grid-template-columns:1.6fr .9fr 1fr;gap:16px;align-items:center}
+.atlasGrid>*{min-width:0}#atlasSlice{image-rendering:pixelated}
+@media(max-width:740px){.atlasGrid{grid-template-columns:1fr}.atlasGrid>div:nth-child(2){max-width:250px;margin:auto}}
+#weeklyBars{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+#weeklyBars button{padding:3px 0;display:flex;flex-direction:column;justify-content:end;align-items:center;height:110px;font-size:14px}
+#weeklyBars i{width:65%;background:#77cab7;border-radius:3px;margin-bottom:4px}
+#weeklyBars button[aria-pressed=true]{border-color:#ffd78b;color:#ffd78b}
+#weeklyBars button[aria-pressed=true] i{background:#ffd78b}
+#weeklyBars button:hover{color:#112630}
+@media(max-width:650px){#weeklyBars{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+<header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL SCANS · RESEARCH ONLY</small></header>
+<nav><a href="pregnancy.html">← Pregnancy timeline</a><a href="gestation_flow.html">Umbilical flow</a></nav>
+<h1>How much do earlier scans tell us?</h1>
+<p>Simulate one fetal measurement at a time. Scores are dimensionless distances from the reference mean in standard deviations. Zero is the reference mean. All starting scores are invented.</p>
+<main>
+<section>
+<h2>Possible paths after week 28</h2>
+<label>Interval scope<select id="scope"><option value="each">Each visit separately</option><option value="all">All six visits together</option></select></label>
+<label>Vertical scale<select id="scale"><option value="score">Standardized scores</option><option value="size">Oxford chart · millimetres</option></select></label>
+<svg id="paths" viewBox="0 0 590 352" role="img" aria-label="Standardized size by gestational week, with fictional observations and 32 correlated future paths"></svg>
+<p style="text-align:center">Gestational week</p>
+<p>Gold dots show included scans. Green traces the conditional median. Blue lines connect 32 simulated paths. <span id="intervalHelp"></span></p>
+<p id="coverage" class="warn" aria-live="polite"></p>
+<button id="repeat">Draw another 32 paths</button>
+</section>
+<section>
+<h2>Scan history</h2>
+<label>Measurement<select id="metric"></select></label>
+<label>Include scans from<select id="earliest"><option value="18">Week 18 · three scans</option><option value="23">Week 23 · two scans</option><option value="28">Week 28 · latest only</option></select></label>
+<div id="history"></div>
+<p>Keep week 28 fixed and change the earlier scores or exclude them. The same random draws are reused until you request new paths.</p>
+</section>
+</main>
+<section id="spatial">
+<div><small>ILLUSTRATIVE ANATOMY · FIXED SHAPE</small>
+<canvas id="guide" width="640" height="600" role="img" aria-describedby="dimensions"></canvas>
+<label>Rotate body<input id="rotation" type="range" min="-180" max="180" value="32"></label></div>
+<div><h2 id="regionTitle"></h2>
+<label>Forecast week <output id="visit"></output><input id="future" type="range" min="30" max="40" step="2" value="40"></label>
+<p id="dimensions" aria-live="polite"></p>
+<p id="key"></p>
+<p>Only the guide changes with forecast size. Its local scale fits the week 40 reference median to the highlighted region. Scales differ across measurements. The body has arbitrary units and no assigned age.</p>
+<p>Guide placement is illustrative. No scan plane, bone shape, tissue volume or individual anatomy is inferred. Missing endpoints remain unknown.</p>
+<a id="guideSource">Oxford size chart</a> · <a href="anatomy.html">Anatomy studio</a>
+</div></section>
+<section id="headLab" hidden>
+<div><small>HYPOTHETICAL HEAD ELLIPSOID</small>
+<h2 id="headWeek"></h2>
+<canvas id="headView" width="640" height="600" role="img" aria-label="Rotating geometric head proxy with an equatorial line and fixed scale" aria-describedby="headValues"></canvas>
+<label>Rotate from side to front<input type="range" id="headAngle" min="0" max="90" value="25"></label></div>
+<div><label>Forecast scenario<select id="branch"><option value="0">Lower endpoint</option><option value="1" selected>Median</option><option value="2">Upper endpoint</option></select></label>
+<label>Assumed height divided by width · <output id="ratioLabel"></output><input type="range" id="heightRatio" min="60" max="140" value="100" step="5"></label>
+<p id="headValues" aria-live="polite"></p>
+<p id="headRule"></p><p id="headGap"></p>
+<p>Height is unknown. The dimensionless range 0.60–1.40 is an illustrative sensitivity experiment. The volume belongs to this mathematical solid only. These scenarios provide no joint probability, anatomical reconstruction or brain volume estimate.</p>
+<p>Oxford reference medians · <a id="refWidth">Width</a> · <a id="refLength">Length</a> · <a id="refPerimeter">Circumference</a></p></div>
+</section>
+<section id="atlasLab">
+<small>INDEPENDENT HUMAN FETAL BRAIN ATLAS</small>
+<h2>Explore segmented anatomy</h2>
+<p>Choose an atlas week independently of the forecast. Loading contacts GitHub for one public label map. Alternatively, select the matching file locally. No local data is uploaded.</p>
+<details><summary>Can earlier weeks predict regional positions?</summary>
+<p>Retrospective experiment using population templates. A straight line fitted to four weeks estimates the weekly shift of each regional centre along each axis. Apply that shift from the last known position, then compare with the later map. Shared scale fits a single expansion or contraction about the grid centre to all 84 estimated shifts. Separate axes fits one scale per grid axis using the same four weeks and centre. The regional blend moves from shared scale toward each region’s trend when its three weekly shifts consistently differ from shared growth. The capped blend limits each correction from shared scale to the median correction length across the 84 regions. This limits how far a prediction moves, without bounding its error. The baseline keeps the last position unchanged. This cannot forecast an individual pregnancy.</p>
+<div class="atlasGrid"><label>Last observed week<select id="trendStart"></select></label>
+<label>Weeks ahead<select id="trendAhead"><option>1</option><option>2</option><option>4</option></select></label></div>
+<p id="trendSummary" aria-live="polite"></p>
+<h3>How far off were earlier forecasts?</h3>
+<label>Model for positions and error radii<select id="trendModel"><option value="pooled">Shared scale</option><option value="directional">Separate axes</option><option value="regional">Regional blend</option><option value="capped">Capped blend</option></select></label>
+<div id="cloudPanel" hidden>
+<canvas id="centreCloud" width="720" height="500" role="img" aria-label="Rotatable forecast and later atlas centres"></canvas>
+<p id="cloudReadout" aria-live="polite"></p>
+<div class="atlasGrid"><label>Region by descending error<select id="cloudCode"></select></label>
+<label>Rotation in degrees<input type="range" id="cloudYaw" min="-180" max="180" value="25"></label>
+<label>Tilt in degrees<input type="range" id="cloudPitch" min="-90" max="90" value="20"></label></div>
+<button id="cloudWorst" type="button">Largest error</button>
+<p>Choose a turquoise predicted centre to compare with its orange atlas ring. The dashed circle projects the historical 90% radius when available. Depth can hide a miss in this view. The readout uses all three coordinates. Grid lines are ten millimetres apart.</p>
+</div>
+<p>Each radius encloses the stated percentage or more of earlier regional errors at the same horizon. A hit means the later centre falls within that distance of its predicted position. Counts use unrounded distances. Regions share anatomy and forecast windows overlap, so these percentages cannot guarantee future coverage.</p>
+<p id="trendHistory" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Earlier share</th><th>Radius in millimetres</th><th>Hits</th><th>Observed coverage</th></tr></thead><tbody id="trendBands"></tbody></table></div>
+<p>Trend weight compares the squared length of the average weekly shift remaining after shared growth with the average squared length of those shifts. Zero residual movement gives zero weight. This experimental weight measures consistency, not confidence. Distances in millimetres. The difference subtracts unchanged error from trend error. Regional codes 83–85 are excluded as fluid or background candidates.</p>
+<div style="max-height:18rem;overflow:auto"><table><thead><tr><th>Region</th><th>Trend error</th><th>Shared scale error</th><th>Separate axes error</th><th>Regional blend error</th><th>Capped blend error</th><th>Trend weight</th><th>Unchanged error</th><th>Difference</th></tr></thead><tbody id="trendRows"></tbody></table></div>
+</details>
+<h2>Weekly atlas volumes</h2>
+<p>Select a bar to load that public week. Bar heights use the selected code and a shared zero baseline. Weeks are population templates. Differences do not measure growth in one pregnancy.</p>
+<div id="weeklyBars" aria-label="Load atlas by gestational week"></div>
+<p id="weeklyReadout" aria-live="polite"></p>
+<div class="atlasGrid">
+<div><canvas id="atlasSurface" width="240" height="190" aria-label="Rotating atlas surface, superior up"></canvas>
+<label>Rotate from anterior<input type="range" id="atlasYaw" min="-180" max="180" value="35"></label></div>
+<div><canvas id="atlasSlice" width="135" height="189" aria-label="Axial section, anterior up and anatomical right on screen left"></canvas>
+<label>Axial section<input type="range" id="atlasPlane" min="0" max="154" value="77"></label><button id="atlasLargest" disabled>Largest section</button></div>
+<div><label>Atlas week<select id="atlasAge"><option>30</option><option>34</option><option>38</option></select></label>
+<button id="atlasLoad">Load public atlas</button>
+<label>Local atlas file<input type="file" id="atlasFile" accept=".gz"></label>
+<label>Candidate labels<select id="atlasCode"><option value="0">All nonzero codes</option></select></label>
+<label><input type="checkbox" id="atlasClip"> Cut above section</label></div></div>
+<p id="atlasStatus" aria-live="polite"></p><p id="atlasMeasure"></p><p id="atlasEvidence" aria-live="polite"></p>
+<details id="scalePanel"><summary>Forecast tissue surfaces from the loaded atlas</summary>
+<p>Four earlier population templates ending at the loaded week supply one expansion factor for all tissues. The optional local adjustment uses capped forecasts of 84 regional centres to shift nearby tissue boundaries. It checks label connectivity and contacts before accepting changes. Neither method models new structures. The later map is excluded. This experiment cannot predict individual anatomy.</p>
+<label>Weeks beyond loaded atlas<select id="scaleHorizon"><option>1</option><option>2</option><option>4</option></select></label>
+<label><input type="checkbox" id="scaleAxis"> Experiment with separate expansion along each axis</label>
+<p>Separate expansion fits one factor per grid axis from the same landmark histories. It replaces the shared factor and suspends local adjustments. Each experimental model uses its own historical errors for a uniform distance overlay. Regional radii are unavailable for these models. This is a geometric comparison of population maps.</p>
+<div id="exchangeControls" hidden>
+<label><input type="checkbox" id="scaleExchange"> Limit directional changes to ventricular boundaries</label>
+<p>Start with uniform expansion. Accept exchanges between the ventricular label and other resolved tissues only after connectivity and contact checks. Empty space and disputed label 4 remain fixed. Select Ventricles above to see internal changes. This experiment was motivated by earlier comparisons on these same templates.</p></div>
+<label><input type="checkbox" id="scaleLocal"> Apply regional landmark adjustments</label>
+<p id="scaleStatus" aria-live="polite">Load a map from week 26 through 37.</p>
+<p id="scaleBand" aria-live="polite"></p>
+<div id="scaleViews" hidden><p>Each direction uses its own historical radius for the selected tissue, model and horizon. Later to forecast checks for missing surfaces. Forecast to later checks for extra surfaces. Each distance runs from a boundary cell centre to its nearest counterpart. Selecting all labels combines occupied space and includes cavity boundaries. These checks measure proximity and cannot establish tissue identity. Overlapping windows and nearby cells are dependent, so historical coverage cannot guarantee future accuracy.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div>Loaded map<canvas id="scaleOriginal" width="240" height="190" aria-label="Original tissue surface"></canvas></div>
+<div>Forecast<canvas id="scaleLater" width="240" height="190" aria-label="Forecast tissue surface"></canvas></div></div>
+<div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+<canvas id="bandSlice" width="135" height="189" style="width:202px;max-width:100%;height:auto;image-rendering:pixelated;background:#06141e" aria-label="Axial forecast section and historical boundary distance"></canvas>
+<div style="flex:1;min-width:180px"><h4>Historical distance around the forecast surface</h4>
+<label><input type="checkbox" id="regionalBand"> Use eight regional radii</label>
+<div id="sideControls" hidden><label>Ventricular distance model<select id="sideBand"><option value="off">Use setting above</option><option value="separate">Nearest landmark</option><option value="shared">Nearest landmark with shared evidence</option></select></label>
+<p>Each point uses the nearer predicted lateral ventricle centre. These zones approximate anatomy. Shared evidence adds the pooled error distribution with the weight of one average side from one earlier window. The side model overrides the eight-region setting.</p></div>
+<p id="bandCaption" aria-live="polite"></p>
+<p><span style="color:#72b5cc">■</span> Interior &nbsp; <span style="color:#ffffff">■</span> Surface &nbsp; <span style="color:#ffb043">■</span> Within radius</p>
+<p>Move the axial section above. Anatomical right is on screen left. The amber region extends in three dimensions on both sides of the forecast surface. The default radius covers at least 90% of earlier distances from observed boundaries to forecasts. Regional mode splits space at the forecast tissue centre along all three grid axes and calculates that threshold separately within each part. The radius follows the location being tested. Sharp changes at split planes are artificial. These thresholds do not give individual probabilities.</p></div></div>
+<p>Both surfaces use the rotation, tissue selection and cutaway above. Volumes count the entire selected label map at grid resolution.</p></div></details>
+<h2>Compare atlas weeks</h2>
+<details id="volumeTrial"><summary>How well do earlier volumes predict the next atlas map?</summary>
+<div class="atlasGrid"><label>Tissue<select id="trialCode"></select></label><label>Weeks ahead<select id="trialGap"><option>1</option><option>2</option><option>4</option></select></label></div>
+<p>Each row uses five consecutive nominal weeks ending at the cutoff. The three forecasts carry the last value forward, fit a least-squares line, or use the median pairwise slope and median intercept. Volumes and mean absolute errors are in cubic centimetres.</p>
+<p id="trialSummary" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Cutoff → target</th><th>Observed</th><th>Last value</th><th>Least squares</th><th>Median slope</th><th>Least squares without 35</th><th>Median slope without 35</th></tr></thead><tbody id="trialRows"></tbody></table></div>
+<p>The last two columns omit week 35 only when it was an input, preserving the other dates. Dashes mean it was absent. This sensitivity check was chosen after seeing the data. Related population templates can share underlying scans. These are retrospective comparisons of label volumes, with no individual prediction or change to the surface forecast.</p>
+<h4>Does weighting past errors help?</h4>
+<p>All weeks stay in the experiment. Each forecast starts with equal weights until earlier outcomes at this horizon are available. We then weight each method by the reciprocal of its accumulated absolute error plus one shared starting error, the pooled mean absolute error. Weight percentages follow the first three methods above.</p>
+<p id="blendSummary" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Cutoff → target</th><th>Earlier outcomes</th><th>Weights (%)</th><th>Equal mean</th><th>Weighted mean</th><th>Error range</th><th>Observed inside?</th></tr></thead><tbody id="blendRows"></tbody></table></div>
+<p>The range extends around the weighted forecast by a past absolute error. Sort prior weighted errors from smallest to largest and use the following rank. Add one to the number of earlier outcomes, multiply by 0.8 and round up. The lower limit stops at zero. With four weeks of lead time, only the final cutoff has enough earlier outcomes. Fewer than four outcomes give UNKNOWN. Overlapping templates make coverage uncertain. This is a historical check, with no guarantee for future observations.</p>
+<h4>Does scaling errors with tissue volume help?</h4>
+<p>All eight tissues at the selected lead time. The absolute method above uses earlier errors in cubic centimetres. The proportional method divides each earlier error by its own forecast, takes the same rank, then multiplies by the current forecast. Both use the same weighted centre and the same eligible dates.</p>
+<div style="overflow:auto"><table><thead><tr><th rowspan="2">Tissue</th><th colspan="3">Absolute errors</th><th colspan="3">Proportional errors</th></tr><tr><th>Inside</th><th>Width</th><th>Score</th><th>Inside</th><th>Width</th><th>Score</th></tr></thead><tbody id="rangeComparison"></tbody><tfoot><tr id="rangeTotals"></tr></tfoot></table></div>
+<p>Inside counts observations within the range. Width and score are means in percent of the volume at each cutoff. For an 80% target, score adds ten times the distance outside the range to its width. Lower scores favour narrower ranges with fewer or smaller misses. Missing inputs withhold the tissue comparison. These related observations cannot establish clinical coverage.</p>
+<h4>Can earlier scores guide the next range?</h4>
+<p>For the selected tissue and lead time, choose the lower mean score from forecasts whose outcomes were available by the cutoff. Ties favour absolute errors. Without prior scores, the absolute range is a fallback. The summary excludes fallback rows and compares all three approaches on identical dates. Selection uses unrounded scores.</p>
+<p id="decisionSummary" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Cutoff → target</th><th>Earlier scores per method</th><th>Prior absolute</th><th>Prior proportional</th><th>Choice</th><th>Range in cubic centimetres</th><th>Observed score</th></tr></thead><tbody id="decisionRows"></tbody></table></div></details>
+<details id="rankPanel"><summary>Find the lowest boundary coverage</summary>
+<p>Ranked by the lower of the two observed coverage percentages. Each direction uses its own historical 90% radius. Low coverage can reflect a narrow radius or a large distance. Only windows with earlier evidence are included. Tissue code 4 is unresolved and excluded.</p>
+<div class="atlasGrid"><label>Forecast method<select id="rankModel"><option value="0">Uniform expansion</option><option value="1">Regional adjustment</option></select></label>
+<label>Weeks ahead<select id="rankGap"><option>1</option><option>2</option><option>4</option></select></label>
+<label>Candidate tissue<select id="rankCode"><option value="0">All eight</option></select></label></div>
+<p>Load pair downloads two public maps from GitHub, replaces the held and current maps, and opens the error views.</p>
+<details><summary>Compare starting weeks without historical radii</summary>
+<p>Includes early weeks with no calibration history. Fixed coverage uses two grid steps (about 1.60 millimetres) and takes the lower direction for each tissue. Mean distance averages the two directions equally. Each selected tissue has equal weight. Unchanged uses the earlier map with no growth. Positive gain means the forecast reduced mean distance.</p>
+<p id="distanceSummary"></p>
+<div style="overflow:auto"><table><thead><tr><th>Weeks</th><th>Fixed coverage</th><th>Forecast distance</th><th>Unchanged distance</th><th>Gain</th></tr></thead><tbody id="distanceRows"></tbody></table></div>
+<p>Distances and gains are in millimetres. These comparisons share atlas maps and do not identify biological causes.</p></details>
+<details><summary>How much shape difference remains after alignment?</summary>
+<p>This retrospective comparison uses both observed maps. It follows the tissue and week gap above, independently of forecast method. Each tissue is moved to the later tissue’s centre, then scaled uniformly about that centre to match its volume. The last column applies one shared rotation estimated from 84 regional centres around each matched tissue centre. Distances are in millimetres. Rotation can increase the gap.</p>
+<p id="shapeSummary"></p>
+<div style="overflow:auto"><table><thead><tr><th>Weeks</th><th>Centre shift</th><th>Original gap</th><th>After centring</th><th>After volume match</th><th>Rotation in degrees</th><th>After rotation</th></tr></thead><tbody id="shapeRows"></tbody></table></div>
+<h4>Where do the aligned boundaries differ?</h4>
+<p>Each cell shows the mean distance in millimetres from the later boundary to the aligned earlier boundary. Brighter shading indicates a larger gap, saturating at two millimetres. Signs follow grid axes x, y, z relative to each later tissue centre. Plus includes equality. These regions move with the tissue and do not track individual cells. All eight gives each tissue equal weight. Hover or focus for sample counts.</p>
+<div style="overflow:auto"><table><thead><tr><th>Weeks</th><th>---</th><th>+--</th><th>-+-</th><th>++-</th><th>--+</th><th>+-+</th><th>-++</th><th>+++</th></tr></thead><tbody id="sectorRows"></tbody></table></div>
+<p>Values are in millimetres. Gaps average nearest boundary cell distances in both directions, with equal weight per tissue. Remaining differences may include orientation, grid sampling and labelling variation. These adjustments use later observations and cannot score a forecast.</p></details>
+<details id="ventriclePanel"><summary>Ventricles · does the weekly change survive resampling?</summary>
+<h4>Does the volume change appear in both maps?</h4>
+<p>Volumes in cubic centimetres. Tissue code 5 and regional codes 49 and 50 are ventricular candidates from the same atlas. Shared volume counts only cells selected by both maps. Agreement cannot establish independent replication.</p>
+<div style="overflow:auto"><table><thead><tr><th>Week</th><th>Tissue 5</th><th>Region 49</th><th>Region 50</th><th>Both regions combined</th><th>Shared volume</th><th>All nonzero tissue labels</th><th>Tissue share deviation</th><th>Regional share deviation</th></tr></thead><tbody id="volumePairRows"></tbody></table></div>
+<p>Each share divides the candidate volume by all nonzero tissue volume, including disputed labels. Deviation is the percentage above or below the mean of the two adjacent weekly shares. Endpoints lack two neighbours. This retrospective measure uses a later map and cannot forecast individual growth.</p>
+<h4>Does unequal template spacing explain the deviation?</h4>
+<p>The <a href="https://doi.org/10.1523/JNEUROSCI.1285-22.2022">population atlas</a> combines scans using age-dependent weights. The <a href="https://github.com/Thea-Eddie-Amy/CHN-fetal-brain-atlas/blob/6c5d0e34a84dd17addccc18f4533b7bceca6b44d/Table%20S6.docx">weighted ages in supplementary table 6</a> replace integer weeks below. Each deviation compares the observed share with a straight line between the two neighbouring shares at their weighted ages. This checks timing only.</p>
+<div style="overflow:auto"><table><thead><tr><th>Template</th><th>Weighted age in weeks</th><th>Tissue share deviation</th><th>Regional share deviation</th></tr></thead><tbody id="agePairRows"></tbody></table></div>
+<h4>Does the change appear on both sides?</h4>
+<p>The <a href="https://github.com/Thea-Eddie-Amy/CHN-fetal-brain-atlas/blob/6c5d0e34a84dd17addccc18f4533b7bceca6b44d/label_names/all_labels.csv">atlas dictionary</a> assigns left and right lateral ventricles to 49 and 50. Each side uses the weighted-age share calculation above. We withhold side deviations if the label centres do not fall on the expected sides of the atlas origin.</p>
+<div style="overflow:auto"><table><thead><tr><th>Week</th><th>Left deviation</th><th>Right deviation</th><th>Atlas combined</th><th>Published bilateral average</th></tr></thead><tbody id="lateralRows"></tbody></table></div>
+<p>Volumes in cubic centimetres. <a href="https://doi.org/10.1007/s00429-016-1342-6">Kyriakopoulou and colleagues, table 2</a> include the choroid plexus. Atlas inclusion is UNKNOWN. Rows align by nominal week only. Dashes indicate unavailable comparisons. No published average is interpolated or used to calibrate the atlas.</p>
+<h4>Independent study · broader ventricular definition</h4>
+<p><a href="https://doi.org/10.1007/s00330-018-5938-5">Jarvis, Finney and Griffiths, table 2c</a> report fitted population medians in cubic centimetres at integer gestational weeks. They include the lateral, third and fourth ventricles, choroid plexus, cerebral aqueduct and cavum septum. Equivalent coverage in the atlas is unconfirmed. Direct agreement is UNKNOWN. A fitted curve can smooth local variation.</p>
+<div style="overflow:auto"><table id="jarvisVolumes"><thead><tr><th>Week</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th><th>31</th><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th></tr></thead><tbody><tr><th>Median</th><td>4.5</td><td>4.8</td><td>5.2</td><td>5.5</td><td>5.8</td><td>6.1</td><td>6.4</td><td>6.7</td><td>7.0</td><td>7.2</td><td>7.5</td></tr></tbody></table></div>
+<h4>How sensitive are the boundary distances?</h4>
+<p>Fixed one-week comparisons, independent of the filters above. Each gap is the mean distance in millimetres from the later ventricular boundary to the aligned earlier boundary. We refit centre and volume for each later mask and keep the rotation fixed.</p>
+<div style="overflow:auto"><table><thead><tr><th>Weeks</th><th>Original mask</th><th>Shifted grid range</th><th>Increases over previous interval</th><th>Remove one layer</th><th>Add one layer</th></tr></thead><tbody id="ventricleRows"></tbody></table></div>
+<p>Seven half-cell shifts cover every nonempty combination of grid axes. Each uses linear interpolation of signed distance, counting values within one trillionth of a grid cell of zero first outside and then inside. The count compares identical settings across consecutive intervals. The 14 settings are related sensitivity tests, not independent observations or probabilities.</p>
+<h4>Do disconnected regions change the result?</h4>
+<p>Keep only the largest group of grid cells linked through shared faces in each mask. Refit centre and volume with the same rotation. Counts show the original masks, earlier → later. Distances are in millimetres. The maximum absolute change compares the two methods across the 14 shifted settings. Increases use the same paired settings as above after filtering. Smaller groups may contain real anatomy.</p>
+<div style="overflow:auto"><table><thead><tr><th>Weeks</th><th>Groups</th><th>Excluded cells</th><th>Filtered gap</th><th>Maximum absolute change</th><th>Increases</th></tr></thead><tbody id="fragmentRows"></tbody></table></div>
+<p>Layer changes use face neighbours on the original grid (about 0.8 millimetres per cell). These synthetic changes can alter connectivity. They do not measure actual segmentation error or identify a biological cause.</p></details>
+<p id="rankStatus" aria-live="polite"></p>
+<div style="overflow:auto;max-height:24rem"><table><thead><tr><th>Weeks</th><th>Tissue</th><th>Later to forecast</th><th>Forecast to later</th><th>Inspect</th></tr></thead><tbody id="rankRows"></tbody></table></div>
+</details>
+<button id="holdAtlas" disabled>Hold current week</button>
+<button id="releaseAtlas" disabled>Release</button>
+<p id="holdNote">Hold a loaded map, then load another week above. Both stay in memory only.</p>
+<section id="timeLab" hidden>
+<h2>Where did the forecast miss?</h2>
+<p>Hold a map and load one 1, 2 or 4 weeks away. The earlier map supplies the forecast. Each direction uses its own historical 90% radius. Choose the tissue above.</p>
+<label><input id="missLocal" type="checkbox"> Apply regional adjustments</label>
+<button id="missRun">Locate boundary errors</button>
+<p id="missStatus" aria-live="polite"></p>
+<div id="missViews" hidden>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div>Later atlas · Amber misses<canvas id="laterSurface" width="235" height="155" aria-label="Later atlas with visible boundary errors"></canvas></div>
+<div>Forecast · Pink misses<canvas id="predictedSurface" width="235" height="155" aria-label="Forecast with visible boundary errors"></canvas></div></div>
+<label>Rotation from anterior in degrees <output id="missDegrees"></output><input id="missYaw" type="range" min="-180" max="180" value="0" style="width:100%"></label>
+<p id="surfaceHits"></p>
+<p>Only the nearest tissue along each viewing ray is shown. Select a surface point to inspect its axial section. Hidden and unsampled misses still count in the full totals below.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px">
+<div>Later atlas · Amber misses<canvas id="missObserved" width="135" height="189" aria-label="Later boundary far from forecast"></canvas></div>
+<div>Forecast · Pink misses<canvas id="missForecast" width="135" height="189" aria-label="Forecast boundary far from later atlas"></canvas></div></div>
+<label>Axial section<input id="missSlice" type="range" min="0" max="154"></label>
+<button id="missPeak">Most combined misses</button>
+<p id="missCounts"></p></div>
+<h2>Between atlas weeks</h2>
+<p id="timeNote"></p>
+<button id="checkEndpoints">Check endpoint compatibility</button>
+<p id="endpointReport" aria-live="polite"></p>
+<div id="contactContext" hidden>
+<h3>Contact history around the selected weeks</h3>
+<p>Each row counts shared grid faces for a pair that changed between endpoints. Nearby support counts faces in that week with a matching pair within one grid spacing in the following map, divided by that week’s face count. Multiple faces may match the same neighbour. A dash means no current contact. UNKNOWN means the next map or comparison is unavailable.</p>
+<div style="overflow:auto"><table><thead><tr><th>Codes</th><th>Week</th><th>Faces</th><th>Fixed grid</th><th>Aligned grid</th><th>Local adjustment</th><th>Changed match status</th></tr></thead><tbody id="contactRows"></tbody></table></div>
+<p>The fixed count uses original positions. The aligned count moves each face centre to the same percentile of occupied volume along each axis of the following map, with one percent uniform weight. Local adjustment adds a distance-weighted shift estimated from 84 regional centres, capped at three millimetres. All three methods use the same distance threshold. The last column counts faces where aligned and local methods disagree on whether a match exists. This measures sensitivity to model choice, not a probability of error. Alignment uses both maps and can increase or decrease agreement.</p>
+<p>These population maps share a grid. Motion, registration and labelling can all change contact locations. Code 0 is background and code 4 has unresolved identity. No individual tissue transition is established.</p>
+</div>
+<button id="makeTime">Build intermediate shape</button>
+<button id="makeSpatial">Replay through spatial midpoint</button>
+<button id="makeJoint">Build joint tissue map</button>
+<button id="originalReplay">Replay original schedule</button>
+<button id="makeReplay">Replay with extra sweeps</button>
+<div id="timePreview" hidden>
+<div class="atlasGrid">
+<canvas id="timeView" width="240" height="190" role="img" aria-label="Interpolated selection using atlas rotation and cutaway"></canvas>
+<canvas id="timeSlice" width="135" height="189" role="img" aria-label="Interpolated axial section with tied cells in amber"></canvas>
+<div><label>Gestational week <output id="timeAge"></output><input id="timeStep" type="range" step="0.05"></label>
+<label><input type="checkbox" id="timeTies"><span id="tieText"> Include tied cells</span></label>
+<p id="timeVolume" aria-live="polite"></p></div></div>
+<div id="jointInfo" hidden>
+<div id="spatialInfo" hidden>
+<p>Experimental replay through a reconstructed midpoint. Each half uses ordered changes. After each quarter point, a second ordering competes with the original for fewer deferred changes at the next transition. This can increase changes between earlier frames. At the midpoint and end, deferred changes are applied together and may cause a jump. Amber includes timing differences. Timing is illustrative. Where endpoint labels differ, 26 paths through neighbouring cells vote when their two ends agree. A third label needs a unique lead and at least three votes, followed by connectivity and contact checks. Agreement between paths is not a probability of correctness.</p>
+<label><input type="checkbox" id="markSpatial"> Mark differences from original replay in amber on the section</label></div>
+<div id="replayInfo" hidden>
+<p>Each grid cell can change label once. Only its two endpoint labels are available. If an intermediate atlas shows a third label there, neither schedule can reproduce it. Amber marks deferred edits only, so it cannot reveal this source of error. Relative depth in the two endpoint regions sets the order of eight batches. Both schedules share the same first half. Extra sweeps increase the rate of changes after the midpoint. The amber overlay always shows the cells left for the final step. This timing is illustrative. The last step restores the published map, including changes that did not pass the intermediate checks.</p>
+<p id="replayReport"></p>
+<p id="retryReport"></p>
+<label><input type="checkbox" id="showDeferred"> Mark final-step changes in amber on the axial section</label>
+<button id="peakDeferred">Section with most deferred cells</button>
+<p id="deferredSection"></p></div>
+<div id="independentInfo"><p>All codes share one grid. Colours follow the atlas. Distances count face steps to the nearest different label. Each interior cell favours the endpoint with greater time-weighted depth. Ties favour the earlier week unless switched.</p>
+<p>Each intermediate map starts from the earlier week and rechecks connectivity and contacts. The later endpoint uses its original labels, so a jump is possible. Adjacent slider positions are separate fits. No individual growth is inferred.</p></div>
+<p id="jointVolumes"></p></div>
+<div id="singleInfo"><p>Green shows the selected mask. Amber marks exact ties on the section. The two volumes show sensitivity to including those cells. Rotation, section and cutaway follow the atlas controls above.</p>
+<p>Interior shapes interpolate signed distances to opposite cell centres on the original grids. Only one selection is reconstructed at a time. Regions can overlap or disconnect. This preview is separate from the constrained warps and cannot establish individual growth.</p></div>
+</div></section>
+<div id="compareBrain" hidden>
+<div class="atlasGrid">
+<div><p id="brainDelta" aria-live="polite"></p>
+<p id="alignmentReport"></p>
+<label><input id="centreMasks" type="checkbox"> Shift held selection to current centre</label>
+<br><label><input id="protectGroups" type="checkbox" checked> Block warps that lose, split or merge selected groups</label>
+<p id="guardReport"></p>
+<label><input id="warpMasks" type="checkbox"> Warp held atlas along three axes</label>
+<br><label><input id="fieldMasks" type="checkbox"> Add local deformation to the warp</label>
+<br><label><input id="constrainMasks" type="checkbox"> Apply constrained changes from the original map</label>
+<label>Constrained update order<select id="boundaryOrder"><option value="standard">Alternating sweeps</option><option value="supported">Prefer fewer exposed faces first</option><option value="agreed">Recheck changes accepted by both</option></select></label>
+<p>Choose the third option to compare both orders on a section below.</p>
+<p id="boundaryReport" aria-live="polite"></p>
+<p id="constrainReport"></p>
+<details><summary>Constraints on label changes</summary>
+<p>Starting from the held map, try changes proposed by the local warp in up to 12 alternating sweeps. The optional first phase adds six sweeps that defer changes increasing the number of faces between different codes. Boundary agreement counts boundary cell centres in both maps within one grid step of the other boundary, divided by both boundary counts combined. A boundary cell has an exposed face. This gives equal weight to each cell regardless of exposed area. Each change must preserve face-connected groups and connected surrounding space, including diagonal paths through that space. The check covers the changed labels and the combined nonzero mask. Grid faces stay fixed. Each existing pair of touching codes must retain a shared face and no new pairs may touch.</p>
+<p>These discrete checks do not establish correct boundaries or preserve every tunnel. The order of changes can affect the result. This separate experiment never displays the unrestricted proposal.</p></details>
+<p id="fieldReport"></p>
+<p id="warpReport"></p>
+<p>Dice overlap is twice the shared cell count divided by the sum of both mask sizes. One means identical masks.</p></div>
+<div><canvas id="brainDifference" width="135" height="189" style="image-rendering:pixelated" aria-label="Selected axial section showing shared and distinct regions"></canvas>
+<button id="largestDelta">Largest difference</button></div>
+<div><p id="brainLegend"></p>
+<p>Centring moves one selection without resizing. Warping matches the distribution of all nonzero cells along each axis, including disputed codes. It ignores tissue names. Each axis includes 1% uniform weight to span empty sections. Resampling changes volumes. The size ceiling applies to the original masks. Neither experiment identifies individual growth.</p></div>
+</div>
+<div id="orderPanel" hidden>
+<h2>Where update order matters</h2>
+<div class="atlasGrid">
+<div><p id="orderStats" aria-live="polite"></p>
+<p>The third option keeps the original label wherever the two orders disagree. It retests the remaining proposed edits against the connectivity constraints. Agreement does not establish anatomical accuracy.</p></div>
+<div><canvas id="orderSlice" width="135" height="189" style="image-rendering:pixelated" aria-label="Update order differences on the current axial section"></canvas>
+<button id="orderPeak">Most disagreement</button></div>
+<div><p id="orderCounts"></p>
+<p>Amber marks where alternating sweeps match the current selection. Turquoise marks where the exposed-face preference matches. Grey shows the current mask elsewhere. The combined view compares occupied space only.</p></div>
+</div></div>
+<h2>Connectivity after resampling</h2>
+<p id="islandStatus" aria-live="polite"></p>
+<p id="islandWarp"></p><p id="islandLocal"></p>
+<p>Each group connects cells of one code through shared faces. Both trials trace back to the original held map. Counts show original groups lost or split and output groups combining several originals. All codes are counted separately even in the combined view. This check cannot detect every change to holes, boundaries or tissue identity.</p>
+<details><summary>How the local deformation works</summary>
+<p>All 84 paired regional centres fit one inverse correction. The same Gaussian weighting and 3 millimetre cap described below apply at interior grid nodes. Outer faces stay fixed. Linear interpolation along each axis connects the nodes. The correction slope is bounded at 0.45 so the continuous correction cannot fold.</p>
+<p>Nearest-cell sampling of the already warped map can change volumes and connectivity. The bound covers only the continuous local correction. These overlap scores reuse the fitting data and cannot validate tissue correspondence.</p></details>
+<h2>Regional centre errors</h2>
+<p id="centreSummary"></p>
+<p>Across the full atlas, compare each held regional centre with its counterpart before and after the continuous warp. The warp uses occupied cells only. These companion regions share atlas data and are proxies for landmarks. Tissue correspondence and individual growth remain unknown.</p>
+<h2>Local correction experiment</h2>
+<p id="localSummary"></p>
+<p>Each prediction excludes its own target centre. Other regions supply offsets weighted by a Gaussian with a 12 millimetre standard deviation around the warped position. One zero offset has unit weight. Corrections are limited to 3 millimetres. The second trial also excludes neighbours closer than 10 millimetres. The third trial keeps that exclusion and withholds every region in the same eighth of the source grid. The three central planes define these eight groups. All trials still use both maps for global alignment.</p>
+<p>These settings are experimental. Each row uses a different fit. The displayed masks remain unchanged.</p>
+<details><summary>Inspect distances by regional code</summary>
+<p>Distances in millimetres, largest warp residual first. Codes 83–85 are excluded as fluid or background candidates. Regional codes differ from tissue codes. The section button moves to the nearest current axial level and keeps the tissue filter.</p>
+<label>Show regional results<select id="centreFilter"><option value="all">All regions</option><option value="local">Local error above warped error</option><option value="buffered">Error above warped error with exclusion radius</option><option value="blocked">Error above warped error with octant withheld</option></select></label>
+<p id="centreCount"></p><div style="overflow:auto"><table><thead><tr><th>Region</th><th>Original</th><th>Warped</th><th>Local</th><th>Local with exclusion</th><th>Octant withheld</th><th>Section</th></tr></thead><tbody id="centreRows"></tbody></table></div>
+</details></div>
+<p>Volume counts the full selection even when cut. Axial view shows anterior up and anatomical right on the left. Surface rendering samples the grid. Shared orientation does not establish tissue correspondence between ages.</p>
+<p><a id="atlasSource">Selected label map</a> · <a href="https://github.com/Thea-Eddie-Amy/CHN-fetal-brain-atlas">Atlas repository</a> · <a href="https://doi.org/10.1523/JNEUROSCI.1285-22.2022">Study</a>. Files contain nine nonzero codes despite the seven-label description. Names are hypotheses from the Developing brain Region Annotation With Expectation-Maximization <a href="https://raw.githubusercontent.com/MIRTK/DrawEM/d2ff4e307638727d66aff3ece25496677bbd8df1/label_names/ALBERT/tissue_labels.csv">tissue dictionary</a>. Overlap uses the <a href="https://raw.githubusercontent.com/MIRTK/DrawEM/d2ff4e307638727d66aff3ece25496677bbd8df1/label_names/ALBERT/all_labels.csv">regional dictionary</a> and companion maps on the same grid. Agreement between related maps cannot independently establish anatomy. No link to the separate volume averages below is assumed.</p>
+</section>
+<section id="brainLab">
+<div><small>HUMAN FETAL MAGNETIC RESONANCE IMAGING</small>
+<h2 id="brainAge"></h2>
+<canvas id="brainView" width="640" height="360" role="img" aria-label="Equivalent sphere at the head model scale" aria-describedby="brainResult"></canvas>
+<p id="brainResult" aria-live="polite"></p></div>
+<div><label>Study measurement<select id="brainPart"><option>Supratentorial brain tissue</option><option>Both lateral ventricles</option><option>Cortex</option><option>Cerebellum</option><option>Extra-cerebral cerebrospinal fluid</option></select></label>
+<label>Reference age<select id="referenceAge"><option value="follow">Follow forecast week</option><option>22</option><option>26</option><option>30</option><option>34</option><option>38</option></select></label>
+<p>The sphere preserves the reported average volume only. Its shape and location are illustrative. Measurements can overlap and should not be added. Fictional scans and assumed head height never change these values.</p>
+<p>Selected averages from <a href="https://doi.org/10.1007/s00429-016-1342-6">Kyriakopoulou and colleagues, Table 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. Sphere diameters calculated here. No interpolation.</p></div>
+</section>
+<section>
+<h2>Conditional estimates · standardized scores</h2>
+<table><thead><tr><th>Week</th><th>Mean</th><th>Standard deviation</th><th id="intervalLabel">95% model interval</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="physical" hidden>
+<h2>Oxford chart equivalents · millimetres</h2>
+<table><thead><tr><th>Week</th><th>Median</th><th>Lower endpoint</th><th>Upper endpoint</th></tr></thead><tbody id="sizes"></tbody></table>
+<p>Each median and each endpoint of the selected band is mapped separately. The same standardized scores are used on both scales. Values between printed integer scores use linear interpolation. Values outside −3 to +3 remain unknown. Lines between weeks are visual guides.</p>
+<p><a id="chartSource">University of Oxford fetal size chart</a> · © University of Oxford, Papageorghiou and colleagues, 2014. This chart mapping is an approximation. The correlation study fitted its own marginal distributions. Equivalence to that transformation has not been established.</p>
+</div>
+<p>These intervals describe future standardized observations under a Gaussian model. They include unshared variation at each visit. Neither band describes continuous growth, a physical growth rate or a clinical target.</p>
+<p>The calculation uses the exponential correlation with an independent variance term from <a href="https://doi.org/10.1177/0962280220905623">Correlation models for monitoring fetal growth, Table 5</a>. The time difference is in weeks. The five measurement types have separate models. No correlations between different measurements are assumed or estimated here.</p>
+<p class="warn">No individual records were used to validate these simulations. Do not enter patient measurements or use the estimates for care decisions.</p>
+</section>
+<script src="../src/anatomy.js"></script><script src="../src/serial_guide.js"></script><script src="../src/serial_growth_chart.js"></script><script src="../src/brain_overlap.js"></script><script src="../src/brain_centres.js"></script><script src="../src/brain_points.js"></script><script src="../src/brain_boundary.js"></script><script src="../src/brain_order.js"></script><script src="../src/brain_constrain.js"></script><script src="../src/brain_connect.js"></script><script src="../src/brain_contact_data.js"></script><script src="../src/brain_endpoint.js"></script><script src="../src/brain_field.js"></script><script src="../src/brain_warp.js"></script><script src="../src/brain_compare.js"></script><script src="../src/brain_joint_time.js"></script><script src="../src/brain_replay.js"></script><script src="../src/brain_spatial.js"></script><script src="../src/brain_time.js"></script><script src="../src/brain_weeks.js"></script><script src="../src/brain_projection.js"></script><script src="../src/brain_trend.js"></script><script src="../src/brain_exchange_data.js"></script><script src="../src/brain_band_data.js"></script><script src="../src/brain_miss.js"></script><script src="../src/brain_sectors_data.js"></script><script src="../src/brain_volume_pair.js"></script><script src="../src/brain_ventricles_data.js"></script><script src="../src/brain_rotation_data.js"></script><script src="../src/brain_shape_data.js"></script><script src="../src/brain_stationary.js"></script><script src="../src/brain_octants_data.js"></script><script src="../src/brain_bilateral_data.js"></script><script src="../src/brain_band.js"></script><script src="../src/brain_scale.js"></script><script src="../src/brain_hindcast.js"></script><script src="../src/brain_atlas.js"></script><script src="../src/brain_reference.js"></script><script src="../src/serial_head.js"></script><script src="../src/serial_growth.js"></script></html>
+
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>

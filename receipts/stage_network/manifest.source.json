@@ -19,7 +19,7 @@
     "--",
     "C:\\Users\\tyler\\miniforge3\\python.exe",
     "-B",
-    "stage_network_test.py"
+    "tests/stage_network_test.py"
   ],
   "cwd": ".",
   "determinism_declared": "UNKNOWN",
@@ -27,11 +27,11 @@
   "external_evaluation": null,
   "inputs": [
     {
-      "path": "stage_network_test.py",
+      "path": "tests/stage_network_test.py",
       "role": "entrypoint_source"
     },
     {
-      "path": "stage_network.js",
+      "path": "src/stage_network.js",
       "role": "primary_input"
     },
     {

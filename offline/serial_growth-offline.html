@@ -51,6 +51,8 @@ a{color:#9debc8} svg{width:100%;display:block} .control{display:grid;grid-templa
 .waitTrack span{display:block;height:100%;background:#84dbbe}
 .waitTrack i{position:absolute;height:16px;top:-3px;border-left:2px solid #ffc289}
 @media(max-width:520px){#rosterCompare{padding:8px}#rosterCompare table{font-size:12px}#rosterCompare td,#rosterCompare th{padding-right:2px}}
+footer{border-top:1px solid #395154;margin-top:28px;padding-top:14px;color:#8bdbbd;font-size:14px}
+footer .purpose{color:#bed0cf}
 
 </style>
 <style>
@@ -77,7 +79,7 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 @media(max-width:650px){#weeklyBars{grid-template-columns:repeat(8,minmax(0,1fr))}}
 </style>
 <header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL SCANS · RESEARCH ONLY</small></header>
-<nav><a href="pregnancy.html">← Pregnancy timeline</a><a href="gestation_flow.html">Umbilical flow</a></nav>
+<nav><a href="pregnancy-offline.html">← Pregnancy timeline</a><a href="gestation_flow-offline.html">Umbilical flow</a></nav>
 <h1>How much do earlier scans tell us?</h1>
 <p>Simulate one fetal measurement at a time. Scores are dimensionless distances from the reference mean in standard deviations. Zero is the reference mean. All starting scores are invented.</p>
 <main>
@@ -109,7 +111,7 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 <p id="key"></p>
 <p>Only the guide changes with forecast size. Its local scale fits the week 40 reference median to the highlighted region. Scales differ across measurements. The body has arbitrary units and no assigned age.</p>
 <p>Guide placement is illustrative. No scan plane, bone shape, tissue volume or individual anatomy is inferred. Missing endpoints remain unknown.</p>
-<a id="guideSource">Oxford size chart</a> · <a href="anatomy.html">Anatomy studio</a>
+<a id="guideSource">Oxford size chart</a> · <a href="anatomy-offline.html">Anatomy studio</a>
 </div></section>
 <section id="headLab" hidden>
 <div><small>HYPOTHETICAL HEAD ELLIPSOID</small>
@@ -3494,3 +3496,4 @@ if(typeof document!=="undefined"){
 
 </script></html>
 
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>

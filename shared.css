@@ -46,3 +46,5 @@ a{color:#9debc8} svg{width:100%;display:block} .control{display:grid;grid-templa
 .waitTrack span{display:block;height:100%;background:#84dbbe}
 .waitTrack i{position:absolute;height:16px;top:-3px;border-left:2px solid #ffc289}
 @media(max-width:520px){#rosterCompare{padding:8px}#rosterCompare table{font-size:12px}#rosterCompare td,#rosterCompare th{padding-right:2px}}
+footer{border-top:1px solid #395154;margin-top:28px;padding-top:14px;color:#8bdbbd;font-size:14px}
+footer .purpose{color:#bed0cf}

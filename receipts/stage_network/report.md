@@ -1,6 +1,6 @@
 # VSTD Generic Run Receipt — EMBRYO-NET-000001
 
-> **Canonical Digest:** `543f2c95e120153b15ee641fbdd95a92d95e4bc8d7e3dd7c81e00950d8fa97c3`
+> **Canonical Digest:** `db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416`
 > **Schema:** `VSTD-1` (`receipt_kind=generic_computational_run`)
 > **Execution Outcome:** `COMPLETED`
 
@@ -45,7 +45,7 @@ _(no external evaluation evidence declared — this run makes no claim about any
 
 ## 4. Execution Record
 
-- **Command:** `C:\Users\tyler\miniforge3\python.exe -B vstd_capture.py stage_network_stdout.txt -- C:\Users\tyler\miniforge3\python.exe -B stage_network_test.py`
+- **Command:** `C:\Users\tyler\miniforge3\python.exe -B vstd_capture.py stage_network_stdout.txt -- C:\Users\tyler\miniforge3\python.exe -B tests/stage_network_test.py`
 - **CWD:** `.`
 - **Exit code:** `0`
 - **Determinism declared:** `UNKNOWN`
@@ -56,8 +56,8 @@ _(no external evaluation evidence declared — this run makes no claim about any
 
 | Path | Role | Status | SHA-256 (prefix) | Bytes |
 | :--- | :--- | :--- | :--- | :--- |
-| `stage_network_test.py` | entrypoint_source | present | `fc521fde341ce9ca` | 9502 |
-| `stage_network.js` | primary_input | present | `1557829452558f15` | 38018 |
+| `tests/stage_network_test.py` | entrypoint_source | present | `1c132775f1f842b8` | 9376 |
+| `src/stage_network.js` | primary_input | present | `1557829452558f15` | 38018 |
 | `vstd_capture.py` | entrypoint_source | present | `a5484f2316426438` | 847 |
 
 ## 6. Declared Outputs

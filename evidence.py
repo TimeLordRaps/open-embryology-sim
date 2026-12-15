@@ -20,13 +20,13 @@ from verifier.domains.common import digest
 ROOT = Path(__file__).parent
 SCHEMA = "open-embryology-sim.verification-receipt.v1"
 SOURCE_FILES = [
-    "stage_network.js",
-    "specimen3512.js",
-    "stage_view.html",
-    "stage_network_test.py",
-    "stage_pool_test.js",
-    "tissue_series_test.py",
-    "specimen3512_test.py",
+    "src/stage_network.js",
+    "src/specimen3512.js",
+    "pages/stage_view.html",
+    "tests/stage_network_test.py",
+    "tests/stage_pool_test.js",
+    "tests/tissue_series_test.py",
+    "tests/specimen3512_test.py",
 ]
 
 

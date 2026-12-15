@@ -13,7 +13,7 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:efa4d9e9c44835881f092c52b086595f1c44be850235b9f2d0eacf4a93f82701",
+        "inner_digest": "sha256:46f46d3e878a88e99fc7ccc59ab3787c11c24ccb0883c644f78cf084856e92ee",
         "launch": {
           "argv": [
             "C:\\Users\\tyler\\miniforge3\\python.exe",
@@ -23,13 +23,13 @@
             "--",
             "C:\\Users\\tyler\\miniforge3\\python.exe",
             "-B",
-            "stage_network_test.py"
+            "tests/stage_network_test.py"
           ],
           "capture_output": true,
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "978e2d68c8bc49b8b99677e27bd7fe68db87429eb8710e9a4a17866b557e6684",
+          "launch_identity": "0cd8f10003f40c0dac1cdb83006ac9dd15f5a466ab0ee3ce29ee1835da47680c",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -108,7 +108,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "543f2c95e120153b15ee641fbdd95a92d95e4bc8d7e3dd7c81e00950d8fa97c3",
+  "canonical_digest": "db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416",
   "claim_limitations": [
     "Synthetic graphs only; atlas specimens are exercised by the browser suite, not by this manifest.",
     "Agreement is against scipy expm as an independent implementation, not against measured data.",
@@ -133,18 +133,18 @@
       "--",
       "C:\\Users\\tyler\\miniforge3\\python.exe",
       "-B",
-      "stage_network_test.py"
+      "tests/stage_network_test.py"
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 63628.55660000059,
-    "ended_at_utc": "2026-12-15T06:57:59.723997+00:00",
+    "elapsed_ms": 23320.94849999703,
+    "ended_at_utc": "2026-12-15T08:15:51.853119+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": "59",
-    "started_at_utc": "2026-12-15T06:56:56.095574+00:00",
+    "started_at_utc": "2026-12-15T08:15:28.531786+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "c08538b487d1fa20e54a8826d790e56254bd928b24535fe625ffeb4296ac0c47",
@@ -153,15 +153,15 @@
   "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any PASS line absent, or any maximum absolute difference above the stated bounds, falsifies the recorded claim.",
   "inputs": [
     {
-      "byte_size": 9502,
-      "path": "stage_network_test.py",
+      "byte_size": 9376,
+      "path": "tests/stage_network_test.py",
       "present": true,
       "role": "entrypoint_source",
-      "sha256": "fc521fde341ce9ca14f199b599317aa81b5a82ef05370c2f677f48211563aa96"
+      "sha256": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19"
     },
     {
       "byte_size": 38018,
-      "path": "stage_network.js",
+      "path": "src/stage_network.js",
       "present": true,
       "role": "primary_input",
       "sha256": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885"
@@ -196,8 +196,8 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-15T06:58:04.348183+00:00",
-    "command_executed": "C:\\Users\\tyler\\miniforge3\\python.exe -B vstd_capture.py stage_network_stdout.txt -- C:\\Users\\tyler\\miniforge3\\python.exe -B stage_network_test.py",
+    "captured_at_utc": "2026-12-15T08:15:52.075953+00:00",
+    "command_executed": "C:\\Users\\tyler\\miniforge3\\python.exe -B vstd_capture.py stage_network_stdout.txt -- C:\\Users\\tyler\\miniforge3\\python.exe -B tests/stage_network_test.py",
     "git": {
       "branch": "UNKNOWN",
       "commit_sha": "NOT_A_GIT_REPO",
@@ -217,8 +217,8 @@
       "python_version": "3.12.8"
     },
     "source_file_hashes": {
-      "open-embryology-sim/stage_network.js": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885",
-      "open-embryology-sim/stage_network_test.py": "fc521fde341ce9ca14f199b599317aa81b5a82ef05370c2f677f48211563aa96",
+      "open-embryology-sim/src/stage_network.js": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885",
+      "open-embryology-sim/tests/stage_network_test.py": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19",
       "open-embryology-sim/vstd_capture.py": "a5484f23164264387c2b256e4e24b3f6284d6c94e9737514ae1e19893926772a"
     },
     "target_name": "open-embryology-sim-stage-network-test"

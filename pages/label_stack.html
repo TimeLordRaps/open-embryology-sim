@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src blob:; style-src 'unsafe-inline'">
+<title>Label sections · Open Embryology Sim</title>
+<style>
+body{background:#08151e;color:#dcebef;font:16px/1.5 system-ui;margin:4vw auto;width:92%;max-width:1200px}
+a,output{color:#81e4da}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+section{background:#112630;padding:16px;border-radius:14px}canvas{width:100%;height:320px;object-fit:contain;image-rendering:pixelated}
+input[type=range]{width:100%;accent-color:#81e4da}input,select{max-width:100%;font:inherit}p{overflow-wrap:anywhere}
+</style>
+<a href="anatomy.html">← Anatomy studio</a>
+<h1>Label sections</h1>
+<p>Authorized research or synthetic stacks only. Inspect three perpendicular planes in array coordinates. Spacing, orientation, species, stage and biological identity remain unknown. Each axis uses sample indices from zero.</p>
+<input type="file" id="file" aria-label="Local packed stack or Amira label volume" accept=".oes,.am">
+<p id="status" role="status">Prepare a local file using <a href="anatomy_sources.md">the import instructions</a>.</p>
+<div id="viewer" hidden>
+<label>Label number <select id="label"></select></label> · <output id="count"></output><p id="cursorScore"></p>
+<p>Amber marks the optional context. Teal marks the selected label. Gray marks other nonzero values. Zero is black unless highlighted. Click a plane to position the crosshairs.</p>
+<main></main><div id="surface"></div><details id="oxygen"></details><details id="network"></details><details id="transport"></details>
+</div>
+<script src="../src/amira_volume.js"></script><script src="../src/label_assembly.js"></script><script src="../src/label_surface.js"></script><script src="../src/adjacency.js"></script><script src="../src/oxygen_balance.js"></script><script src="../src/oxygen_network.js"></script><script src="../src/landmark.js"></script><script src="../src/voxel_transport.js"></script><script src="../src/label_stack.js"></script></html>

@@ -1,5 +1,5 @@
 {
-  "canonical_hash_sha256": "28d21e591d823c6ff060eddf086e1ddaa5e6db82a3021b8feaa92268be81e0aa",
+  "canonical_hash_sha256": "59ca6033571f943715d322a6474ed7953d0c174c02f1f6d82a23634ad473129e",
   "claim_id": "claim_03_joint_equivalences",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
@@ -14,12 +14,12 @@
   "falsification_condition": "Any case where the joint result differs from the individual solver or from exp(-rate*time) by more than 1e-12 refutes this claim.",
   "generator": "research/claimgarden_seeds/build_seeds.py",
   "generic_run_receipt_digests": {
-    "stage_network": "543f2c95e120153b15ee641fbdd95a92d95e4bc8d7e3dd7c81e00950d8fa97c3",
-    "stage_pool": "d639635f13cd735f4bcb3991368fc7517e71c858fae052bbe542ce4a568ff80d",
-    "tissue_series": "438fea1fc9862f5c494c2b749bfa54446685368f793f318297b925215c5ffa1e"
+    "stage_network": "db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416",
+    "stage_pool": "e1563dfe8424c3976c082575a879151854d173e596e9acc1cd285d3add8ef370",
+    "tissue_series": "0ded02009b5c2e6011fc6e3f289dc6d0289f18cfc3314f47dfbf7183644947fa"
   },
   "scope": "Synthetic dimensionless scenarios on small graphs and six atlas specimens (stages 13-23). No measured metabolic rates, elapsed hours, or physiological requirements are claimed.",
   "statement": "180 joint-single-rate cases match the individual solver (maximum absolute difference 5.9e-15); 300 uniform-rate cases match exp(-rate*time) on every piece (maximum absolute difference 1.0e-14) with zero background use.",
   "title": "Joint mode reduces to the individual solver at one non-background rate and to uniform exponential decay at equal rates",
-  "verification_receipt_digest": "4036e7b1aa95cc06b61554ba305459edc7349d066a6d7e68c055598657f1ad12"
+  "verification_receipt_digest": "e9fae0c9f5fa68116e54da1f92c363abd1340e0b7d70e180d8d4409456a1a4ec"
 }

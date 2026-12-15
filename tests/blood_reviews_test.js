@@ -1,0 +1,38 @@
+const assert=require("node:assert/strict");
+const {access}=require("../src/trajectory");
+const {scanReading}=require("../src/growth");
+const {surgePlan}=require("../src/surge");
+const {surgeProjection}=require("../src/surge_projection");
+const required=access("Harbor",24).map(s=>s.name);
+const input={cases:Array.from({length:100},(_,i)=>({arrival:Math.floor(i/5),origin:"Harbor",deadline:24,budget:40,required})),
+ lanes:{Harbor:1,Valley:1,Ridge:1},outage:null,delay:0};
+const out=surgePlan(input,access);
+const choice={number:100,name:"Aster",visit:3,metric:"Head Circumference",hour:24};
+const {individualBlood}=require("../src/individual_blood");
+const {supplyReplay}=require("../src/supply_replay");
+const {replenish}=require("../src/replenish");
+const {bloodReviews}=require("../src/blood_reviews");
+const settings={opening:5,depot:80,dispatch:12};
+const {ledger}=supplyReplay(out.selected,input.lanes,settings);
+const context={settings,ledger,selected:out.selected,lanes:input.lanes,extra:20,burstHour:0};
+const report=replenish(context,25,8,{rounds:4,interval:4,delivery:25,deliveryRound:2});
+const run=(hour,reader)=>bloodReviews(surgeProjection(input,out,{...choice,hour}),context,report,reader);
+const early=run(17,()=>assert.fail("Current result read before release"));
+assert.equal(early.networkHour,36);
+assert.equal(early.rows[0].existing.status,"Unfilled");
+assert.equal(early.rows[0].resupplied.release,37);
+assert.equal(early.rows[0].resupplied.status,"Reporting");
+assert.equal(run(18).rows[0].resupplied.observed,118);
+const ridge=run(34).rows.find(r=>r.label==="Ridge burst");
+assert.equal(ridge.position,41);
+assert.equal(ridge.resupplied.release,54);
+assert.equal(ridge.resupplied.observed,null);
+assert.equal(run(35).rows.find(r=>r.label===ridge.label).resupplied.observed,118);
+assert.equal(early.rows[0].position,21);
+assert.equal(early.rows[0].eligible-early.rows[1].eligible,6);
+const replay=surgeProjection(input,out,{...choice,hour:168});
+const noDelivery=replenish(context,25,8,{...report.options,deliveryRound:5});
+for(const r of bloodReviews(replay,context,noDelivery,()=>assert.fail("Unfilled result read")).rows)
+ assert.deepEqual(r.existing,r.resupplied);
+assert.throws(()=>bloodReviews(replay,context,{...report,rows:report.rows.slice().reverse()}));
+console.log("Replenishment boundaries, shifted positions, withheld results and out-of-window delivery passed");

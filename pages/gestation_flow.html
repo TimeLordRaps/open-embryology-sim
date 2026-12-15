@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umbilical flow across pregnancy · open-embryology-sim</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+main{grid-template-columns:repeat(2,minmax(0,1fr))}svg{fill:#cce8e1;font:16px system-ui}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+@media(max-width:480px){svg{font-size:21px}}
+output{font-variant-numeric:tabular-nums}#week{width:100%;accent-color:#93e4c2}
+#otherStudies{margin-bottom:16px}
+#otherStudies button{padding:6px 12px;margin:0 6px 6px 0}
+#otherStudies button[aria-pressed=true]{background:#9debc8;color:#102629}
+#otherStudies table{font-variant-numeric:tabular-nums}
+@media(max-width:480px){#otherStudies table{font-size:13px;table-layout:fixed;overflow-wrap:anywhere}}
+#replay{margin-bottom:16px}
+#replay table{font-variant-numeric:tabular-nums;margin:14px 0 22px}
+#replay td,#replay th{text-align:right}
+#replay td:first-child,#replay th:first-child{text-align:left}
+#replay .lowest{background:#234e48;color:#b9ffda;font-weight:bold}
+#replay .row{justify-content:flex-start;margin-bottom:14px}
+@media(max-width:550px){#replay table{font-size:13px}#replay td,#replay th{padding:8px 2px}}
+</style>
+<header><b>◉ &nbsp; open-embryology-sim</b><small>HUMAN ULTRASOUND · WEEKS 19–34</small></header>
+<nav><a href="pregnancy.html">← Pregnancy timeline</a><a href="term_oxygen.html">Oxygen uptake at term</a></nav>
+<h1>Umbilical flow across pregnancy</h1>
+<p>How can total flow rise while flow per kilogram falls? Compare two measures of umbilical venous blood flow from the same study. Each line joins weekly population medians.</p>
+<section>
+<label for="week">Gestational week <output id="age"></output></label>
+<input type="range" id="week" min="19" max="34" step="1" value="30">
+<div class="row"><span>19 weeks</span><span>34 weeks</span></div>
+</section>
+<main>
+<section><h2>Total flow</h2><strong id="total"></strong> millilitres per minute
+<svg role="img" aria-label="Total umbilical venous blood flow by week" viewBox="0 0 440 245"></svg>
+<div id="totalBand"></div></section>
+<section><h2>Flow per estimated fetal mass</h2><strong id="specific"></strong> millilitres per kilogram per minute
+<svg role="img" aria-label="Mass-normalized umbilical venous flow by week" viewBox="0 0 440 245"></svg>
+<div id="specificBand"></div>
+<p>External medians · <span style="color:#ffc289">◆ Italy</span> · <span style="color:#c8b3ff">□ Norway</span></p></section>
+</main>
+<section id="otherStudies">
+<h2>Does the weekly curve transfer to other cohorts?</h2>
+<p>Compare flow in millilitres per kilogram per minute. All three studies measured the intra-abdominal umbilical vein using half the maximum velocity. External points are shown only at the four matched weeks.</p>
+<div id="matchWeeks"></div>
+<p id="selectedMatch" aria-live="polite"></p>
+<p id="baseline"></p>
+<table><caption>Mean absolute difference from each external median series</caption>
+<thead><tr><th>Study</th><th>Weekly curve</th><th>Fixed value</th><th>Closer estimate</th></tr></thead>
+<tbody id="comparison"></tbody></table>
+<p>Each week counts equally. These four summary comparisons cannot establish individual accuracy or explain differences between studies. The Norwegian range is the reported 10th–90th percentile interval. No corresponding Italian interval appears in the comparison table.</p>
+<p>External medians transcribed from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10353956/#Tab4">Ozawa and colleagues, Table 4</a>. Original studies include <a href="https://pubmed.ncbi.nlm.nih.gov/10993792/">Bellotti and colleagues in Italy</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/15712315/">Acharya and colleagues in Norway</a>.</p>
+</section>
+<section id="replay">
+<small>RETROSPECTIVE TEST · GROUP MEDIANS</small>
+<h2>Does an earlier observation help?</h2>
+<p>Use a published cohort median as the starting observation. Compare the Japanese weekly curve, the unchanged starting value and the curve shifted by the starting difference. All flow values and errors are in millilitres per kilogram per minute.</p>
+<div class="row">
+<label>External study <select id="studyChoice"><option value="italy">Italy</option><option value="norway">Norway</option></select></label>
+<label>Starting week <select id="startWeek"><option>20</option><option>24</option><option>28</option></select></label>
+</div>
+<p id="anchor" aria-live="polite"></p>
+<table><caption>Later weeks from the selected start</caption>
+<thead><tr><th>Week</th><th>Weekly</th><th>Held</th><th>Adjusted</th><th>Observed</th></tr></thead>
+<tbody id="forecastRows"></tbody></table>
+<table><caption>Mean absolute error across all starts in the selected study</caption>
+<thead><tr><th>Ahead</th><th>Scored</th><th>Weekly</th><th>Held</th><th>Adjusted</th></tr></thead>
+<tbody id="horizonRows"></tbody></table>
+<p>Green marks the smallest error in each row. Later external medians enter scoring only for each forecast. The Japanese reference is fixed. Published curves can incorporate observations from across pregnancy, and the comparisons reuse weeks. These results cannot establish prospective performance for an individual fetus.</p>
+</section>
+<section>
+<h2>Reading the curves</h2>
+<p id="change" aria-live="polite"></p>
+<p>Shading spans the reported 10th to 90th percentiles. The two vertical scales differ. Gold marks weeks 33 and 34 where the published total-flow 90th percentile exceeds the 95th. The affected bands are withheld. The medians are shown as published.</p>
+<p>The two medians summarize different quantities. Dividing them does not recover a measured fetal mass. Oxygen uptake remains UNKNOWN without a corresponding blood oxygen content difference. No term values are carried into these weeks.</p>
+<p>Adapted from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10353956/">Ozawa and colleagues, 2023, Tables 2–4</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. The authors studied 278 pregnancies in Japan, with scans concentrated around weeks 20 and 30. This interactive chart adds comparisons and flags crossed percentiles. It does not track one fetus or define clinical thresholds.</p>
+</section>
+<script src="../src/gestation_flow_data.js"></script><script src="../src/gestation_flow_comparison.js"></script><script src="../src/gestation_flow.js"></script><script src="../src/gestation_forecast.js"></script></html>
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>
