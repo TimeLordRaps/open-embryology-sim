@@ -1,5 +1,5 @@
 {
-  "canonical_hash_sha256": "caff8d9bac7301427d8f145171f4e171bb019345bbc3b162fcd588ccde8e43d1",
+  "canonical_hash_sha256": "65fb918a7fa93937b3af9828babbd32137d30ff00cac78f04679aa42cae89bf4",
   "claim_id": "claim_01_sparse_solver_matches_matrix_exponential",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
@@ -21,5 +21,5 @@
   "scope": "Synthetic dimensionless scenarios on small graphs and six atlas specimens (stages 13-23). No measured metabolic rates, elapsed hours, or physiological requirements are claimed.",
   "statement": "stage_network_test.py compares sparsePiecePool against scipy expm on 61 sparse networks (maximum absolute difference 1.29e-13) and the joint mode on 60 networks (maximum absolute difference 6.51e-15), at tolerance 1e-10.",
   "title": "Sparse uniformization solver matches independent matrix exponential on small networks",
-  "verification_receipt_digest": "905a41c86f933694ff37938c62a7c8eb2491b987a408762756b225a1ee7c9f4a"
+  "verification_receipt_digest": "e34e021e41335b3792fd64bc67eb1c268e9c45c303871d398aa007434e7cecde"
 }

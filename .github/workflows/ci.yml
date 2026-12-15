@@ -32,9 +32,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Python test dependencies
-        run: python -m pip install numpy scipy
-      - name: Fast tier (Node unit tests + non-browser Python tests)
-        run: python -B run_tests.py --tier fast --timeout 120
+        run: python -m pip install numpy scipy tifffile pillow
+      - name: Generate scenario fixtures
+        run: python -B tests/generate_fixtures.py
+      - name: Offline suite (no browser, no network)
+        run: python -B tests/run_suite.py --offline --jobs 4 --timeout 300
 
   browser:
     if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'browser' || inputs.tier == 'all')) }}
@@ -49,8 +51,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Python test dependencies
-        run: python -m pip install numpy scipy playwright
+        run: python -m pip install numpy scipy tifffile pillow playwright
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
-      - name: Browser tier (Playwright-driven suites)
-        run: python -B run_tests.py --tier browser --timeout 600
+      - name: Generate scenario fixtures
+        run: python -B tests/generate_fixtures.py
+      - name: Full suite (browser tier included)
+        run: python -B tests/run_suite.py --jobs 4 --timeout 600

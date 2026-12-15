@@ -131,7 +131,8 @@ def main():
             continue
         start = time.time()
         try:
-            proc = subprocess.run(["node", str(SRC / gen)], cwd=ROOT, capture_output=True, text=True, timeout=args.timeout)
+            extra = ["--calendar"] if name == "allocation_calendar_draw.json" else []
+            proc = subprocess.run(["node", str(SRC / gen), *extra], cwd=ROOT, capture_output=True, text=True, timeout=args.timeout)
         except subprocess.TimeoutExpired:
             print(f"TIMEOUT {name} after {args.timeout}s (node src/{gen})")
             failed.append(name)

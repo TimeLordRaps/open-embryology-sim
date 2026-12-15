@@ -5,7 +5,7 @@ from brain_joint_time_test import invariants
 script="""
 const fs=require('fs'),vm=require('vm');
 for(const file of ['brain_centres','brain_weeks','brain_trend','brain_scale','brain_constrain'])
- vm.runInThisContext(fs.readFileSync(file+'.js','utf8'));
+ vm.runInThisContext(fs.readFileSync('src/'+file+'.js','utf8'));
 const w=+process.argv[1],h=+process.argv[2],input=new Uint8Array(fs.readFileSync(0));
 const read=i=>{
  if(i>w||i<w-3)throw Error('Outside historical window');
