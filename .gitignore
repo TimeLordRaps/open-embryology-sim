@@ -33,3 +33,11 @@ __pycache__/
 *.png
 *.zip
 *.log
+
+# Private working material (never published)
+/research/outreach.private/
+
+# Large generated scenario pages (regenerable from src/ generators)
+/pages/allocation_repeat_budget.html
+/pages/allocation_reliability_shift.html
+/pages/allocation_mixed_growth.html
