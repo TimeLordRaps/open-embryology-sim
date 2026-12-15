@@ -7,7 +7,7 @@ const {profile}=require("./allocation_contact_access");
 const {tally,dates}=require("./allocation_wait_dates");
 const calendar=process.argv[2]==="--calendar";
 if(process.argv.length>2&&(!calendar||process.argv.length!==3))throw RangeError("Expected --calendar or no arguments");
-const data=require("./allocation_contact_access.json");
+const data=require("../fixtures/allocation_contact_access.json");
 const key=r=>JSON.stringify([r.kind,r.rate,r.shock,r.cap,r.reserve,r.every,r.id]);
 const rows=new Map(data.map(r=>[key(r),{key:JSON.parse(key(r)),n:0,counts:{}}]));
 const ledger=build((result,plan,rule,trial,context)=>{
@@ -50,9 +50,9 @@ const ledger=build((result,plan,rule,trial,context)=>{
    load.forEach((n,i)=>{if(n>plan.cap){assert(interval&&(i+1)%interval===0&&n===plan.cap+1);c[4]++;}});
  }
 });
-assert.deepEqual(ledger,require("./allocation_repeat_ledger.json"));
+assert.deepEqual(ledger,require("../fixtures/allocation_repeat_ledger.json"));
 assert.equal(rows.size,2016);
-const previous=require("./allocation_balance.json");
+const previous=require("../fixtures/allocation_balance.json");
 assert.equal(previous.length,rows.size);
 for(const r of previous){
  const row=rows.get(JSON.stringify(r.key));

@@ -2,8 +2,8 @@
 const assert=require("node:assert/strict");
 const {spread,adaptive}=require("../src/allocation_adaptive_width");
 const {build}=require("../src/allocation_recency_controls");
-const rows=require("./allocation_recency_controls.json");
-const prior=require("./allocation_width_expiry.json");
+const rows=require("../fixtures/allocation_recency_controls.json");
+const prior=require("../fixtures/allocation_width_expiry.json");
 assert.deepEqual(spread([],0),[]);
 assert.throws(()=>spread([1],2));
 assert.deepEqual(spread([0,1,2,3,4,5,6],3),[1,3,5]);

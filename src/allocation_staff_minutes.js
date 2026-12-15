@@ -5,8 +5,8 @@ const {build}=require("./allocation_repeat_ledger");
 const {profile}=require("./allocation_contact_access");
 const id=x=>x.cohort*121+x.planned;
 const {thirdQueue}=require("./allocation_third_queue");
-const original=require("./allocation_third_queue.json");
- const ref=require("./allocation_calendar_draw.json");
+const original=require("../fixtures/allocation_third_queue.json");
+ const ref=require("../fixtures/allocation_calendar_draw.json");
  const rows=new Map(ref.map(r=>[JSON.stringify(r.key),{key:r.key,n:0,base:[0,0],stats:{}}]));
  const ledger=build((result,plan,rule,trial,context)=>{
    if(rule!=="hold")return;
@@ -47,7 +47,7 @@ const original=require("./allocation_third_queue.json");
      }
    }
  });
- assert.deepEqual(ledger,require("./allocation_repeat_ledger.json"));
+ assert.deepEqual(ledger,require("../fixtures/allocation_repeat_ledger.json"));
  assert.equal(original.length,rows.size);
  for(const r of original){
    const row=rows.get(JSON.stringify(r.key));

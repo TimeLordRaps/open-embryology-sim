@@ -13,7 +13,7 @@ const likelihood=models.map(m=>Math.exp(-((m.mean-2)**2)/4));
 const sum=likelihood.reduce((a,b)=>a+b);
 a[2].weights.forEach((w,i)=>assert.ok(Math.abs(w-(1+likelihood[i]/sum)/6)<1e-12));
 assert.deepEqual(a[4],a[2]);
-const rows=require("./allocation_mixed_growth.json");
+const rows=require("../fixtures/allocation_mixed_growth.json");
 assert.equal(rows.length,216);
 const counts=ids=>[0,1,2,3,4].map(i=>ids.filter(j=>i===j).length);
 for(let cohort=1;cohort<=12;cohort++){
@@ -36,7 +36,7 @@ for(const r of rows){
 }
 assert.deepEqual(runMixed(1),rows.filter(r=>r.cohort===1));
 console.log("Mixed assignments, release gates, fractional update and first cohort replay passed");
-const access=require("./allocation_mixed_access.json");
+const access=require("../fixtures/allocation_mixed_access.json");
 const {schedules}=require("../src/allocation_mixed_growth");
 assert.deepEqual(access.filter(x=>x.access==="standard").map(({access,...r})=>r),rows);
 assert.equal(access.length,1080);

@@ -4,7 +4,7 @@ const {jointCohortData}=require("../src/joint_cohort");
 const {mixture}=require("../src/observation_mixture");
 const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"observation_replay.html"),"utf8");
 const result=JSON.parse(html.split("const mixture=")[1].split(";")[0]);
-assert.deepEqual(result,require("./observation_mixture.json"));
+assert.deepEqual(result,require("../fixtures/observation_mixture.json"));
 const {ends,tables}=result;
 assert.deepEqual(ends,[-.5,0,.5,.9]);
 const settings={anchor:{week:18,sizes:[149,125,26]},now:18,step:6,noise:3,spread:3,persistence:.5,

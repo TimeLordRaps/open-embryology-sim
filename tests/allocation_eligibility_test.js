@@ -21,8 +21,8 @@ const cross=make([list(5,8),list(6,null)]);
 assert.equal(evaluate(plan,cross,"block")[2],0);
 assert.equal(evaluate(plan,cross,"any")[2],1);
 assert.throws(()=>evaluate(plan,cross,"unknown"));
-const rows=require("./allocation_eligibility.json");
-const baseline=require("./allocation_attendance.json");
+const rows=require("../fixtures/allocation_eligibility.json");
+const baseline=require("../fixtures/allocation_attendance.json");
 assert.equal(rows.length,2016);
 let n=0;
 for(const [index,r] of rows.entries()){
@@ -37,7 +37,7 @@ for(const [index,r] of rows.entries()){
    assert.deepEqual(t[2].slice(0,3),t[2].slice(4));
  }
 }
-for(const site of require("./allocation_irregular.json"))for(const shock of ["shared","individual","cancel"]){
+for(const site of require("../fixtures/allocation_irregular.json"))for(const shock of ["shared","individual","cancel"]){
  const records=visits(site.counts.independent,site.id,40,0,shock).flat();
  assert.equal(new Set(records.map(x=>[x.cohort,x.planned,x.index].join("/"))).size,1440);
  assert.equal(records.filter(x=>x.day===null).length,shock==="cancel"?576:0);

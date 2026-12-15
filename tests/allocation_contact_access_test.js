@@ -25,7 +25,7 @@ for(const id of [19,20,21,22]){
  }
 }
 console.log("Contact skip, no slot charge, retries, attendance and calendars passed");
-const data=require("./allocation_contact_access.json");
+const data=require("../fixtures/allocation_contact_access.json");
 let n=0;
 for(const r of data)for(const k of scenarios)for(const p of policies){
  n+=r.n;

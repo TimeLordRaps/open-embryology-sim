@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {replayArrivals,scheduleReports}=require("../src/observation_alarm");
-const {records}=require("./observation_arrival.json");
-const prior=require("./observation_alarm.json");
+const {records}=require("../fixtures/observation_arrival.json");
+const prior=require("../fixtures/observation_alarm.json");
 const row={base:0,carry:0,fresh:0,same:{forecast:{mean:0},first:true}};
 const run=(rows,schedule,limit=6)=>replayArrivals(rows,"same","all",[.5,1,10],2,4,limit,schedule);
 const big={...row,base:50};

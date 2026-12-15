@@ -34,7 +34,18 @@ this repository: the de Bakker et al. (2016) reconstructions are
 CC BY-NC-ND 4.0 — see [anatomy_sources.md](anatomy_sources.md) for terms and
 the local-file workflow.
 
-**Verification suites.**
+**Verification suites.** Tests are tiered: `fast` (Node unit tests +
+non-browser Python tests; the CI gate) and `browser` (Playwright-driven
+suites). Run everything with the tiered runner:
+
+```powershell
+python -B run_tests.py --tier fast      # CI gate, ~450 tests
+python -B run_tests.py --tier browser   # Playwright suites (slow)
+python -B run_tests.py --tier fast --pattern stage_pool   # single test
+```
+
+GitHub Actions runs the fast tier on every push/PR and the browser tier
+nightly. Key suites individually:
 
 ```powershell
 node tests/stage_pool_test.js
@@ -49,7 +60,8 @@ python -B tests/evidence_test.py
 |---|---|
 | `pages/` | HTML entry points (viewer, clinic pages) |
 | `src/` | JavaScript and Python sources |
-| `tests/` | Node and Python test suites |
+| `tests/` | Node and Python test suites (run via `run_tests.py` tiers) |
+| `fixtures/` | Shared JSON fixtures required by both `src/` and `tests/` |
 | `offline/` | Single-file clinic bundles + pack index |
 | `receipts/` | verifier-standard generic-run receipt bundles |
 | `research/` | ClaimGarden seed claims and study notes |

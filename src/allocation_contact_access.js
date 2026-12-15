@@ -36,9 +36,9 @@ function study(){
      }
    }
  });
- assert.deepEqual(ledger,require("./allocation_repeat_ledger.json"));
+ assert.deepEqual(ledger,require("../fixtures/allocation_repeat_ledger.json"));
  const rows=[...groups.values()];
- const reference=require("./allocation_queue_priority.json").filter(x=>x.rule==="hold");
+ const reference=require("../fixtures/allocation_queue_priority.json").filter(x=>x.rule==="hold");
  const index=r=>[r.id,r.cap,r.reserve,r.every,r.kind,r.rate,r.shock].join("/");
  const lookup=new Map(reference.map(r=>[index(r),r]));
  assert.equal(rows.length,2016);

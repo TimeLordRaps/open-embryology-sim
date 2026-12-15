@@ -21,7 +21,7 @@ function minimal(plans,key){
 }
 function experiment(){
  const base=interleaveSites(study());
- const cases=require("./observation_deadline.json").records.filter(r=>r.deadline===24);
+ const cases=require("../fixtures/observation_deadline.json").records.filter(r=>r.deadline===24);
  return {labels,cases:cases.map(({site,start,policy,intake,period,witness,base:original})=>{
    const scenario={site,start,policy,intake,period};
    const rows=clusterRequests(base,site,start);

@@ -96,6 +96,6 @@ function costFrontier(ranked,costs,limit){
 }
 module.exports={buildBudget,rankBudget,timedPlan,costFrontier};
 if(require.main===module){
- const data=buildBudget(require("./observation_backup.json"),require("./observation_probability.json"));
+ const data=buildBudget(require("../fixtures/observation_backup.json"),require("../fixtures/observation_probability.json"));
  require("node:fs").writeFileSync(require("node:path").join(__dirname,"observation_budget.json"),JSON.stringify(data)+"\n");
 }

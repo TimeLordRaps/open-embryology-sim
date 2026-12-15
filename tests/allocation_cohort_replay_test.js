@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {replicate}=require("../src/allocation_cohort_replay");
-const data=require("./allocation_cohort_replay.json");
-const previous=new Set(require("./allocation_capacity.json").groups.flatMap(g=>g.rows.map(r=>r.seed)));
+const data=require("../fixtures/allocation_cohort_replay.json");
+const previous=new Set(require("../fixtures/allocation_capacity.json").groups.flatMap(g=>g.rows.map(r=>r.seed)));
 const streams=new Set();
 for(const [k,c] of data.manifest.entries()){
  assert.equal(c.block,Math.floor(k/40)+1);

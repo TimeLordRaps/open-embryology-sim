@@ -12,7 +12,7 @@ assert.deepEqual(step(5,[],1,true).map(x=>[x.cohort,x.extra,x.accepted]),[[1,fal
 assert.deepEqual(step(6,[],2,true),[]);
 assert.throws(()=>step(8,[],1,true));
 console.log("Delay, reachability, ordinary success exclusion, slot source and no fourth attempt passed");
-const rows=require("./allocation_third_queue.json");
+const rows=require("../fixtures/allocation_third_queue.json");
 assert.equal(rows.length,2016);
 const gains=s=>s.gains[0]+s.gains[1];
 for(const d of [0,28,14,7]){

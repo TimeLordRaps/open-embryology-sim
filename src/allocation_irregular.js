@@ -96,6 +96,6 @@ function study({source,id}){
 }
 module.exports={arrivals,match,plan,study};
 if(require.main===module){
- const data=require("./allocation_repeat_budget.json").map(study);
+ const data=require("../fixtures/allocation_repeat_budget.json").map(study);
  require("node:fs").writeFileSync(require("node:path").join(__dirname,"allocation_irregular.json"),JSON.stringify(data));
 }

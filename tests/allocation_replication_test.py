@@ -2,7 +2,7 @@ from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_replication.json").read_text())
+data=json.loads((root/"fixtures"/"allocation_replication.json").read_text())
 with sync_playwright() as p:
     browser=p.chromium.launch(channel="msedge",headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})

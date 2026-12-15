@@ -1,6 +1,6 @@
 "use strict";
 const {run,thirdManifest}=require("./allocation_adaptive_width");
-const {source,rows}=require("./allocation_adaptive_width.json");
+const {source,rows}=require("../fixtures/allocation_adaptive_width.json");
 const assert=require("node:assert/strict");
 const fourth=()=>thirdManifest("guarded-v1",source);
 module.exports={fourth};

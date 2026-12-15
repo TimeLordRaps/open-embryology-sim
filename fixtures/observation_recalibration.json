@@ -1,0 +1,5106 @@
+{
+  "calibration": [
+    130007,
+    130108,
+    130209,
+    130310,
+    130411,
+    130512,
+    130613,
+    130714,
+    130815,
+    130916,
+    131017,
+    131118,
+    131219,
+    131320,
+    131421,
+    131522,
+    131623,
+    131724,
+    131825,
+    131926
+  ],
+  "evaluation": [
+    240007,
+    240108,
+    240209,
+    240310,
+    240411,
+    240512,
+    240613,
+    240714,
+    240815,
+    240916,
+    241017,
+    241118,
+    241219,
+    241320,
+    241421,
+    241522,
+    241623,
+    241724,
+    241825,
+    241926,
+    242027,
+    242128,
+    242229,
+    242330,
+    242431,
+    242532,
+    242633,
+    242734,
+    242835,
+    242936,
+    243037,
+    243138,
+    243239,
+    243340,
+    243441,
+    243542,
+    243643,
+    243744,
+    243845,
+    243946
+  ],
+  "draws": 50,
+  "queues": {
+    "same": {
+      "extra": 0.05845003781928426,
+      "all": {
+        "known": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6746,
+          "coverage": 0.7992890995260663,
+          "width": 23.9746370285682,
+          "absoluteError": 7.375980467256306,
+          "intervalScore": 32.54514738360732
+        },
+        "fixed": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6748,
+          "coverage": 0.7995260663507109,
+          "width": 23.944462873198017,
+          "absoluteError": 7.374240148127889,
+          "intervalScore": 32.54755400488799
+        },
+        "mixture": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6732,
+          "coverage": 0.7976303317535545,
+          "width": 23.833850864427212,
+          "absoluteError": 7.373763728929356,
+          "intervalScore": 32.54764111803507
+        },
+        "widened": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6750,
+          "coverage": 0.7997630331753555,
+          "width": 23.95075094006584,
+          "absoluteError": 7.373763728929356,
+          "intervalScore": 32.546882215271935
+        }
+      },
+      "both": {
+        "known": {
+          "n": 920,
+          "missing": 0,
+          "covered": 746,
+          "coverage": 0.8108695652173913,
+          "width": 23.46026583465969,
+          "absoluteError": 7.124279991764646,
+          "intervalScore": 31.949424687909495
+        },
+        "fixed": {
+          "n": 920,
+          "missing": 0,
+          "covered": 740,
+          "coverage": 0.8043478260869565,
+          "width": 23.396573164123282,
+          "absoluteError": 7.131481565398262,
+          "intervalScore": 31.97852472442743
+        },
+        "mixture": {
+          "n": 920,
+          "missing": 0,
+          "covered": 739,
+          "coverage": 0.8032608695652174,
+          "width": 23.281245005725253,
+          "absoluteError": 7.128545609329874,
+          "intervalScore": 31.97559978393915
+        },
+        "widened": {
+          "n": 920,
+          "missing": 0,
+          "covered": 740,
+          "coverage": 0.8043478260869565,
+          "width": 23.398145081363836,
+          "absoluteError": 7.128545609329874,
+          "intervalScore": 31.977599218943716
+        }
+      },
+      "secondOnly": {
+        "known": {
+          "n": 7520,
+          "missing": 0,
+          "covered": 6000,
+          "coverage": 0.7978723404255319,
+          "width": 24.037565419312806,
+          "absoluteError": 7.406773610534537,
+          "intervalScore": 32.61802835169711
+        },
+        "fixed": {
+          "n": 7520,
+          "missing": 0,
+          "covered": 6008,
+          "coverage": 0.798936170212766,
+          "width": 24.011491933351476,
+          "absoluteError": 7.403939336440567,
+          "intervalScore": 32.61716928920029
+        },
+        "mixture": {
+          "n": 7520,
+          "missing": 0,
+          "covered": 5993,
+          "coverage": 0.7969414893617022,
+          "width": 23.90145690033224,
+          "absoluteError": 7.403763818029288,
+          "intervalScore": 32.617624898270094
+        },
+        "widened": {
+          "n": 7520,
+          "missing": 0,
+          "covered": 6010,
+          "coverage": 0.7992021276595744,
+          "width": 24.018356975970754,
+          "absoluteError": 7.403763818029288,
+          "intervalScore": 32.61652853929078
+        }
+      },
+      "rounds": [
+        {
+          "seed": 240007,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.974637028568395,
+            "absoluteError": 7.5120041473408845,
+            "intervalScore": 33.128976293881145
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.272166602342153,
+            "absoluteError": 7.4911105437211285,
+            "intervalScore": 32.95030074582715
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.1914150210865,
+            "absoluteError": 7.488321551957971,
+            "intervalScore": 32.939817068415216
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.308315096725064,
+            "absoluteError": 7.488321551957971,
+            "intervalScore": 32.94314124118218
+          }
+        },
+        {
+          "seed": 240108,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.974637028568395,
+            "absoluteError": 7.763505904242988,
+            "intervalScore": 34.6038196124514
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.60027405081734,
+            "absoluteError": 7.774001838565878,
+            "intervalScore": 34.69815429200536
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.45874553010303,
+            "absoluteError": 7.779357637453054,
+            "intervalScore": 34.74881188309823
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 23.57564560574159,
+            "absoluteError": 7.779357637453054,
+            "intervalScore": 34.74091228920716
+          }
+        },
+        {
+          "seed": 240209,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.974637028568395,
+            "absoluteError": 7.4287561770957025,
+            "intervalScore": 33.25304898078
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.8393462392015,
+            "absoluteError": 7.414074920337082,
+            "intervalScore": 33.15367307714971
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.798274323107197,
+            "absoluteError": 7.413683630623614,
+            "intervalScore": 33.14361634104803
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.915174398745776,
+            "absoluteError": 7.413683630623614,
+            "intervalScore": 33.14624525149836
+          }
+        },
+        {
+          "seed": 240310,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.974637028568395,
+            "absoluteError": 7.282613152056809,
+            "intervalScore": 32.886039000670124
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 24.907513879776175,
+            "absoluteError": 7.315300773693107,
+            "intervalScore": 32.825997063077686
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 24.743335865021177,
+            "absoluteError": 7.305754415348076,
+            "intervalScore": 32.83034231021018
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 24.86023594065973,
+            "absoluteError": 7.305754415348076,
+            "intervalScore": 32.83920677092206
+          }
+        },
+        {
+          "seed": 240411,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.974637028568395,
+            "absoluteError": 8.047721650412024,
+            "intervalScore": 37.79537090179844
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.204851189612615,
+            "absoluteError": 8.046416736713809,
+            "intervalScore": 37.828010825019
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.13079293961035,
+            "absoluteError": 8.048377473481839,
+            "intervalScore": 37.82862122790653
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.24769301524894,
+            "absoluteError": 8.048377473481839,
+            "intervalScore": 37.813909599875366
+          }
+        },
+        {
+          "seed": 240512,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.974637028568395,
+            "absoluteError": 7.543324580935873,
+            "intervalScore": 32.48393772624714
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 25.52499899805656,
+            "absoluteError": 7.599743082663687,
+            "intervalScore": 32.47364759824165
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 25.20845021629947,
+            "absoluteError": 7.590008791214494,
+            "intervalScore": 32.47421160442885
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 25.325350291938022,
+            "absoluteError": 7.590008791214494,
+            "intervalScore": 32.48030592116829
+          }
+        },
+        {
+          "seed": 240613,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.974637028568395,
+            "absoluteError": 7.398233751726307,
+            "intervalScore": 32.05173602036346
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.60392268576684,
+            "absoluteError": 7.3959363042684245,
+            "intervalScore": 32.0691681716804
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.428054846723107,
+            "absoluteError": 7.396420996533526,
+            "intervalScore": 32.102891634792165
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.544954922361672,
+            "absoluteError": 7.396420996533526,
+            "intervalScore": 32.097905375641716
+          }
+        },
+        {
+          "seed": 240714,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.974637028568395,
+            "absoluteError": 7.136736945690185,
+            "intervalScore": 31.48198368661843
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.874959226578962,
+            "absoluteError": 7.1294604419495045,
+            "intervalScore": 31.39995446594326
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.746008267034412,
+            "absoluteError": 7.12807865288151,
+            "intervalScore": 31.377495428693088
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.862908342672988,
+            "absoluteError": 7.12807865288151,
+            "intervalScore": 31.392071329619665
+          }
+        },
+        {
+          "seed": 240815,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.974637028568395,
+            "absoluteError": 7.231108134928146,
+            "intervalScore": 32.0821500073997
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.131704442501416,
+            "absoluteError": 7.204284051446489,
+            "intervalScore": 32.01885127973621
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.070271832448633,
+            "absoluteError": 7.2038448767761585,
+            "intervalScore": 32.02184696825786
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.187171908087194,
+            "absoluteError": 7.2038448767761585,
+            "intervalScore": 32.02794128499728
+          }
+        },
+        {
+          "seed": 240916,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.974637028568395,
+            "absoluteError": 7.27797611407899,
+            "intervalScore": 31.540469263151362
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.232650242106757,
+            "absoluteError": 7.280377756388397,
+            "intervalScore": 31.49789793540444
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.110226217936596,
+            "absoluteError": 7.277591257667166,
+            "intervalScore": 31.507043115971264
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.227126293575168,
+            "absoluteError": 7.277591257667166,
+            "intervalScore": 31.50482700079328
+          }
+        },
+        {
+          "seed": 241017,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.974637028568395,
+            "absoluteError": 6.795444523073485,
+            "intervalScore": 31.431464053339997
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.879493326167097,
+            "absoluteError": 6.803488670775921,
+            "intervalScore": 31.43413760846273
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.8348884927946,
+            "absoluteError": 6.801423936407639,
+            "intervalScore": 31.427392756375045
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.951788568433162,
+            "absoluteError": 6.801423936407639,
+            "intervalScore": 31.439078739138953
+          }
+        },
+        {
+          "seed": 241118,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 161,
+            "coverage": 0.7630331753554502,
+            "width": 23.974637028568395,
+            "absoluteError": 7.869557851590258,
+            "intervalScore": 33.361789932977736
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.049651929521357,
+            "absoluteError": 7.862708417940283,
+            "intervalScore": 33.35898700364932
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 161,
+            "coverage": 0.7630331753554502,
+            "width": 23.913609401205054,
+            "absoluteError": 7.862655228777475,
+            "intervalScore": 33.39562457984672
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 24.0305094768436,
+            "absoluteError": 7.862655228777475,
+            "intervalScore": 33.374706342400174
+          }
+        },
+        {
+          "seed": 241219,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 176,
+            "coverage": 0.8341232227488151,
+            "width": 23.974637028568395,
+            "absoluteError": 6.909113568150421,
+            "intervalScore": 31.17493858501893
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.463555808243203,
+            "absoluteError": 6.910351261055101,
+            "intervalScore": 31.178900735341607
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.381744514297903,
+            "absoluteError": 6.914259564154671,
+            "intervalScore": 31.189023934550544
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.498644589936465,
+            "absoluteError": 6.914259564154671,
+            "intervalScore": 31.200658539234958
+          }
+        },
+        {
+          "seed": 241320,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.974637028568395,
+            "absoluteError": 7.358493441148504,
+            "intervalScore": 31.43326651005247
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 23.597227644517965,
+            "absoluteError": 7.353405070541986,
+            "intervalScore": 31.462090362216816
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.494207293837565,
+            "absoluteError": 7.352563515585164,
+            "intervalScore": 31.45772508750302
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.611107369476144,
+            "absoluteError": 7.352563515585164,
+            "intervalScore": 31.44882943739152
+          }
+        },
+        {
+          "seed": 241421,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.974637028568395,
+            "absoluteError": 7.806045883452912,
+            "intervalScore": 35.58572523039634
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.382015479317026,
+            "absoluteError": 7.789993869489417,
+            "intervalScore": 35.51978188335208
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.295089435320357,
+            "absoluteError": 7.791239219645375,
+            "intervalScore": 35.50875963394166
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.411989510958932,
+            "absoluteError": 7.791239219645375,
+            "intervalScore": 35.50377337479121
+          }
+        },
+        {
+          "seed": 241522,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 176,
+            "coverage": 0.8341232227488151,
+            "width": 23.974637028568395,
+            "absoluteError": 6.725015443991195,
+            "intervalScore": 31.359794752940672
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 181,
+            "coverage": 0.8578199052132701,
+            "width": 24.645120015719492,
+            "absoluteError": 6.753289814415182,
+            "intervalScore": 31.581877898052287
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 181,
+            "coverage": 0.8578199052132701,
+            "width": 24.53284231712831,
+            "absoluteError": 6.750276624823285,
+            "intervalScore": 31.53469902689796
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 181,
+            "coverage": 0.8578199052132701,
+            "width": 24.64974239276689,
+            "absoluteError": 6.750276624823285,
+            "intervalScore": 31.568494783362176
+          }
+        },
+        {
+          "seed": 241623,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.974637028568395,
+            "absoluteError": 6.622300563824448,
+            "intervalScore": 30.677495474415434
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.975699387419525,
+            "absoluteError": 6.62106075139297,
+            "intervalScore": 30.67828785208019
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.959755210417118,
+            "absoluteError": 6.6227996110775935,
+            "intervalScore": 30.70054604859561
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 24.076655286055683,
+            "absoluteError": 6.6227996110775935,
+            "intervalScore": 30.701100077390084
+          }
+        },
+        {
+          "seed": 241724,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.974637028568395,
+            "absoluteError": 7.583947507852366,
+            "intervalScore": 32.24581218335738
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.497700788637726,
+            "absoluteError": 7.570211027464566,
+            "intervalScore": 32.31251023363817
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.39425573540529,
+            "absoluteError": 7.567286714332194,
+            "intervalScore": 32.335072332442586
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.511155811043864,
+            "absoluteError": 7.567286714332194,
+            "intervalScore": 32.33008607329213
+          }
+        },
+        {
+          "seed": 241825,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.974637028568395,
+            "absoluteError": 7.028941993219752,
+            "intervalScore": 31.196817509733737
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.133294345122117,
+            "absoluteError": 7.056103898133237,
+            "intervalScore": 31.328663712292876
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.054174191989333,
+            "absoluteError": 7.051452093136829,
+            "intervalScore": 31.29987853829989
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.171074267627887,
+            "absoluteError": 7.051452093136829,
+            "intervalScore": 31.308768672020665
+          }
+        },
+        {
+          "seed": 241926,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.974637028568395,
+            "absoluteError": 7.841824955753458,
+            "intervalScore": 32.562369530176774
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.83407291761559,
+            "absoluteError": 7.858575203905496,
+            "intervalScore": 32.647531019290824
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.828119699021347,
+            "absoluteError": 7.860965380004341,
+            "intervalScore": 32.662426293402994
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.945019774659908,
+            "absoluteError": 7.860965380004341,
+            "intervalScore": 32.64358931439014
+          }
+        },
+        {
+          "seed": 242027,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.974637028568395,
+            "absoluteError": 7.904518158241018,
+            "intervalScore": 34.72096646450868
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.964745517161116,
+            "absoluteError": 7.905698799406728,
+            "intervalScore": 34.71875203490617
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.8371953099462,
+            "absoluteError": 7.910521782901642,
+            "intervalScore": 34.77495747670611
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.954095385584793,
+            "absoluteError": 7.910521782901642,
+            "intervalScore": 34.75889064166578
+          }
+        },
+        {
+          "seed": 242128,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.974637028568395,
+            "absoluteError": 7.075707125964601,
+            "intervalScore": 32.4381502504201
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.179310554524662,
+            "absoluteError": 7.086516827473204,
+            "intervalScore": 32.451474019803854
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 24.03066286559072,
+            "absoluteError": 7.07918644087934,
+            "intervalScore": 32.44290457588336
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.147562941229307,
+            "absoluteError": 7.07918644087934,
+            "intervalScore": 32.44587049131955
+          }
+        },
+        {
+          "seed": 242229,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.974637028568395,
+            "absoluteError": 7.467454823368731,
+            "intervalScore": 32.073043855434705
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.736747413215927,
+            "absoluteError": 7.456522698880312,
+            "intervalScore": 32.044949232142905
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.652276677212434,
+            "absoluteError": 7.453616343137289,
+            "intervalScore": 32.03634982755976
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.769176752851006,
+            "absoluteError": 7.453616343137289,
+            "intervalScore": 32.04014980270004
+          }
+        },
+        {
+          "seed": 242330,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.974637028568395,
+            "absoluteError": 6.990747508874251,
+            "intervalScore": 30.843122292864926
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.740782605673935,
+            "absoluteError": 6.969303454866327,
+            "intervalScore": 30.770024127167748
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.530593876314224,
+            "absoluteError": 6.965812282228853,
+            "intervalScore": 30.752570433113096
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.647493951952782,
+            "absoluteError": 6.965812282228853,
+            "intervalScore": 30.763651291500825
+          }
+        },
+        {
+          "seed": 242431,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.974637028568395,
+            "absoluteError": 7.380194759789095,
+            "intervalScore": 32.58085135280273
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.6497003777792,
+            "absoluteError": 7.371421901615105,
+            "intervalScore": 32.59168129545294
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.614256137294813,
+            "absoluteError": 7.371256173164952,
+            "intervalScore": 32.60148535704457
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.731156212933357,
+            "absoluteError": 7.371256173164952,
+            "intervalScore": 32.60757967378398
+          }
+        },
+        {
+          "seed": 242532,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.974637028568395,
+            "absoluteError": 7.160336960128709,
+            "intervalScore": 32.64205410779581
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.707999028318866,
+            "absoluteError": 7.163400723158383,
+            "intervalScore": 32.61886481456766
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.531766885779717,
+            "absoluteError": 7.1641209056486135,
+            "intervalScore": 32.61723945314169
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.648666961418282,
+            "absoluteError": 7.1641209056486135,
+            "intervalScore": 32.620563625908666
+          }
+        },
+        {
+          "seed": 242633,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.974637028568395,
+            "absoluteError": 7.774302489567571,
+            "intervalScore": 31.12929781886707
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.011006644946974,
+            "absoluteError": 7.768149699610149,
+            "intervalScore": 31.15996628610756
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.89488888262111,
+            "absoluteError": 7.77102954971754,
+            "intervalScore": 31.164768000333794
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.01178895825964,
+            "absoluteError": 7.77102954971754,
+            "intervalScore": 31.15147130926586
+          }
+        },
+        {
+          "seed": 242734,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.974637028568395,
+            "absoluteError": 7.451910447046398,
+            "intervalScore": 33.30652988848751
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.780149334270053,
+            "absoluteError": 7.407310743103455,
+            "intervalScore": 33.30246521389271
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.677849527321708,
+            "absoluteError": 7.411795673119871,
+            "intervalScore": 33.29362180179127
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 24.79474960296029,
+            "absoluteError": 7.411795673119871,
+            "intervalScore": 33.29386033623868
+          }
+        },
+        {
+          "seed": 242835,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.974637028568395,
+            "absoluteError": 7.198191199508677,
+            "intervalScore": 31.287516930383223
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.44072639049201,
+            "absoluteError": 7.187911675035395,
+            "intervalScore": 31.29630431518094
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.344983163050706,
+            "absoluteError": 7.184767045683401,
+            "intervalScore": 31.292650593628707
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.461883238689257,
+            "absoluteError": 7.184767045683401,
+            "intervalScore": 31.287664334478258
+          }
+        },
+        {
+          "seed": 242936,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.974637028568395,
+            "absoluteError": 6.691070515104196,
+            "intervalScore": 31.546947348102186
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.86896620292582,
+            "absoluteError": 6.6980406370315935,
+            "intervalScore": 31.515527887114313
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.748917887774088,
+            "absoluteError": 6.700908124281407,
+            "intervalScore": 31.48740008311862
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.865817963412663,
+            "absoluteError": 6.700908124281407,
+            "intervalScore": 31.512885407665426
+          }
+        },
+        {
+          "seed": 243037,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.974637028568395,
+            "absoluteError": 7.46193403520794,
+            "intervalScore": 35.10142669733023
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.25658883754839,
+            "absoluteError": 7.462240963281986,
+            "intervalScore": 35.09849078772977
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.14789493623627,
+            "absoluteError": 7.468424948986443,
+            "intervalScore": 35.1026601164392
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.264795011874853,
+            "absoluteError": 7.468424948986443,
+            "intervalScore": 35.08659328139884
+          }
+        },
+        {
+          "seed": 243138,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.974637028568395,
+            "absoluteError": 8.02135193062479,
+            "intervalScore": 34.44860847666895
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 24.104012354640066,
+            "absoluteError": 8.036716074993272,
+            "intervalScore": 34.49178510738143
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 24.07916270752715,
+            "absoluteError": 8.037070527709474,
+            "intervalScore": 34.49091005607533
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.196062783165715,
+            "absoluteError": 8.037070527709474,
+            "intervalScore": 34.474038799280954
+          }
+        },
+        {
+          "seed": 243239,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 176,
+            "coverage": 0.8341232227488151,
+            "width": 23.974637028568395,
+            "absoluteError": 6.996994537050296,
+            "intervalScore": 30.93725897253599
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 184,
+            "coverage": 0.8720379146919431,
+            "width": 25.275321167622558,
+            "absoluteError": 6.971768083617996,
+            "intervalScore": 31.263053055827314
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 183,
+            "coverage": 0.8672985781990521,
+            "width": 25.01868723034928,
+            "absoluteError": 6.977169764277819,
+            "intervalScore": 31.156697216204766
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 184,
+            "coverage": 0.8720379146919431,
+            "width": 25.135587305987833,
+            "absoluteError": 6.977169764277819,
+            "intervalScore": 31.19872410488481
+          }
+        },
+        {
+          "seed": 243340,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.974637028568395,
+            "absoluteError": 7.132038360610795,
+            "intervalScore": 30.390557178073664
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.74328279484874,
+            "absoluteError": 7.129782901627423,
+            "intervalScore": 30.349018737523807
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.641520919883156,
+            "absoluteError": 7.128418635609933,
+            "intervalScore": 30.33103200589926
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.758420995521718,
+            "absoluteError": 7.128418635609933,
+            "intervalScore": 30.342666610583645
+          }
+        },
+        {
+          "seed": 243441,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.974637028568395,
+            "absoluteError": 7.975410424550849,
+            "intervalScore": 32.801504919669355
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 161,
+            "coverage": 0.7630331753554502,
+            "width": 23.680919893462832,
+            "absoluteError": 7.977383680979972,
+            "intervalScore": 32.90600502349636
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 161,
+            "coverage": 0.7630331753554502,
+            "width": 23.5830881633608,
+            "absoluteError": 7.97291523114359,
+            "intervalScore": 32.91038738171718
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 161,
+            "coverage": 0.7630331753554502,
+            "width": 23.699988238999378,
+            "absoluteError": 7.97291523114359,
+            "intervalScore": 32.88878025873184
+          }
+        },
+        {
+          "seed": 243542,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.974637028568395,
+            "absoluteError": 7.5146667109452014,
+            "intervalScore": 31.961229467644326
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.431983726004326,
+            "absoluteError": 7.507610372689391,
+            "intervalScore": 31.84579633113852
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 24.24078730431084,
+            "absoluteError": 7.512661232318138,
+            "intervalScore": 31.880561385505878
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 24.357687379949414,
+            "absoluteError": 7.512661232318138,
+            "intervalScore": 31.87003483841048
+          }
+        },
+        {
+          "seed": 243643,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.974637028568395,
+            "absoluteError": 6.970876549632355,
+            "intervalScore": 32.195568912333236
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.573241759170433,
+            "absoluteError": 6.978160848267867,
+            "intervalScore": 32.21408749393775
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.486301931568697,
+            "absoluteError": 6.977839948063673,
+            "intervalScore": 32.221652179417504
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.60320200720724,
+            "absoluteError": 6.977839948063673,
+            "intervalScore": 32.22497635218447
+          }
+        },
+        {
+          "seed": 243744,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 156,
+            "coverage": 0.7393364928909952,
+            "width": 23.974637028568395,
+            "absoluteError": 7.578139051155287,
+            "intervalScore": 33.14801249972158
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 24.520396432207214,
+            "absoluteError": 7.571382793081432,
+            "intervalScore": 32.94587860328206
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 24.412412218037492,
+            "absoluteError": 7.5694526876480035,
+            "intervalScore": 32.97331230249364
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 24.52931229367608,
+            "absoluteError": 7.5694526876480035,
+            "intervalScore": 32.94616489156337
+          }
+        },
+        {
+          "seed": 243845,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.974637028568395,
+            "absoluteError": 7.8610306991720424,
+            "intervalScore": 34.14432340606137
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 23.13087833781178,
+            "absoluteError": 7.832449028955328,
+            "intervalScore": 34.198947054202016
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.130111974852294,
+            "absoluteError": 7.830845887851657,
+            "intervalScore": 34.194670791581714
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 161,
+            "coverage": 0.7630331753554502,
+            "width": 23.247012050490834,
+            "absoluteError": 7.830845887851657,
+            "intervalScore": 34.17172981902106
+          }
+        },
+        {
+          "seed": 243946,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.974637028568395,
+            "absoluteError": 7.269676113143258,
+            "intervalScore": 31.771919248833605
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.331536356259946,
+            "absoluteError": 7.257939582578462,
+            "intervalScore": 31.7006650122006
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.176414627270095,
+            "absoluteError": 7.256374800919814,
+            "intervalScore": 31.69396786906935
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.293314702908663,
+            "absoluteError": 7.256374800919814,
+            "intervalScore": 31.68344132197394
+          }
+        }
+      ]
+    },
+    "rotate": {
+      "extra": 0.12273404603973859,
+      "all": {
+        "known": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6751,
+          "coverage": 0.7998815165876777,
+          "width": 23.944540841690756,
+          "absoluteError": 7.36730824499688,
+          "intervalScore": 32.49454416151295
+        },
+        "fixed": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6762,
+          "coverage": 0.8011848341232227,
+          "width": 23.95982736626976,
+          "absoluteError": 7.3672473680278525,
+          "intervalScore": 32.4985122686483
+        },
+        "mixture": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6752,
+          "coverage": 0.8,
+          "width": 23.88962416137649,
+          "absoluteError": 7.367266603353767,
+          "intervalScore": 32.49977523465731
+        },
+        "widened": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6785,
+          "coverage": 0.8039099526066351,
+          "width": 24.13509225345597,
+          "absoluteError": 7.367266603353767,
+          "intervalScore": 32.50252840071052
+        }
+      },
+      "both": {
+        "known": {
+          "n": 1360,
+          "missing": 0,
+          "covered": 1087,
+          "coverage": 0.799264705882353,
+          "width": 23.460265834659587,
+          "absoluteError": 7.200208128471647,
+          "intervalScore": 31.960624544397664
+        },
+        "fixed": {
+          "n": 1360,
+          "missing": 0,
+          "covered": 1088,
+          "coverage": 0.8,
+          "width": 23.430114717755654,
+          "absoluteError": 7.207319352445755,
+          "intervalScore": 31.953855918592296
+        },
+        "mixture": {
+          "n": 1360,
+          "missing": 0,
+          "covered": 1087,
+          "coverage": 0.799264705882353,
+          "width": 23.35662468066467,
+          "absoluteError": 7.209402234998897,
+          "intervalScore": 31.969591361243303
+        },
+        "widened": {
+          "n": 1360,
+          "missing": 0,
+          "covered": 1091,
+          "coverage": 0.8022058823529412,
+          "width": 23.60209277274415,
+          "absoluteError": 7.209402234998897,
+          "intervalScore": 31.970333028834947
+        }
+      },
+      "secondOnly": {
+        "known": {
+          "n": 7080,
+          "missing": 0,
+          "covered": 5664,
+          "coverage": 0.8,
+          "width": 24.0375654193133,
+          "absoluteError": 7.399406572464993,
+          "intervalScore": 32.597104991918656
+        },
+        "fixed": {
+          "n": 7080,
+          "missing": 0,
+          "covered": 5674,
+          "coverage": 0.8014124293785311,
+          "width": 24.06158007841419,
+          "absoluteError": 7.3979680037893765,
+          "intervalScore": 32.603135522330795
+        },
+        "mixture": {
+          "n": 7080,
+          "missing": 0,
+          "covered": 5665,
+          "coverage": 0.8001412429378532,
+          "width": 23.992008242417135,
+          "absoluteError": 7.397590832303301,
+          "intervalScore": 32.60161846457872
+        },
+        "widened": {
+          "n": 7080,
+          "missing": 0,
+          "covered": 5694,
+          "coverage": 0.8042372881355933,
+          "width": 24.237476334496723,
+          "absoluteError": 7.397590832303301,
+          "intervalScore": 32.60475802016691
+        }
+      },
+      "rounds": [
+        {
+          "seed": 240007,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.944540841690785,
+            "absoluteError": 7.543797255764605,
+            "intervalScore": 33.11311775742137
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.478710953653305,
+            "absoluteError": 7.530723523110761,
+            "intervalScore": 32.993684400543145
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.438602680480834,
+            "absoluteError": 7.52942504612023,
+            "intervalScore": 32.98615474481158
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.68407077256032,
+            "absoluteError": 7.52942504612023,
+            "intervalScore": 32.99895165956455
+          }
+        },
+        {
+          "seed": 240108,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.944540841690785,
+            "absoluteError": 7.701643539399053,
+            "intervalScore": 34.39532318109325
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.157941821207306,
+            "absoluteError": 7.701874588742647,
+            "intervalScore": 34.36083281520029
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.060654064070036,
+            "absoluteError": 7.704247200106692,
+            "intervalScore": 34.367138783979854
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.306122156149524,
+            "absoluteError": 7.704247200106692,
+            "intervalScore": 34.379396617636914
+          }
+        },
+        {
+          "seed": 240209,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.944540841690785,
+            "absoluteError": 7.396191647782529,
+            "intervalScore": 33.22147647208372
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.780057750175864,
+            "absoluteError": 7.403405382685529,
+            "intervalScore": 33.178070275273555
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.776145052215085,
+            "absoluteError": 7.40437117270675,
+            "intervalScore": 33.18278152970917
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.021613144294584,
+            "absoluteError": 7.40437117270675,
+            "intervalScore": 33.1890986890657
+          }
+        },
+        {
+          "seed": 240310,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.944540841690785,
+            "absoluteError": 7.274342483962325,
+            "intervalScore": 32.843358770759394
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.694370631395266,
+            "absoluteError": 7.306260140248832,
+            "intervalScore": 32.82283235715839
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.652034451702598,
+            "absoluteError": 7.305295638133982,
+            "intervalScore": 32.83135566505689
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.897502543782082,
+            "absoluteError": 7.305295638133982,
+            "intervalScore": 32.85578613867617
+          }
+        },
+        {
+          "seed": 240411,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.944540841690785,
+            "absoluteError": 8.031051865772595,
+            "intervalScore": 37.84527437273331
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.42990163983265,
+            "absoluteError": 8.015433422647499,
+            "intervalScore": 37.79497464083012
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.447273715056713,
+            "absoluteError": 8.01494458616621,
+            "intervalScore": 37.801760135101254
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.692741807136176,
+            "absoluteError": 8.01494458616621,
+            "intervalScore": 37.77281153149856
+          }
+        },
+        {
+          "seed": 240512,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.944540841690785,
+            "absoluteError": 7.5614040055195035,
+            "intervalScore": 32.5360480574237
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 24.928112805076363,
+            "absoluteError": 7.590987202338485,
+            "intervalScore": 32.47868899414911
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.75755779476592,
+            "absoluteError": 7.587481350153052,
+            "intervalScore": 32.497647838240276
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 25.0030258868454,
+            "absoluteError": 7.587481350153052,
+            "intervalScore": 32.49006024833748
+          }
+        },
+        {
+          "seed": 240613,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.944540841690785,
+            "absoluteError": 7.3959243113410755,
+            "intervalScore": 32.13577412016124
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.76190776403415,
+            "absoluteError": 7.396081901754911,
+            "intervalScore": 32.139516216635755
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.6881477213455,
+            "absoluteError": 7.39606196865112,
+            "intervalScore": 32.151207840597024
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.933615813424954,
+            "absoluteError": 7.39606196865112,
+            "intervalScore": 32.14125434155486
+          }
+        },
+        {
+          "seed": 240714,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.944540841690785,
+            "absoluteError": 7.10586783185011,
+            "intervalScore": 31.621912325995176
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.80835586178163,
+            "absoluteError": 7.104941275226437,
+            "intervalScore": 31.636782550858698
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.787205307376187,
+            "absoluteError": 7.104566231401833,
+            "intervalScore": 31.63925595428841
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 24.032673399455664,
+            "absoluteError": 7.104566231401833,
+            "intervalScore": 31.675126787584183
+          }
+        },
+        {
+          "seed": 240815,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.944540841690785,
+            "absoluteError": 7.188293627898636,
+            "intervalScore": 32.04801190659286
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.558156146575353,
+            "absoluteError": 7.17418675784213,
+            "intervalScore": 31.983673671865787
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.475530821364497,
+            "absoluteError": 7.171975194498862,
+            "intervalScore": 31.980378671193062
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.720998913443953,
+            "absoluteError": 7.171975194498862,
+            "intervalScore": 32.007855374062935
+          }
+        },
+        {
+          "seed": 240916,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.944540841690785,
+            "absoluteError": 7.318450445418925,
+            "intervalScore": 31.402267748595182
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.147505542914324,
+            "absoluteError": 7.324691881147045,
+            "intervalScore": 31.36603104646476
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.074476229534913,
+            "absoluteError": 7.324960005126519,
+            "intervalScore": 31.363630015674367
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 24.319944321614393,
+            "absoluteError": 7.324960005126519,
+            "intervalScore": 31.361899880136498
+          }
+        },
+        {
+          "seed": 241017,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.944540841690785,
+            "absoluteError": 6.803319888625604,
+            "intervalScore": 31.49399783228633
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.79082601403401,
+            "absoluteError": 6.809317364393118,
+            "intervalScore": 31.494403273743604
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.77272951082826,
+            "absoluteError": 6.808970431397613,
+            "intervalScore": 31.501734387481804
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.018197602907748,
+            "absoluteError": 6.808970431397613,
+            "intervalScore": 31.52293561778355
+          }
+        },
+        {
+          "seed": 241118,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.944540841690785,
+            "absoluteError": 7.837514323925083,
+            "intervalScore": 33.047727851776195
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.52039594086873,
+            "absoluteError": 7.852754452887995,
+            "intervalScore": 32.99845728371817
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.37026001719536,
+            "absoluteError": 7.849415169136269,
+            "intervalScore": 33.01306054395369
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.615728109274837,
+            "absoluteError": 7.849415169136269,
+            "intervalScore": 33.00327564581208
+          }
+        },
+        {
+          "seed": 241219,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 179,
+            "coverage": 0.8483412322274881,
+            "width": 23.944540841690785,
+            "absoluteError": 6.83874068539965,
+            "intervalScore": 30.990264144829403
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 177,
+            "coverage": 0.8388625592417062,
+            "width": 23.64530835049973,
+            "absoluteError": 6.842185553572277,
+            "intervalScore": 31.002077717837967
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 177,
+            "coverage": 0.8388625592417062,
+            "width": 23.594921129558383,
+            "absoluteError": 6.8436517941329145,
+            "intervalScore": 31.004769237411587
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 179,
+            "coverage": 0.8483412322274881,
+            "width": 23.840389221637853,
+            "absoluteError": 6.8436517941329145,
+            "intervalScore": 31.053346996039185
+          }
+        },
+        {
+          "seed": 241320,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.944540841690785,
+            "absoluteError": 7.412499356901805,
+            "intervalScore": 31.35859128207877
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.512157420976937,
+            "absoluteError": 7.416212992488542,
+            "intervalScore": 31.360690804636214
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.431705967835075,
+            "absoluteError": 7.41627085156868,
+            "intervalScore": 31.36540502192486
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.67717405991456,
+            "absoluteError": 7.41627085156868,
+            "intervalScore": 31.35868438665264
+          }
+        },
+        {
+          "seed": 241421,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.944540841690785,
+            "absoluteError": 7.784749818630103,
+            "intervalScore": 35.41589854607247
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.533516890177168,
+            "absoluteError": 7.773673604443193,
+            "intervalScore": 35.37634435707636
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.476774815551504,
+            "absoluteError": 7.77509898940792,
+            "intervalScore": 35.38374151913882
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.722242907630974,
+            "absoluteError": 7.77509898940792,
+            "intervalScore": 35.37275630358458
+          }
+        },
+        {
+          "seed": 241522,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 176,
+            "coverage": 0.8341232227488151,
+            "width": 23.944540841690785,
+            "absoluteError": 6.76929185938544,
+            "intervalScore": 31.361511234818334
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 180,
+            "coverage": 0.8530805687203792,
+            "width": 24.793869500394216,
+            "absoluteError": 6.800771932040039,
+            "intervalScore": 31.700998192389005
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 180,
+            "coverage": 0.8530805687203792,
+            "width": 24.682557103300898,
+            "absoluteError": 6.797579429794138,
+            "intervalScore": 31.6481005615753
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 180,
+            "coverage": 0.8530805687203792,
+            "width": 24.928025195380346,
+            "absoluteError": 6.797579429794138,
+            "intervalScore": 31.713248491226715
+          }
+        },
+        {
+          "seed": 241623,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.944540841690785,
+            "absoluteError": 6.626578945946711,
+            "intervalScore": 30.64395286094703
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.561378587708425,
+            "absoluteError": 6.643602196760441,
+            "intervalScore": 30.742095305959015
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.490565534924965,
+            "absoluteError": 6.648859351219728,
+            "intervalScore": 30.762366517528264
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.73603362700442,
+            "absoluteError": 6.648859351219728,
+            "intervalScore": 30.757713093981717
+          }
+        },
+        {
+          "seed": 241724,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.944540841690785,
+            "absoluteError": 7.5985062419852305,
+            "intervalScore": 32.162046028064736
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.576565900273877,
+            "absoluteError": 7.580365363508912,
+            "intervalScore": 32.28486079990119
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.546764376413936,
+            "absoluteError": 7.578776480127443,
+            "intervalScore": 32.30508229679276
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.792232468493417,
+            "absoluteError": 7.578776480127443,
+            "intervalScore": 32.31206243211249
+          }
+        },
+        {
+          "seed": 241825,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.944540841690785,
+            "absoluteError": 7.072606776111019,
+            "intervalScore": 31.187090299974532
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.86884470684395,
+            "absoluteError": 7.0770281048782735,
+            "intervalScore": 31.277486133570818
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.773268191697678,
+            "absoluteError": 7.075997641593645,
+            "intervalScore": 31.255596172625374
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.018736283777173,
+            "absoluteError": 7.075997641593645,
+            "intervalScore": 31.27736500252552
+          }
+        },
+        {
+          "seed": 241926,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.944540841690785,
+            "absoluteError": 7.819130367064692,
+            "intervalScore": 32.55100858432856
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.861327561503057,
+            "absoluteError": 7.822261943556413,
+            "intervalScore": 32.59980795000247
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.76214884416107,
+            "absoluteError": 7.822455520845729,
+            "intervalScore": 32.632283834962806
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 24.00761693624055,
+            "absoluteError": 7.822455520845729,
+            "intervalScore": 32.59272973481728
+          }
+        },
+        {
+          "seed": 242027,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.944540841690785,
+            "absoluteError": 7.903844119188897,
+            "intervalScore": 34.732176888711855
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.898989853265512,
+            "absoluteError": 7.901959385280892,
+            "intervalScore": 34.74994222981481
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.87824735765668,
+            "absoluteError": 7.9045619195393,
+            "intervalScore": 34.75707001152335
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.123715449736153,
+            "absoluteError": 7.9045619195393,
+            "intervalScore": 34.72780887883994
+          }
+        },
+        {
+          "seed": 242128,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.944540841690785,
+            "absoluteError": 7.057329594268534,
+            "intervalScore": 32.342539520253574
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.85138946693569,
+            "absoluteError": 7.053969013685329,
+            "intervalScore": 32.343509157940815
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.77671068188007,
+            "absoluteError": 7.051349980474501,
+            "intervalScore": 32.33869431309476
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.022178773959563,
+            "absoluteError": 7.051349980474501,
+            "intervalScore": 32.343126847607785
+          }
+        },
+        {
+          "seed": 242229,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.944540841690785,
+            "absoluteError": 7.483238711990861,
+            "intervalScore": 32.041435678722465
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.872891408188575,
+            "absoluteError": 7.480224701941998,
+            "intervalScore": 32.02800735521585
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.808898821176783,
+            "absoluteError": 7.477783255410799,
+            "intervalScore": 32.02219072464772
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 24.054366913256292,
+            "absoluteError": 7.477783255410799,
+            "intervalScore": 32.04303771737662
+          }
+        },
+        {
+          "seed": 242330,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.944540841690785,
+            "absoluteError": 6.990396553281359,
+            "intervalScore": 30.865493708881445
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.73638754876784,
+            "absoluteError": 6.976851503192605,
+            "intervalScore": 30.861390890587106
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.611080866479927,
+            "absoluteError": 6.975305896966987,
+            "intervalScore": 30.84898427834347
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.856548958559408,
+            "absoluteError": 6.975305896966987,
+            "intervalScore": 30.88312343189548
+          }
+        },
+        {
+          "seed": 242431,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.944540841690785,
+            "absoluteError": 7.389130830232761,
+            "intervalScore": 32.562110547035125
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.892354398227177,
+            "absoluteError": 7.397225167060378,
+            "intervalScore": 32.59524784120035
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.887471019690445,
+            "absoluteError": 7.397099352399496,
+            "intervalScore": 32.59813708102083
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.132939111769947,
+            "absoluteError": 7.397099352399496,
+            "intervalScore": 32.61093399577378
+          }
+        },
+        {
+          "seed": 242532,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.944540841690785,
+            "absoluteError": 7.176955476535351,
+            "intervalScore": 32.65089558037749
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.57028795986541,
+            "absoluteError": 7.179662527068181,
+            "intervalScore": 32.67259935109629
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.443389883166702,
+            "absoluteError": 7.180396118753666,
+            "intervalScore": 32.68587378066682
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.688857975246194,
+            "absoluteError": 7.180396118753666,
+            "intervalScore": 32.681220357120296
+          }
+        },
+        {
+          "seed": 242633,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.944540841690785,
+            "absoluteError": 7.704087914306644,
+            "intervalScore": 31.114371277553058
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.812393881086777,
+            "absoluteError": 7.710979525217994,
+            "intervalScore": 31.132002204018363
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.74793176911786,
+            "absoluteError": 7.710584015041352,
+            "intervalScore": 31.13297695756113
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.993399861197314,
+            "absoluteError": 7.710584015041352,
+            "intervalScore": 31.099239636848765
+          }
+        },
+        {
+          "seed": 242734,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.944540841690785,
+            "absoluteError": 7.4139789905632165,
+            "intervalScore": 33.062839223614965
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 24.298894307597223,
+            "absoluteError": 7.398408681340323,
+            "intervalScore": 33.03876575295477
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 24.232607096238567,
+            "absoluteError": 7.40278125720291,
+            "intervalScore": 33.04193624079393
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.478075188318055,
+            "absoluteError": 7.40278125720291,
+            "intervalScore": 33.05249305256425
+          }
+        },
+        {
+          "seed": 242835,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.944540841690785,
+            "absoluteError": 7.168743275406815,
+            "intervalScore": 31.343617459789204
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.50223687326805,
+            "absoluteError": 7.166376591444284,
+            "intervalScore": 31.30761564049013
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.4171890645772,
+            "absoluteError": 7.164033841015247,
+            "intervalScore": 31.299140570456405
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.662657156656643,
+            "absoluteError": 7.164033841015247,
+            "intervalScore": 31.301198035781166
+          }
+        },
+        {
+          "seed": 242936,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.944540841690785,
+            "absoluteError": 6.667721952709799,
+            "intervalScore": 31.580021384694472
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.974615253790414,
+            "absoluteError": 6.676960425828717,
+            "intervalScore": 31.575934721678294
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.851105123833765,
+            "absoluteError": 6.680223740953444,
+            "intervalScore": 31.555267111638262
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 24.096573215913264,
+            "absoluteError": 6.680223740953444,
+            "intervalScore": 31.608781482423357
+          }
+        },
+        {
+          "seed": 243037,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.944540841690785,
+            "absoluteError": 7.465884453712421,
+            "intervalScore": 35.12298010487317
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.764436907979604,
+            "absoluteError": 7.463747459139969,
+            "intervalScore": 35.11754438926631
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.74495569867059,
+            "absoluteError": 7.4650589814068695,
+            "intervalScore": 35.120235699058824
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.99042379075006,
+            "absoluteError": 7.4650589814068695,
+            "intervalScore": 35.09510105531318
+          }
+        },
+        {
+          "seed": 243138,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.944540841690785,
+            "absoluteError": 7.930521367302659,
+            "intervalScore": 34.16035525348712
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.97242813666932,
+            "absoluteError": 7.937733553854838,
+            "intervalScore": 34.12735537753507
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.96697678777173,
+            "absoluteError": 7.936242608310789,
+            "intervalScore": 34.121120506909385
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.212444879851237,
+            "absoluteError": 7.936242608310789,
+            "intervalScore": 34.091563083637396
+          }
+        },
+        {
+          "seed": 243239,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 176,
+            "coverage": 0.8341232227488151,
+            "width": 23.944540841690785,
+            "absoluteError": 6.935485221315343,
+            "intervalScore": 30.69682094499264
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 182,
+            "coverage": 0.8625592417061612,
+            "width": 24.860605562866656,
+            "absoluteError": 6.910165818389004,
+            "intervalScore": 30.8392683486816
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 180,
+            "coverage": 0.8530805687203792,
+            "width": 24.69411275900427,
+            "absoluteError": 6.912019535187613,
+            "intervalScore": 30.792461087620232
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 181,
+            "coverage": 0.8578199052132701,
+            "width": 24.93958085108374,
+            "absoluteError": 6.912019535187613,
+            "intervalScore": 30.860345532311765
+          }
+        },
+        {
+          "seed": 243340,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.944540841690785,
+            "absoluteError": 7.150727402090103,
+            "intervalScore": 30.24642605606168
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.994258572614005,
+            "absoluteError": 7.152858677007646,
+            "intervalScore": 30.22662047864017
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.926612002419397,
+            "absoluteError": 7.1528951373069924,
+            "intervalScore": 30.212998682673824
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 24.172080094498867,
+            "absoluteError": 7.1528951373069924,
+            "intervalScore": 30.243245935726275
+          }
+        },
+        {
+          "seed": 243441,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.944540841690785,
+            "absoluteError": 7.946032237028735,
+            "intervalScore": 32.74004716726209
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.435149002630936,
+            "absoluteError": 7.944463295699106,
+            "intervalScore": 32.893975324597214
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.359595945139816,
+            "absoluteError": 7.94006244865503,
+            "intervalScore": 32.89359181878117
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.605064037219304,
+            "absoluteError": 7.94006244865503,
+            "intervalScore": 32.84240415976933
+          }
+        },
+        {
+          "seed": 243542,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.944540841690785,
+            "absoluteError": 7.520358844247928,
+            "intervalScore": 32.177457994203266
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.534127118432828,
+            "absoluteError": 7.509926226178344,
+            "intervalScore": 32.028409764912396
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.40459439557675,
+            "absoluteError": 7.514505117733688,
+            "intervalScore": 32.06560550624395
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.650062487656232,
+            "absoluteError": 7.514505117733688,
+            "intervalScore": 32.04931852383109
+          }
+        },
+        {
+          "seed": 243643,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.944540841690785,
+            "absoluteError": 6.973976927232692,
+            "intervalScore": 32.16908107597398
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.822574745122868,
+            "absoluteError": 6.9716797120132465,
+            "intervalScore": 32.18242488016564
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.76157926123903,
+            "absoluteError": 6.972817172372549,
+            "intervalScore": 32.18403940097634
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.00704735331854,
+            "absoluteError": 6.972817172372549,
+            "intervalScore": 32.19683631572932
+          }
+        },
+        {
+          "seed": 243744,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 157,
+            "coverage": 0.7440758293838863,
+            "width": 23.944540841690785,
+            "absoluteError": 7.594648098210475,
+            "intervalScore": 33.152672105063225
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 24.42934909618777,
+            "absoluteError": 7.573451248174986,
+            "intervalScore": 32.97423725127897
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 24.31993901822152,
+            "absoluteError": 7.576648917834636,
+            "intervalScore": 33.005386787434816
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 24.565407110301017,
+            "absoluteError": 7.576648917834636,
+            "intervalScore": 32.94838234898982
+          }
+        },
+        {
+          "seed": 243845,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.944540841690785,
+            "absoluteError": 7.88197878073149,
+            "intervalScore": 33.83556857383423
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 23.166160300044737,
+            "absoluteError": 7.856200475548253,
+            "intervalScore": 33.91086893213802
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 23.16453703345133,
+            "absoluteError": 7.855558985542645,
+            "intervalScore": 33.90829095794701
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.41000512553084,
+            "absoluteError": 7.855558985542645,
+            "intervalScore": 33.856573470872966
+          }
+        },
+        {
+          "seed": 243946,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.944540841690785,
+            "absoluteError": 7.25738377083259,
+            "intervalScore": 31.810202537109117
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.594352467356764,
+            "absoluteError": 7.26029114877437,
+            "intervalScore": 31.74246206590959
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.528108540369267,
+            "absoluteError": 7.260331799753112,
+            "intervalScore": 31.73355659685702
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.77357663244874,
+            "absoluteError": 7.260331799753112,
+            "intervalScore": 31.730043193358583
+          }
+        }
+      ]
+    },
+    "once": {
+      "extra": 0.13165074663720588,
+      "all": {
+        "known": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6749,
+          "coverage": 0.7996445497630332,
+          "width": 23.960956943623906,
+          "absoluteError": 7.3713050855489435,
+          "intervalScore": 32.503234056293245
+        },
+        "fixed": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6759,
+          "coverage": 0.8008293838862559,
+          "width": 23.986673513126092,
+          "absoluteError": 7.370936552181146,
+          "intervalScore": 32.49780040584725
+        },
+        "mixture": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6749,
+          "coverage": 0.7996445497630332,
+          "width": 23.89473160312422,
+          "absoluteError": 7.370746239877492,
+          "intervalScore": 32.497183685260296
+        },
+        "widened": {
+          "n": 8440,
+          "missing": 0,
+          "covered": 6794,
+          "coverage": 0.8049763033175356,
+          "width": 24.158033096398754,
+          "absoluteError": 7.370746239877492,
+          "intervalScore": 32.500399741320315
+        }
+      },
+      "both": {
+        "known": {
+          "n": 1120,
+          "missing": 0,
+          "covered": 892,
+          "coverage": 0.7964285714285714,
+          "width": 23.460265834659634,
+          "absoluteError": 7.221544249838566,
+          "intervalScore": 32.24685164986289
+        },
+        "fixed": {
+          "n": 1120,
+          "missing": 0,
+          "covered": 891,
+          "coverage": 0.7955357142857142,
+          "width": 23.44028617342183,
+          "absoluteError": 7.239961317201082,
+          "intervalScore": 32.235611065533405
+        },
+        "mixture": {
+          "n": 1120,
+          "missing": 0,
+          "covered": 889,
+          "coverage": 0.79375,
+          "width": 23.342954962605024,
+          "absoluteError": 7.238911150736165,
+          "intervalScore": 32.23595563150388
+        },
+        "widened": {
+          "n": 1120,
+          "missing": 0,
+          "covered": 894,
+          "coverage": 0.7982142857142858,
+          "width": 23.606256455879436,
+          "absoluteError": 7.238911150736165,
+          "intervalScore": 32.232298822212954
+        }
+      },
+      "secondOnly": {
+        "known": {
+          "n": 7320,
+          "missing": 0,
+          "covered": 5857,
+          "coverage": 0.8001366120218579,
+          "width": 24.037565419313022,
+          "absoluteError": 7.394219311777849,
+          "intervalScore": 32.54246196547306
+        },
+        "fixed": {
+          "n": 7320,
+          "missing": 0,
+          "covered": 5868,
+          "coverage": 0.8016393442622951,
+          "width": 24.070273761823334,
+          "absoluteError": 7.390976478844757,
+          "intervalScore": 32.53791680764435
+        },
+        "mixture": {
+          "n": 7320,
+          "missing": 0,
+          "covered": 5860,
+          "coverage": 0.8005464480874317,
+          "width": 23.979156444296557,
+          "absoluteError": 7.390917728926427,
+          "intervalScore": 32.53715300496071
+        },
+        "widened": {
+          "n": 7320,
+          "missing": 0,
+          "covered": 5900,
+          "coverage": 0.8060109289617486,
+          "width": 24.242457937571114,
+          "absoluteError": 7.390917728926427,
+          "intervalScore": 32.54142064697601
+        }
+      },
+      "rounds": [
+        {
+          "seed": 240007,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.960956943624026,
+            "absoluteError": 7.565607243737043,
+            "intervalScore": 33.12953385935461
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.541357220001192,
+            "absoluteError": 7.554546495160704,
+            "intervalScore": 33.011849586408374
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.48391388902655,
+            "absoluteError": 7.55297396173606,
+            "intervalScore": 33.001395660377575
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.74721538230096,
+            "absoluteError": 7.55297396173606,
+            "intervalScore": 33.01512227851037
+          }
+        },
+        {
+          "seed": 240108,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.960956943624026,
+            "absoluteError": 7.727733378391809,
+            "intervalScore": 34.44586821917112
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.89913531312297,
+            "absoluteError": 7.7235095077924845,
+            "intervalScore": 34.46028986938666
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.75678956360238,
+            "absoluteError": 7.727214577498996,
+            "intervalScore": 34.489869728331584
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.02009105687679,
+            "absoluteError": 7.727214577498996,
+            "intervalScore": 34.49404072602576
+          }
+        },
+        {
+          "seed": 240209,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.960956943624026,
+            "absoluteError": 7.410437246592982,
+            "intervalScore": 33.22432955549941
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.014542254318787,
+            "absoluteError": 7.409016941591733,
+            "intervalScore": 33.132328159365095
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.921439011020365,
+            "absoluteError": 7.41213014021019,
+            "intervalScore": 33.14205016142235
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 24.184740504294783,
+            "absoluteError": 7.41213014021019,
+            "intervalScore": 33.15541873877127
+          }
+        },
+        {
+          "seed": 240310,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.960956943624026,
+            "absoluteError": 7.2529243330258835,
+            "intervalScore": 32.752001073813354
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.67788998243068,
+            "absoluteError": 7.285691356129826,
+            "intervalScore": 32.74807938620385
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 24.52475822135142,
+            "absoluteError": 7.277499448765891,
+            "intervalScore": 32.741062804096075
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 24.78805971462584,
+            "absoluteError": 7.277499448765891,
+            "intervalScore": 32.76564884723275
+          }
+        },
+        {
+          "seed": 240411,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.960956943624026,
+            "absoluteError": 8.055173136743303,
+            "intervalScore": 37.804797182122066
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.668326028710542,
+            "absoluteError": 8.035795267649078,
+            "intervalScore": 37.70452332983875
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.56357671898066,
+            "absoluteError": 8.04086552665874,
+            "intervalScore": 37.72871926093464
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.82687821225507,
+            "absoluteError": 8.04086552665874,
+            "intervalScore": 37.69815945764825
+          }
+        },
+        {
+          "seed": 240512,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.960956943624026,
+            "absoluteError": 7.562939752987507,
+            "intervalScore": 32.47685041979731
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 25.23791249208894,
+            "absoluteError": 7.609737683858566,
+            "intervalScore": 32.47384360050593
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 25.01069604617641,
+            "absoluteError": 7.600879815030795,
+            "intervalScore": 32.45656569739599
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 25.27399753945081,
+            "absoluteError": 7.600879815030795,
+            "intervalScore": 32.47029231552878
+          }
+        },
+        {
+          "seed": 240613,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.960956943624026,
+            "absoluteError": 7.386939235247422,
+            "intervalScore": 32.073988767011635
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.971996082153897,
+            "absoluteError": 7.385059488447768,
+            "intervalScore": 32.03020479893131
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.817862982515447,
+            "absoluteError": 7.384516790267608,
+            "intervalScore": 32.05143631985088
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.08116447578986,
+            "absoluteError": 7.384516790267608,
+            "intervalScore": 32.040583278573656
+          }
+        },
+        {
+          "seed": 240714,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.960956943624026,
+            "absoluteError": 7.127175344354892,
+            "intervalScore": 31.6450685781554
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.852101014164678,
+            "absoluteError": 7.127873814970043,
+            "intervalScore": 31.640540946504853
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.712554088919827,
+            "absoluteError": 7.126513297233413,
+            "intervalScore": 31.624303442488234
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.97585558219424,
+            "absoluteError": 7.126513297233413,
+            "intervalScore": 31.654079518617383
+          }
+        },
+        {
+          "seed": 240815,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.960956943624026,
+            "absoluteError": 7.18260286336788,
+            "intervalScore": 32.06442800852611
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.70825235818878,
+            "absoluteError": 7.1678230350322245,
+            "intervalScore": 32.01023949106314
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.69288905361227,
+            "absoluteError": 7.166920255387343,
+            "intervalScore": 32.004793374742526
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.95619054688668,
+            "absoluteError": 7.166920255387343,
+            "intervalScore": 32.041963985865394
+          }
+        },
+        {
+          "seed": 240916,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.960956943624026,
+            "absoluteError": 7.294801077300948,
+            "intervalScore": 31.418683850528424
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.211140611087725,
+            "absoluteError": 7.299875655994139,
+            "intervalScore": 31.381203204985734
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.15891318640636,
+            "absoluteError": 7.300330184071222,
+            "intervalScore": 31.373658396601456
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.42221467968077,
+            "absoluteError": 7.300330184071222,
+            "intervalScore": 31.37426895414778
+          }
+        },
+        {
+          "seed": 241017,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.960956943624026,
+            "absoluteError": 6.806569389947968,
+            "intervalScore": 31.417783968395636
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.66390605649626,
+            "absoluteError": 6.819380888604763,
+            "intervalScore": 31.39754315726174
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.64556782861329,
+            "absoluteError": 6.816990033685247,
+            "intervalScore": 31.39765323047157
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.908869321887703,
+            "absoluteError": 6.816990033685247,
+            "intervalScore": 31.41839056973075
+          }
+        },
+        {
+          "seed": 241118,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 161,
+            "coverage": 0.7630331753554502,
+            "width": 23.960956943624026,
+            "absoluteError": 7.851544365432962,
+            "intervalScore": 33.16649505976985
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.704163372028,
+            "absoluteError": 7.867409879129566,
+            "intervalScore": 33.07689784261697
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.503835085186957,
+            "absoluteError": 7.862514127407337,
+            "intervalScore": 33.10447238995582
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.76713657846137,
+            "absoluteError": 7.862514127407337,
+            "intervalScore": 33.08700214869591
+          }
+        },
+        {
+          "seed": 241219,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.960956943624026,
+            "absoluteError": 6.861229888791338,
+            "intervalScore": 31.046022154458242
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.693723563953224,
+            "absoluteError": 6.865860811382372,
+            "intervalScore": 31.04933658819248
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.60551988873284,
+            "absoluteError": 6.86705889856865,
+            "intervalScore": 31.053935061352252
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.86882138200725,
+            "absoluteError": 6.86705889856865,
+            "intervalScore": 31.09883118164704
+          }
+        },
+        {
+          "seed": 241320,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.960956943624026,
+            "absoluteError": 7.386604404655847,
+            "intervalScore": 31.356130070164088
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.641327882055755,
+            "absoluteError": 7.388254108676214,
+            "intervalScore": 31.35864054536567
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.590371276966753,
+            "absoluteError": 7.389675341089114,
+            "intervalScore": 31.365308902751828
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.853672770241165,
+            "absoluteError": 7.389675341089114,
+            "intervalScore": 31.360317405248995
+          }
+        },
+        {
+          "seed": 241421,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 23.960956943624026,
+            "absoluteError": 7.801498286374202,
+            "intervalScore": 35.52792895335041
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.305734172638235,
+            "absoluteError": 7.789345579590358,
+            "intervalScore": 35.489048945398196
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.204455707145073,
+            "absoluteError": 7.791966878162623,
+            "intervalScore": 35.490350248180725
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.467757200419484,
+            "absoluteError": 7.791966878162623,
+            "intervalScore": 35.483425129331216
+          }
+        },
+        {
+          "seed": 241522,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 176,
+            "coverage": 0.8341232227488151,
+            "width": 23.960956943624026,
+            "absoluteError": 6.756194555167175,
+            "intervalScore": 31.29658508664441
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 180,
+            "coverage": 0.8530805687203792,
+            "width": 24.564688582236464,
+            "absoluteError": 6.777899357644502,
+            "intervalScore": 31.51974120874255
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 180,
+            "coverage": 0.8530805687203792,
+            "width": 24.469760034307672,
+            "absoluteError": 6.775635354466392,
+            "intervalScore": 31.472022337247314
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 180,
+            "coverage": 0.8530805687203792,
+            "width": 24.733061527582077,
+            "absoluteError": 6.775635354466392,
+            "intervalScore": 31.54190330228697
+          }
+        },
+        {
+          "seed": 241623,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.960956943624026,
+            "absoluteError": 6.642090424365416,
+            "intervalScore": 30.680120065747676
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.6809912566763,
+            "absoluteError": 6.6515929526833535,
+            "intervalScore": 30.740830450582607
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.61751947377503,
+            "absoluteError": 6.656423084998067,
+            "intervalScore": 30.762529802111086
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.88082096704944,
+            "absoluteError": 6.656423084998067,
+            "intervalScore": 30.76058824586851
+          }
+        },
+        {
+          "seed": 241724,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.960956943624026,
+            "absoluteError": 7.609473239178545,
+            "intervalScore": 32.197032606688005
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.638059314262374,
+            "absoluteError": 7.594233968522481,
+            "intervalScore": 32.24242388740759
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.594754263176224,
+            "absoluteError": 7.593012597049469,
+            "intervalScore": 32.2518264330664
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.858055756450636,
+            "absoluteError": 7.593012597049469,
+            "intervalScore": 32.25931367932065
+          }
+        },
+        {
+          "seed": 241825,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.960956943624026,
+            "absoluteError": 7.0482534676198405,
+            "intervalScore": 31.244407297001683
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.84070323217331,
+            "absoluteError": 7.069747221827316,
+            "intervalScore": 31.360431557981666
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.718497919981864,
+            "absoluteError": 7.0666191053197185,
+            "intervalScore": 31.33575184911448
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.981799413256276,
+            "absoluteError": 7.0666191053197185,
+            "intervalScore": 31.359261272226973
+          }
+        },
+        {
+          "seed": 241926,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.960956943624026,
+            "absoluteError": 7.817972246865205,
+            "intervalScore": 32.5567885823402
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.08107161144848,
+            "absoluteError": 7.822868665417723,
+            "intervalScore": 32.554928205760405
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.014355018347906,
+            "absoluteError": 7.822897228926655,
+            "intervalScore": 32.56512360768416
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.277656511622325,
+            "absoluteError": 7.822897228926655,
+            "intervalScore": 32.5351238066849
+          }
+        },
+        {
+          "seed": 242027,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.960956943624026,
+            "absoluteError": 7.892492571899835,
+            "intervalScore": 34.65945151030341
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.881525140469524,
+            "absoluteError": 7.894940139552145,
+            "intervalScore": 34.69162144782205
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.809552500261717,
+            "absoluteError": 7.900411960240593,
+            "intervalScore": 34.72118108669625
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.07285399353613,
+            "absoluteError": 7.900411960240593,
+            "intervalScore": 34.686899146036026
+          }
+        },
+        {
+          "seed": 242128,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.960956943624026,
+            "absoluteError": 7.0749081129049465,
+            "intervalScore": 32.35851134377201
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.93013656745788,
+            "absoluteError": 7.075821697350207,
+            "intervalScore": 32.35007616211559
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.78926492196418,
+            "absoluteError": 7.0712753857911235,
+            "intervalScore": 32.34437765205589
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 24.05256641523859,
+            "absoluteError": 7.0712753857911235,
+            "intervalScore": 32.34933627722719
+          }
+        },
+        {
+          "seed": 242229,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.960956943624026,
+            "absoluteError": 7.49057613829615,
+            "intervalScore": 32.057851780655696
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.598931120776477,
+            "absoluteError": 7.471413242450141,
+            "intervalScore": 32.02216986856759
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 170,
+            "coverage": 0.8056872037914692,
+            "width": 23.525204885897836,
+            "absoluteError": 7.469021947400495,
+            "intervalScore": 32.01860310916249
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.788506379172254,
+            "absoluteError": 7.469021947400495,
+            "intervalScore": 32.027335424087546
+          }
+        },
+        {
+          "seed": 242330,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.960956943624026,
+            "absoluteError": 6.9942571994549825,
+            "intervalScore": 30.81960523302176
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 174,
+            "coverage": 0.8246445497630331,
+            "width": 23.56637642800951,
+            "absoluteError": 6.978690850166393,
+            "intervalScore": 30.71371361077522
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.491610448436923,
+            "absoluteError": 6.9793582883349075,
+            "intervalScore": 30.705741515207958
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 175,
+            "coverage": 0.8293838862559242,
+            "width": 23.754911941711335,
+            "absoluteError": 6.9793582883349075,
+            "intervalScore": 30.739051684149274
+          }
+        },
+        {
+          "seed": 242431,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.960956943624026,
+            "absoluteError": 7.382928101912525,
+            "intervalScore": 32.55363323600995
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.784907067712055,
+            "absoluteError": 7.381330422957443,
+            "intervalScore": 32.5611448816575
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.68774859655995,
+            "absoluteError": 7.377093713448676,
+            "intervalScore": 32.54942490265559
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.95105008983436,
+            "absoluteError": 7.377093713448676,
+            "intervalScore": 32.563151520788374
+          }
+        },
+        {
+          "seed": 242532,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.960956943624026,
+            "absoluteError": 7.187917915430165,
+            "intervalScore": 32.72945728602595
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.647177811381134,
+            "absoluteError": 7.1917274752680145,
+            "intervalScore": 32.75257163227187
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.475129326533715,
+            "absoluteError": 7.19395491874437,
+            "intervalScore": 32.7676329910335
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.738430819808126,
+            "absoluteError": 7.19395491874437,
+            "intervalScore": 32.76264149353067
+          }
+        },
+        {
+          "seed": 242633,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.960956943624026,
+            "absoluteError": 7.714611510760299,
+            "intervalScore": 31.120796651511053
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.974720619522877,
+            "absoluteError": 7.71958563653655,
+            "intervalScore": 31.13770819375495
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.888894096805416,
+            "absoluteError": 7.719534409499805,
+            "intervalScore": 31.138858372316427
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 167,
+            "coverage": 0.7914691943127962,
+            "width": 24.152195590079828,
+            "absoluteError": 7.719534409499805,
+            "intervalScore": 31.11449567709074
+          }
+        },
+        {
+          "seed": 242734,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.960956943624026,
+            "absoluteError": 7.425091029815,
+            "intervalScore": 33.16191381551848
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.452400674379607,
+            "absoluteError": 7.393075172594606,
+            "intervalScore": 33.117286640475776
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 24.410585195324995,
+            "absoluteError": 7.395168594256444,
+            "intervalScore": 33.11518001287468
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 24.673886688599406,
+            "absoluteError": 7.395168594256444,
+            "intervalScore": 33.12122898196332
+          }
+        },
+        {
+          "seed": 242835,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.960956943624026,
+            "absoluteError": 7.176765802465824,
+            "intervalScore": 31.251020332994432
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.46159028709502,
+            "absoluteError": 7.1687863839551245,
+            "intervalScore": 31.248977798000947
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.425625029570053,
+            "absoluteError": 7.166929873169441,
+            "intervalScore": 31.249250717620072
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 169,
+            "coverage": 0.8009478672985783,
+            "width": 23.688926522844472,
+            "absoluteError": 7.166929873169441,
+            "intervalScore": 31.245723331781935
+          }
+        },
+        {
+          "seed": 242936,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 23.960956943624026,
+            "absoluteError": 6.691535778712088,
+            "intervalScore": 31.596437486627714
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 24.14816198932479,
+            "absoluteError": 6.703604385772369,
+            "intervalScore": 31.634188381999095
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 24.0311300219065,
+            "absoluteError": 6.705140318106133,
+            "intervalScore": 31.60660338068926
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 178,
+            "coverage": 0.8436018957345972,
+            "width": 24.29443151518091,
+            "absoluteError": 6.705140318106133,
+            "intervalScore": 31.664005601971837
+          }
+        },
+        {
+          "seed": 243037,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 23.960956943624026,
+            "absoluteError": 7.453880530022321,
+            "intervalScore": 35.1393962068064
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.558284928494746,
+            "absoluteError": 7.456400755754386,
+            "intervalScore": 35.13089718497648
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.488990524963956,
+            "absoluteError": 7.458943792123703,
+            "intervalScore": 35.13440810909877
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.75229201823836,
+            "absoluteError": 7.458943792123703,
+            "intervalScore": 35.10445912408178
+          }
+        },
+        {
+          "seed": 243138,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.960956943624026,
+            "absoluteError": 7.957908911652037,
+            "intervalScore": 34.28969821822905
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 24.09630879202678,
+            "absoluteError": 7.971001060246854,
+            "intervalScore": 34.29172339118132
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 24.00318056350902,
+            "absoluteError": 7.96978793370727,
+            "intervalScore": 34.292426435676994
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 165,
+            "coverage": 0.7819905213270142,
+            "width": 24.26648205678343,
+            "absoluteError": 7.96978793370727,
+            "intervalScore": 34.260714087242064
+          }
+        },
+        {
+          "seed": 243239,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 176,
+            "coverage": 0.8341232227488151,
+            "width": 23.960956943624026,
+            "absoluteError": 6.962660127304906,
+            "intervalScore": 30.713237046925887
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 185,
+            "coverage": 0.8767772511848341,
+            "width": 25.01162568539102,
+            "absoluteError": 6.9356226222377915,
+            "intervalScore": 30.906764748130986
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 179,
+            "coverage": 0.8483412322274881,
+            "width": 24.81674047092306,
+            "absoluteError": 6.939881009627386,
+            "intervalScore": 30.83837775225941
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 184,
+            "coverage": 0.8720379146919431,
+            "width": 25.080041964197473,
+            "absoluteError": 6.939881009627386,
+            "intervalScore": 30.92190041728631
+          }
+        },
+        {
+          "seed": 243340,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.960956943624026,
+            "absoluteError": 7.163958837552816,
+            "intervalScore": 30.460262574285526
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.726437755649954,
+            "absoluteError": 7.1751052202566505,
+            "intervalScore": 30.43857161527181
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.72188536294777,
+            "absoluteError": 7.1754222070805564,
+            "intervalScore": 30.439416520249466
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.98518685622218,
+            "absoluteError": 7.1754222070805564,
+            "intervalScore": 30.465621882139338
+          }
+        },
+        {
+          "seed": 243441,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 163,
+            "coverage": 0.7725118483412322,
+            "width": 23.960956943624026,
+            "absoluteError": 7.955773730374556,
+            "intervalScore": 32.78782483472499
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.4460767938879,
+            "absoluteError": 7.9631816166900125,
+            "intervalScore": 32.94382087370036
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.400972858858058,
+            "absoluteError": 7.959166905327001,
+            "intervalScore": 32.93836406839496
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.66427435213247,
+            "absoluteError": 7.959166905327001,
+            "intervalScore": 32.8834575958638
+          }
+        },
+        {
+          "seed": 243542,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 164,
+            "coverage": 0.7772511848341233,
+            "width": 23.960956943624026,
+            "absoluteError": 7.513111990942626,
+            "intervalScore": 31.954611725346734
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.649350794885976,
+            "absoluteError": 7.497631649899419,
+            "intervalScore": 31.78054378907244
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.514827191804727,
+            "absoluteError": 7.5019034011693915,
+            "intervalScore": 31.812053615269697
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 166,
+            "coverage": 0.7867298578199052,
+            "width": 24.77812868507914,
+            "absoluteError": 7.5019034011693915,
+            "intervalScore": 31.794583374009783
+          }
+        },
+        {
+          "seed": 243643,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 173,
+            "coverage": 0.8199052132701422,
+            "width": 23.960956943624026,
+            "absoluteError": 6.960349581429151,
+            "intervalScore": 32.18188882738886
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.715637451500736,
+            "absoluteError": 6.960654766547925,
+            "intervalScore": 32.20126484811472
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.631722513693024,
+            "absoluteError": 6.9623791516564175,
+            "intervalScore": 32.19848939302869
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 171,
+            "coverage": 0.8104265402843602,
+            "width": 23.895024006967436,
+            "absoluteError": 6.9623791516564175,
+            "intervalScore": 32.21221601116147
+          }
+        },
+        {
+          "seed": 243744,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 156,
+            "coverage": 0.7393364928909952,
+            "width": 23.960956943624026,
+            "absoluteError": 7.583074075738644,
+            "intervalScore": 33.09031746824771
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 24.5670436751031,
+            "absoluteError": 7.56483152124766,
+            "intervalScore": 32.899609934332005
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 159,
+            "coverage": 0.7535545023696683,
+            "width": 24.436043229168092,
+            "absoluteError": 7.565419233595582,
+            "intervalScore": 32.915525867119065
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 24.699344722442504,
+            "absoluteError": 7.565419233595582,
+            "intervalScore": 32.85988117136989
+          }
+        },
+        {
+          "seed": 243845,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 162,
+            "coverage": 0.7677725118483413,
+            "width": 23.960956943624026,
+            "absoluteError": 7.859020586285375,
+            "intervalScore": 33.85198467576747
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 157,
+            "coverage": 0.7440758293838863,
+            "width": 23.084724852191904,
+            "absoluteError": 7.83189897191963,
+            "intervalScore": 33.94501163886265
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 158,
+            "coverage": 0.7488151658767772,
+            "width": 23.094773643650107,
+            "absoluteError": 7.830200033589821,
+            "intervalScore": 33.92967305838432
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 160,
+            "coverage": 0.7582938388625592,
+            "width": 23.35807513692452,
+            "absoluteError": 7.830200033589821,
+            "intervalScore": 33.87161336412595
+          }
+        },
+        {
+          "seed": 243946,
+          "known": {
+            "n": 211,
+            "missing": 0,
+            "covered": 172,
+            "coverage": 0.8151658767772512,
+            "width": 23.960956943624026,
+            "absoluteError": 7.263617008853813,
+            "intervalScore": 31.826618639042355
+          },
+          "fixed": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.568499689521357,
+            "absoluteError": 7.256635815737523,
+            "intervalScore": 31.761424830287407
+          },
+          "mixture": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.537353484348202,
+            "absoluteError": 7.256219871697053,
+            "intervalScore": 31.75893014244167
+          },
+          "widened": {
+            "n": 211,
+            "missing": 0,
+            "covered": 168,
+            "coverage": 0.7962085308056872,
+            "width": 23.80065497762262,
+            "absoluteError": 7.256219871697053,
+            "intervalScore": 31.753938644938838
+          }
+        }
+      ]
+    }
+  }
+}

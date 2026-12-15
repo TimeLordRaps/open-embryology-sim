@@ -37,7 +37,7 @@ module.exports={interleaveSites,outageSchedule};
 if(require.main===module){
  const {build}=require("./observation_shift");
  const {replayArrivals}=require("./observation_alarm");
- const {seeds,scenarios,onset,size}=require("./observation_alarm.json");
+ const {seeds,scenarios,onset,size}=require("../fixtures/observation_alarm.json");
  const {rows}=build(seeds),records=[],plans=[];
  for(const [i,seed] of seeds.entries()){
    const cohort=interleaveSites(rows.slice(size*i,size*(i+1)));

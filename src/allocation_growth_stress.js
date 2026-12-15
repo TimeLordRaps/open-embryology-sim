@@ -3,7 +3,7 @@ const {interval}=require("./velocity");
 const {makeCases}=require("./allocation_interval_calibration");
 const {patterns}=require("./allocation_cohort_replay");
 const {balanceSamples,learnAfterRelease,scoreLearning}=require("./allocation_learning_queue");
-const source=require("./allocation_cohort_replay.json");
+const source=require("../fixtures/allocation_cohort_replay.json");
 const worlds=[["reference",.5,1],["reversal",-.8,1],["independent",0,1],["persistent",.8,1],["wide",.5,1.5]];
 
 // Paired retrospective outcomes only. Reuse the standardized innovation

@@ -2,9 +2,9 @@
 const assert=require("node:assert/strict");
 const {booking,sources,study}=require("../src/allocation_repeat_budget");
 const {choices}=require("../src/allocation_retention_trend");
-const data=require("./allocation_repeat_budget.json");
+const data=require("../fixtures/allocation_repeat_budget.json");
 assert.deepEqual(data.map(({id,source})=>({id,source})),sources());
-const old=[require("./allocation_cohort_replay.json").manifest,require("./allocation_access_holdout.json").source,require("./allocation_adaptive_width.json").source,require("./allocation_guarded_width.json").fresh.source,require("./allocation_repeat_switch.json").source,require("./allocation_retention_trend.json").source,...require("./allocation_recovery_reset.json").map(p=>p.source)];
+const old=[require("../fixtures/allocation_cohort_replay.json").manifest,require("../fixtures/allocation_access_holdout.json").source,require("../fixtures/allocation_adaptive_width.json").source,require("../fixtures/allocation_guarded_width.json").fresh.source,require("../fixtures/allocation_repeat_switch.json").source,require("../fixtures/allocation_retention_trend.json").source,...require("../fixtures/allocation_recovery_reset.json").map(p=>p.source)];
 const used=new Set(old.flat().flatMap(x=>[x.seed,x.noise]));
 const pair=x=>({noise:1,pair:[[0,0,0],[x,x,x]]});
 const a=Array.from({length:120},(_,i)=>pair(i===29?4:1));

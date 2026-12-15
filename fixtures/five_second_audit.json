@@ -1,0 +1,62 @@
+{
+ "files": {
+  "atlas_tail.json": "702f0d959a9ab84a4908a58ad86a4497f2c1f4b56ef405357827a3b3a4376873",
+  "envelope_836_five.json": "d4a44e8e54efbda6c2e8133ffbc65d4cd3657070afc8ff38f3d923a10041d2f8",
+  "envelope_large_five.json": "995756e0984ef618ac5173ff482e3a946b9bdd103f2c9690d76ba59aaabb37a3",
+  "envelope_scan.json": "f7f764ba349fd4e0448c0fb5aba9e1da340828d83c352df9fe509a4c4b539f0a",
+  "five_second_audit.py": "be6beda1fb3f40f2a68ce6451132fc9f21c34dbbbf6932e348df081fd054377c",
+  "five_second_exports/CS13-836_0.json": "14654ccba7d105d5432e13344f0a4771f8e3a19060ddc92139943dc88e84e1f8",
+  "five_second_exports/CS13-836_1.json": "1c2c45984e566c479f610b8e608d7f8c01d0b7bdc0bac2a9a2f76b9d88b76f3e",
+  "five_second_exports/CS23-9226_0.json": "fb58ddcc7782758ebf689b148261ed4bd2afbeaad73ac922a057a60426ef0782",
+  "five_second_exports/CS23-9226_1.json": "7034c25c22ef64d22fb19bf823cd1859a2c600e6d6c7d1dd4fb5f26cfdf092dd",
+  "large_reference.json": "dff4fdb712de675a3e36b04b595fd844039e954ce0bd93dd196e120f11f4add0"
+ },
+ "rows": [
+  {
+   "classifications": 396249,
+   "faces": 132083,
+   "inside": 396115,
+   "outside": 134,
+   "source": 32,
+   "specimen": "CS13-836"
+  },
+  {
+   "classifications": 317742,
+   "faces": 105914,
+   "inside": 317713,
+   "outside": 29,
+   "source": 51,
+   "specimen": "CS13-836"
+  },
+  {
+   "classifications": 1456983,
+   "faces": 485661,
+   "inside": 1456959,
+   "outside": 24,
+   "source": 99,
+   "specimen": "CS23-9226"
+  },
+  {
+   "classifications": 245841,
+   "faces": 81947,
+   "inside": 245827,
+   "outside": 14,
+   "source": 61,
+   "specimen": "CS23-9226"
+  },
+  {
+   "classifications": 2252226,
+   "faces": 750742,
+   "inside": 2251131,
+   "outside": 1095,
+   "source": 74,
+   "specimen": "CS18-6524"
+  }
+ ],
+ "totals": {
+  "classifications": 4669041,
+  "faces": 1556347,
+  "inside": 4667745,
+  "outside": 1296
+ }
+}

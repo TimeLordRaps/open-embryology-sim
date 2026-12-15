@@ -5,7 +5,7 @@ const {interleaveSites}=require("../src/observation_outage");
 const {clusterRequests}=require("../src/observation_demand");
 const {study}=require("../src/observation_replay");
 const base=interleaveSites(study());
-const cases=require("./observation_backup.json");
+const cases=require("../fixtures/observation_backup.json");
 assert.equal(new Set(cases.map(c=>[c.site,c.start,c.intake,c.period].join("/"))).size,48);
 let checked=0,remote=0;
 for(const c of cases){

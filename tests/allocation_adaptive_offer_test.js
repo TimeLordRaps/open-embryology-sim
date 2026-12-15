@@ -21,7 +21,7 @@ const step=makeQueue(1,access,()=>.9);
 assert.deepEqual(step(1,1,pair).map(x=>[x.cohort,x.extra]),[[1,false],[2,true]]);
 assert.throws(()=>step(3,1,[]));
 console.log("Current-day draws, reuse, retries and day ordering passed");
-const rows=require("./allocation_adaptive_offer.json"),fixed=require("./allocation_protected_offer.json");
+const rows=require("../fixtures/allocation_adaptive_offer.json"),fixed=require("../fixtures/allocation_protected_offer.json");
 assert.equal(rows.length,2016);
 for(const interval of [28,14,7]){
  const totals={early:0,third:0,regularGain:0,earlier:0,later:0,new:0,lost:0};

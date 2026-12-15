@@ -13,7 +13,7 @@ assert.deepEqual(run(5,"tie",false),[[7,1]]);
 assert.deepEqual(run(5,"tie",true),[[7,1],[7,2]]);
 assert.deepEqual(run(6,"oldest",false),[[7,1]]);
 console.log("Tie ordering, older request protection and weekly slot passed");
-const sites=require("./allocation_balance.json");
+const sites=require("../fixtures/allocation_balance.json");
 const groups=new Map();
 for(const r of sites){
  const k=JSON.stringify(r.key.slice(0,6));

@@ -16,7 +16,7 @@ assert.deepEqual(exercise(24),[1,0,1,0]);
 assert.deepEqual(exercise(25),[2,1,1,1]);
 assert.deepEqual(exercise(45),[3,2,0,0]);
 console.log("Contact cost, reservation, daily reset and missed offers passed");
-const rows=require("./allocation_staff_minutes.json");
+const rows=require("../fixtures/allocation_staff_minutes.json");
 assert.equal(rows.length,2016);
 for(const d of [0,28,14,7])for(const b of [20,40,80,Infinity]){
  const sum=[0,0,0,0,0,0,0];

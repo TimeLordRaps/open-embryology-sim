@@ -14,7 +14,7 @@ assert.deepEqual(trial(true,20),[[1,3],[2,4],[1,5]]);
 assert.deepEqual(trial(true,40),[[1,3],[2,3],[1,4],[1,5]]);
 console.log("Budget, queue rotation and no same-day repeat passed");
 if(process.argv[2]==="--fixture")process.exit(0);
-const rows=require("./allocation_outreach_order.json");
+const rows=require("../fixtures/allocation_outreach_order.json");
 assert.equal(rows.length,2016);
 for(const d of [0,28,14,7])for(const b of [20,40,80,Infinity]){
  const totals=[0,0,0,0,0,0];

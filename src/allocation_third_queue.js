@@ -56,7 +56,7 @@ function thirdQueue(access,draw,budget=Infinity,meter=null,rotate=false){
 }
 module.exports={thirdQueue};
 if(require.main===module){
- const ref=require("./allocation_calendar_draw.json");
+ const ref=require("../fixtures/allocation_calendar_draw.json");
  const rows=new Map(ref.map(r=>[JSON.stringify(r.key),{key:r.key,n:0,base:[0,0],stats:{}}]));
  const ledger=build((result,plan,rule,trial,context)=>{
    if(rule!=="hold")return;
@@ -93,7 +93,7 @@ if(require.main===module){
      for(const k of reference)if(!success.has(k))stats.lost++;
    }
  });
- assert.deepEqual(ledger,require("./allocation_repeat_ledger.json"));
+ assert.deepEqual(ledger,require("../fixtures/allocation_repeat_ledger.json"));
  for(const r of ref){
    const row=rows.get(JSON.stringify(r.key));
    assert.equal(row.n,r.n);

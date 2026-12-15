@@ -75,7 +75,7 @@ function study({id,source},calendar=null){
 module.exports={schedule,study};
 if(require.main===module){
  if(!isMainThread)parentPort.postMessage(study(workerData));
- else Promise.all(require("./allocation_repeat_budget.json").map(({id,source})=>new Promise((resolve,reject)=>{
+ else Promise.all(require("../fixtures/allocation_repeat_budget.json").map(({id,source})=>new Promise((resolve,reject)=>{
    const w=new Worker(__filename,{workerData:{id,source}});
    let data;
    w.once("message",x=>data=x);

@@ -5,7 +5,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(Path("allocation_queue.html").resolve().as_uri())
+    page.goto(Path("pages/allocation_queue.html").resolve().as_uri())
     def rows(name):
         return page.locator("#"+name+" tr").evaluate_all("rs=>rs.map(r=>Array.from(r.cells,x=>x.textContent))")
     assert not errors,errors

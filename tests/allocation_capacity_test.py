@@ -2,7 +2,7 @@ from pathlib import Path
 import json,statistics
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_capacity.json").read_text())
+data=json.loads((root/"fixtures"/"allocation_capacity.json").read_text())
 def score(r,key):
     return abs(statistics.median(x-y for x,y in zip(r["observed"],r[key])))
 assert len(data["results"])==252 and len(data["groups"])==70

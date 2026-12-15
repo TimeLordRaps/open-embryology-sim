@@ -7,10 +7,16 @@
   ],
   "settings": {
     "search.exclude": {
-      "**/.before_*/**": true
+      "**/.before_*/**": true,
+      "**/snapshots/**": true,
+      "**/scratch/**": true,
+      "**/generated/**": true
     },
     "files.exclude": {
-      ".before_*": true
+      ".before_*": true,
+      "snapshots": true,
+      "scratch": true,
+      "generated": true
     }
   },
   "tasks": {
@@ -21,7 +27,7 @@
         "type": "process",
         "command": "node",
         "args": [
-          "stage_pool_test.js"
+          "tests/stage_pool_test.js"
         ],
         "options": {
           "cwd": "${workspaceFolder}"
@@ -34,7 +40,7 @@
         "command": "python",
         "args": [
           "-B",
-          "stage_network_test.py"
+          "tests/stage_network_test.py"
         ],
         "options": {
           "cwd": "${workspaceFolder}"
@@ -47,7 +53,7 @@
         "command": "python",
         "args": [
           "-B",
-          "tissue_series_test.py"
+          "tests/tissue_series_test.py"
         ],
         "options": {
           "cwd": "${workspaceFolder}"
@@ -59,7 +65,7 @@
         "type": "process",
         "command": "node",
         "args": [
-          "joint_equivalence_test.js"
+          "tests/joint_equivalence_test.js"
         ],
         "options": {
           "cwd": "${workspaceFolder}"
@@ -72,7 +78,7 @@
         "command": "python",
         "args": [
           "-B",
-          "joint_controls_test.py"
+          "tests/joint_controls_test.py"
         ],
         "options": {
           "cwd": "${workspaceFolder}"
@@ -85,7 +91,7 @@
         "command": "python",
         "args": [
           "-B",
-          "joint_connected_slider_test.py"
+          "tests/joint_connected_slider_test.py"
         ],
         "options": {
           "cwd": "${workspaceFolder}"
@@ -98,13 +104,60 @@
         "command": "python",
         "args": [
           "-B",
-          "specimen3512_test.py"
+          "tests/specimen3512_test.py"
         ],
         "options": {
           "cwd": "${workspaceFolder}",
           "env": {
             "ONLY_POOL_MATRIX": "1"
           }
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Fast tier (CI gate)",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "run_tests.py",
+          "--tier",
+          "fast",
+          "--timeout",
+          "120"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Browser tier",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "run_tests.py",
+          "--tier",
+          "browser",
+          "--timeout",
+          "600"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Evidence receipt",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/evidence_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
         },
         "problemMatcher": []
       }

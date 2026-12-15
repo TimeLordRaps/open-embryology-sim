@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {duplicateWeights,delaySummary}=require("../src/observation_redundancy");
 const {failureWeights}=require("../src/observation_probability");
-const groups=require("./observation_probability.json");
+const groups=require("../fixtures/observation_probability.json");
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,[a,b]);
 for(const p of [0,.1,.5,1])for(const l of [0,.2,.5,1])for(const shared of [0,.5,1]){
  const w=failureWeights(p,l,shared);

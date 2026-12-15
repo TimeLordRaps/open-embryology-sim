@@ -38,7 +38,7 @@ function evaluate(plan,people,rule){
 }
 function build(){
  const rows=[];
- for(const site of require("./allocation_irregular.json")){
+ for(const site of require("../fixtures/allocation_irregular.json")){
    const plans=site.rows.filter(r=>r.mode==="end"&&r.policy==="match"&&r.direction==="fall");
    for(const kind of Object.keys(site.counts))for(const rate of [0,20,40])for(const shock of (rate?["individual","shared","cancel"]:["individual"])){
      const cases=plans.filter(r=>r.kind===kind).map(plan=>({plan,trials:[]}));
@@ -53,7 +53,7 @@ function build(){
        rows.push({id:site.id,kind,rate,shock,cap,reserve,every,trials});
    }
  }
- const old=require("./allocation_attendance.json");
+ const old=require("../fixtures/allocation_attendance.json");
  assert.deepEqual(rows.map(r=>({...r,trials:r.trials.map(t=>t[0].slice(0,4))})),old.map(({planned,...r})=>r));
  return rows;
 }

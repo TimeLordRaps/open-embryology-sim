@@ -11,9 +11,9 @@ const modes=["same","rotate","once"];
 const id=x=>121*x.cohort+x.planned;
 function study(){
  const cases=[];
- const reference=require("./allocation_outreach_order.json");
- const bounded=require("./allocation_one_place.json");
- for(const site of require("./allocation_irregular.json")){
+ const reference=require("../fixtures/allocation_outreach_order.json");
+ const bounded=require("../fixtures/allocation_one_place.json");
+ for(const site of require("../fixtures/allocation_irregular.json")){
    const plan=site.rows.find(r=>r.mode==="end"&&r.policy==="match"&&r.direction==="fall"&&r.kind==="independent"&&r.cap===2&&r.reserve&&r.every===10);
    const access=profile(site.id,"both"),counts=Object.fromEntries(modes.map(m=>[m,[0,0]]));
    for(let trial=0;trial<12;trial++){
@@ -126,5 +126,5 @@ if(require.main===module){
  const {bloodWave,bloodAt,caseReading,pairedChange}=require("./observation_blood");
  const deps=[...Object.values(require("./observation_repeats")),caseOffset,scanImpact,require('./observation_gaps').observationGaps,require("./maternal").readMaternal,require("./supply_replay").supplyReplay,
    require("./individual_blood").individualBlood,bloodWave,bloodAt,caseReading,pairedChange].map(fn=>fn.toString()).join("\n");
- fs.writeFileSync(path.join(__dirname,"observation_replay.html"),fs.readFileSync(path.join(__dirname,"observation_replay.template.html"),"utf8").replace("__CASES__",JSON.stringify(data)).replace("__PROFILES__",JSON.stringify(profiles)).replace("__STRESS__",JSON.stringify([0,.5,.9].flatMap(share=>[3,6].map(n=>require("./observation_adaptive").adaptiveStudy(true,n,share))))).replace("__CORRECTIONS__",JSON.stringify(require("./observation_adaptive").corrections())).replace("__ADAPTIVE__",JSON.stringify(require("./observation_adaptive").adaptiveStudy())).replace("__BENCHMARK__",JSON.stringify(require("./observation_weights").benchmark())).replace("__MIXTURE__",JSON.stringify(require("./observation_mixture.json"))).replace("__CALIBRATION__",JSON.stringify(require("./observation_calibration").calibration())).replace("__BLOOD__",()=>deps));
+ fs.writeFileSync(path.join(__dirname,"observation_replay.html"),fs.readFileSync(path.join(__dirname,"observation_replay.template.html"),"utf8").replace("__CASES__",JSON.stringify(data)).replace("__PROFILES__",JSON.stringify(profiles)).replace("__STRESS__",JSON.stringify([0,.5,.9].flatMap(share=>[3,6].map(n=>require("./observation_adaptive").adaptiveStudy(true,n,share))))).replace("__CORRECTIONS__",JSON.stringify(require("./observation_adaptive").corrections())).replace("__ADAPTIVE__",JSON.stringify(require("./observation_adaptive").adaptiveStudy())).replace("__BENCHMARK__",JSON.stringify(require("./observation_weights").benchmark())).replace("__MIXTURE__",JSON.stringify(require("../fixtures/observation_mixture.json"))).replace("__CALIBRATION__",JSON.stringify(require("./observation_calibration").calibration())).replace("__BLOOD__",()=>deps));
 }

@@ -142,7 +142,7 @@ if(require.main===module){
  const {build}=require("./observation_shift");
  const {interleaveSites}=require("./observation_outage");
  const {replayArrivals}=require("./observation_alarm");
- const {seeds,onset,size,scenarios}=require("./observation_alarm.json");
+ const {seeds,onset,size,scenarios}=require("../fixtures/observation_alarm.json");
  const {rows}=build(seeds),plans=[],records=[];
  for(const [i,seed] of seeds.entries()){
    const cohort=interleaveSites(rows.slice(i*size,(i+1)*size));

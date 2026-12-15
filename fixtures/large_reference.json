@@ -1,0 +1,67 @@
+{
+ "checks": {
+  "centres": {
+   "digest": "894ba6324c1754dad90902a44c4cca37746cb9615aeaa132d18d10dcf93e24fe",
+   "firstMax": 590408,
+   "firstMin": 253201,
+   "inside": 750376,
+   "maximum": 0.9104788510336369,
+   "minimum": 0.041479459174996035,
+   "minimumMargin": 3.169031703720293e-11,
+   "minimumThresholdDistance": 1.3458049497150348e-05,
+   "outside": 366,
+   "polynomialTail": 1.1662164231015944e-20
+  },
+  "edges": {
+   "digest": "8f0ec38655a10aee18a9b4339cc2327de67a21558a19c32e6d26d95dd0be3cd1",
+   "firstMax": 590408,
+   "firstMin": 253201,
+   "inside": 750376,
+   "maximum": 0.9105878515256752,
+   "minimum": 0.04146917371688878,
+   "minimumMargin": 3.206590548643362e-11,
+   "minimumThresholdDistance": 1.351862175769103e-05,
+   "outside": 366,
+   "polynomialTail": 1.1947614880177578e-20
+  },
+  "table": {
+   "digest": "5ac45272d20559284791720629eb65b741dd0ea9c3361ba64fa327936c73ae75",
+   "firstMax": 590408,
+   "firstMin": 253201,
+   "inside": 750379,
+   "maximum": 0.9113694524092928,
+   "minimum": 0.04170328632928572,
+   "minimumMargin": 3.3083313866200115e-11,
+   "minimumThresholdDistance": 4.8241760011030754e-06,
+   "outside": 363,
+   "polynomialTail": 1.2793020616022434e-20
+  }
+ },
+ "files": {
+  "atlas_6524.py": "e4d600fee51cf6fd96c992fb81565a6dc8d91d167f0f69e396fcf2fc615b409e",
+  "atlas_spacing.py": "12b7c59fc62b88d646f4507775f9e295d7a2f399dd81395f1a1bd90eb430b78d",
+  "envelope_large_five.json": "995756e0984ef618ac5173ff482e3a946b9bdd103f2c9690d76ba59aaabb37a3",
+  "guided_middle.js": "fb8682aca2cc9aab7e03970e6e4448ec49789e75d32ae009e20368f094f53f24",
+  "large_reference.py": "ccad338582b59312b242f5ec3391e2b321c315a263bd74d98775ab8132c927e0",
+  "slice_decode.js": "5f0e0941e0028819fd348d3aba5c63446016d255a76879c43d2fe4eae73d31ab"
+ },
+ "inputs": {
+  "am": "e2ffc4bfaa051815196943c0e236904c1f633c97a77b077f65c7974aef708563",
+  "tif": "bef8a40eeddfe7fd0cf19a19ff2eb2c30e9c4634d7514e295ee72d24c7d2b1e0"
+ },
+ "order": 32,
+ "region": {
+  "cells": 16144670,
+  "endExclusive": [
+   714,
+   816,
+   594
+  ],
+  "origin": [
+   191,
+   380,
+   399
+  ]
+ },
+ "scope": "Synthetic micromoles per litre. Polynomial truncation only. Floating-point error uncertified."
+}

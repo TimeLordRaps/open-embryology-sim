@@ -2,7 +2,7 @@ import json,statistics
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_abstain.json").read_text())
+data=json.loads((root/"fixtures"/"allocation_abstain.json").read_text())
 assert len(data["rows"])==800
 def score(r):
     return abs(statistics.median(x-y for x,y in zip(r["observed"],r["predicted"])))

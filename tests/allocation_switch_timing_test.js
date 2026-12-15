@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {timing,run}=require("../src/allocation_switch_timing");
-const rows=require("./allocation_switch_timing.json");
-const prior=require("./allocation_reliability_shift.json");
+const rows=require("../fixtures/allocation_switch_timing.json");
+const prior=require("../fixtures/allocation_reliability_shift.json");
 const seq=days=>Array.from({length:120},(_,i)=>({all:days(i+1)?"adaptive":"guarded"}));
 const score=f=>timing(seq(f),"all","adaptive");
 assert.deepEqual(score(()=>false),{initial:false,delay:null,away:60,exits:0});

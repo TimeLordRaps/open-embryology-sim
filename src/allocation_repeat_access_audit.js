@@ -3,7 +3,7 @@ const {Worker,isMainThread,parentPort,workerData}=require("node:worker_threads")
 const assert=require("node:assert/strict");
 const {run}=require("./allocation_retention_trend");
 const {aggregate}=require("./allocation_retention_replication");
-const populations=require("./allocation_recovery_reset.json").filter(p=>p.id>=15);
+const populations=require("../fixtures/allocation_recovery_reset.json").filter(p=>p.id>=15);
 function auditPopulation({id,source,groups},count=12){
  const bins=new Map();
  function observe({pattern,direction,every,outage,i,completed,revert,original,chosen}){

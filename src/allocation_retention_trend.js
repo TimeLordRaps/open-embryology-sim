@@ -4,7 +4,7 @@ const {adaptive,thirdManifest}=require("./allocation_adaptive_width");
 const {scoreReading}=require("./allocation_recovery_scores");
 const {priorVariance}=require("./allocation_interval_calibration");
 const {decisions}=require("./allocation_reliability_shift");
-const earlier=[require("./allocation_adaptive_width.json").source,require("./allocation_guarded_width.json").fresh.source,require("./allocation_repeat_switch.json").source];
+const earlier=[require("../fixtures/allocation_adaptive_width.json").source,require("../fixtures/allocation_guarded_width.json").fresh.source,require("../fixtures/allocation_repeat_switch.json").source];
 const sixth=()=>thirdManifest("retention-v1",earlier.flat());
 
 function choices(pairs,every,outage,book=null){

@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {chargeLearning,learnAfterRelease,scoreLearning}=require("../src/allocation_learning_queue");
 const {simulate}=require("../src/allocation_queue");
-const groups=require("./allocation_capacity.json").groups.filter(g=>g.shift===5);
+const groups=require("../fixtures/allocation_capacity.json").groups.filter(g=>g.shift===5);
 const settings={capacity:5,demand:5,surge:4,budget:2,lag:2,mode:"separate",policy:"nearest"};
 let checked=0;
 for(const capacity of [1,5,12])for(const demand of [0,4,12])for(const outage of [0,2,4])
@@ -29,7 +29,7 @@ for(const rule of ["priority","spare"])for(const every of [0,8,4,1]){
  checked++;
 }
 console.log(checked,"queue replays matched slot and waiting-day accounting");
-const html=require("node:fs").readFileSync("allocation_queue.html","utf8");
+const html=require("node:fs").readFileSync("pages/allocation_queue.html","utf8");
 const data=JSON.parse(html.split("const learning=").at(-1).split(";")[0]);
 const adaptive=JSON.parse(html.split("const adaptiveScores=").at(-1).split(";")[0]);
 for(const b of adaptive){

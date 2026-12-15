@@ -89,7 +89,7 @@ console.log(runs,"shared schedules matched independent queue, release dates and 
 
 const {jointUpdate}=require("../src/joint_update");
 const {measurements}=require("../src/growth");
-const extract=require("node:fs").readFileSync(require.resolve("./reference_data.js"),"utf8");
+const extract=require("node:fs").readFileSync(require.resolve("../src/reference_data.js"),"utf8");
 const reference=JSON.parse(extract.slice(extract.indexOf("{"),extract.lastIndexOf("}")+1));
 let historyChecks=0;
 for(const [step,interval,offset,capacity] of [[4,0,0,6],[5,1,2,0],[6,2,-2,50]]){

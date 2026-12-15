@@ -13,8 +13,8 @@ assert.equal(hit.unused,2);
 assert.equal(protect([r],log,14,{...access,reachable:()=>false},()=>assert.fail()).bonus.length,0);
 assert.equal(protect([r],log,15,access,()=>assert.fail()).bonus.length,0);
 assert.equal(protect([r],[],7,access,()=>.9).bonus.length,1);
-const rows=require("./allocation_protected_offer.json");
-const ref=require("./allocation_calendar_draw.json");
+const rows=require("../fixtures/allocation_protected_offer.json");
+const ref=require("../fixtures/allocation_calendar_draw.json");
 assert.equal(rows.length,2016);
 for(const d of [28,14,7]){
  const totals={earlier:0,new:0,lost:0,offers:0,third:0,unused:0};

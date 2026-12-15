@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {study}=require("../src/observation_replay");
 const {interleaveSites,outageSchedule}=require("../src/observation_outage");
-const {plans,records,start,duration,size,seeds}=require("./observation_outage.json");
+const {plans,records,start,duration,size,seeds}=require("../fixtures/observation_outage.json");
 const cases=study(),rows=interleaveSites(cases);
 assert.equal(rows.length,size);
 assert.deepEqual(rows.slice(0,4).map(x=>x.site),[19,20,21,22]);

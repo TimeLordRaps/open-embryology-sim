@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {calibrate,scaleFor}=require("../src/allocation_interval_calibration");
 const {training,test,rows,holdout,stress,adaptive}=calibrate();
-const html=require("node:fs").readFileSync("allocation_queue.html","utf8");
+const html=require("node:fs").readFileSync("pages/allocation_queue.html","utf8");
 assert.deepEqual(JSON.parse(html.split("const calibration=").at(-1).split(";")[0]),rows);
 assert.equal(training.length,160);
 assert.equal(test.length,160);
@@ -12,7 +12,7 @@ assert.deepEqual([...new Set(test.map(c=>c.block))],[93,94,95,96]);
 const all=training.concat(test,holdout);
 assert.equal(new Set(all.map(c=>c.seed)).size,440);
 assert.equal(new Set(all.flatMap(c=>[c.firstNoise,c.noiseSeed])).size,880);
-const previous=new Set(require("./allocation_capacity.json").groups.flatMap(g=>g.rows.map(r=>r.seed)));
+const previous=new Set(require("../fixtures/allocation_capacity.json").groups.flatMap(g=>g.rows.map(r=>r.seed)));
 assert.ok(all.every(c=>!previous.has(c.seed)));
 assert.throws(()=>scaleFor([]),RangeError);
 for(const r of rows){

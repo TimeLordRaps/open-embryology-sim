@@ -12,8 +12,8 @@ assert.deepEqual(other.days[0].slice(0,3),ref.days[0].slice(0,3));
 assert.ok(other.days[0][3]<ref.days[0][3]);
 const forbidden=inputs.map((a,i)=>a.map((v,j)=>ref.days[i].includes(j+1)?v:null));
 assert.deepEqual(schedule(forbidden,10,false,"responsive",2,true),ref);
-const rows=require("./allocation_shared_repeats.json");
-const prior=require("./allocation_repeat_budget.json");
+const rows=require("../fixtures/allocation_shared_repeats.json");
+const prior=require("../fixtures/allocation_repeat_budget.json");
 assert.equal(rows.length,1152);
 let replay=0;
 for(const r of rows){

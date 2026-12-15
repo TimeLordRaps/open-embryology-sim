@@ -3,7 +3,7 @@ const {routeReports}=require("./observation_routing");
 const {interleaveSites}=require("./observation_outage");
 const {build}=require("./observation_shift");
 const {replayArrivals}=require("./observation_alarm");
-const {seeds,onset,size,scenarios}=require("./observation_alarm.json");
+const {seeds,onset,size,scenarios}=require("../fixtures/observation_alarm.json");
 const {rows}=build(seeds);
 const plans=[],records=[];
 for(const [i,seed] of seeds.entries()){

@@ -1,9 +1,9 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {adaptive,run,thirdManifest}=require("../src/allocation_adaptive_width");
-const {manifest}=require("./allocation_cohort_replay.json");
-const {source:second}=require("./allocation_access_holdout.json");
-const {source,rows}=require("./allocation_adaptive_width.json");
+const {manifest}=require("../fixtures/allocation_cohort_replay.json");
+const {source:second}=require("../fixtures/allocation_access_holdout.json");
+const {source,rows}=require("../fixtures/allocation_adaptive_width.json");
 assert.deepEqual(source,thirdManifest());
 const keys=a=>a.flatMap(x=>[x.seed,x.noise]);
 const old=new Set(keys([...manifest,...second]));

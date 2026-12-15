@@ -16,7 +16,7 @@ assert.equal(middleTailSites(1,new Set(),flat).sites.length,1);
 assert.equal(middleTailSites(1,new Set([1]),flat).sites.length,0);
 for(const bad of [NaN,Infinity,-1,1.2,.6])
  assert.throws(()=>middleTailSites(1,new Set(),()=>({low:bad,high:.5})),RangeError);
-const record=require("./middle_tail.json"),base=require("./middle_exception_panel.json");
+const record=require("../fixtures/middle_tail.json"),base=require("../fixtures/middle_exception_panel.json");
 const rows=[...record.exceptions,...record.remaining];
 const exclude=new Set(base.training);
 for(let n=256;n<=base.total;n+=512)exclude.add(n);

@@ -40,7 +40,7 @@ function allocate(pairs,every,mode,cap,flex,{stagger,reserve}){
 module.exports={allocate,reserved};
 if(require.main===module){
  if(!isMainThread)parentPort.postMessage(study(workerData,{scenarios,allocate}));
- else Promise.all(require("./allocation_repeat_budget.json").map(({id,source})=>new Promise((resolve,reject)=>{
+ else Promise.all(require("../fixtures/allocation_repeat_budget.json").map(({id,source})=>new Promise((resolve,reject)=>{
    const w=new Worker(__filename,{workerData:{id,source}});
    let data;
    w.once("message",x=>data=x);

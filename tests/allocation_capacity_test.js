@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {allocate,evaluate}=require("../src/allocation_capacity");
-const data=require("./allocation_capacity.json");
+const data=require("../fixtures/allocation_capacity.json");
 for(const group of data.groups){
  const visible=group.rows.map(({observed,predicted})=>new Proxy({observed,predicted},{
    get(target,key){assert.ok(Object.hasOwn(target,key));return target[key];}

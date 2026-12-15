@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {reviewProjection}=require("../src/allocation_recovery");
-const {groups}=require("./allocation_capacity.json");
-const html=require("node:fs").readFileSync("allocation_queue.html","utf8");
+const {groups}=require("../fixtures/allocation_capacity.json");
+const html=require("node:fs").readFileSync("pages/allocation_queue.html","utf8");
 const records=JSON.parse(html.split("const projections=").at(-1).split(";")[0]);
 assert.equal(records.length,groups.length);
 let count=0;

@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {failureWeights,expectation}=require("../src/observation_probability");
-const groups=require("./observation_probability.json");
-const prior=require("./observation_resilience.json").results;
+const groups=require("../fixtures/observation_probability.json");
+const prior=require("../fixtures/observation_resilience.json").results;
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10);
 for(const p of [0,.1,.25,.9,1])for(const l of [0,.05,.2,.5,1])for(const q of [0,.2,.5,.95,1]){
  const w=failureWeights(p,l,q);

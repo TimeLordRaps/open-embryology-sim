@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {selectForecast,transfer,build}=require("../src/observation_shift");
-const {seeds,records,scenarios,size,holdoutStart}=require("./observation_switch.json");
+const {seeds,records,scenarios,size,holdoutStart}=require("../fixtures/observation_switch.json");
 const {modes}=require("../src/observation_replay");
 assert.equal(new Set(seeds.flatMap(x=>[x,x+1,x+2,x+3])).size,160);
 assert.equal(size-holdoutStart,161);

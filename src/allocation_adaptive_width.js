@@ -1,7 +1,7 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const {manifest}=require("./allocation_cohort_replay.json");
-const {source:second}=require("./allocation_access_holdout.json");
+const {manifest}=require("../fixtures/allocation_cohort_replay.json");
+const {source:second}=require("../fixtures/allocation_access_holdout.json");
 const {runMixed,schedules}=require("./allocation_mixed_growth");
 const {sequential}=require("./allocation_growth_mixture");
 const {scale}=require("./allocation_mixed_calibration");
