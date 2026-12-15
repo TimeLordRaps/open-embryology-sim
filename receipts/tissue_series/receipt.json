@@ -1,0 +1,714 @@
+{
+  "assessment_context": {
+    "prior_commitment": "",
+    "refutation_surface": {
+      "admissible_refutations": [
+        "A canonically intact receipt from a declared platform records a different declared result projection under the same non-platform binding."
+      ],
+      "excluded_claims": [
+        "BIOLOGICAL_VALIDATION",
+        "CLINICAL_VALIDATION",
+        "UNIVERSAL_CROSS_PLATFORM_COMPATIBILITY",
+        "DATA_REDISTRIBUTION_RIGHTS"
+      ],
+      "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
+      "parent_process_observation": {
+        "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
+        "inner_digest": "sha256:b154bfcdb76b97c4333e8604dfe0ddf2c77d8b94c7da78e5e05220c655b41e12",
+        "launch": {
+          "argv": [
+            "C:\\Users\\tyler\\miniforge3\\python.exe",
+            "-B",
+            "vstd_capture.py",
+            "tissue_series_stdout.txt",
+            "--",
+            "C:\\Users\\tyler\\miniforge3\\python.exe",
+            "-B",
+            "tissue_series_test.py"
+          ],
+          "capture_output": true,
+          "declared_cwd": ".",
+          "declared_cwd_portability": "PORTABLE_RELATIVE",
+          "launch_attempted": "YES",
+          "launch_identity": "7d33a691dd985d51d761a6f1ccdeeb9042bcc5d3b3d5956be88ab688f5f4f8ab",
+          "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
+          "shell": false,
+          "stderr_retention_limit_bytes": 65536,
+          "stdout_retention_limit_bytes": 65536,
+          "timeout_seconds": 300
+        },
+        "result": {
+          "exception_phase": null,
+          "exception_type": null,
+          "outcome": "SUCCESS",
+          "owned_tree_cleanup": "CONFIRMED",
+          "process_started": "YES",
+          "returncode": 0,
+          "stderr": {
+            "availability": "OBSERVED",
+            "byte_count": 0,
+            "completeness": "COMPLETE",
+            "retained_base64": "",
+            "retention_limit_bytes": 65536,
+            "retention_truncated": false,
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "availability": "OBSERVED",
+            "byte_count": 3258,
+            "completeness": "COMPLETE",
+            "retained_base64": "UHJvZmlsZSBjaGVja3MgODI0MCAxMDUNCkluZmx1ZW5jZSBMaW5lYXIgaW50ZXJwb2xhdGlvbiByZWR1Y2VkIG1lYW4gYWJzb2x1dGUgZXJyb3IgZm9yIDMwIG9mIDQzIGxhYmVscyB3aXRoIGVhcmxpZXIgdGllcyBhbmQgMjcgd2l0aCBsYXRlciB0aWVzLiBFYWNoIGxhYmVsIGNvdW50cyBvbmNlLiBUaGUgbGFzdCByb3cgZXhjbHVkZXMgdGhlIGZpdmUgbGFyZ2VzdCBieSBtZWFuIG9ic2VydmVkIHNoYXJlIGF0IGVsaWdpYmxlIHdpdGhoZWxkIHN0YWdlczogTmV1cmFsIGNhbmFsLCBOZXVyYWwgdHViZSwgTGl2ZXIsIEhlYXJ0IGx1bWVuLCBTdXJyb3VuZGluZyBtZXNlbmNoeW1lIGFuZCBtZXNlbnRlcnkuIFRoaXMgaXMgYSBkZXNjcmlwdGl2ZSBzZW5zaXRpdml0eSBjaGVjay4gVGhlIHJhbmtpbmcgcmV2ZXJzZXMuIEJvdGggbmVhcmVzdC1zdGFnZSBtZXRob2RzIGhhdmUgbG93ZXIgYXZlcmFnZSBlcnJvciBhZnRlciBleGNsdXNpb24uDQpCZW5jaG1hcmsgMCA0IFswLjU3NDM0NTA5MjEzNTQ0NTgsIDAuNzMwMDc4NDk4NTk4MDY0LCAwLjgxMjMzOTk3MzA2ODE1ODldDQpCZW5jaG1hcmsgMSAxMDUgWzAuMTE2MDMzNzMwNzA5MzA2NTksIDAuMTcyODAzNjYxNTM1ODgzMTQsIDAuMTUwMzQ5Nzk5NzE2NTQ2N10NCkJlbmNobWFyayAyIDE3IFswLjI2Mzc3NzI4NDUyNjAwNzMsIDAuMzAxODY5NjQ5MjQ2NzY3NCwgMC4zMDE4Njk2NDkyNDY3Njc0XQ0KQmVuY2htYXJrIDMgMjUgWzAuMDY5OTc3OTA1ODQ2MjkwOTYsIDAuMjEwOTgzNTkyNjQyMjkyMjQsIDAuMTgzODI5Njk5NTE3MDc1N10NCkJlbmNobWFyayA0IDI4IFswLjEwMDcwMDc3MjEwNDI5ODA2LCAwLjE2Mzc4OTg4NjgyODkyNDk4LCAwLjEwMzgzMjQ1MjQzOTY0MjMxXQ0KQmVuY2htYXJrIDUgMzUgWzAuMDg5NDM1OTYwNjQxNjQxMzYsIDAuMDkwMDU0MTA3OTA4NzI3OTYsIDAuMDkwMDU0MTA3OTA4NzI3OTZdDQpCZW5jaG1hcmsgNiA4NSBbMC4wMzkxNjUwODk3OTEyNzMyNywgMC4wMzU2NjI0MTU1OTExNDA3ODUsIDAuMDM2Mjc3MDgwNDAyNzQ1NjQ2XQ0KV2l0aGhlbGQgb25lIHNwZWNpbWVuIGF0IGEgdGltZSDCtyA0IGNoZWNrcy4gTGFyZ2VzdCBhYnNvbHV0ZSBkaWZmZXJlbmNlIGF0IHN0YWdlIDE1IMK3IDEuMzczIHBlcmNlbnRhZ2UgcG9pbnRzLiBMaXZlciDCtyBwb3NpdGlvbiAxNC4wIMK3IEludGVycG9sYXRlZCDCtyAyLjM5MjglIMK3IENTMTMtODM2IHRvIENTMTUtMzUxMg0KW1snU3RhZ2UgMTMnLCAnODM2JywgJzE5JywgJzEyMCwzMzYnLCAnNi44OTg5NmUrNycsICcgMS4wMDUzJSddLCBbJ1N0YWdlIDE1JywgJzM1MTInLCAnMTEnLCAnMjUsMTcwLDg2NycsICcxLjI2MTkwZSs5JywgJyAzLjc4MDMlJ10sIFsnU3RhZ2UgMTYnLCAnNjUxNycsICczJywgJzcsNDY1LDQwOScsICc0LjEzMTAwZSs5JywgJyAzLjEwNzglJ10sIFsnU3RhZ2UgMTcnLCAnNjUyMScsICcxNCcsICcxNywyMTcsMTc2JywgJzMuNDU0NDVlKzknLCAnIDIuNTM0MCUnXSwgWydTdGFnZSAxOCcsICc2NTI0JywgJzI0JywgJzE5LDgyNywyNjInLCAnNC4wNjAwMmUrOScsICcgMy41MzU1JSddLCBbJ1N0YWdlIDIzJywgJzkyMjYnLCAnNTUnLCAnMiw1MTYsNzEzJywgJzIuMjMzMzFlKzExJywgJyA4LjAyMDYlJ11dDQpQb29sIFtbJzEzJywgJzEuMDEwMDUnLCAnMS4yNjU2NyUnLCAnNjIuMzE0NCUnLCAnMC4wMDAwMCUnLCAnMzYuNDIwMCUnLCAnMzYuNDIwMCUnXSwgWycxNScsICcxLjAzNzgwJywgJzQuNzA0NTUlJywgJzU5Ljg3MjIlJywgJzAuMDAwMDAlJywgJzM1LjQyMzIlJywgJzM1LjQyMzIlJ10sIFsnMTYnLCAnMS4wMzEwOCcsICczLjg3ODQ4JScsICc2MC40NTkzJScsICcwLjAwMDAwJScsICczNS42NjIyJScsICczNS42NjIyJSddLCBbJzE3JywgJzEuMDI1MzQnLCAnMy4xNjk4OSUnLCAnNjAuOTYyNyUnLCAnMC4wMDAwMCUnLCAnMzUuODY3NSUnLCAnMzUuODY3NSUnXSwgWycxOCcsICcxLjAzNTM2JywgJzQuNDA0MzglJywgJzYwLjA4NTYlJywgJzAuMDAwMDAlJywgJzM1LjUxMDAlJywgJzM1LjUxMDAlJ10sIFsnMjMnLCAnMS4wODAyMScsICc5LjgwODE4JScsICc1Ni4yMzkzJScsICcwLjAwMDAwJScsICczMy45NTI1JScsICczMy45NTI1JSddXQ0KUmVwbGVuaXNoZWQgbGl2ZXIgW1snMTMnLCAnMS4wMTAwNScsICczLjEzNDcyJScsICcxNTQuMzM2JScsICcxMzIuMjkxJScsICcxMy4yNjQxJScsICc3NC44MjAzJSddLCBbJzE1JywgJzEuMDM3ODAnLCAnMTEuNzE1OCUnLCAnMTQ5LjEwMSUnLCAnMTM1LjEyMyUnLCAnMTIuNTQ4MCUnLCAnNzQuMzA1OCUnXSwgWycxNicsICcxLjAzMTA4JywgJzkuNjQ1ODglJywgJzE1MC4zNjQlJywgJzEzNC40NDAlJywgJzEyLjcxNzklJywgJzc0LjQyOTglJ10sIFsnMTcnLCAnMS4wMjUzNCcsICc3Ljg3NDcwJScsICcxNTEuNDQ0JScsICcxMzMuODU1JScsICcxMi44NjQ3JScsICc3NC41MzYwJSddLCBbJzE4JywgJzEuMDM1MzYnLCAnMTAuOTYzMCUnLCAnMTQ5LjU2MCUnLCAnMTM0Ljg3NCUnLCAnMTIuNjA5NiUnLCAnNzQuMzUwOSUnXSwgWycyMycsICcxLjA4MDIxJywgJzI0LjYyOTUlJywgJzE0MS4yMjMlJywgJzEzOS4zODYlJywgJzExLjUyNzglJywgJzczLjUzMzMlJ11dDQpGaW5pdGUgc3VwcGx5IFtbJzEzJywgJzEuMDEwMDUnLCAnMy4xMzQ3MiUnLCAnMTU0LjMzNiUnLCAnMTMyLjI5MSUnLCAnMTMuMjY0MSUnLCAnNzQuODIwMyUnLCAnMi43MDkyOSUnLCAnTm90IHJlYWNoZWQnXSwgWycxNScsICcxLjAzNzgwJywgJzExLjcxNTglJywgJzE0OS4xMDElJywgJzEzNS4wMDAlJywgJzEyLjU0ODAlJywgJzc0LjE4MzElJywgJzAuMDAwMDAlJywgJzEuOTk4NDEnXSwgWycxNicsICcxLjAzMTA4JywgJzkuNjQ1ODglJywgJzE1MC4zNjQlJywgJzEzNC40NDAlJywgJzEyLjcxNzklJywgJzc0LjQyOTglJywgJzAuNTYwNDE2JScsICdOb3QgcmVhY2hlZCddLCBbJzE3JywgJzEuMDI1MzQnLCAnNy44NzQ3MCUnLCAnMTUxLjQ0NCUnLCAnMTMzLjg1NSUnLCAnMTIuODY0NyUnLCAnNzQuNTM2MCUnLCAnMS4xNDQ5OSUnLCAnTm90IHJlYWNoZWQnXSwgWycxOCcsICcxLjAzNTM2JywgJzEwLjk2MzAlJywgJzE0OS41NjAlJywgJzEzNC44NzQlJywgJzEyLjYwOTYlJywgJzc0LjM1MDklJywgJzAuMTI1NjczJScsICdOb3QgcmVhY2hlZCddLCBbJzIzJywgJzEuMDgwMjEnLCAnMjQuNjEwNCUnLCAnMTQxLjExNCUnLCAnMTM1LjAwMCUnLCAnMTEuNTI3OCUnLCAnNjkuMjc1NiUnLCAnMC4wMDAwMCUnLCAnMS45NDQ3NiddXQ0KODAgMjQyIDIzOA0K",
+            "retention_limit_bytes": 65536,
+            "retention_truncated": false,
+            "sha256": "sha256:09f7108be0ff0e3846dc9ce89cffcd4b552a7d0ae99102955d4456403b0a8f06"
+          },
+          "streams_complete": "YES"
+        },
+        "schema_version": "verifier-parent-process-observation-2",
+        "unobserved": [
+          "inherited-environment",
+          "inherited-stdin",
+          "pid-and-process-tree",
+          "descendants",
+          "network",
+          "undeclared-filesystem",
+          "external-effects"
+        ]
+      },
+      "platform_comparability": {
+        "compatible_platforms": [
+          "Windows"
+        ],
+        "environment_binding": {
+          "binding_version": "verifier-platform-comparison-environment-1",
+          "platform_machine": "AMD64",
+          "python_implementation": "CPython"
+        },
+        "mechanism_id": "verifier-generic-embryology-tissue-series-1",
+        "result_surfaces": [
+          "execution",
+          "declared_outputs",
+          "stdio"
+        ]
+      }
+    },
+    "resource_bounds": {
+      "certificate_size_bound": 0,
+      "memory_bound": 0,
+      "verification_cost_bound": 0
+    },
+    "verifier": {
+      "certificate_format": "VSTD1-GENERIC-RUN",
+      "dependencies": [
+        "python-stdlib"
+      ],
+      "deterministic": true,
+      "format_fragment": "CAPTURE,VALIDATE,REPRODUCE",
+      "implementation_hash": "sha256:88501f0424bbfb8c535fe6a6c3e5f929b0210b3665e564d39656705cec12c52b",
+      "parser_hash": "sha256:a22723546e86076a4a853e9d742e01bb84a7a7afecd0bde98ad4c8722368878b",
+      "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
+    }
+  },
+  "canonical_digest": "438fea1fc9862f5c494c2b749bfa54446685368f793f318297b925215c5ffa1e",
+  "claim_limitations": [
+    "Atlas inputs are pinned local files; their redistribution terms are inventoried separately and are not granted by this receipt.",
+    "All rates are hypothetical and dimensionless."
+  ],
+  "claim_scope": "Scenario computation over pinned atlas inputs with synthetic dimensionless rates. Balances are internal-consistency checks; the scenarios do not measure embryonic metabolism and must not be read as individual developmental trajectories.",
+  "claim_statement": "The recorded command ran tissue_series_test.py over the six pinned atlas specimens (stages 13, 15, 16, 17, 18, 23), printing per-specimen grid counts, closed-pool balances, replenished-liver scenarios, and finite-supply scenarios. An explicit rerun can compare the captured stdout bytes.",
+  "claim_title": "Tissue series, pool, replenished-liver, and finite-supply scenarios compute over the six atlas specimens",
+  "claims": {
+    "all_declared_artifacts_present": true,
+    "evaluator_claims": [],
+    "execution_completed": true,
+    "external_evaluation": null,
+    "output_digests_recorded": true
+  },
+  "execution": {
+    "command": [
+      "C:\\Users\\tyler\\miniforge3\\python.exe",
+      "-B",
+      "vstd_capture.py",
+      "tissue_series_stdout.txt",
+      "--",
+      "C:\\Users\\tyler\\miniforge3\\python.exe",
+      "-B",
+      "tissue_series_test.py"
+    ],
+    "cwd": ".",
+    "determinism_declared": "UNKNOWN",
+    "elapsed_ms": 168965.59580000758,
+    "ended_at_utc": "2026-12-15T07:07:11.017683+00:00",
+    "exit_code": 0,
+    "outcome": "COMPLETED",
+    "platform_system": "Windows",
+    "python_version": "3.12.8",
+    "seed_declared": null,
+    "started_at_utc": "2026-12-15T07:04:22.052166+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_snippet": "",
+    "stdout_sha256": "09f7108be0ff0e3846dc9ce89cffcd4b552a7d0ae99102955d4456403b0a8f06",
+    "stdout_snippet": "Profile checks 8240 105\r\nInfluence Linear interpolation reduced mean absolute error for 30 of 43 labels with earlier ties and 27 with later ties. Each label counts once. The last row excludes the five largest by mean observed share at eligible withheld stages: Neural canal, Neural tube, Liver, Heart lumen, Surrounding mesenchyme and mesentery. This is a descriptive sensitivity check. The ranking reverses. Both nearest-stage methods have lower average error after exclusion.\r\nBenchmark 0 4 [0.5743450921354458, 0.730078498598064, 0.8123399730681589]\r\nBenchmark 1 105 [0.11603373070930659, 0.17280366153588314, 0.1503497997165467]\r\nBenchmark 2 17 [0.2637772845260073, 0.3018696492467674, 0.3018696492467674]\r\nBenchmark 3 25 [0.06997790584629096, 0.21098359264229224, 0.1838296995170757]\r\nBenchmark 4 28 [0.10070077210429806, 0.16378988682892498, 0.10383245243964231]\r\nBenchmark 5 35 [0.08943596064164136, 0.09005410790872796, 0.09005410790872796]\r\nBenchmark 6 85 [0.03916508979127327, 0.035662415591140785, 0.036277080402745646]\r\nWithheld one specimen at a time \u00b7 4 checks. Largest absolute difference at stage 15 \u00b7 1.373 percentage points. Liver \u00b7 position 14.0 \u00b7 Interpolated \u00b7 2.3928% \u00b7 CS13-836 to CS15-3512\r\n[['Stage 13', '836', '19', '120,336', '6.89896e+7', ' 1.0053%'], ['Stage 15', '3512', '11', '25,170,867', '1.26190e+9', ' 3.7803%'], ['Stage 16', '6517', '3', '7,465,409', '4.13100e+9', ' 3.1078%'], ['Stage 17', '6521', '14', '17,217,176', '3.45445e+9', ' 2.5340%'], ['Stage 18', '6524', '24', '19,827,262', '4.06002e+9', ' 3.5355%'], ['Stage 23', '9226', '55', '2,516,713', '2.23331e+11', ' 8.0206%']]\r\nPool [['13', '1.01005', '1.26567%', '62.3144%', '0.00000%', '36.4200%', '36.4200%'], ['15', '1.03780', '4.70455%', '59.8722%', '0.00000%', '35.4232%', '35.4232%'], ['16', '1.03108', '3.87848%', '60.4593%', '0.00000%', '35.6622%', '35.6622%'], ['17', '1.02534', '3.16989%', '60.9627%', '0.00000%', '35.8675%', '35.8675%'], ['18', '1.03536', '4.40438%', '60.0856%', '0.00000%', '35.5100%', '35.5100%'], ['23', '1.08021', '9.80818%', '56.2393%', '0.00000%', '33.9525%', '33.9525%']]\r\nReplenished liver [['13', '1.01005', '3.13472%', '154.336%', '132.291%', '13.2641%', '74.8203%'], ['15', '1.03780', '11.7158%', '149.101%', '135.123%', '12.5480%', '74.3058%'], ['16', '1.03108', '9.64588%', '150.364%', '134.440%', '12.7179%', '74.4298%'], ['17', '1.02534', '7.87470%', '151.444%', '133.855%', '12.8647%', '74.5360%'], ['18', '1.03536', '10.9630%', '149.560%', '134.874%', '12.6096%', '74.3509%'], ['23', '1.08021', '24.6295%', '141.223%', '139.386%', '11.5278%', '73.5333%']]\r\nFinite supply [['13', '1.01005', '3.13472%', '154.336%', '132.291%', '13.2641%', '74.8203%', '2.70929%', 'Not reached'], ['15', '1.03780', '11.7158%', '149.101%', '135.000%', '12.5480%', '74.1831%', '0.00000%', '1.99841'], ['16', '1.03108', '9.64588%', '150.364%', '134.440%', '12.7179%', '74.4298%', '0.560416%', 'Not reached'], ['17', '1.02534', '7.87470%', '151.444%', '133.855%', '12.8647%', '74.5360%', '1.14499%', 'Not reached'], ['18', '1.03536', '10.9630%', '149.560%', '134.874%', '12.6096%', '74.3509%', '0.125673%', 'Not reached'], ['23', '1.08021', '24.6104%', '141.114%', '135.000%', '11.5278%', '69.2756%', '0.00000%', '1.94476']]\r\n80 242 238\r\n"
+  },
+  "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing specimen row or balance outside the printed values falsifies the recorded claim.",
+  "inputs": [
+    {
+      "byte_size": 18018,
+      "path": "tissue_series_test.py",
+      "present": true,
+      "role": "entrypoint_source",
+      "sha256": "fa708f27b141be278b732f89b7a4ea355df44e5346a56122d6113cf097c34a91"
+    },
+    {
+      "byte_size": 847,
+      "path": "vstd_capture.py",
+      "present": true,
+      "role": "entrypoint_source",
+      "sha256": "a5484f23164264387c2b256e4e24b3f6284d6c94e9737514ae1e19893926772a"
+    },
+    {
+      "byte_size": 5429,
+      "path": "sequence_grids.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "07379766f5f31d05f69ed96e809f517ae95edad6c8417b99b8301597788181c4"
+    },
+    {
+      "byte_size": 5531,
+      "path": "intermediate_grids.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "167fb067afda5350d1f72d7f1ddf8433a0321953b8e6e23ea52c54376d326b0c"
+    },
+    {
+      "byte_size": 76335,
+      "path": "stage_view.html",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "ae0bdac41eaded9169ade8557561d902fb87f1076229823df46ad7fa5f37edfb"
+    },
+    {
+      "byte_size": 119434,
+      "path": "specimen3512.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07"
+    },
+    {
+      "byte_size": 38018,
+      "path": "stage_network.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885"
+    },
+    {
+      "byte_size": 40646,
+      "path": "atlas_spacing.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "5bd8557c824b746dd869bee45405548afb34fcd5d1a29f9e27c9ba81886955c3"
+    },
+    {
+      "byte_size": 17229,
+      "path": "contact_lens.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "7261bd8eccdeeaf85f693d42b95fbb55ab353f61625b09dc746e3edc909611e0"
+    },
+    {
+      "byte_size": 3711,
+      "path": "contact_locator.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "ad57468a11fd3c9708d4c5c8a6209fbdfa6e7b420cc08ddda0e1ab3b0372ad58"
+    },
+    {
+      "byte_size": 94071,
+      "path": "contact_replay.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "82f2b88c6a7cdc76b366a1ca5d342c192bc30251e273cc04032db6165fbd118d"
+    },
+    {
+      "byte_size": 10236,
+      "path": "contact_stages.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "171cc1cb30de67994de0b0637a90aafeb5216cece8ce37b74956fd90d0a44564"
+    },
+    {
+      "byte_size": 1581,
+      "path": "contact_volume.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "e294aff179c5f6d0bfd7d4190045117ff76211f5c20a285fd794d6437f657173"
+    },
+    {
+      "byte_size": 7273,
+      "path": "extent_forecast.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "d49233e8833f955d4fbe39d2c7b7699df521a38199744ed32aaf0d015e778bbf"
+    },
+    {
+      "byte_size": 4896,
+      "path": "face_history.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "4c12c646bc3d153e09df55e2551d1c298224fff8091e2fc1a8104410c54a7e25"
+    },
+    {
+      "byte_size": 2382,
+      "path": "guided_catalog.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "e756a898a62f625c059aecdcc94effa6c0cce787fe6d624b302ad628c2363933"
+    },
+    {
+      "byte_size": 1265,
+      "path": "guided_middle.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "fb8682aca2cc9aab7e03970e6e4448ec49789e75d32ae009e20368f094f53f24"
+    },
+    {
+      "byte_size": 2985,
+      "path": "intermediate_sample.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8a004cdc1adbd42ebb7a32b8c6987fd7cc8aa428912a398eca4623ef0ebefd1b"
+    },
+    {
+      "byte_size": 11033,
+      "path": "label_surface.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "364ea1fb038e7c72c941a0146534a96e95e0d730bf46636f5ac00da8d9766ac2"
+    },
+    {
+      "byte_size": 27614,
+      "path": "landmark.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "36d6c63e1686fd283566e57e52984db6b0c756401324afb34f34f27e16cbf414"
+    },
+    {
+      "byte_size": 3492,
+      "path": "middle_components.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "c96aa25a74dffa564573ce383ddfe25b9dbfe6e04e5d8f990d616ad5ba192a46"
+    },
+    {
+      "byte_size": 6620,
+      "path": "middle_index.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "6978dd1884c7bedec30b8537a84c9709830902800567b40c279acb766e152318"
+    },
+    {
+      "byte_size": 7491,
+      "path": "palette_evidence.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "aa38401ccc4242dc0b1aec95f1600dee8a2f9741f52a78c3f7be3ddf24ffc07d"
+    },
+    {
+      "byte_size": 6225,
+      "path": "sequence_frame.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "116435071d27a3ba7696d82c3038d1c4bc721999872b5d38d4f00a145118721e"
+    },
+    {
+      "byte_size": 10486,
+      "path": "sequence_mesh.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "04431fb265142aa93967c902891532d5f62e10e419f1eb1e49815f2b9102ffdd"
+    },
+    {
+      "byte_size": 7891,
+      "path": "sequence_surface.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "447b94baa890cb78edfebd7311bdb2f42f3f5de7c5aacd5e6d39465cfb33c21b"
+    },
+    {
+      "byte_size": 1765,
+      "path": "slice_decode.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "5f0e0941e0028819fd348d3aba5c63446016d255a76879c43d2fe4eae73d31ab"
+    },
+    {
+      "byte_size": 2198,
+      "path": "stage_adaptive.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "d83324ad62be5e00a5dd9252078d42f9c773746fd792051d330db78659bb1857"
+    },
+    {
+      "byte_size": 8141,
+      "path": "stage_assembly.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "9d58e2726410e68d45c4e6d96747e5644f25e4fa773edfd474f87a7f747e686e"
+    },
+    {
+      "byte_size": 2654,
+      "path": "stage_benchmark.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "937c4190b8ae09ef7127d13cdf18ffa61bc4543d610369291760f4d652385dae"
+    },
+    {
+      "byte_size": 5041,
+      "path": "stage_blocks.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "026e4c67274706de65ed780cadb0ba1fcefa7f5a51323ab441442a1859aea24b"
+    },
+    {
+      "byte_size": 2777,
+      "path": "stage_components.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "f44d3b82ac7daded1a21d94581b91602f542ec59919eec55b2a1616e87601707"
+    },
+    {
+      "byte_size": 11352,
+      "path": "stage_contact_forecast.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "f4ea0257ad410ca247654cb585d3fe50e98a096bfeece3b958a91192f522302d"
+    },
+    {
+      "byte_size": 674,
+      "path": "stage_context.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "9d5d07cdec85add5e907dbac2f11c91f49c69596bc2949ae5f40c1f710881dfc"
+    },
+    {
+      "byte_size": 21775,
+      "path": "stage_cut.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "27136d2dbb850bdae0dcd8995d2f8d580ec62416390c3106e97ba1fbcd42aef7"
+    },
+    {
+      "byte_size": 1297,
+      "path": "stage_distance.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "a01c6b73096c1457f39fba83e5f0a91074ad530ccc5270ae46fa74c5c838a2d3"
+    },
+    {
+      "byte_size": 4080,
+      "path": "stage_evolution.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "af8ee31b31fb1d81b06be82e1438a4b0df218761ec51414665f80d0ff198588f"
+    },
+    {
+      "byte_size": 1996,
+      "path": "stage_exchange.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "fde60d4b91f5002ad67edc74f136423d3f52e610ae9caecf184ef28a937843f7"
+    },
+    {
+      "byte_size": 7156,
+      "path": "stage_faces.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "212db3e3a5509add3b3bffa860f622a56dd8a8174c225c30ba5b8848bec5c463"
+    },
+    {
+      "byte_size": 5950,
+      "path": "stage_forecast.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "86934258e9193cad77c53fcdb9ce23f9fe48fe5fda0b6209947e595a73e7aaa6"
+    },
+    {
+      "byte_size": 8674,
+      "path": "stage_gap.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "f2c22c80c13bdafec144b9062f17664843eb81e0076d220d38f8bc8ea75f59e2"
+    },
+    {
+      "byte_size": 2650,
+      "path": "stage_gap_balance.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "f215281d1938e9468e959dcfabe5f7d6ecb3ff510e944e0ea788c508e94ef30f"
+    },
+    {
+      "byte_size": 2060,
+      "path": "stage_gap_network.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "e64165a5b456203e55543accfb2f8ae6a55290391a6f62a8c4c845b2198da0ab"
+    },
+    {
+      "byte_size": 9290,
+      "path": "stage_gap_volume.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "ed52d2b0384ee870a48b12d55899e937cdfe6c059847f80af61888ad21626699"
+    },
+    {
+      "byte_size": 9167,
+      "path": "stage_geometry.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "7fa2331212091e0b3708fc14e3abc6ab83aba708a37519e72aa7439fbcca2622"
+    },
+    {
+      "byte_size": 14508,
+      "path": "stage_local_surface.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "4623873ca3bfd2820e3fa96e0a808446f22ffad1ce4850133ab48e0d608a8b27"
+    },
+    {
+      "byte_size": 2977,
+      "path": "stage_materials.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "23c40bbe0c6dec66264b65300f1a183c4b9dd764ebf611dab526670f9c0239ff"
+    },
+    {
+      "byte_size": 2643,
+      "path": "stage_names.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "20fe54ec5da5fae57521c19aa6f20f065256e101217e50567a17b41a55311fda"
+    },
+    {
+      "byte_size": 8376,
+      "path": "stage_native.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8a5876cceb425cd4c23814f545cff634f516a983ed68b66b1f6041c01c9ddc0f"
+    },
+    {
+      "byte_size": 12222,
+      "path": "stage_oblique.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "d7ac0a253f17bc13a0b459cc971bd45b8b557bcf7004f5a813996bdf11daaab3"
+    },
+    {
+      "byte_size": 878,
+      "path": "stage_pairs.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "7a525e742be6016687d8e2b46109bf1dc53f7375e9cfa0f5cb6f1dd8624d6cf8"
+    },
+    {
+      "byte_size": 18886,
+      "path": "stage_palette_audit.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "97fc5c71da46111a1280659ff3bb530e4fce8a214967ac5ad5970818a98ee7f0"
+    },
+    {
+      "byte_size": 3450,
+      "path": "stage_piece_graph.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "e611ba821ba420b6b8902dc9e65b5f32ad28d465f89c708f75cc548df2b575fa"
+    },
+    {
+      "byte_size": 9133,
+      "path": "stage_projection.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8294483760cc0ca953daf961f4b650b58428eef4e610045f80305f8b29ef1822"
+    },
+    {
+      "byte_size": 2254,
+      "path": "stage_proper_joint.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "1a2203298f4851b38378996d451d96fcb1a22a8822b7b098f0c4c5077e3ebda5"
+    },
+    {
+      "byte_size": 3713,
+      "path": "stage_radial.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "e6abd59c4b2ae03b6a2dddcf060178ecd559db24b7d9bbd0a6987baadd57ebe0"
+    },
+    {
+      "byte_size": 1839,
+      "path": "stage_rank.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "9ec53f08370a77fd9e25597e5ff4abc223fd9ad0c0b928c76905fa338b49c68d"
+    },
+    {
+      "byte_size": 1557,
+      "path": "stage_refine.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "e207e42eeb1557803fa7efc2bf13e3f96f1003bd4351228cb06c81aba281b361"
+    },
+    {
+      "byte_size": 3156,
+      "path": "stage_report.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "601046bc1a03a2ad748e2831ab4c193c15f23d3ff923593265ec8413b6d51e98"
+    },
+    {
+      "byte_size": 3327,
+      "path": "stage_scale.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8100469be62d5419920c955cb3d77b6e038e312377a124c6af841db5bbdfff8b"
+    },
+    {
+      "byte_size": 866,
+      "path": "stage_sensitivity.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8c9fd774744d8997de2dfa94a46fcc8c20293f0f62c696b00e78f8803b2504e1"
+    },
+    {
+      "byte_size": 2973,
+      "path": "stage_slabs.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "1d0a33ad3462e6dc0937f87f98e2831b2f3cbd2895b5c699fa4b4800ac016104"
+    },
+    {
+      "byte_size": 64864,
+      "path": "stage_view.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "59fa76e03c6df0d8baa7c7e71f28e4731e563e05ccda844b92f99d9a693a71aa"
+    },
+    {
+      "byte_size": 6423,
+      "path": "stage_windows.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "ce59ef4083e6813cb2d41c87a6aa849b365ab15016d7c933f9ff5543f8afed19"
+    }
+  ],
+  "outputs": [
+    {
+      "byte_size": 3243,
+      "path": "tissue_series_stdout.txt",
+      "present": true,
+      "role": "primary_output",
+      "sha256": "fc76b4c130e19f8bb4857552caac2201bf99d514f5bd64a37d637f7f325a5931"
+    }
+  ],
+  "provenance_linkage": [],
+  "receipt_id": "EMBRYO-TISSUE-000001",
+  "receipt_kind": "generic_computational_run",
+  "reproducibility": {
+    "declared_ceiling": "CONTENT_IDENTICAL",
+    "highest_demonstrated_level": null,
+    "reproduction_command": "vstd reproduce <receipt-dir>",
+    "supported_levels": [
+      "CONTENT_IDENTICAL"
+    ]
+  },
+  "schema_version": "VSTD-1",
+  "source_state": {
+    "captured_at_utc": "2026-12-15T07:07:11.125105+00:00",
+    "command_executed": "C:\\Users\\tyler\\miniforge3\\python.exe -B vstd_capture.py tissue_series_stdout.txt -- C:\\Users\\tyler\\miniforge3\\python.exe -B tissue_series_test.py",
+    "git": {
+      "branch": "UNKNOWN",
+      "commit_sha": "NOT_A_GIT_REPO",
+      "dirty_files": [],
+      "is_dirty": false,
+      "remote_origin": "",
+      "untracked_files": []
+    },
+    "local_repository_path": ".",
+    "portable_repository_id": "local/open-embryology-sim",
+    "runtime": {
+      "hostname_masked": "node-a17aea80229b",
+      "platform_machine": "AMD64",
+      "platform_release": "11",
+      "platform_system": "Windows",
+      "python_implementation": "CPython",
+      "python_version": "3.12.8"
+    },
+    "source_file_hashes": {
+      "open-embryology-sim/atlas_spacing.js": "5bd8557c824b746dd869bee45405548afb34fcd5d1a29f9e27c9ba81886955c3",
+      "open-embryology-sim/contact_lens.js": "7261bd8eccdeeaf85f693d42b95fbb55ab353f61625b09dc746e3edc909611e0",
+      "open-embryology-sim/contact_locator.js": "ad57468a11fd3c9708d4c5c8a6209fbdfa6e7b420cc08ddda0e1ab3b0372ad58",
+      "open-embryology-sim/contact_replay.js": "82f2b88c6a7cdc76b366a1ca5d342c192bc30251e273cc04032db6165fbd118d",
+      "open-embryology-sim/contact_stages.js": "171cc1cb30de67994de0b0637a90aafeb5216cece8ce37b74956fd90d0a44564",
+      "open-embryology-sim/contact_volume.js": "e294aff179c5f6d0bfd7d4190045117ff76211f5c20a285fd794d6437f657173",
+      "open-embryology-sim/extent_forecast.js": "d49233e8833f955d4fbe39d2c7b7699df521a38199744ed32aaf0d015e778bbf",
+      "open-embryology-sim/face_history.js": "4c12c646bc3d153e09df55e2551d1c298224fff8091e2fc1a8104410c54a7e25",
+      "open-embryology-sim/guided_catalog.js": "e756a898a62f625c059aecdcc94effa6c0cce787fe6d624b302ad628c2363933",
+      "open-embryology-sim/guided_middle.js": "fb8682aca2cc9aab7e03970e6e4448ec49789e75d32ae009e20368f094f53f24",
+      "open-embryology-sim/intermediate_grids.js": "167fb067afda5350d1f72d7f1ddf8433a0321953b8e6e23ea52c54376d326b0c",
+      "open-embryology-sim/intermediate_sample.js": "8a004cdc1adbd42ebb7a32b8c6987fd7cc8aa428912a398eca4623ef0ebefd1b",
+      "open-embryology-sim/label_surface.js": "364ea1fb038e7c72c941a0146534a96e95e0d730bf46636f5ac00da8d9766ac2",
+      "open-embryology-sim/landmark.js": "36d6c63e1686fd283566e57e52984db6b0c756401324afb34f34f27e16cbf414",
+      "open-embryology-sim/middle_components.js": "c96aa25a74dffa564573ce383ddfe25b9dbfe6e04e5d8f990d616ad5ba192a46",
+      "open-embryology-sim/middle_index.js": "6978dd1884c7bedec30b8537a84c9709830902800567b40c279acb766e152318",
+      "open-embryology-sim/palette_evidence.js": "aa38401ccc4242dc0b1aec95f1600dee8a2f9741f52a78c3f7be3ddf24ffc07d",
+      "open-embryology-sim/sequence_frame.js": "116435071d27a3ba7696d82c3038d1c4bc721999872b5d38d4f00a145118721e",
+      "open-embryology-sim/sequence_grids.js": "07379766f5f31d05f69ed96e809f517ae95edad6c8417b99b8301597788181c4",
+      "open-embryology-sim/sequence_mesh.js": "04431fb265142aa93967c902891532d5f62e10e419f1eb1e49815f2b9102ffdd",
+      "open-embryology-sim/sequence_surface.js": "447b94baa890cb78edfebd7311bdb2f42f3f5de7c5aacd5e6d39465cfb33c21b",
+      "open-embryology-sim/slice_decode.js": "5f0e0941e0028819fd348d3aba5c63446016d255a76879c43d2fe4eae73d31ab",
+      "open-embryology-sim/specimen3512.js": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07",
+      "open-embryology-sim/stage_adaptive.js": "d83324ad62be5e00a5dd9252078d42f9c773746fd792051d330db78659bb1857",
+      "open-embryology-sim/stage_assembly.js": "9d58e2726410e68d45c4e6d96747e5644f25e4fa773edfd474f87a7f747e686e",
+      "open-embryology-sim/stage_benchmark.js": "937c4190b8ae09ef7127d13cdf18ffa61bc4543d610369291760f4d652385dae",
+      "open-embryology-sim/stage_blocks.js": "026e4c67274706de65ed780cadb0ba1fcefa7f5a51323ab441442a1859aea24b",
+      "open-embryology-sim/stage_components.js": "f44d3b82ac7daded1a21d94581b91602f542ec59919eec55b2a1616e87601707",
+      "open-embryology-sim/stage_contact_forecast.js": "f4ea0257ad410ca247654cb585d3fe50e98a096bfeece3b958a91192f522302d",
+      "open-embryology-sim/stage_context.js": "9d5d07cdec85add5e907dbac2f11c91f49c69596bc2949ae5f40c1f710881dfc",
+      "open-embryology-sim/stage_cut.js": "27136d2dbb850bdae0dcd8995d2f8d580ec62416390c3106e97ba1fbcd42aef7",
+      "open-embryology-sim/stage_distance.js": "a01c6b73096c1457f39fba83e5f0a91074ad530ccc5270ae46fa74c5c838a2d3",
+      "open-embryology-sim/stage_evolution.js": "af8ee31b31fb1d81b06be82e1438a4b0df218761ec51414665f80d0ff198588f",
+      "open-embryology-sim/stage_exchange.js": "fde60d4b91f5002ad67edc74f136423d3f52e610ae9caecf184ef28a937843f7",
+      "open-embryology-sim/stage_faces.js": "212db3e3a5509add3b3bffa860f622a56dd8a8174c225c30ba5b8848bec5c463",
+      "open-embryology-sim/stage_forecast.js": "86934258e9193cad77c53fcdb9ce23f9fe48fe5fda0b6209947e595a73e7aaa6",
+      "open-embryology-sim/stage_gap.js": "f2c22c80c13bdafec144b9062f17664843eb81e0076d220d38f8bc8ea75f59e2",
+      "open-embryology-sim/stage_gap_balance.js": "f215281d1938e9468e959dcfabe5f7d6ecb3ff510e944e0ea788c508e94ef30f",
+      "open-embryology-sim/stage_gap_network.js": "e64165a5b456203e55543accfb2f8ae6a55290391a6f62a8c4c845b2198da0ab",
+      "open-embryology-sim/stage_gap_volume.js": "ed52d2b0384ee870a48b12d55899e937cdfe6c059847f80af61888ad21626699",
+      "open-embryology-sim/stage_geometry.js": "7fa2331212091e0b3708fc14e3abc6ab83aba708a37519e72aa7439fbcca2622",
+      "open-embryology-sim/stage_local_surface.js": "4623873ca3bfd2820e3fa96e0a808446f22ffad1ce4850133ab48e0d608a8b27",
+      "open-embryology-sim/stage_materials.js": "23c40bbe0c6dec66264b65300f1a183c4b9dd764ebf611dab526670f9c0239ff",
+      "open-embryology-sim/stage_names.js": "20fe54ec5da5fae57521c19aa6f20f065256e101217e50567a17b41a55311fda",
+      "open-embryology-sim/stage_native.js": "8a5876cceb425cd4c23814f545cff634f516a983ed68b66b1f6041c01c9ddc0f",
+      "open-embryology-sim/stage_network.js": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885",
+      "open-embryology-sim/stage_oblique.js": "d7ac0a253f17bc13a0b459cc971bd45b8b557bcf7004f5a813996bdf11daaab3",
+      "open-embryology-sim/stage_pairs.js": "7a525e742be6016687d8e2b46109bf1dc53f7375e9cfa0f5cb6f1dd8624d6cf8",
+      "open-embryology-sim/stage_palette_audit.js": "97fc5c71da46111a1280659ff3bb530e4fce8a214967ac5ad5970818a98ee7f0",
+      "open-embryology-sim/stage_piece_graph.js": "e611ba821ba420b6b8902dc9e65b5f32ad28d465f89c708f75cc548df2b575fa",
+      "open-embryology-sim/stage_projection.js": "8294483760cc0ca953daf961f4b650b58428eef4e610045f80305f8b29ef1822",
+      "open-embryology-sim/stage_proper_joint.js": "1a2203298f4851b38378996d451d96fcb1a22a8822b7b098f0c4c5077e3ebda5",
+      "open-embryology-sim/stage_radial.js": "e6abd59c4b2ae03b6a2dddcf060178ecd559db24b7d9bbd0a6987baadd57ebe0",
+      "open-embryology-sim/stage_rank.js": "9ec53f08370a77fd9e25597e5ff4abc223fd9ad0c0b928c76905fa338b49c68d",
+      "open-embryology-sim/stage_refine.js": "e207e42eeb1557803fa7efc2bf13e3f96f1003bd4351228cb06c81aba281b361",
+      "open-embryology-sim/stage_report.js": "601046bc1a03a2ad748e2831ab4c193c15f23d3ff923593265ec8413b6d51e98",
+      "open-embryology-sim/stage_scale.js": "8100469be62d5419920c955cb3d77b6e038e312377a124c6af841db5bbdfff8b",
+      "open-embryology-sim/stage_sensitivity.js": "8c9fd774744d8997de2dfa94a46fcc8c20293f0f62c696b00e78f8803b2504e1",
+      "open-embryology-sim/stage_slabs.js": "1d0a33ad3462e6dc0937f87f98e2831b2f3cbd2895b5c699fa4b4800ac016104",
+      "open-embryology-sim/stage_view.html": "ae0bdac41eaded9169ade8557561d902fb87f1076229823df46ad7fa5f37edfb",
+      "open-embryology-sim/stage_view.js": "59fa76e03c6df0d8baa7c7e71f28e4731e563e05ccda844b92f99d9a693a71aa",
+      "open-embryology-sim/stage_windows.js": "ce59ef4083e6813cb2d41c87a6aa849b365ab15016d7c933f9ff5543f8afed19",
+      "open-embryology-sim/tissue_series_test.py": "fa708f27b141be278b732f89b7a4ea355df44e5346a56122d6113cf097c34a91",
+      "open-embryology-sim/vstd_capture.py": "a5484f23164264387c2b256e4e24b3f6284d6c94e9737514ae1e19893926772a"
+    },
+    "target_name": "open-embryology-sim-tissue-series-test"
+  }
+}

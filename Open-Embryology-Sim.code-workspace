@@ -1,0 +1,113 @@
+{
+  "folders": [
+    {
+      "name": "Open Embryology Sim",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "search.exclude": {
+      "**/.before_*/**": true
+    },
+    "files.exclude": {
+      ".before_*": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Pool solver",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "stage_pool_test.js"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Independent transport reference",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "stage_network_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Offline tissue viewer",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tissue_series_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Joint solver equivalence",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "joint_equivalence_test.js"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Offline joint controls",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "joint_controls_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Offline connected slider",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "joint_connected_slider_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Six-stage matrix (downloads atlas)",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "specimen3512_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": {
+            "ONLY_POOL_MATRIX": "1"
+          }
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

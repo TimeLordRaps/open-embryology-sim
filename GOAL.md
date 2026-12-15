@@ -1,0 +1,16 @@
+# Open Embryology Sim
+
+Build an open, professionally rendered, interactive three-dimensional simulation of human development from fertilization through birth and neonatal care. Aim to reduce avoidable suffering and make earlier recognition of developmental problems accessible across hospitals with widely different resources. Treat health impact as an outcome to demonstrate independently.
+
+Start with a question a clinician or researcher could falsify. For example, how much does uncertainty in an anatomical boundary change a transport estimate? Give every visible structure a developmental stage, coordinate system, scale, source and uncertainty. Distinguish observation, reconstruction, mechanistic simulation and illustration on screen. Connect molecular, cellular, tissue and organ models only where the quantities exchanged, units and error bounds are documented. Enable inspection across scales and time. Make the interface beautiful, accessible and usable offline. Reserve the TimeLord's irreverent humor for optional educational moments.
+
+Build two separable workspaces.
+
+1. In the longitudinal research workspace, replay synthetic cases with time-stamped observations. Model missing, delayed and conflicting ultrasound and inexpensive laboratory observations. Recompute ensembles over months as evidence arrives. Prevent future information leakage. Compare forecasts with simple baselines and measure calibration, abstention and errors across sites and resource levels. Study how available evidence changes differential diagnosis in independently reviewed retrospective evaluations. Keep clinical use gated on separate validation and authorization.
+2. In the experimental workspace, expose assumptions, parameter ranges, sensitivity, uncertainty and failure modes. Save and compare reproducible counterfactual runs. For neonatal logistics, simulate inventory, lead times, transport interruptions and capacity under hypothetical surges in demand. Keep patient treatment, dosing, pathogen experimentation and real dispatch outside the simulator.
+
+Identify the relevant Conference on Neural Information Processing Systems embryology challenge from primary sources. Record its species, stages, task, evaluation rules and data rights before adopting a benchmark. Explain what each benchmark can establish about human development.
+
+Repeat a bounded implementation and improvement cycle. Inspect the live repository and applicable instructions. Choose the most consequential testable gap. Define acceptance and falsification conditions. Implement a reversible change. Compare against independent calculations or held-out observations, test counterexamples and exercise the actual interface. Record source versions, seeds, units, assumptions, failures, reproducible commands and remaining unknowns. Keep improvements only when the evidence supports the intended claim. Preserve rollback and user authority. Never promote synthetic agreement into clinical evidence. Never publish, deploy or transmit sensitive data without authorization.
+
+End each cycle with a working artifact, a bounded evidence report and the next falsifiable question. Keep the research objective active while independent validation and downstream benefit remain unestablished.

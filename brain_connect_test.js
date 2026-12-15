@@ -1,0 +1,16 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {labelIslands,islandChanges}=require("./brain_connect");
+const label=(values,w=values.length,h=1)=>labelIslands(Uint8Array.from(values),w,h);
+assert.equal(label([0,1,1,0],2,2).codes.length,3);
+assert.equal(label([0,0,0,1,1,0,0,0],2,2).codes.length,3);
+assert.equal(label([1,0,0,0,1,0,0,0],2,2).codes.length,2);
+const before=label([1,0,1,0,1,0,1]);
+const after=label([1,1,0,1,0,1,0]);
+const changes=islandChanges(before,[1,2,0,3,0,3,0],after);
+assert.deepEqual(changes[1],{before:4,after:3,lost:1,lostCells:1,merged:1,split:1});
+assert.throws(()=>islandChanges(before,[1,2,0,3,0,3,0],label([2,2,0,1,0,1,0])));
+const same=label([1,0,1,0,1,0,1]);
+assert.equal(islandChanges(before,[1,0,1,0,2,0,3],same)[1].lost,1);
+assert.equal(islandChanges(before,[1,0,1,0,2,0,3],same)[1].split,1);
+console.log("PASS boundary, diagonal, depth, label mismatch, lost, split and merged groups including equal totals");

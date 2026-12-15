@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Result timing · open-embryology-sim</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.controls label{display:grid;gap:4px;color:#bed0cf}
+.controls select{min-width:0;width:100%}
+.track{background:#0d2023;position:relative;height:13px;border-radius:4px;margin:8px 0 19px}
+.track span{position:absolute;background:#62aab8;height:100%;border-radius:4px}
+.track i{position:absolute;top:-4px;width:2px;background:#ffc289;height:21px}
+#clock{margin-top:16px}#clock input{width:100%}
+#out{margin-top:16px}main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL CASES · 0.16.0</small></header>
+<nav><a id="back" href="pregnancy.html">Pregnancy timeline</a><a href="capacity.html">Shared capacity</a><a href="surge.html">Diagnostic surge</a></nav>
+<h1>When results arrive</h1>
+<p>Replay a fictional pregnancy visit by visit. The selected case is last in a group arriving together. Each visit has its own settings. Only readings released by the clock can enter later projections. Only the selected schedule releases readings in this view.</p>
+<section>
+<div class="controls" id="settings">
+<label>Case<select id="patient"><option value="0">Aster</option><option value="1">Clover</option></select></label>
+<label>Visit<select id="visit"></select></label>
+<label>Measurement<select id="metric"></select></label>
+<label>Schedule<select id="mode"><option value="best">Joint search</option><option value="queued">Separate plans</option></select></label>
+<label>Origin<select id="origin"><option>Harbor</option><option>Valley</option><option>Ridge</option></select></label>
+<label>Arrivals<select id="count"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>Starts per hour per service<select id="starts"><option>1</option><option>2</option><option>3</option></select></label>
+<label>Outage<select id="outage"><option value="">None</option><option>Harbor</option><option>Valley</option><option>Ridge</option></select></label>
+<label>Ultrasound report hold in weeks<select id="hold"><option>0</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+<label>Blood report hold in hours<select id="bloodHold"><option>0</option><option>6</option><option>12</option><option>24</option><option>48</option></select></label>
+<label>Budget per encounter<select id="budget"><option>0</option><option>25</option><option selected>40</option><option>60</option></select></label>
+</div>
+<div id="clock"><label class="control">Hours after arrival <output id="now"></output><input id="hour" type="range" min="0" max="48" value="0" step="1"></label></div>
+<div class="row"><button id="rewind">Return to arrival</button><button id="next">Next result</button><button id="advance">Next visit</button><button id="save">Save visit history</button></div>
+</section>
+<section style="margin-top:16px"><label>Reopen a saved fictional history <input style="width:100%" type="file" accept=".json" id="loadHistory"></label>
+<p>Save before leaving. Reopening replaces this case’s settings through the saved visit and resets its later visits. Earlier edits recalculate later history. Only fictional simulator exports are supported.</p><div role="status" id="loadStatus"></div></section>
+<section style="margin-top:16px"><small>FICTIONAL FORECAST CHECK</small>
+<h2>Save a projection for a later visit</h2>
+<p>Try Clover at week 18, hour 11. Choose week 24 and save before advancing. The forecast stays selected until you replace it or leave this page.</p>
+<div class="row"><select aria-label="Future measurement and spacing" id="futureWeek" style="max-width:100%"></select><button id="saveForecast" disabled>Save forecast</button></div>
+<label>Reopen a forecast file <input type="file" accept=".json" id="loadForecast" style="width:100%"></label>
+<div role="status" id="forecastMessage"></div>
+<div id="savedResult" aria-live="polite"></div>
+<div class="row"><button id="sourceHistory" disabled>Download source history</button><button id="saveScore" disabled>Export scored comparison</button></div>
+<details><summary>What this check establishes</summary><p>The forecast file includes the visit history at selection and one future projection. A mismatch in earlier settings blocks scoring. To revisit those settings, download the source history and reopen it above. The clock is simulated and can be rewound. These unsigned files cannot establish when someone made the forecast in real life.</p></details></section>
+<div id="out" aria-live="polite"></div>
+<details><summary>Assumptions and evidence limits</summary>
+<p>The shared capacity solver uses a fictional 24-hour results window and zero additional referral delay. The joint objective prioritizes worst delay, then cost and total elapsed time across all encounters. It may slow an individual result. All times are simulated. The fictional maternal blood count supplies one hemoglobin reading when available. Blood pressure is timing only. Neither service changes the fetal projections.</p>
+<p>The 48-hour clock controls the current visit. Each visit starts at its exact gestational week. Each optional report hold is a fictional delay after service completion and does not occupy equipment. Advancing visits accounts for the elapsed weeks. Switching plans or rewinding reconstructs a separate hypothetical history. The full pregnancy timeline and local source files contain the fictional examples. This is not an access control system.</p>
+<p>The last recorded ultrasound measurement starts 2,000 hypothetical paths with independent growth-rate increments. The middle 80% has no established individual coverage. The grid uses the largest interval of four to six weeks that divides the gap from the prior scan, otherwise four. No result is imputed. The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7858163/#tbl6">published growth-rate equations</a> describe population measurements.</p></details>
+<script src="trajectory.js"></script><script src="velocity.js"></script><script src="growth.js"></script><script src="access_plan.js"></script><script src="capacity.js"></script><script src="encounter.js"></script><script src="maternal.js"></script><script src="forecast_review.js"></script><script src="forecast_review_view.js"></script><script src="continuity.js"></script><script src="saved_forecast.js"></script><script src="saved_forecast_view.js"></script><script src="revisions.js"></script><script src="encounter_view.js"></script></html>
+

@@ -1,0 +1,58 @@
+"""Withhold each interior template. Evaluate the same interpolation used in the viewer."""
+from pathlib import Path
+import json
+import subprocess
+import numpy as np
+from scipy.ndimage import binary_erosion,binary_dilation
+from scipy.spatial import cKDTree
+from brain_weeks import read
+
+root=Path(__file__).parent
+manifest=json.loads((root/"brain_weeks.js").read_text().split("=",1)[1].strip().rstrip(";"))
+
+def template(w):
+    x,pin,_=read(w,"tissue")
+    assert pin==manifest[str(w)]["pin"]
+    return x.ravel(order="F").reshape(155,189,135)
+
+def distances(m,coords):
+    # Only boundary cells can be nearest to a query of opposite membership.
+    outer=binary_dilation(m)^m
+    inner=m^binary_erosion(m,border_value=1)
+    inside=m[tuple(coords.T)]
+    result=np.zeros(len(coords))
+    for where,edge in [(inside,outer),(~inside,inner)]:
+        result[where]=cKDTree(np.argwhere(edge)).query(coords[where])[0]
+    return result
+
+def predict(a,b,code):
+    script="""const {atlasTransition}=require('./brain_time');
+    const bytes=require('fs').readFileSync(0),n=bytes.length/2;
+    const f=atlasTransition(new Uint8Array(bytes.subarray(0,n)),new Uint8Array(bytes.subarray(n)),Number(process.argv[1]));
+    process.stdout.write(f(.5));"""
+    raw=subprocess.check_output(["node","-e",script,str(code)],input=a.tobytes()+b.tobytes(),cwd=root)
+    return np.frombuffer(raw,np.uint8).reshape(a.shape).astype(bool)
+
+def dice(x,y):
+    return 2*(x&y).sum()/(x.sum()+y.sum())
+
+if __name__=="__main__":
+    a,truth=template(23),template(24)
+    scores=[]
+    for week in range(24,38):
+        b=template(week+1)
+        code=6
+        x,y,z=[v==code for v in (a,b,truth)]
+        predicted=predict(a,b,code)
+        coordinates=np.argwhere(x^y)
+        left,right=distances(x,coordinates),distances(y,coordinates)
+        expected=x.copy()
+        q=tuple(coordinates.T)
+        expected[q]=np.where(x[q],left>right,right>left)
+        np.testing.assert_array_equal(expected,predicted)
+        scores.append([dice(x,z),dice(y,z),dice(predicted,z),abs(int(predicted.sum())-int(z.sum()))*.799999**3/1000])
+        print(week,np.round(scores[-1],4),flush=True)
+        a,truth=truth,b
+    rows=np.array(scores)
+    print("Mean earlier, later, interpolated, absolute cubic centimetre error",rows.mean(axis=0))
+    print("Better than both",sum(rows[:,2]>rows[:,:2].max(axis=1)),"worse than both",sum(rows[:,2]<rows[:,:2].min(axis=1)))

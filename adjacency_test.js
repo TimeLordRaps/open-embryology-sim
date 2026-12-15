@@ -1,0 +1,17 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {labelInterfaces,pairedInterfaces}=require("./adjacency");
+const {firstLabel}=require("./label_assembly");
+const data=Uint8Array.from([1,2,3,4,5,6,7,255]);
+const get=labelInterfaces(data,[2,2,2]);
+assert.deepEqual(get(1,2),[1,0,0]);
+assert.deepEqual(get(1,3),[0,1,0]);
+assert.deepEqual(get(5,1),[0,0,1]);
+assert.deepEqual(get(2,3),[0,0,0]);
+assert.deepEqual(get(4,5),[0,0,0]);
+assert.deepEqual(get(255,7),[1,0,0]);
+const volume=(b)=>({raw:data,dims:[2,2,2],ids:new Map([["first",1],["second",b]])});
+assert.deepEqual(pairedInterfaces([volume(2),volume(4)],["first","second"])[0].counts,[1,0]);
+assert.equal(firstLabel(data,[2,2,2],2,[.5,.5,1],[0,0,-1],[1,2]).id,1);
+assert.equal(firstLabel(data,[2,2,2],2,[.5,.5,1],[0,0,-1],[2,3]),null);
+console.log("Boundary and isolation checks passed");

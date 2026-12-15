@@ -1,0 +1,24 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {stageRanks}=require("./stage_rank");
+const item=(candidate,x)=>({candidate,centre:[x,0,0]});
+const extras=[{1:item("a",0),2:item("b",10)},{3:item("a",2),4:item("c",-3),5:item(null,0)}];
+const group=new Map([[0,"1"],[1,"3"]]);
+const row=(a,b)=>({keys:["A","B"],fit:[0],variants:[{omit:"A",fit:[a]},{omit:"B",fit:[b]}]});
+const rows=[row(-1,3),row(0,4)];
+rows[1].variants.reverse();
+const run=(s="")=>stageRanks(group,extras,rows,[[1,1,1],[1,1,1]],(f,p)=>[p[0]+f[0],0,0],s);
+const [a,b]=run("B");
+assert.equal(a.n,2);
+assert.equal(a.current.rank,2);
+assert.equal(a.baseline.first,true);
+assert.equal(b.current.rank,1); // 6 is closer to 3 than to 13.
+assert.equal(b.baseline.first,true);
+extras[1][4].centre[0]=-2;
+assert.equal(run()[0].current.tied,1);
+assert.equal(run()[0].current.first,false);
+rows[0].variants=[];
+assert.equal(run("B")[0].current.rank,2);
+rows[1].variants.pop();
+assert.throws(()=>run(),/Missing paired refit/);
+console.log("PASS opposite refit order, directional ranks, ties, fixed reference, missing refit");

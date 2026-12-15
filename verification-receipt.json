@@ -1,0 +1,679 @@
+{
+  "digest_sha256": "4036e7b1aa95cc06b61554ba305459edc7349d066a6d7e68c055598657f1ad12",
+  "epistemic": {
+    "biological_validation": "NOT_ESTABLISHED",
+    "clinical_validation": "NOT_ESTABLISHED",
+    "empirical_benchmark_status": "NOT_ESTABLISHED",
+    "physical_validation": "UNKNOWN"
+  },
+  "falsification": "A replay mismatch, an invariant violation on any retained state, or a digest mismatch on any bound source file falsifies this receipt.",
+  "schema": "open-embryology-sim.verification-receipt.v1",
+  "scope": "Bounded numerical identities on synthetic scenarios: the declared closed-pool transition replays the retained trajectory exactly and conservation holds on every retained state. Solver correctness against independent matrix-exponential references is established by the recorded test suites, whose sources are digest-bound above; this receipt does not upgrade that evidence. No metabolic rates, elapsed hours, or physiological requirements are measured or claimed.",
+  "sim_certificate": {
+    "certificate_digest": "sha256:2ad4b9ecdc4757579f653dc55c9941da17a01762e4daebcdcf662845f1882782",
+    "evidence": {
+      "artifact": {
+        "entropy_digest": "sha256:840d64733e06fc9e2c3030c259aabfdc0183b3115366c68dae050c2f322f307c",
+        "initial_state": {
+          "background_use": 0.0,
+          "remaining": 1.0,
+          "selected_use": 0.0
+        },
+        "invariants": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "args": [
+                              {
+                                "var": "remaining"
+                              },
+                              {
+                                "var": "selected_use"
+                              }
+                            ],
+                            "op": "add"
+                          },
+                          {
+                            "var": "background_use"
+                          }
+                        ],
+                        "op": "add"
+                      },
+                      1.0
+                    ],
+                    "op": "sub"
+                  }
+                ],
+                "op": "abs"
+              },
+              1e-09
+            ],
+            "op": "le"
+          },
+          {
+            "args": [
+              {
+                "var": "remaining"
+              },
+              0.0
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "var": "selected_use"
+              },
+              0.0
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "var": "background_use"
+              },
+              0.0
+            ],
+            "op": "ge"
+          },
+          {
+            "args": [
+              {
+                "var": "remaining"
+              },
+              1.0
+            ],
+            "op": "le"
+          }
+        ],
+        "times_digest": "sha256:b819fa66b32baea1c39b9c11eaaa8e385979cadc56284859a4ebf41cba3f6fbe",
+        "trajectory_digest": "sha256:98b779311ed362344678ece85542c1b1ed4ef86d5d2b225e7b799a16e309f8e9",
+        "transition": {
+          "background_use": {
+            "args": [
+              {
+                "var": "background_use"
+              },
+              {
+                "args": [
+                  0.01,
+                  {
+                    "var": "remaining"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "add"
+          },
+          "remaining": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "var": "remaining"
+                  },
+                  {
+                    "args": [
+                      0.02,
+                      {
+                        "var": "remaining"
+                      }
+                    ],
+                    "op": "mul"
+                  }
+                ],
+                "op": "sub"
+              },
+              {
+                "args": [
+                  0.01,
+                  {
+                    "var": "remaining"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "sub"
+          },
+          "selected_use": {
+            "args": [
+              {
+                "var": "selected_use"
+              },
+              {
+                "args": [
+                  0.02,
+                  {
+                    "var": "remaining"
+                  }
+                ],
+                "op": "mul"
+              }
+            ],
+            "op": "add"
+          }
+        }
+      },
+      "domain": "SIM",
+      "inputs": {
+        "entropy": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "states": [
+          {
+            "background_use": 0.0,
+            "remaining": 1.0,
+            "selected_use": 0.0
+          },
+          {
+            "background_use": 0.01,
+            "remaining": 0.97,
+            "selected_use": 0.02
+          },
+          {
+            "background_use": 0.019700000000000002,
+            "remaining": 0.9409,
+            "selected_use": 0.039400000000000004
+          },
+          {
+            "background_use": 0.029109000000000003,
+            "remaining": 0.912673,
+            "selected_use": 0.058218000000000006
+          },
+          {
+            "background_use": 0.03823573,
+            "remaining": 0.8852928099999999,
+            "selected_use": 0.07647146
+          },
+          {
+            "background_use": 0.0470886581,
+            "remaining": 0.8587340256999999,
+            "selected_use": 0.0941773162
+          },
+          {
+            "background_use": 0.055675998357,
+            "remaining": 0.8329720049289999,
+            "selected_use": 0.111351996714
+          },
+          {
+            "background_use": 0.06400571840629,
+            "remaining": 0.8079828447811299,
+            "selected_use": 0.12801143681258
+          },
+          {
+            "background_use": 0.0720855468541013,
+            "remaining": 0.783743359437696,
+            "selected_use": 0.1441710937082026
+          },
+          {
+            "background_use": 0.07992298044847826,
+            "remaining": 0.7602310586545652,
+            "selected_use": 0.15984596089695652
+          },
+          {
+            "background_use": 0.0875252910350239,
+            "remaining": 0.7374241268949282,
+            "selected_use": 0.1750505820700478
+          },
+          {
+            "background_use": 0.09489953230397319,
+            "remaining": 0.7153014030880804,
+            "selected_use": 0.18979906460794638
+          },
+          {
+            "background_use": 0.102052546334854,
+            "remaining": 0.6938423609954381,
+            "selected_use": 0.204105092669708
+          },
+          {
+            "background_use": 0.10899096994480838,
+            "remaining": 0.6730270901655749,
+            "selected_use": 0.21798193988961675
+          },
+          {
+            "background_use": 0.11572124084646412,
+            "remaining": 0.6528362774606077,
+            "selected_use": 0.23144248169292825
+          },
+          {
+            "background_use": 0.12224960362107021,
+            "remaining": 0.6332511891367895,
+            "selected_use": 0.24449920724214042
+          },
+          {
+            "background_use": 0.1285821155124381,
+            "remaining": 0.6142536534626858,
+            "selected_use": 0.2571642310248762
+          },
+          {
+            "background_use": 0.13472465204706494,
+            "remaining": 0.5958260438588052,
+            "selected_use": 0.26944930409412987
+          },
+          {
+            "background_use": 0.14068291248565298,
+            "remaining": 0.5779512625430411,
+            "selected_use": 0.28136582497130597
+          },
+          {
+            "background_use": 0.1464624251110834,
+            "remaining": 0.5606127246667498,
+            "selected_use": 0.2929248502221668
+          },
+          {
+            "background_use": 0.1520685523577509,
+            "remaining": 0.5437943429267473,
+            "selected_use": 0.3041371047155018
+          },
+          {
+            "background_use": 0.1575064957870184,
+            "remaining": 0.5274805126389449,
+            "selected_use": 0.3150129915740368
+          },
+          {
+            "background_use": 0.16278130091340784,
+            "remaining": 0.5116560972597766,
+            "selected_use": 0.3255626018268157
+          },
+          {
+            "background_use": 0.1678978618860056,
+            "remaining": 0.49630641434198325,
+            "selected_use": 0.3357957237720112
+          },
+          {
+            "background_use": 0.17286092602942543,
+            "remaining": 0.48141722191172376,
+            "selected_use": 0.34572185205885086
+          },
+          {
+            "background_use": 0.17767509824854266,
+            "remaining": 0.46697470525437207,
+            "selected_use": 0.3553501964970853
+          },
+          {
+            "background_use": 0.18234484530108638,
+            "remaining": 0.45296546409674093,
+            "selected_use": 0.36468969060217277
+          },
+          {
+            "background_use": 0.1868744999420538,
+            "remaining": 0.4393765001738387,
+            "selected_use": 0.3737489998841076
+          },
+          {
+            "background_use": 0.19126826494379218,
+            "remaining": 0.4261952051686236,
+            "selected_use": 0.38253652988758435
+          },
+          {
+            "background_use": 0.1955302169954784,
+            "remaining": 0.4134093490135649,
+            "selected_use": 0.3910604339909568
+          },
+          {
+            "background_use": 0.19966431048561406,
+            "remaining": 0.40100706854315793,
+            "selected_use": 0.3993286209712281
+          },
+          {
+            "background_use": 0.20367438117104564,
+            "remaining": 0.3889768564868632,
+            "selected_use": 0.4073487623420913
+          },
+          {
+            "background_use": 0.20756414973591428,
+            "remaining": 0.3773075507922573,
+            "selected_use": 0.41512829947182855
+          },
+          {
+            "background_use": 0.21133722524383686,
+            "remaining": 0.3659883242684896,
+            "selected_use": 0.4226744504876737
+          },
+          {
+            "background_use": 0.21499710848652176,
+            "remaining": 0.3550086745404349,
+            "selected_use": 0.4299942169730435
+          },
+          {
+            "background_use": 0.21854719523192612,
+            "remaining": 0.3443584143042218,
+            "selected_use": 0.43709439046385223
+          },
+          {
+            "background_use": 0.22199077937496833,
+            "remaining": 0.33402766187509514,
+            "selected_use": 0.44398155874993667
+          },
+          {
+            "background_use": 0.22533105599371928,
+            "remaining": 0.3240068320188423,
+            "selected_use": 0.45066211198743855
+          },
+          {
+            "background_use": 0.2285711243139077,
+            "remaining": 0.31428662705827703,
+            "selected_use": 0.4571422486278154
+          },
+          {
+            "background_use": 0.23171399058449046,
+            "remaining": 0.30485802824652874,
+            "selected_use": 0.46342798116898093
+          },
+          {
+            "background_use": 0.23476257086695576,
+            "remaining": 0.29571228739913286,
+            "selected_use": 0.4695251417339115
+          },
+          {
+            "background_use": 0.2377196937409471,
+            "remaining": 0.2868409187771589,
+            "selected_use": 0.4754393874818942
+          },
+          {
+            "background_use": 0.24058810292871868,
+            "remaining": 0.2782356912138441,
+            "selected_use": 0.48117620585743737
+          },
+          {
+            "background_use": 0.24337045984085712,
+            "remaining": 0.2698886204774288,
+            "selected_use": 0.48674091968171423
+          },
+          {
+            "background_use": 0.2460693460456314,
+            "remaining": 0.26179196186310594,
+            "selected_use": 0.4921386920912628
+          },
+          {
+            "background_use": 0.24868726566426247,
+            "remaining": 0.25393820300721276,
+            "selected_use": 0.49737453132852494
+          },
+          {
+            "background_use": 0.2512266476943346,
+            "remaining": 0.24632005691699638,
+            "selected_use": 0.5024532953886692
+          },
+          {
+            "background_use": 0.2536898482635046,
+            "remaining": 0.2389304552094865,
+            "selected_use": 0.5073796965270092
+          },
+          {
+            "background_use": 0.25607915281559945,
+            "remaining": 0.2317625415532019,
+            "selected_use": 0.5121583056311989
+          },
+          {
+            "background_use": 0.2583967782311315,
+            "remaining": 0.22480966530660584,
+            "selected_use": 0.516793556462263
+          },
+          {
+            "background_use": 0.2606448748841976,
+            "remaining": 0.21806537534740766,
+            "selected_use": 0.5212897497683951
+          }
+        ],
+        "times": [
+          0.0,
+          0.01,
+          0.02,
+          0.03,
+          0.04,
+          0.05,
+          0.06,
+          0.07,
+          0.08,
+          0.09,
+          0.1,
+          0.11,
+          0.12,
+          0.13,
+          0.14,
+          0.15,
+          0.16,
+          0.17,
+          0.18,
+          0.19,
+          0.2,
+          0.21,
+          0.22,
+          0.23,
+          0.24,
+          0.25,
+          0.26,
+          0.27,
+          0.28,
+          0.29,
+          0.3,
+          0.31,
+          0.32,
+          0.33,
+          0.34,
+          0.35000000000000003,
+          0.36,
+          0.37,
+          0.38,
+          0.39,
+          0.4,
+          0.41000000000000003,
+          0.42,
+          0.43,
+          0.44,
+          0.45,
+          0.46,
+          0.47000000000000003,
+          0.48,
+          0.49,
+          0.5
+        ]
+      },
+      "schema_version": "verifier-domain-evidence-1",
+      "subject_id": "open-embryology-sim/closed-pool-trajectory"
+    },
+    "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+    "policy_digest": "sha256:f8c6835068d5f28a3b68d337119d35509b4deb7f8dfc3b2bc4d939e9471d2244",
+    "request": {
+      "artifact_digest": "sha256:1036d8af9f85bb690c14e2f0eab1e124b6fcf6925a199de6a8516d7c8bf15271",
+      "domain": "SIM",
+      "evidence_ref": "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca",
+      "schema_version": "verifier-domain-request-1",
+      "subject_id": "open-embryology-sim/closed-pool-trajectory",
+      "target_depth": 5
+    },
+    "result": {
+      "checks": {
+        "SIM-1.4": {
+          "blocked_by": [],
+          "established": false,
+          "evaluation": {
+            "binding_digest": "e15469754abfcdc73967335915efe1572ee399f4eedeba44f5963597ebb67a05",
+            "details": "required evidence absent: observation",
+            "evidence_refs": [
+              "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
+            ],
+            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_id": "vstd.native-domain.sim.1",
+            "observations": {},
+            "observed_evidence_bytes": 6978,
+            "outcome": "UNKNOWN",
+            "trust_roots": [
+              "local-operator:open-embryology-sim"
+            ]
+          },
+          "name": "channels",
+          "proposition": "Recompute every observation projection and check every declared action channel."
+        },
+        "SIM-2.1": {
+          "blocked_by": [],
+          "established": true,
+          "evaluation": {
+            "binding_digest": "643a64b7a28dad0b3edf20862903cb812f8cf09aaa3737d8c6fdbdb57f2b1284",
+            "details": "bound domain computation reproduced",
+            "evidence_refs": [
+              "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
+            ],
+            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_id": "vstd.native-domain.sim.1",
+            "observations": {
+              "operations": 2314,
+              "states": 51,
+              "transitions": 50
+            },
+            "observed_evidence_bytes": 6978,
+            "outcome": "PASS",
+            "trust_roots": [
+              "local-operator:open-embryology-sim"
+            ]
+          },
+          "name": "replay",
+          "proposition": "Execute the bound transition expressions and entropy stream to reproduce the retained trajectory."
+        },
+        "SIM-2.5": {
+          "blocked_by": [],
+          "established": false,
+          "evaluation": {
+            "binding_digest": "a0ff59a82fb895864a960596ceeb63b5b6d51a72ba98860c4b5f3e3423e7e244",
+            "details": "required evidence absent: projection",
+            "evidence_refs": [
+              "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
+            ],
+            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_id": "vstd.native-domain.sim.1",
+            "observations": {},
+            "observed_evidence_bytes": 6978,
+            "outcome": "UNKNOWN",
+            "trust_roots": [
+              "local-operator:open-embryology-sim"
+            ]
+          },
+          "name": "refinement",
+          "proposition": "Execute the bound projection and compare aligned macro states within the declared tolerance."
+        },
+        "SIM-3.1": {
+          "blocked_by": [],
+          "established": true,
+          "evaluation": {
+            "binding_digest": "c7a2c03da2947b3ee59620f7ceca98115a1ef38201f4ee37f4aecd46132f2bec",
+            "details": "bound domain computation reproduced",
+            "evidence_refs": [
+              "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
+            ],
+            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_id": "vstd.native-domain.sim.1",
+            "observations": {
+              "operations": 4308,
+              "states": 51,
+              "transitions": 50
+            },
+            "observed_evidence_bytes": 6978,
+            "outcome": "PASS",
+            "trust_roots": [
+              "local-operator:open-embryology-sim"
+            ]
+          },
+          "name": "invariants",
+          "proposition": "Check bound invariant/conservation expressions on every retained state; optionally check a closed finite state set."
+        },
+        "SIM-4.1": {
+          "blocked_by": [],
+          "established": false,
+          "evaluation": {
+            "binding_digest": "c3d548409a02ed5fce20ba1b7718fdff9fea9252990e9b9777e7ceb2ed0d6dfc",
+            "details": "required evidence absent: shards",
+            "evidence_refs": [
+              "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
+            ],
+            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_id": "vstd.native-domain.sim.1",
+            "observations": {},
+            "observed_evidence_bytes": 6978,
+            "outcome": "UNKNOWN",
+            "trust_roots": [
+              "local-operator:open-embryology-sim"
+            ]
+          },
+          "name": "shards",
+          "proposition": "Check complete aligned shard coverage and bound cross-shard relations; verify signatures when required."
+        }
+      },
+      "domain_depth": 2,
+      "object_profile_conformance": "NOT_ESTABLISHED",
+      "scope": "retained transition model, trace and explicitly enumerated state boundary",
+      "status": "UNKNOWN"
+    },
+    "schema_version": "verifier-domain-certification-1",
+    "specification_digest": "sha256:3490baf93b8aedf536039cd2ddada0851992a5b3d966262a26580bb62a8f94a0"
+  },
+  "source_digests": {
+    "specimen3512.js": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07",
+    "specimen3512_test.py": "20453eea16d90a01165f59c1a8dad7d7a2467b4dca97d025d32c27effa607f1f",
+    "stage_network.js": "1557829452558f1508022f0b4bd9ec2968379c9fa8a255bb949ef5578b210885",
+    "stage_network_test.py": "fc521fde341ce9ca14f199b599317aa81b5a82ef05370c2f677f48211563aa96",
+    "stage_pool_test.js": "3d36e9a5c43da593e5bfbf3267d44397854f812555df9f07d4eef95a5752acca",
+    "stage_view.html": "ae0bdac41eaded9169ade8557561d902fb87f1076229823df46ad7fa5f37edfb",
+    "tissue_series_test.py": "fa708f27b141be278b732f89b7a4ea355df44e5346a56122d6113cf097c34a91"
+  },
+  "status": "PASS_BOUNDED",
+  "subject": "open-embryology-sim"
+}

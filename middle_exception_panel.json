@@ -1,0 +1,384 @@
+{
+  "ambiguous": 0,
+  "bounds": {
+    "centres": {
+      "high": 0.8878204433462042,
+      "low": 0.13297858845711538
+    },
+    "edges": {
+      "high": 0.8879123616587862,
+      "low": 0.1330276525771998
+    },
+    "table": {
+      "high": 0.8887327150033664,
+      "low": 0.1342827442155146
+    }
+  },
+  "checked": 1465,
+  "exceptions": [
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.11817756240153687,
+          "low": 0.11813971418643,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "edges": {
+          "high": 0.11821177473718969,
+          "low": 0.11817373028210286,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "table": {
+          "high": 0.11863938353088177,
+          "low": 0.11860146429166282,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        }
+      },
+      "centre": [
+        612,
+        606,
+        451
+      ],
+      "face": 45312,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.1257648890163674,
+          "low": 0.12572704080375474,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "edges": {
+          "high": 0.12581574903604076,
+          "low": 0.12577770458347962,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "table": {
+          "high": 0.12658935215328182,
+          "low": 0.12655143291680493,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        }
+      },
+      "centre": [
+        492,
+        454,
+        466
+      ],
+      "face": 123648,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 0,
+      "cases": {
+        "centres": {
+          "high": 0.11339111814832659,
+          "low": 0.11335379515562688,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "edges": {
+          "high": 0.11337859409901563,
+          "low": 0.11334107821395659,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "table": {
+          "high": 0.1125327848695965,
+          "low": 0.11249545189794563,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        }
+      },
+      "centre": [
+        282,
+        499,
+        477
+      ],
+      "face": 182528,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.12646869837053154,
+          "low": 0.12643137540256172,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "edges": {
+          "high": 0.1265090230400545,
+          "low": 0.12647150717995936,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "table": {
+          "high": 0.12734684889964876,
+          "low": 0.12730951595472073,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        }
+      },
+      "centre": [
+        486,
+        458,
+        479
+      ],
+      "face": 193792,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.10398640359945632,
+          "low": 0.10394855538434909,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "edges": {
+          "high": 0.10404166322842046,
+          "low": 0.10400361877333367,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "table": {
+          "high": 0.10475648135233206,
+          "low": 0.10471856211311345,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        }
+      },
+      "centre": [
+        310,
+        545,
+        482
+      ],
+      "face": 210688,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.11665331295125614,
+          "low": 0.11661546473614892,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "edges": {
+          "high": 0.11671024968906318,
+          "low": 0.11667220523397613,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        },
+        "table": {
+          "high": 0.11781624408847136,
+          "low": 0.11777832484925245,
+          "status": "WITHIN_TARGET",
+          "width": 15
+        }
+      },
+      "centre": [
+        495,
+        491,
+        522
+      ],
+      "face": 616192,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    }
+  ],
+  "files": {
+    "guided_middle.js": "fb8682aca2cc9aab7e03970e6e4448ec49789e75d32ae009e20368f094f53f24",
+    "middle_bounds.js": "c857125ad4ec6571d8ba17909a0af0a2f6c2eeba9a56d4bb27a899418edcb822",
+    "middle_components.js": "c96aa25a74dffa564573ce383ddfe25b9dbfe6e04e5d8f990d616ad5ba192a46",
+    "middle_exception_panel.py": "43b0729bef2e01b6bed5a9a6c8258dd1c257dedb9148dd9ac85c07edb82eb05f",
+    "middle_gradient.js": "b27c95ca9da3c2a9e3fe9f5ee093f704b824eb9c7ec37ee56dcdbe347c1d13c3",
+    "middle_index.js": "6978dd1884c7bedec30b8537a84c9709830902800567b40c279acb766e152318",
+    "middle_survey.js": "8a4307cd4b9e51e3a08a3ff4ed73799df94b1cea0b07359f21e54de4f9a8e0f2",
+    "slice_decode.js": "5f0e0941e0028819fd348d3aba5c63446016d255a76879c43d2fe4eae73d31ab"
+  },
+  "index": 600,
+  "inputs": {
+    "am": "e2ffc4bfaa051815196943c0e236904c1f633c97a77b077f65c7974aef708563",
+    "tif": "bef8a40eeddfe7fd0cf19a19ff2eb2c30e9c4634d7514e295ee72d24c7d2b1e0"
+  },
+  "params": {
+    "a": 1,
+    "b": 0,
+    "ka": 0,
+    "kb": 0,
+    "seconds": 5,
+    "speed": 1
+  },
+  "pitches": {
+    "centres": [
+      4.484304840370752,
+      4.484299694189603,
+      10.182994764397906
+    ],
+    "edges": [
+      4.4796913580246915,
+      4.481558679706602,
+      10.172343096234309
+    ],
+    "table": [
+      4.484304840370752,
+      4.484299694189603,
+      10
+    ]
+  },
+  "scope": "Exploratory synthetic tracer. Start at face 256, stride 512, omit geometric sites. No prevalence inference. Concentrations in micromoles per litre.",
+  "selected": 74,
+  "total": 750742,
+  "training": [
+    1,
+    601926,
+    741919,
+    717876,
+    90518,
+    104350,
+    444307,
+    720702,
+    666292,
+    208186,
+    361138,
+    89662,
+    23807,
+    87636,
+    546928,
+    203965,
+    273840,
+    355010,
+    441156,
+    716050,
+    210934,
+    299809,
+    401940,
+    742887,
+    15098,
+    238262,
+    379150,
+    261489,
+    148918,
+    668862,
+    71906,
+    603234,
+    720321,
+    526005,
+    391874,
+    509400,
+    61830,
+    645332,
+    54896,
+    179868,
+    286942,
+    459798,
+    147118,
+    750637,
+    461273,
+    211860,
+    160137,
+    698852,
+    615423,
+    493656,
+    605334,
+    74665,
+    16510,
+    532964,
+    301009,
+    31427,
+    59934,
+    692126,
+    262254,
+    382737,
+    253779,
+    645952,
+    114695,
+    168,
+    578155,
+    176673,
+    218782,
+    502936,
+    227389,
+    160685,
+    594431,
+    393411,
+    380672,
+    606652,
+    222295,
+    341277,
+    623856,
+    622229,
+    199156,
+    527623,
+    499143,
+    331212,
+    97866,
+    360870,
+    204301,
+    615499,
+    553872,
+    565451,
+    168761,
+    246879,
+    435325
+  ]
+}

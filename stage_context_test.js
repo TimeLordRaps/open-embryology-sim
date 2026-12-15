@@ -1,0 +1,15 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {stageContext}=require("./stage_context");
+const {transformStage}=require("./stage_geometry");
+const labels={target:{points:[1,1,1]},a:{points:[.5,.25,.125]},b:{points:[0,0,0,1,0,0]}};
+const fit={matrix:[[0,-1,0],[1,0,0],[0,0,1]],factor:2,shift:[1,2,3]};
+const get=name=>stageContext(labels,"target",name,[2,4,8],[1,1,1],fit,transformStage);
+assert.deepEqual(get(""),{cloud:[],radius:0});
+assert.deepEqual(get("target"),get(""));
+assert.deepEqual(get("a"),{cloud:[[-1,4,5]],radius:0});
+const all=get("*");
+assert.deepEqual(all.cloud,[[-1,4,5],[1,2,3],[1,6,3]]);
+assert.ok(Math.abs(all.radius-Math.sqrt(3))<1e-14);
+assert.deepEqual(labels.a.points,[.5,.25,.125]);
+console.log("PASS target exclusion, anisotropic spacing, scale, rotation, translation and radius");

@@ -1,0 +1,994 @@
+{
+  "bounds": {
+    "centres": {
+      "high": 0.8878204433462042,
+      "low": 0.13297858845711538
+    },
+    "edges": {
+      "high": 0.8879123616587862,
+      "low": 0.1330276525771998
+    },
+    "table": {
+      "high": 0.8887327150033664,
+      "low": 0.1342827442155146
+    }
+  },
+  "exceptions": [
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.08663322031105392,
+          "low": 0.08659537209594687,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.0866484534591726,
+          "low": 0.08661040900408579,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.08709622763982405,
+          "low": 0.08705830840060523,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        336,
+        635,
+        452
+      ],
+      "face": 50588,
+      "high": 0.14295447202472056,
+      "low": 0.08000113740737078,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.10609497297166481,
+          "low": 0.10605764997896525,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.1061423691367922,
+          "low": 0.10610485325173304,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.10682142227341174,
+          "low": 0.10678408930176082,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        477,
+        679,
+        498
+      ],
+      "face": 372439,
+      "high": 0.1506999864370313,
+      "low": 0.09537510904369981,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.10154580107799016,
+          "low": 0.10150847808529069,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.10155827234570114,
+          "low": 0.10152075646064222,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.1020138394681529,
+          "low": 0.10197650649650204,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        315,
+        619,
+        451
+      ],
+      "face": 48022,
+      "high": 0.15402935650435812,
+      "low": 0.09870447911102674,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.09809400073338059,
+          "low": 0.09805615251827328,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.09812436786184475,
+          "low": 0.09808632340675805,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.09868917399109167,
+          "low": 0.09865125475187288,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        371,
+        614,
+        462
+      ],
+      "face": 103557,
+      "high": 0.15619596917399814,
+      "low": 0.09324263455664811,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.1169598221688386,
+          "low": 0.11692249917613902,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.11698052163437433,
+          "low": 0.11694300574931529,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.11748160331258262,
+          "low": 0.11744427034093165,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        248,
+        619,
+        519
+      ],
+      "face": 595682,
+      "high": 0.16838945998023047,
+      "low": 0.11306458258689907,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.10974562929546561,
+          "low": 0.1097077810803583,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.10977473579660157,
+          "low": 0.10973669134151455,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.11054332408784673,
+          "low": 0.11050540484862786,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        579,
+        599,
+        448
+      ],
+      "face": 32076,
+      "high": 0.16911136590399656,
+      "low": 0.10615803128664672,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.11189898839070744,
+          "low": 0.11186114017560066,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.11195059557293685,
+          "low": 0.11191255111785002,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.11285450555558085,
+          "low": 0.11281658631636178,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        248,
+        616,
+        524
+      ],
+      "face": 632706,
+      "high": 0.16918177843915616,
+      "low": 0.10622844382180607,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 1,
+      "cases": {
+        "centres": {
+          "high": 0.1289000685671039,
+          "low": 0.12886274557440391,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.12888577470373375,
+          "low": 0.12884825881867448,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.1283646665207666,
+          "low": 0.12832733354911574,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        647,
+        513,
+        473
+      ],
+      "face": 161843,
+      "high": 0.1712977316359119,
+      "low": 0.11597285424258058,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.12321666455369407,
+          "low": 0.12317934156104668,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.12326319470051739,
+          "low": 0.12322567881551172,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.12411355965517534,
+          "low": 0.12407622668358122,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        554,
+        464,
+        452
+      ],
+      "face": 51871,
+      "high": 0.17181050868575276,
+      "low": 0.11648563129242147,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.13113115691590016,
+          "low": 0.13109383392320026,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.13120036098118315,
+          "low": 0.13116284509612416,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.13205480208690756,
+          "low": 0.13201746911525683,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        283,
+        596,
+        467
+      ],
+      "face": 132700,
+      "high": 0.17318598116441952,
+      "low": 0.11786110377108802,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.12836222334688863,
+          "low": 0.12832490035418923,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.12841602281337905,
+          "low": 0.12837850692831976,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.12929557257979007,
+          "low": 0.12925823960813945,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        347,
+        594,
+        463
+      ],
+      "face": 111072,
+      "high": 0.17510357450862957,
+      "low": 0.11977869711529829,
+      "outside": [
+        "centres",
+        "edges",
+        "table"
+      ],
+      "pair": [
+        74,
+        75
+      ]
+    }
+  ],
+  "files": {
+    "guided_middle.js": "fb8682aca2cc9aab7e03970e6e4448ec49789e75d32ae009e20368f094f53f24",
+    "middle_bounds.js": "c857125ad4ec6571d8ba17909a0af0a2f6c2eeba9a56d4bb27a899418edcb822",
+    "middle_components.js": "c96aa25a74dffa564573ce383ddfe25b9dbfe6e04e5d8f990d616ad5ba192a46",
+    "middle_exception_panel.py": "43b0729bef2e01b6bed5a9a6c8258dd1c257dedb9148dd9ac85c07edb82eb05f",
+    "middle_gradient.js": "b27c95ca9da3c2a9e3fe9f5ee093f704b824eb9c7ec37ee56dcdbe347c1d13c3",
+    "middle_index.js": "6978dd1884c7bedec30b8537a84c9709830902800567b40c279acb766e152318",
+    "middle_survey.js": "8a4307cd4b9e51e3a08a3ff4ed73799df94b1cea0b07359f21e54de4f9a8e0f2",
+    "middle_tail.js": "73c40501c4651f8d8aeb1d7de04047b77a7b19ceeafed8ff16ad1abdb45df7c5",
+    "middle_tail.py": "44cf14055296e84f3229f1bf488d914e6a241d76f7a0ff91aeda399c43289cd4",
+    "slice_decode.js": "5f0e0941e0028819fd348d3aba5c63446016d255a76879c43d2fe4eae73d31ab"
+  },
+  "index": 600,
+  "inputs": {
+    "am": "e2ffc4bfaa051815196943c0e236904c1f633c97a77b077f65c7974aef708563",
+    "tif": "bef8a40eeddfe7fd0cf19a19ff2eb2c30e9c4634d7514e295ee72d24c7d2b1e0"
+  },
+  "params": {
+    "a": 1,
+    "b": 0,
+    "ka": 0,
+    "kb": 0,
+    "seconds": 5,
+    "speed": 1
+  },
+  "pitches": {
+    "centres": [
+      4.484304840370752,
+      4.484299694189603,
+      10.182994764397906
+    ],
+    "edges": [
+      4.4796913580246915,
+      4.481558679706602,
+      10.172343096234309
+    ],
+    "table": [
+      4.484304840370752,
+      4.484299694189603,
+      10
+    ]
+  },
+  "remaining": [
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.8603565363701602,
+          "low": 0.8603203341060138,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8604297129147686,
+          "low": 0.8603933245627094,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8616266186839645,
+          "low": 0.8615904182353352,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        498,
+        432,
+        464
+      ],
+      "face": 114371,
+      "high": 0.8753635724346898,
+      "low": 0.8200386950413583,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.8527388055211815,
+          "low": 0.8527014825284817,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8527798433522729,
+          "low": 0.8527423274672141,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8530091533901294,
+          "low": 0.8529718204184782,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        273,
+        528,
+        502
+      ],
+      "face": 412762,
+      "high": 0.8678293231208151,
+      "low": 0.8125044457274837,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.8513948360435382,
+          "low": 0.851360122752814,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8514734720943106,
+          "low": 0.8514385770895043,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8520034011683426,
+          "low": 0.8519686847400049,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        365,
+        471,
+        519
+      ],
+      "face": 593299,
+      "high": 0.86201272937658,
+      "low": 0.8082760113143302,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.8504270271149108,
+          "low": 0.8503891800293117,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8505039238226693,
+          "low": 0.8504658805065569,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8515376305515489,
+          "low": 0.8514997125491041,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        260,
+        649,
+        515
+      ],
+      "face": 550777,
+      "high": 0.8665971233957317,
+      "low": 0.803643788778382,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.8460679359242128,
+          "low": 0.8460306137635512,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8461579883904033,
+          "low": 0.8461204733451562,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8468057648910342,
+          "low": 0.846768432846158,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        378,
+        481,
+        543
+      ],
+      "face": 721967,
+      "high": 0.8549663294763727,
+      "low": 0.7996414520830416,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.8378324027113484,
+          "low": 0.8377945544962412,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.837868715737142,
+          "low": 0.8378306712820551,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8376210646187398,
+          "low": 0.837583145379521,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        447,
+        492,
+        522
+      ],
+      "face": 616210,
+      "high": 0.8562680525093141,
+      "low": 0.793314717891964,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.840710893743253,
+          "low": 0.8406730455281456,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8407603631684242,
+          "low": 0.8407223187133375,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8411314779061709,
+          "low": 0.841093558666952,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        578,
+        585,
+        515
+      ],
+      "face": 549494,
+      "high": 0.8510814317322815,
+      "low": 0.7881280971149315,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 0,
+      "cases": {
+        "centres": {
+          "high": 0.8588189850054312,
+          "low": 0.8587306575238852,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8589485943291643,
+          "low": 0.8588598074005929,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8601914349361952,
+          "low": 0.860103117281532,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        572,
+        645,
+        435
+      ],
+      "face": 2383,
+      "high": 0.8700663747728823,
+      "low": 0.78409261622927,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 0,
+      "cases": {
+        "centres": {
+          "high": 0.8283577039231377,
+          "low": 0.8283203809331374,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8285123741100386,
+          "low": 0.8284748582277072,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.829870039349941,
+          "low": 0.8298327063812606,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        277,
+        649,
+        505
+      ],
+      "face": 443737,
+      "high": 0.8372283705513626,
+      "low": 0.7819034931580311,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 0,
+      "cases": {
+        "centres": {
+          "high": 0.8303706932962254,
+          "low": 0.8303333716976218,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8305305604546201,
+          "low": 0.8304930459748993,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8320555648824981,
+          "low": 0.8320182333674996,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        447,
+        522,
+        494
+      ],
+      "face": 328633,
+      "high": 0.8364749681931466,
+      "low": 0.7811500907998153,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 1,
+      "cases": {
+        "centres": {
+          "high": 0.13942349461963455,
+          "low": 0.1393861716281153,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.13944239114726265,
+          "low": 0.13940487526339648,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.1387130446981073,
+          "low": 0.13867571172778276,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        427,
+        456,
+        487
+      ],
+      "face": 252753,
+      "high": 0.17375281896842032,
+      "low": 0.1184279415750889,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 2,
+      "cases": {
+        "centres": {
+          "high": 0.8306632486490193,
+          "low": 0.8306334954108343,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.830782371646508,
+          "low": 0.8307524566537934,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.832030825078075,
+          "low": 0.8320009978019876,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        373,
+        480,
+        496
+      ],
+      "face": 344029,
+      "high": 0.8422061454221809,
+      "low": 0.7806367308231225,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    },
+    {
+      "axis": 1,
+      "cases": {
+        "centres": {
+          "high": 0.8416697818378651,
+          "low": 0.8415800272028464,
+          "status": "WITHIN_TARGET"
+        },
+        "edges": {
+          "high": 0.8417236072371098,
+          "low": 0.8416334978286777,
+          "status": "WITHIN_TARGET"
+        },
+        "table": {
+          "high": 0.8425459160494434,
+          "low": 0.8424561514685744,
+          "status": "WITHIN_TARGET"
+        }
+      },
+      "centre": [
+        255,
+        576,
+        470
+      ],
+      "face": 144797,
+      "high": 0.8585570494481021,
+      "low": 0.7724603206864368,
+      "outside": [],
+      "pair": [
+        74,
+        75
+      ]
+    }
+  ],
+  "scope": "Targeted synthetic search only. No prevalence inference. Concentrations in micromoles per litre.",
+  "screened": 4087,
+  "selected": 74,
+  "training": [
+    1,
+    601926,
+    741919,
+    717876,
+    90518,
+    104350,
+    444307,
+    720702,
+    666292,
+    208186,
+    361138,
+    89662,
+    23807,
+    87636,
+    546928,
+    203965,
+    273840,
+    355010,
+    441156,
+    716050,
+    210934,
+    299809,
+    401940,
+    742887,
+    15098,
+    238262,
+    379150,
+    261489,
+    148918,
+    668862,
+    71906,
+    603234,
+    720321,
+    526005,
+    391874,
+    509400,
+    61830,
+    645332,
+    54896,
+    179868,
+    286942,
+    459798,
+    147118,
+    750637,
+    461273,
+    211860,
+    160137,
+    698852,
+    615423,
+    493656,
+    605334,
+    74665,
+    16510,
+    532964,
+    301009,
+    31427,
+    59934,
+    692126,
+    262254,
+    382737,
+    253779,
+    645952,
+    114695,
+    168,
+    578155,
+    176673,
+    218782,
+    502936,
+    227389,
+    160685,
+    594431,
+    393411,
+    380672,
+    606652,
+    222295,
+    341277,
+    623856,
+    622229,
+    199156,
+    527623,
+    499143,
+    331212,
+    97866,
+    360870,
+    204301,
+    615499,
+    553872,
+    565451,
+    168761,
+    246879,
+    435325
+  ]
+}

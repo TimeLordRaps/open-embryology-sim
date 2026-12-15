@@ -1,0 +1,319 @@
+{
+  "claim": {
+    "id": "EMBRYO-TISSUE-000001",
+    "title": "Tissue series, pool, replenished-liver, and finite-supply scenarios compute over the six atlas specimens",
+    "statement": "The recorded command ran tissue_series_test.py over the six pinned atlas specimens (stages 13, 15, 16, 17, 18, 23), printing per-specimen grid counts, closed-pool balances, replenished-liver scenarios, and finite-supply scenarios. An explicit rerun can compare the captured stdout bytes.",
+    "scope": "Scenario computation over pinned atlas inputs with synthetic dimensionless rates. Balances are internal-consistency checks; the scenarios do not measure embryonic metabolism and must not be read as individual developmental trajectories.",
+    "limitations": [
+      "Atlas inputs are pinned local files; their redistribution terms are inventoried separately and are not granted by this receipt.",
+      "All rates are hypothetical and dimensionless."
+    ],
+    "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing specimen row or balance outside the printed values falsifies the recorded claim."
+  },
+  "command": [
+    "C:\\Users\\tyler\\miniforge3\\python.exe",
+    "-B",
+    "vstd_capture.py",
+    "tissue_series_stdout.txt",
+    "--",
+    "C:\\Users\\tyler\\miniforge3\\python.exe",
+    "-B",
+    "tissue_series_test.py"
+  ],
+  "cwd": ".",
+  "repo_dir": "../..",
+  "target_name": "open-embryology-sim-tissue-series-test",
+  "portable_repository_id": "local/open-embryology-sim",
+  "inputs": [
+    {
+      "path": "tissue_series_test.py",
+      "role": "entrypoint_source"
+    },
+    {
+      "path": "vstd_capture.py",
+      "role": "entrypoint_source"
+    },
+    {
+      "path": "sequence_grids.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "intermediate_grids.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_view.html",
+      "role": "primary_input"
+    },
+    {
+      "path": "specimen3512.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_network.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "atlas_spacing.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "contact_lens.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "contact_locator.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "contact_replay.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "contact_stages.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "contact_volume.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "extent_forecast.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "face_history.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "guided_catalog.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "guided_middle.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "intermediate_sample.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "label_surface.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "landmark.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "middle_components.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "middle_index.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "palette_evidence.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "sequence_frame.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "sequence_mesh.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "sequence_surface.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "slice_decode.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_adaptive.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_assembly.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_benchmark.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_blocks.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_components.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_contact_forecast.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_context.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_cut.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_distance.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_evolution.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_exchange.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_faces.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_forecast.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_gap.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_gap_balance.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_gap_network.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_gap_volume.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_geometry.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_local_surface.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_materials.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_names.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_native.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_oblique.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_pairs.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_palette_audit.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_piece_graph.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_projection.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_proper_joint.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_radial.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_rank.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_refine.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_report.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_scale.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_sensitivity.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_slabs.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_view.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "stage_windows.js",
+      "role": "primary_input"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "tissue_series_stdout.txt",
+      "role": "primary_output"
+    }
+  ],
+  "determinism_declared": "UNKNOWN",
+  "seed": null,
+  "evaluator_claims": [],
+  "external_evaluation": null,
+  "provenance_roots": [],
+  "refutation_surface": {
+    "admissible_refutations": [
+      "A canonically intact receipt from a declared platform records a different declared result projection under the same non-platform binding."
+    ],
+    "excluded_claims": [
+      "BIOLOGICAL_VALIDATION",
+      "CLINICAL_VALIDATION",
+      "UNIVERSAL_CROSS_PLATFORM_COMPATIBILITY",
+      "DATA_REDISTRIBUTION_RIGHTS"
+    ],
+    "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
+    "platform_comparability": {
+      "mechanism_id": "verifier-generic-embryology-tissue-series-1",
+      "compatible_platforms": [
+        "Windows"
+      ],
+      "result_surfaces": [
+        "execution",
+        "declared_outputs",
+        "stdio"
+      ]
+    }
+  }
+}

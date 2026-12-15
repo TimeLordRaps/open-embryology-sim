@@ -1,0 +1,22 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {atlasMarginals,warpBrainAtlas}=require("./brain_warp");
+const a=new Uint8Array(135*189*155),b=a.slice();
+assert.equal(warpBrainAtlas(a,b),null);
+assert.throws(()=>atlasMarginals(new Uint8Array(10)));
+const index=(x,y,z)=>x+135*(y+189*z);
+for(let i=0;i<12;i++){
+ a[index(1+i,42,145)]=i%2+1;
+ b[index(50+2*i,80,30)]=6;
+ b[index(51+2*i,80,30)]=6;
+}
+for(const edges of atlasMarginals(a)){
+ assert.equal(edges[0],0);
+ assert.equal(edges.at(-1),1);
+ assert.ok(edges.every((v,i)=>!i||v>edges[i-1]));
+}
+assert.deepEqual(warpBrainAtlas(a,a),a);
+const result=warpBrainAtlas(a,b);
+for(let i=0;i<24;i++)assert.equal(result[index(50+i,80,30)],Math.floor(i/2)%2+1);
+assert.deepEqual(warpBrainAtlas(a,b.map(v=>v?9:0)),result);
+console.log("PASS empty, malformed, monotonic edges, identity, expansion, target label permutation");

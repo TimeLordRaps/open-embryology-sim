@@ -1,0 +1,77 @@
+{
+  "claim": {
+    "id": "EMBRYO-POOL-000001",
+    "title": "Closed-pool, replenishment, finite-reserve, and simultaneous-exchange checks pass",
+    "statement": "The recorded command ran node stage_pool_test.js, which checks forward-Euler convergence, replenishment, finite-reserve crossing and conservation, contact-midpoint convergence, disconnected uptake against an exact concentration, local map ownership and coverage, and simultaneous exchange; it printed its PASS lines. An explicit rerun can compare the captured stdout bytes.",
+    "scope": "Bounded numerical checks on synthetic fixtures. Establishes internal consistency and convergence behaviour of the pool models on those fixtures only; no physiological interpretation is claimed.",
+    "limitations": [
+      "Synthetic fixtures only.",
+      "Convergence is demonstrated on the declared fixtures, not proven for arbitrary graphs."
+    ],
+    "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing PASS line falsifies the recorded claim."
+  },
+  "command": [
+    "C:\\Users\\tyler\\miniforge3\\python.exe",
+    "-B",
+    "vstd_capture.py",
+    "stage_pool_stdout.txt",
+    "--",
+    "node",
+    "stage_pool_test.js"
+  ],
+  "cwd": ".",
+  "repo_dir": "../..",
+  "target_name": "open-embryology-sim-stage-pool-test",
+  "portable_repository_id": "local/open-embryology-sim",
+  "inputs": [
+    {
+      "path": "stage_pool_test.js",
+      "role": "entrypoint_source"
+    },
+    {
+      "path": "stage_network.js",
+      "role": "primary_input"
+    },
+    {
+      "path": "vstd_capture.py",
+      "role": "entrypoint_source"
+    },
+    {
+      "path": "specimen3512.js",
+      "role": "primary_input"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "stage_pool_stdout.txt",
+      "role": "primary_output"
+    }
+  ],
+  "determinism_declared": "UNKNOWN",
+  "seed": null,
+  "evaluator_claims": [],
+  "external_evaluation": null,
+  "provenance_roots": [],
+  "refutation_surface": {
+    "admissible_refutations": [
+      "A canonically intact receipt from a declared platform records a different declared result projection under the same non-platform binding."
+    ],
+    "excluded_claims": [
+      "BIOLOGICAL_VALIDATION",
+      "CLINICAL_VALIDATION",
+      "UNIVERSAL_CROSS_PLATFORM_COMPATIBILITY"
+    ],
+    "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
+    "platform_comparability": {
+      "mechanism_id": "verifier-generic-embryology-stage-pool-1",
+      "compatible_platforms": [
+        "Windows"
+      ],
+      "result_surfaces": [
+        "execution",
+        "declared_outputs",
+        "stdio"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+/.exercise-*/
+
+# Generated scenario outputs (regenerable; see README test commands)
+/allocation_*.html
+/allocation_*.json
+/*_stdout.txt
+
+# Receipt bundles: keep the small receipt.json/report, ignore copied sources
+/receipts/*/logs/
+/receipts/*/*.js
+/receipts/*/*.py
+/receipts/*/*.html
+/receipts/*/*.json
+!/receipts/*/receipt.json
+!/receipts/*/receipt_manifest.json
+!/receipts/*/manifest.source.json
+
+# Pre-edit snapshots and scratch (preserved on disk, not versioned)
+.before_*/
+before_*/
+grid_check_*/
+slab_regression_*/
+scan_836_9226_run/
+five_second_exports/
+playwright_chromiumdev_profile-*/
+__pycache__/
+.pytest_cache/
+*.pyc

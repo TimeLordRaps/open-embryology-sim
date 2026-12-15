@@ -1,0 +1,62 @@
+{
+  "canonical_hash_sha256": "fe5842ce80a57f25c1dcc40fad6e07894b26d20ff586bf4837646477b385c13e",
+  "canonical_serialization": {
+    "allow_nan": false,
+    "digest_algorithm": "SHA-256",
+    "ensure_ascii": true,
+    "separators": [
+      ",",
+      ":"
+    ],
+    "sort_keys": true
+  },
+  "claims": [
+    {
+      "canonical_hash_sha256": "73a72374fc53310ac056c6790b6ed22d276787762869a0680ff9840f3436e9cb",
+      "claim_id": "claim_01_sparse_solver_matches_matrix_exponential",
+      "epistemic": {
+        "biological_validation": "NOT_ESTABLISHED",
+        "clinical_validation": "NOT_ESTABLISHED",
+        "economic_validation": "NOT_ESTABLISHED",
+        "physical_validation": "UNKNOWN"
+      },
+      "file_sha256": "9af5f0202afc77080904e9d1765b7bbe893af804d915cdbd9f1199ee44d41680",
+      "filename": "claim_01_sparse_solver_matches_matrix_exponential.json",
+      "overall_status": "PASS_BOUNDED"
+    },
+    {
+      "canonical_hash_sha256": "8b7eb56035f1d9491a09dd5d3a66a0e33bb523e13ceaacd8150e0c29c3dface7",
+      "claim_id": "claim_02_joint_pool_conservation",
+      "epistemic": {
+        "biological_validation": "NOT_ESTABLISHED",
+        "clinical_validation": "NOT_ESTABLISHED",
+        "economic_validation": "NOT_ESTABLISHED",
+        "physical_validation": "UNKNOWN"
+      },
+      "file_sha256": "f231479a1a19add113e3ecb7379a135e633675c832b913b38dc93315dbbc86c5",
+      "filename": "claim_02_joint_pool_conservation.json",
+      "overall_status": "PASS_BOUNDED"
+    },
+    {
+      "canonical_hash_sha256": "28d21e591d823c6ff060eddf086e1ddaa5e6db82a3021b8feaa92268be81e0aa",
+      "claim_id": "claim_03_joint_equivalences",
+      "epistemic": {
+        "biological_validation": "NOT_ESTABLISHED",
+        "clinical_validation": "NOT_ESTABLISHED",
+        "economic_validation": "NOT_ESTABLISHED",
+        "physical_validation": "UNKNOWN"
+      },
+      "file_sha256": "99c5b36613176362c522247f294b267c7653ee16e4e918437accef5955c564f2",
+      "filename": "claim_03_joint_equivalences.json",
+      "overall_status": "PASS_BOUNDED"
+    }
+  ],
+  "epistemic": {
+    "biological_validation": "NOT_ESTABLISHED",
+    "clinical_validation": "NOT_ESTABLISHED",
+    "economic_validation": "NOT_ESTABLISHED",
+    "physical_validation": "UNKNOWN"
+  },
+  "generator": "research/claimgarden_seeds/build_seeds.py",
+  "schema": "claimgarden.seed-manifest.v1"
+}

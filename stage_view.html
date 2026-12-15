@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'unsafe-inline';worker-src blob:">
+<title>Three-stage comparison | Open Embryology Sim</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1200px;padding:clamp(14px,4vw,50px);font:16px/1.55 system-ui;color:#e7f4f9;background:#061520}
+a,small{color:#82e4d8}h1{font-size:clamp(28px,4vw,48px);line-height:1.12;margin:18px 0}p{max-width:82ch;color:#bdd2de}
+section,figure{background:#102735;border:1px solid #244454;border-radius:16px;padding:18px;margin:16px 0}
+input,button,select{max-width:100%;font:inherit;accent-color:#72e7d2}button,select{padding:8px;color:inherit;border:1px solid #4c7788;background:#173949;border-radius:8px}
+label{display:grid;gap:6px;min-width:0}input[type=range]{width:100%}.controls,#stats{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+canvas{width:100%;display:block;max-height:65vh;object-fit:contain}figure{background:radial-gradient(#14384b,#071823 74%);padding:8px}
+figcaption{padding:10px;font-size:14px}article,.specimenCard{border-top:3px solid;padding:12px;background:#102735;overflow-wrap:anywhere}strong{display:block;font-size:19px}
+label{grid-template-columns:minmax(0,1fr)}select{width:100%;min-width:0}#materialNote{overflow-wrap:anywhere}
+#predictions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.shareTrack{background:#071823;padding:6px 0;margin:10px 0}
+.shareTrack div{height:8px;background:#65e9d5}
+.shareTrack div+div{margin-top:4px;background:#ffbe72}
+#fullGridScores{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#fullGridScores caption{text-align:left;padding:1em 0}
+#fullGridScores th,#fullGridScores td{padding:.55em;text-align:right;border-bottom:1px solid #39505e}
+#fullGridScores th:first-child,#fullGridScores td:first-of-type{text-align:left}
+#s15FaceMode[hidden],#s15SeedField[hidden],#fullGridScores tr[hidden]{display:none}
+#fullGridScores td[data-lowest]{color:#65e9d5;font-weight:700}
+#sectionCuts,.cutPairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+#sectionCuts figure,.cutPairs figure{margin:0;min-width:0}
+#sectionCuts figcaption,.cutPairs figcaption{padding:8px;font-weight:600}
+#guideSensitivity table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#guideSensitivity :is(th,td){padding:.6em;text-align:right;border-bottom:1px solid #39505e}
+#guideSensitivity th:first-child{text-align:left}
+#guideSensitivity [aria-current=true]{background:#14384b;color:#65e9d5}
+#contextSlices .planes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+#contextSlices figure{margin:0;min-width:0}
+#contextSlices table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}
+#contextSlices th,#contextSlices td{padding:.5em;border-bottom:1px solid #39505e;text-align:right}
+#contextSlices th:first-child{text-align:left}
+#contextSlices button{margin:2px;text-align:left}
+#contextSlices button[aria-pressed=true]{outline:2px solid white}
+#gapStudy summary,#contactStudy summary{color:#82e4d8;cursor:pointer;padding:.65em 0}
+#contactStudy table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#contactStudy th,#contactStudy td{text-align:right;padding:.5em;border-bottom:1px solid #39505e}
+#contactStudy th:first-child,#contactStudy caption{text-align:left}
+#contactStudy thead th{position:sticky;top:0;background:#102735}
+#contactStudy button{white-space:nowrap}
+#lens{margin:16px 0;background:#091c29;border:1px solid #305166;border-radius:16px;padding:16px}
+#lens summary{cursor:pointer;color:#86e8d9;font-weight:600}
+.stageChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:8px}
+.stageChoices>div{display:grid;gap:6px;background:#061824;border-radius:10px;padding:12px;font-size:14px}
+.stageChoices canvas{width:100%;height:auto}
+.lensGrid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;margin-top:16px}
+.lensScene{position:relative;background:radial-gradient(ellipse at 50% 42%,#17364a,#06141f 76%);border-radius:12px}
+#lensCanvas{touch-action:none;cursor:grab;max-height:none}
+#lensTag{position:absolute;left:14px;top:10px;color:#abc6d8;font-size:13px;pointer-events:none}
+.lensSide{display:grid;gap:10px;align-content:start;min-width:0}
+.lensSide label,#lensNote,.lensBar{font-size:14px;color:#aec7d7}
+.lensSide select{width:100%}
+.lensBar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:6px}
+#lensInfo{padding:12px;border-left:3px solid #ffbc65;background:#102937;font-size:14px;font-variant-numeric:tabular-nums;white-space:pre-line}
+#lensProof{overflow-wrap:anywhere}
+@media(max-width:860px){.lensGrid{grid-template-columns:1fr}}
+#s15SizeAudit table{width:100%;border-collapse:collapse;margin:12px 0}
+#s15SizeAudit th,#s15SizeAudit td{text-align:right;padding:8px 9px;border-bottom:1px solid #315264;white-space:nowrap}
+#s15SizeAudit th:first-child,#s15SizeAudit td:first-child,#s15SizeAudit th:last-child,#s15SizeAudit td:last-child{text-align:left}
+#s15SeriesPanel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#s15SeriesPanel td,#s15SeriesPanel th{padding:8px;text-align:right;border-bottom:1px solid #305262;white-space:nowrap}
+#s15SeriesPanel :is(td,th):first-child{text-align:left}
+#s15SeriesPanel meter{width:clamp(80px,15vw,220px);vertical-align:middle}
+#s15SeriesPanel .activeStage{background:#1e4656}
+</style>
+<nav><a href="anatomy.html">← Anatomy studio</a> &middot; <a href="stage_shares.html">Organ proportions across 17 stages</a></nav>
+<h1>Three stages, one reference frame</h1>
+<p>Compare Carnegie stages 13, 18 and 23. Each specimen represents a different individual. Spacing scenarios are hypothetical. Physical size and individual growth remain unverified.</p>
+<section><label>Choose all three original Amira label files for specimens 836, 6524 and 9226
+<input id="files" type="file" accept=".am" multiple></label>
+<p id="status" role="status">Processing stays in this browser. No atlas files are bundled.</p>
+<button id="clear">Release files</button></section>
+<details id="s15"><summary>Explore six Carnegie stages in one frame</summary>
+<section id="s15SeriesPanel">
+<h3>How much of each specimen carries the selected label?</h3>
+<details id="s15Across"><summary>Compare surfaces across tissues and stages</summary>
+<p>Each row has a unique occupied label in every stage. Load adjacent specimens to measure their sampled surface gaps. Select a number to open the aligned anatomy.</p>
+<button type="button" id="s15RunAcross">Measure loaded pairs</button>
+<p id="s15AcrossStatus" role="status"></p>
+<div style="overflow:auto"><table><thead><tr id="s15AcrossHead"><th>Candidate tissue</th></tr></thead><tbody id="s15AcrossRows"></tbody></table></div>
+<small>Mean nearest sampled centre distance in landmark-radius units. Each fit excludes its row tissue. Samples, landmarks and stage intervals vary. These gaps cannot measure growth rates or confirm tissue identity.</small>
+</details>
+<label>Compare a candidate tissue<select id="s15Tissue"></select></label>
+<details id="s15Pool">
+<summary>How does tissue volume affect a shared resource?</summary>
+<p id="s15PoolTitle"></p>
+<div class="controls">
+<label>Selected uptake rate divided by background rate<input id="s15Ratio" type="number" min="0" max="100" step="any" value="2"></label>
+<label>Replenishment rate divided by background rate<input id="s15SupplyRatio" type="number" min="0" max="100" step="any" value="0"></label>
+<label>Elapsed time in background time constants<input id="s15Duration" type="number" min="0" max="100" step="any" value="1"></label>
+</div>
+<label><span><input type="checkbox" id="s15Finite"> Limit the external reserve</span></label>
+<label>Reserve in multiples of the initial pool<input id="s15PoolReserve" type="number" min="0" max="100" step="any" value="1" disabled></label>
+<p id="s15PoolStatus" role="status"></p>
+<details id="s15Transport"><summary>What if mixing is limited by tissue contacts?</summary>
+<p>Closed comparison using the uptake ratio and elapsed time above. Supply and reserve are excluded from both estimates. Load specimens to measure their interfaces.</p>
+<label>Exchange speed in box lengths per background time constant<input id="s15PoolSpeed" type="number" min="0" max="100" step="any" value="0.1"></label>
+<button type="button" id="s15RunTransport">Compare mixing assumptions</button>
+<p id="s15TransportStatus" role="status"></p>
+<div style="overflow:auto"><table><thead><tr><th>Stage</th><th>Instant mixing</th><th>Contact network</th><th>Selected use</th><th>Other use</th><th>Selected concentration</th></tr></thead><tbody id="s15TransportRows"></tbody></table></div>
+<small>First two amounts show the fraction remaining. Uses are cumulative shares of the initial amount. Concentration is relative to its initial value. One compartment per nonzero code merges disconnected pieces. Box length is the cube root of grid volume. Shared faces do not establish biological exchange.</small>
+<h4>Separate disconnected pieces</h4>
+<p>Each contiguous piece mixes internally. Compare the selected tissue’s volume-weighted concentration with the merged calculation above. The last column shows the largest aggregate change after doubling the step count, in percentage points. Refinement checks the aggregate and every selected piece. For sequential sweeps with uneven uptake and exchange, both time steps must also be no longer than the shortest time constant for loss and outward transfer combined. Select a stage number to inspect local coverage.</p>
+<label>Piece solver<select id="s15PieceSolver"><option value="split">Sequential contact sweeps</option><option value="sparse">Simultaneous exchange and uptake</option></select></label>
+<small>Simultaneous exchange uses sparse uniformization. It compares two time partitions and checks conservation separately in each connected region. Its step count measures time intervals, each containing multiple matrix operations. The 16,384-step limit applies only to sequential sweeps.</small>
+<button id="s15RunPieces" type="button" disabled>Resolve tissue pieces</button>
+<p id="s15PieceStatus" role="status"></p>
+<div style="overflow:auto"><table><thead><tr><th>Stage</th><th>Selected pieces</th><th>Remaining</th><th>Selected use</th><th>Selected concentration</th><th>Steps</th><th>Change</th></tr></thead><tbody id="s15PieceRows"></tbody></table></div>
+<h4>Compare shared tissues under the same assumptions</h4>
+<p>In separate mode each row is a separate closed simulation. Only the named tissue receives the selected uptake ratio. Other labels use the background rate. Cells show volume-weighted concentration as a percentage of the initial value using simultaneous exchange. Select a value to open its map below.</p>
+<label><span><input type="checkbox" id="s15JointPool"> Run all rows together in one closed pool per stage</span></label>
+<div id="s15JointSettings" hidden>
+<p>Joint mode replaces the single selected ratio above. Assign a dimensionless uptake ratio to each shared label. Other nonzero labels use 1. All rates are hypothetical. Each result shows local concentration and cumulative use as a share of the initial whole pool.</p>
+<div class="controls" id="s15JointRates"></div>
+</div>
+<button type="button" id="s15RunPoolMatrix">Run shared tissue comparisons</button>
+<p id="s15PoolMatrixStatus" role="status"></p>
+<div style="overflow:auto"><table><thead><tr id="s15PoolMatrixHead"><th>Candidate tissue</th></tr></thead><tbody id="s15PoolMatrixRows"></tbody></table></div>
+<figure id="s15LocalPanel" hidden>
+<strong id="s15LocalTitle"></strong>
+<div id="s15JointClock" hidden>
+<label>Joint label<select id="s15JointLabel"></select></label>
+<label>Joint stage<select id="s15JointStage"></select></label>
+<label>Elapsed fraction of the joint run<input type="range" id="s15JointPosition" min="0" max="100" step="1" value="100"></label>
+<output id="s15JointReading" role="status"></output>
+<button type="button" id="s15JointSeries">Show time series</button>
+<div style="overflow:auto"><table hidden id="s15JointSeriesTable"><thead><tr><th>Time</th><th>Concentration</th><th>Cumulative tissue use</th><th>Whole pool remaining</th></tr></thead><tbody id="s15JointSeriesRows"></tbody></table></div>
+<small>Time uses background time constants within this specimen. The table retains its final values. This control does not advance developmental stage.</small>
+</div>
+<canvas id="s15LocalCanvas" width="720" height="380" style="display:block;width:100%;max-width:720px;background:#061723" aria-label="Selected tissue concentration by connected piece"></canvas>
+<label>Rotation in degrees<input type="range" id="s15LocalAngle" min="-180" max="180" value="0"></label>
+<div style="height:9px;background:linear-gradient(to right,#233455,#12c9ba 25%,#ffdc65)"></div>
+<div style="display:flex;justify-content:space-between"><span>0%</span><span>100% of initial concentration</span></div>
+<p id="s15LocalCoverage"></p>
+<small>Sampled grid cells with one anchor for each otherwise unsampled piece. Overlap shows the maximum concentration. Colour uses a square-root scale. Pieces changing by more than 0.0001 percentage points on the last refinement are omitted. Coverage uses full grid volume before projection.</small>
+</figure>
+<small>Only loaded, matched stages enter this comparison. At the solver limit an aggregate change above 0.0001 percentage points withholds the whole result. Otherwise only pieces above the local threshold are omitted from the map. Smaller changes do not establish biological accuracy.</small></details>
+<div style="overflow:auto"><table><thead><tr><th>Stage</th><th>Relative initial demand</th><th>Selected use</th><th>Other use</th><th>Supplied</th><th>Remaining without supply</th><th>Remaining</th><th id="s15ReserveLeft" hidden>Unused reserve</th><th id="s15ReserveTime" hidden>Empty at time</th></tr></thead><tbody id="s15PoolRows"></tbody></table></div>
+<small>Hypothetical well-mixed pool with first-order uptake. Supply is proportional to the shortfall from the starting level until the reserve empties. Empty time uses background time constants. Not reached means the reserve lasts beyond the selected time. Zero replenishment closes the pool. The no-supply column is a separate comparison. All other nonzero grid cells share one background rate, including unassigned codes and spaces. Initial demand is relative to uniform background uptake in the same specimen. Percentages divide the initial pool. All controls are dimensionless. Actual metabolic rates, elapsed hours and physiological requirements remain unknown. Each stage is a separate specimen.</small>
+</details>
+<div style="background:#102735;border-radius:12px;padding:14px">
+<h4>Share of nonzero volume across specimens</h4>
+<svg id="s15Profile" viewBox="0 0 540 182" style="display:block;width:100%;max-width:760px" role="img" aria-label="Tissue shares by Carnegie stage"></svg>
+<label>Explore stage position<input id="s15Position" type="range" min="13" max="23" step="0.1" value="16" style="width:100%"></label>
+<output id="s15Estimate" style="display:block;color:#9fe6ef"></output>
+<p id="s15Check"></p>
+<details id="s15Bench"><summary>How does interpolation compare with the nearest stage?</summary>
+<p>Hide each interior specimen and estimate its label share from the two adjacent specimens.
+Both nearest-stage columns use the closer stage number. For equal distances one uses the earlier stage and one the later stage.</p>
+<div style="overflow:auto"><table><caption>Mean absolute difference in percentage points · lower is closer</caption>
+<thead><tr><th>Scope</th><th>Checks</th><th>Linear</th><th>Nearest · earlier tie</th><th>Nearest · later tie</th></tr></thead>
+<tbody id="s15BenchRows"></tbody></table></div>
+<p id="s15BenchNote"></p><p id="s15Influence"></p>
+<small>Each eligible label and stage pair has equal weight. Labels can share a specimen and denominator. These comparisons do not establish individual growth or accuracy at unobserved stages.</small>
+</details>
+<small>Dots show reconstructed label shares. Dashed lines interpolate between specimens using stage numbers. Missing or ambiguous labels break the line. Stage numbers give order only. Fractional positions are illustrative and have no assigned age. The anatomical view stays on its loaded specimen.</small>
+</div>
+<details id="s15ForecastPanel">
+<summary>Forecast overall tissue spread from earlier specimens</summary>
+<p>Each row uses only the two preceding atlas specimens. Trend repeats their proportional change per stage. Last carries forward the most recent spread. Damped halves the earlier logarithmic rate of change at each projected stage, starting with the first. This exploratory rule uses the same factor for every tissue. The target specimen scores all three estimates when available. Lower absolute error is better.</p>
+<div style="overflow:auto"><table><thead><tr><th>Target</th><th>Earlier specimens</th><th>Trend</th><th>Last</th><th>Damped</th><th>Observed</th><th>Trend error</th><th>Last error</th><th>Damped error</th></tr></thead><tbody id="s15ForecastRows"></tbody></table></div>
+<h4>How far did earlier forecasts miss?</h4>
+<p>Each cell shows the selected tissue's historical error range in header units, the multiplier, and the number of scored tissues inside their own ranges at the target stage. Divide and multiply each forecast by the multiplier to get its range.</p>
+<div style="overflow:auto"><table><thead><tr><th>Target</th><th>Prior errors / specimens</th><th>Trend</th><th>Last</th><th>Damped</th></tr></thead><tbody id="s15ForecastBands"></tbody></table></div>
+<p>For each method the multiplier is the nearest-rank 90th percentile of earlier errors at the same stage gap, using the larger of observed divided by forecast and its reciprocal. At least ten scored tissue comparisons are required. Tissues share specimens and are correlated. These exploratory ranges have no guaranteed coverage and cannot quantify individual risk.</p>
+<h4>Range widths and missed observations</h4>
+<p>Compare methods within each target specimen. A wider range can include more observations. Width is the upper limit minus the lower limit in header units, calculated across the same scored tissues. Above and below describe where the observed spread fell relative to its range.</p>
+<div style="overflow:auto"><table><thead><tr><th>Target</th><th>Method</th><th>Inside / scored</th><th>Median width</th><th>Mean width</th><th>Outside the range</th></tr></thead><tbody id="s15ForecastDiagnostics"></tbody></table></div>
+<h4>Forecast errors across all eligible tissues</h4>
+<div style="overflow:auto"><table><thead><tr><th>Target</th><th>Stage gap</th><th>Scored / forecast / eligible</th><th>Trend mean</th><th>Trend median</th><th>Last mean</th><th>Last median</th><th>Damped mean</th><th>Damped median</th><th>Largest projected change</th><th>Largest trend error</th></tr></thead><tbody id="s15ForecastAudit"></tbody></table></div>
+<p>Means and medians use absolute errors in header units on the same scored tissues. Eligibility requires a unique label in both earlier specimens. Largest projected change ranks all forecasts by absolute log ratio and shows the trend divided by the last spread, including unscored predictions. The largest error uses scored tissues only. Each stage gap also changes the specimens and eligible tissues.</p>
+<p>Spread is the square root of the sum of the three principal variances in header coordinates. All values use uncalibrated header units. Stage numbers indicate order, not equal time intervals. The five-stage jump to 23 compounds a single observed change five times. These are different individuals and cannot establish an individual growth trajectory.</p>
+</details>
+<details id="s15ExtentSeries">
+<summary>Compare tissue extent errors across stages</summary>
+<p id="s15ExtentTitle"></p>
+<div style="overflow:auto"><table><thead><tr><th>Withheld specimen</th><th>Linear</th><th>Earlier neighbour</th><th>Later neighbour</th><th>Lower error across landmark checks</th><th>Evidence</th></tr></thead><tbody id="s15ExtentRows"></tbody></table></div>
+<p>Expand Evidence for two additional comparisons using all landmarks. Expected nearest error averages the two errors only when the stages are equally near. Midpoint error measures the error after averaging the two predicted spread vectors. At stages 16 and 17, linear interpolation gives that same midpoint. By the triangle inequality its error cannot exceed the average of the two errors, so an advantage there alone cannot establish developmental accuracy.</p>
+<p>The landmark check compares linear interpolation with the nearest stage using all landmarks and then omitting each one in turn. Both choices count when stages are equally near. A method is listed only if it wins every comparison by more than 0.0000000001. Expand the evidence to see which omissions change the ranking while holding the stage tie choice fixed. The stage tie check switches between equally near neighbours while keeping the landmarks fixed. Both factors can matter.</p>
+<p>Lower errors mean closer agreement between the three ranked tissue spreads. Each specimen uses the root mean square distance of the other shared tissue centres from their mean as its unit. Errors are dimensionless. Each row uses its own three specimens, so landmark sets may differ across rows and from the aligned chart. Compare methods within a row. These are separate individuals.</p>
+</details>
+<p id="s15SeriesNote" role="status"></p>
+<div style="overflow:auto"><table><thead><tr><th>Carnegie stage</th><th>Specimen</th><th>Code</th><th>Grid cells</th><th>Cubic header units</th><th>Share of nonzero volume</th></tr></thead><tbody id="s15Series"></tbody></table></div>
+<small>Stored atlas counts before cuts. Each row represents a different individual. Exact names suggest correspondence. A missing match leaves tissue presence unknown. Header units lack physical calibration. The denominator includes unassigned nonzero codes. Load a specimen below to open its matching anatomy from the stage column.</small>
+</section>
+<section id="s15MatchPanel" hidden>
+<h3>Does anatomy support the selected name?</h3>
+<p>Select a stage pair to compare its surfaces. Each loaded neighbouring pair uses other shared tissue centres to align the specimens. The selected tissue stays out of the fit. Each method checks whether the two tissues are each other’s unique nearest named candidates.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:10px"><thead><tr><th>Stages</th><th>Scaled gap</th><th>Position</th><th>After omissions</th><th>Position result</th><th>Combined</th><th>After omissions</th><th>Combined result</th></tr></thead><tbody id="s15MatchRows"></tbody></table></div>
+<figure id="s15SurfacePair" hidden>
+<strong id="s15PairTitle"></strong>
+<canvas id="s15PairCanvas" width="960" height="332" aria-label="Two tissue boundary samples and their aligned projection"></canvas>
+<label>Rotate both specimens in degrees<input type="range" id="s15PairAngle" min="-180" max="180" value="0"></label>
+<label style="display:flex;align-items:center"><input id="s15SurfaceHeat" type="checkbox"> Colour each surface by distance to the other specimen</label>
+<div id="s15SurfaceLegend" hidden>
+<div style="height:10px;margin-top:10px;background:linear-gradient(to right,#4056ac 0% 12.5%,#3881d4 12.5% 25%,#28bdd6 25% 37.5%,#58e1ad 37.5% 50%,#e4df6e 50% 62.5%,#ffad4e 62.5% 75%,#ff6555 75% 87.5%,#fc4584 87.5% 100%)"></div>
+<div style="display:flex;justify-content:space-between"><span>0 · near</span><span id="s15SurfaceLimit"></span></div>
+<strong id="s15HeatSource"></strong>
+<small>Both maps use the same scale. The last band starts at the larger sampled directional 95th percentile. The overlay retains specimen colours.</small>
+</div>
+<p id="s15SurfaceMetrics"></p>
+<button type="button" id="s15FitCheck">Test alignment without each landmark</button>
+<p id="s15FitReport" role="status"></p>
+<details id="s15FitDetails" hidden><summary>Landmark effects on the sampled surface gap</summary>
+<small>Each row refits rotation and translation with one landmark removed. Both landmark radii and both surface samples stay fixed. Gaps are in landmark-radius units. This range measures sensitivity to alignment, not biological uncertainty.</small>
+<table><thead><tr><th>Omitted landmark</th><th>Mean gap</th><th>Change</th></tr></thead><tbody id="s15FitRows"></tbody></table></details>
+<button type="button" id="s15FaceSearch" disabled>Measure against all grid faces</button>
+<label id="s15FaceMode" hidden>Distance map <select id="s15FaceMap"><option value="faces">All grid faces</option><option value="samples">Sampled centres</option></select></label>
+<p id="s15FaceResult" role="status"></p>
+<details id="s15SamplingAudit"><summary>How does sampling change the mean gap?</summary>
+<div style="overflow:auto"><table style="width:100%;text-align:right;border-spacing:10px;font-variant-numeric:tabular-nums"><thead><tr><th>Weighting</th><th>Full</th><th>Half queries</th><th>Half both</th><th>Query change</th><th>Search change</th></tr></thead><tbody id="s15SamplingRows"></tbody></table></div>
+<small>Each direction first drops every second query while keeping all search points, then drops every second search point. The last two columns show successive changes in landmark-radius units. Face area uses the two grid spacings along each query face. Colours and percentiles still use equal faces.</small></details>
+<small>Distances start at sampled boundary points in three dimensions. They depend on sampling and alignment and cannot track tissue movement.</small><br>
+<small>Rings mark full tissue centres. Both surfaces use the same relative scale after landmark normalization. Dots sample exposed grid faces, including cavities. Projected overlap can hide depth differences. Rotation changes only the view.</small>
+</figure>
+<small>Distances use each specimen’s root mean square landmark radius as one unit. Each omission removes one more landmark and repeats scaling and alignment. Sensitive means the mutual match changes. The combined check adds a surface-to-volume shape measure and the fraction of each surface touching each retained landmark. These exploratory distances depend on segmentation and grid resolution. Neither check establishes tissue identity.</small>
+<details id="s15Variants"><summary>Which measurements change the match?</summary>
+<p>Every column uses the same position fit. Shape and contact are added separately, then together. The rival check removes each rival’s own contact entry from both scores when comparing it to the selected tissue. Axes replace compactness with three normalized principal spreads of the entire labelled volume.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:10px"><thead><tr><th>Stages</th><th>Position</th><th>+ Compactness</th><th>+ Contact</th><th>+ Both</th><th>+ Both without rival contact</th><th>+ Axes</th><th>+ Axes and contact</th></tr></thead><tbody id="s15VariantRows"></tbody></table></div>
+</details>
+</section>
+<section><label>Add one original Amira file at a time · specimens 836, 3512, 6517, 6521, 6524 and 9226<input type="file" id="s15File" accept=".am"></label>
+<button id="s15Clear">Release loaded stages</button><p role="status" id="s15Status"></p>
+<div id="s15View" hidden><div id="s15Timeline" class="lensBar" aria-label="Carnegie stage"></div><div class="controls">
+<label>Loaded specimen<select id="s15Stage"></select></label><label>Candidate tissue or code<select id="s15Code"></select></label>
+<label>Rotation in degrees<input id="s15Angle" type="range" min="-180" max="180" value="32"></label>
+<label>Last included plane<input id="s15Plane" type="range" min="0" max="650" value="650"></label></div>
+<label style="display:flex;align-items:center"><input type="checkbox" id="s15Align" disabled> Align to stage 16 with shared candidate centres</label>
+<small>Separate individuals. Aligned views use one scale for all loaded stages. Unavailable stages are disabled. Switching resets the cut and follows exact candidate names. The selected candidate is withheld from fitting. Header units have unknown calibration.</small>
+<label style="display:flex;align-items:center"><input type="checkbox" id="s15Surface" disabled> Show sampled boundary of the selected code</label>
+<div class="controls"><label style="display:flex;align-items:center"><input type="checkbox" id="s15Mesh" disabled> Shaded mesh for selected code</label>
+<label>Surface opacity in percent<input id="s15Opacity" type="range" min="10" max="100" value="100" disabled></label></div>
+<p id="s15MeshInfo" role="status"></p>
+<small id="s15Measure"></small>
+<p id="s15ExtentReason" role="status" hidden></p>
+<section id="s15ExtentChart" hidden aria-label="Tissue spread comparison" style="margin:1em 0;padding:1em;background:#102735;border-radius:12px"></section>
+<details id="s15Pair" hidden>
+<summary>Explore exchange across a shared tissue boundary</summary>
+<p>Choose a touching label. A hypothetical tracer starts at unit concentration in the selected tissue and zero in its neighbour. Each label is perfectly mixed, including disconnected pieces. All other boundaries are sealed. Contact alone cannot establish physiological exchange.</p>
+<div class="controls">
+<label><input type="checkbox" id="s15Network"> Include all occupied nonzero labels</label>
+<label>Receiving label<select id="s15Receiver"></select></label>
+<label>Relative time<input id="s15Time" type="range" min="0" max="100" value="10"></label>
+<label>Relative coupling<input id="s15Coupling" type="range" min="0" max="100" value="10"></label>
+</div>
+<p id="s15Transfer" role="status"></p>
+<details id="s15Regions">
+<summary>Where can tracer reach without crossing gaps?</summary>
+<p>Separate experiment at equilibrium. Each selected source cell starts at one. Tracer crosses every shared nonzero face at positive coupling. Empty space and file edges stay sealed. Time and coupling sliders do not apply. Reachability describes grid geometry only.</p>
+<p id="s15RegionStatus" role="status"></p>
+<p>For a finite time, use the relative time and coupling above. This separate calculation mixes only within each connected piece. Compare successive step counts before interpreting the approximation.</p>
+<fieldset><legend>Hypothetical first-order uptake</legend>
+<p>Rates are per unit of relative time. Zero keeps the tracer passive. Uptake removes available tracer. Optional replenishment draws from a limited reserve. These settings apply only to finite-time exchange between pieces.</p>
+<div class="controls">
+<label>Source label rate<input id="s15SourceLoss" type="number" min="0" max="1" step="0.01" value="0"></label>
+<label>Default rate for other labels<input id="s15OtherLoss" type="number" min="0" max="1" step="0.01" value="0"></label>
+</div>
+<details id="s15Rates"><summary>Individual label rates</summary>
+<p>Set a rate from 0 to 1 per unit of relative time. Blank uses the default for other labels. Zero disables uptake for that label. Overrides clear when the specimen or source changes.</p>
+<div class="controls" id="s15RateFields"></div></details></fieldset>
+<fieldset><legend>Optional source replenishment</legend>
+<p>Each source piece has a separate reserve. Its refill rate acts on the gap below concentration one per unit of relative time. A reserve fraction of 0.1 allows that piece to draw up to 10% of its initial tracer. Zero in either field disables replenishment.</p>
+<div class="controls">
+<label>Refill rate<input id="s15Refill" type="number" min="0" max="1" step="0.01" value="0"></label>
+<label>Reserve fraction<input id="s15Reserve" type="number" min="0" max="1" step="0.01" value="0"></label>
+</div></fieldset>
+<label>Vary uptake independently for<select id="s15Independent"><option value="">None · shared uptake factor</option></select></label>
+<small>Pair balancing matches the joint frequencies of each pair among reserve, source and up to seven neighbours ranked by exchange weight. Other labels retain their individual frequencies. Compare seeds before interpreting differences.</small>
+<small>Adaptive sampling compares two pools across nine whole-specimen reading histories and three noise assumptions. At 64 samples it doubles the count once if any forecast differs by more than one percentage point or any piece’s mean relative concentration differs by more than 0.001 across 17 frames. Both limits are illustrative. Regional forecasts are checked separately after sampling.</small>
+<label id="s15SeedField" hidden>Sampling seed<select id="s15Seed"><option>17</option><option>42</option><option>73</option><option>101</option></select></label>
+<small>Choose one label for 27 exact scenarios or all labels for 32 balanced samples. Each sampled factor has the intended frequencies, but combinations are approximate. Change the seed to check sensitivity. In one synthetic three-label test, the forecast differed from exact enumeration by up to 3.45 percentage points across four seeds. This is not an error bound. Zero rates stay zero.</small>
+<button type="button" id="s15Flow">Simulate exchange between pieces</button>
+<p id="s15FlowStatus" role="status"></p>
+<p id="s15Budget" role="status"></p>
+<section id="s15Scenarios" hidden>
+<h3>How sensitive is the tracer distribution?</h3>
+<p>Each uptake factor sets its rates to 75%, 100% or 125% of their settings. Available reserve independently takes 50%, 75% or 100% of its setting. Each axis assigns weights of 25%, 50% and 25%. These assumptions are illustrative and have no clinical calibration.</p>
+<button type="button" id="s15RunScenarios">Compare nine scenarios</button>
+<p id="s15ScenarioStatus" role="status"></p>
+<button id="s15WorstGap" type="button" hidden>Show largest local gap and replace current readings</button>
+<details id="s15Observations" hidden>
+<summary>Update the forecast with synthetic readings</summary>
+<p>The first two readings measure tracer in the selected area as a fraction of the initial whole-specimen amount. High and low are relative to that area’s original weighted mean at each time. The final reading always covers the whole specimen. Changing area clears earlier readings. The sensor can make errors. Choose earlier readings to predict the withheld final reading. The scenario table and maps update together. Earlier map frames become retrospective estimates.</p>
+<div class="controls">
+<label>Early measurement area<select id="s15SensorArea"><option value="">Whole specimen</option></select></label>
+<label>Sensor assumption<select id="s15Noise"><option value="0">Standard noise</option><option value="0.5">Equal chance of standard or doubled noise</option><option value="1">Doubled noise</option></select></label>
+<label>Quarter-time reading<select id="s15Early"><option value="">Missing</option><option value="1">High</option><option value="0">Low</option></select></label>
+<label>Half-time reading<select id="s15Later"><option value="">Missing</option><option value="1">High</option><option value="0">Low</option></select></label>
+</div>
+<p id="s15Forecast" role="status"></p>
+<p id="s15Decision" role="status"></p>
+<section id="s15Planner">
+<h4>What could another reading tell us?</h4>
+<small>Compare expected reductions in squared probability error for the final synthetic tracer reading. Each attempt costs the full amount. Usability is independent of the readings and of other attempts.</small>
+<div class="controls">
+<label>Budget (credits)<input type="number" id="s15PlanBudget" min="0" max="9999" value="3"></label>
+<label>Quarter-time credits<input type="number" id="s15CostQ" min="0" max="9999" value="1"></label>
+<label>Quarter-time usable (%)<input type="number" id="s15AccessQ" min="0" max="100" value="80"></label>
+<label>Half-time credits<input type="number" id="s15CostH" min="0" max="9999" value="2"></label>
+<label>Half-time usable (%)<input type="number" id="s15AccessH" min="0" max="100" value="90"></label>
+</div>
+<p id="s15Plan" role="status" style="white-space:pre-line"></p>
+<p id="s15Control" role="status"></p>
+</section>
+<p id="s15Score"></p>
+<p id="s15Coverage"></p>
+<small>The noise level stays fixed across readings. A synthetic high or low classification requires at least one reading and agreement across both noise models above 55% or below 45%. Otherwise the model abstains. Probabilities remain visible for inspection.</small>
+<small>Scores average every possible synthetic reading history. Lower mean squared probability error is better. The two scores evaluate the selected forecast under standard and doubled noise. This experiment has no patient measurements or clinical calibration.</small>
+</details>
+<details id="s15ScenarioDetails" hidden><summary>Scenario accounting as percentages of initial tracer</summary>
+<div style="overflow:auto"><table><thead><tr><th>Shared uptake factor</th><th>Reserve factor</th><th>Current weight</th><th>Supplied</th><th>Remaining</th><th>Consumed</th><th id="s15IndependentHead" hidden></th></tr></thead><tbody id="s15ScenarioRows"></tbody></table></div>
+</details></section>
+<figure id="s15Map" hidden>
+<div class="controls">
+<label>Time sample<input id="s15Moment" type="range" min="0" max="16" value="16"></label>
+<label>View angle in degrees<input id="s15Turn" type="range" min="-180" max="180" value="32"></label>
+<label>Display<select id="s15Field"><option value="amount">Relative concentration</option><option value="difference">Absolute difference between 64 and 128 steps</option><option disabled value="mean">Scenario mean</option><option disabled value="spread">Scenario standard deviation</option><option disabled value="pool">Gap between sample pools</option></select></label>
+</div>
+<div class="controls">
+<label>Rendering<select id="s15Style"><option value="peak">Peak samples</option><option value="solid">Shaded surface</option><option value="volume">Translucent volume</option></select></label>
+<label><input id="s15Slice" type="checkbox"> Show a thin section</label>
+<label>Section centre in percent of view depth<input id="s15Depth" type="range" min="0" max="100" value="50" disabled></label>
+</div>
+<div id="s15Locator" hidden><label style="display:flex;align-items:center"><input type="checkbox" id="s15Locate"> Highlight the recorded piece in peak samples</label>
+<p id="s15Location" role="status"></p></div>
+<canvas id="s15Projection" width="840" height="460" aria-label="Peak sampled tracer value through the specimen"></canvas>
+<div style="height:9px;background:linear-gradient(to right,#233455,#12c9ba,#ffdc65)"></div>
+<div style="display:flex;justify-content:space-between"><span>0</span><span id="s15Mid">0.25</span><span id="s15High">1</span></div>
+<figcaption id="s15MapInfo"></figcaption>
+<section id="s15SizeAudit" hidden>
+<h4>How much do small pieces contribute?</h4>
+<label>Minimum piece size in grid cells<select id="s15SizeMinimum"><option>2</option><option>10</option><option>100</option><option>1000</option><option>10000</option></select></label>
+<div style="overflow:auto"><table><thead><tr><th>Cells per piece</th><th>Pieces</th><th>Volume share</th><th>Squared gap share</th><th>Root mean square gap</th><th>Peak gap</th><th>Peak label</th></tr></thead><tbody id="s15SizeRows"></tbody></table></div>
+<small>All pieces at the current time, including those outside the view. The split changes only this table. Grid cells are image elements, not biological cells. A dash indicates an undefined value.</small>
+</section>
+<small>Square-root colour scale. Difference and standard deviation colours use the current sampled peak. A thin section spans 5% of projected sample depth. Peak samples show the largest value along each ray. Shaded surfaces show the nearest occupied cell. Translucent volume blends colours along each ray. Both use a reduced grid and illustrative lighting. Read quantitative values from the table. Small pieces can be absent. The tissue table below stays at the baseline final time. The adaptive gap compares the two pools’ mean relative concentrations after the selected readings. Colours rescale to the displayed peak. A small gap cannot establish accuracy.</small>
+</figure>
+<div style="max-height:22rem;overflow:auto"><table><thead><tr><th>Label</th><th>Separate pieces</th><th>Reachable cells / total</th><th>Passive equilibrium</th><th>Remaining share</th><th>Consumed share</th></tr></thead><tbody id="s15RegionRows"></tbody></table></div>
+</details>
+<div id="s15Distribution" hidden>
+<p>Network mode opens every shared face between nonzero labels, including unassigned codes. Code zero and file edges remain sealed. Percentages refer to the initial amount. Concentration is relative to the starting source concentration.</p>
+<div style="overflow:auto;max-height:22rem"><table><thead><tr><th>Label</th><th>Tracer share</th><th>Concentration</th></tr></thead><tbody id="s15Rows"></tbody></table></div>
+</div>
+<small>Both controls are dimensionless. Length is relative to the cube root of the full grid volume. Uses uncut source labels. Physical rates and clinical meaning are unknown.</small>
+</details>
+<figure><canvas id="s15Canvas" width="900" height="600" aria-label="Sampled intermediate stage reconstruction"></canvas><figcaption id="s15Info"></figcaption></figure>
+<p id="s15Calibration" style="padding:.75em;border-left:3px solid #eab764;background:#172b38"><strong>Physical scale unknown</strong> · <span id="s15Counts"></span> Distances use header units. The correspondence between individual sections and planes is unknown. <a href="https://pure.uva.nl/ws/files/20042030/Chapter_2.2.pdf#page=41" target="_blank" rel="noopener noreferrer" style="color:#9fe6ef">Source table S1</a></p>
+<p>Sampled projection using header centre spacing. Tissue names are palette candidates. Liver is orange, neural tube teal, neural canal blue and heart lumen pink in the combined view. Other codes appear grey. Each code contributes up to 9,000 interior samples. Boundary mode shows up to 12,000 face centres, with nearer points brighter. Brightness does not measure density. Anatomical correspondence remains uncertain.</p></div></section></details>
+<details id="stage18Sensitivity" style="padding:1em;background:#102735;border-left:3px solid #eab764">
+<summary>Stage 18 reconstruction &middot; Does alignment change which method wins?</summary>
+<p>Across 11 shared tissue centres, copying stage 17 gave lower mean error than interpolating between stages 17 and 23. With all ten other landmarks and each of six reference specimens in turn, interpolation added 191.376 to 250.512 header units of mean error. Removing one more landmark per target widened that range to 32.281 through 439.615.</p>
+<p>Stage 17 consistently gave lower error for the mesonephros, neural canal, neural tube, surrounding mesenchyme and mesentery, and thyroid gland. For the other six labels the ranking changed with alignment.</p>
+<p>These fixed results come from one specimen per stage. The ranges describe tested alignment choices, not confidence intervals or individual growth. The target centre was withheld while other landmarks from stage 18 guided alignment. Physical scale remains unknown.</p>
+</details>
+<details id="transfer" style="padding:1em;background:#102735;border-left:3px solid #76d9cf">
+<summary style="cursor:pointer">How well did regional correction transfer? &middot; Stages 15, 16 and 17</summary>
+<p>Separate study of three other individuals from the same atlas. Eight candidates qualified across all three. Myocardium and oesophagus failed the shared eligibility check. Each candidate was withheld in six directions, giving 48 related comparisons.</p>
+<strong>Mean centre error fell 8.0% with header centres</strong>
+<p>Continuous rotation &rarr; regional correction. Distances are dimensionless after equalizing grid volumes and keeping landmark scale fixed. These results stay fixed when you change the viewer.</p>
+<ul>
+<li>Header centres (primary) &middot; 0.06355 &rarr; 0.05844. Error increased in 13 of 48 comparisons.</li>
+<li>Header edges &middot; 0.06349 &rarr; 0.05842. Error increased in 13 of 48.</li>
+<li>Unit cube &middot; 0.05956 &rarr; 0.05940. Error increased in 24 of 48.</li>
+</ul>
+<p>Removing another landmark exposed a tradeoff. Under the primary assumptions, the average maximum shift increased from 0.02266 to 0.02281. Sensitivity increased in 22 of 48 comparisons. These measurements cannot establish individual growth or clinical accuracy.</p>
+</details>
+<main id="view" hidden>
+<details id="lens">
+<summary>Explore tracer exceptions in three dimensions</summary><div id="lensStages"></div>
+<div class="lensGrid">
+<div style="min-width:0">
+<div class="lensScene">
+<canvas id="lensCanvas" width="960" height="760" tabindex="0" aria-label="Rotatable atlas samples. Drag or use arrow keys. Select an amber marker to inspect a face."></canvas>
+<span id="lensTag"></span></div>
+<div class="lensBar"><span style="color:#78ddce" id="lensSource"></span><span style="color:#d6b4ff" id="lensReceiver"></span><span style="color:#ffbc65">Outside range</span></div>
+<div id="lensLocator" hidden>
+<canvas id="lensMap" width="930" height="320" style="width:100%;height:auto;margin-top:14px" aria-label="Sampled atlas labels and tissue pair with projected local box and receiver"></canvas>
+<small id="lensBounds"></small>
+<small> Amber outlines show the full calculation display region at two magnifications. White dots locate its centre. Samples overlap in projection. Both views follow rotation.</small>
+</div>
+<div id="lensField" hidden>
+<p id="lensFieldTitle"></p>
+<canvas id="lensSlices" width="660" height="230" style="width:100%;height:auto" aria-label="Three perpendicular concentration sections through the receiving cell"></canvas>
+<div class="lensBar"><span>0</span><span style="flex:1;height:10px;background:linear-gradient(90deg,#253766,#30cdc7,#ffdf72)"></span><span>1 micromole per litre</span></div>
+<small>Each square shows 33 × 33 grid cells in file order. Spacing affects transport. Squares use equal display steps on every axis. White outlines mark the receiver. Dark gaps are outside the included labels.</small>
+</div>
+</div>
+<div class="lensSide">
+<small>ATLAS REPLAY &nbsp; / &nbsp; FIVE SECONDS</small>
+<label>Specimen and source<select id="lensCase"></select></label>
+<label>Spacing assumption<select id="lensPitch"><option value="table">Published depth</option><option value="centres">Centre bounds</option><option value="edges">Edge bounds</option></select></label>
+<label>Visible anatomy<select id="lensMode"><option value="pair">Both candidate labels</option><option value="contact">Shared surface</option><option value="source">Source only</option><option value="receiver">Receiver only</option></select></label>
+<label>Depth retained<input id="lensCut" type="range" min="1" max="100" value="100"></label>
+<div class="lensBar"><button id="lensReset">Reset view</button><button id="lensFocus">Focus face</button></div>
+<div class="lensBar"><button id="lensBack" aria-label="Previous exception">←</button><span id="lensCount"></span><button id="lensNext" aria-label="Next exception">→</button></div>
+<div id="lensInfo" role="status"></div>
+<button id="lensCompute">Calculate history and slices</button>
+<div id="lensHistory" hidden>
+<label style="display:flex;align-items:center;gap:8px"><input style="width:auto" type="checkbox" id="lensVolume"> Show local concentration volume</label>
+<div id="lensNavigation">
+<label>Camera scale<input type="range" id="lensZoom" min="0" max="100" value="100" step="1"></label>
+<div class="lensBar"><button id="lensWide">Atlas</button><button id="lensPair">Pair</button><button id="lensNear">Local</button></div>
+<small id="lensSpan"></small>
+</div>
+<label>Synthetic time in seconds<input id="lensTime" type="range" min="0" max="50" value="25"></label>
+<canvas id="lensChart" width="560" height="170" style="width:100%;height:auto" aria-label="Receiver concentration from zero to five seconds"></canvas>
+<output id="lensValue"></output>
+</div>
+<small id="lensMessage" role="status"></small>
+</div></div>
+<p id="lensNote"></p>
+<details><summary>Evidence and display limits</summary>
+<p>Sampled atlas grid cells or shared face midpoints in original file coordinates. Candidate identities and physical calibration remain uncertain. The depth cut removes high-index planes. Amber marks every visible exception in projection, including those behind tissue. White marks the selected face. Drag to rotate or focus the canvas and use arrow keys. Separate specimens do not track one pregnancy.</p>
+<p>The synthetic source starts at one micromole per litre and other labels at zero. Exchange speed is one micrometre per second. Outside means the receiving interval lies entirely beyond the combined sampled range. These marked faces have no established clinical significance.</p>
+<p id="lensProof"></p></details></details>
+<div class="controls">
+<label>Withheld candidate<select id="target"></select></label>
+<label>Alignment<select id="method"><option value="pair">Pairwise</option><option value="joint">Joint across three stages</option><option value="proper">Axis rotations only</option><option value="rotation">Continuous rotation</option><option value="regional">Regional correction</option><option value="jointProper">Joint axis rotations only</option></select></label>
+<label>Grid proportions<select id="spacing"><option value="cube">Unit cube</option><option value="centres">Header centres</option><option value="edges">Header edges</option><option value="table">Section table depth</option></select></label>
+<label>Scale<select id="units" disabled><option value="shape">Equal grid volume</option><option value="length">Assumed millimetres</option></select></label>
+<label>Specimen size<select id="sizeMatch"><option value="fixed">Keep input size</option><option value="match">Match landmark spread</option></select></label>
+<label>Reference stage<select id="frame"><option value="0">13 · 836</option><option value="1" selected>18 · 6524</option><option value="2">23 · 9226</option></select></label>
+<label>Omit another landmark<select id="omit"><option value="">Keep all eligible</option></select></label>
+<label>Surrounding anatomy<select id="context"></select></label>
+<label>Additional source labels<select id="materials"></select></label>
+<label>Colour by<select id="colour"><option value="stage">Stage</option><option value="shift">Maximum local shift</option><option value="pieces">Disconnected band pieces</option></select></label>
+<label>Show<select id="layer"><option value="all">All stages</option><option value="0">Stage 13</option><option value="1">Stage 18</option><option value="2">Stage 23</option></select></label>
+<label>Orbit in degrees<input type="range" id="orbit" min="-180" max="180" value="28"></label>
+<label>Elevation in degrees<input type="range" id="rise" min="-90" max="90" value="18"></label>
+<label>Field of view<select id="focus"><option value="fit">Fit candidates and refits</option><option value="close">Fit visible geometry</option><option value="grid">Include reference box</option></select></label>
+</div>
+<p id="regionalNote" hidden>Regional correction starts with continuous rotation. Nearby landmarks contribute more to the local shift. The correction preserves at least half the separation between points after any resizing, in exact arithmetic. Rings track the transformed original centres, which can differ from centres of the warped clouds. These shifts are experimental alignments, not measured growth.</p>
+<p id="scaleNote" aria-live="polite"></p>
+<details id="benchmark">
+<summary>Compare alignment stability across reference stages</summary>
+<p>Uses the current withheld target, proportions and resizing. Tests every repeated additional name in both directions. Counts show unique nearest matches for reference stages 13 / 18 / 23. Stable matches survive every single landmark omission. The final count must survive in all three frames. These are related geometric comparisons. They cannot establish anatomical identity.</p>
+<button id="runStudy" type="button">Compare six methods</button>
+<div id="studyResults" aria-live="polite"></div>
+</details>
+<p id="materialNote" hidden aria-live="polite"></p>
+<details id="exchange">
+<summary>Experiment · synthetic tracer exchange</summary>
+<p>Select a single surrounding structure or use Show neighbour in a grid surface panel. Pair mode isolates two regions. Network mode includes all ten shared labels per specimen and seals every other boundary. It can show indirect exchange through intermediate labels. Each specimen runs separately. Mixing is instantaneous inside each compartment, including disconnected parts. Connected-piece mode mixes only inside each face-connected piece within a band. It uses uniformization or a Chebyshev series within a computational budget. If neither series is available it uses 128 split steps. The comparison with 64 split steps measures sensitivity and cannot bound the error. The pooled model uses thirds. Connected pieces can use finer cuts. Each added cut introduces another interface with the same coupling, so resolution changes the mixing model. Internal mixing controls exchange across same-label cuts. Axial diffusion divides shared area by the separation of piece centres along the axis perpendicular to each cut. Spatial blocks divide all three file axes into thirds. Its internal coefficient is in normalized length squared per model time. Fixed exchange uses normalized length per model time. Linked uses the same number in either convention. Exchange between labels stays fixed per unit area. The fast-mixing limit pools only connected bands of a label. The maximum gap compares current band concentrations with this limit. The whole target starts filled. Only the shared grid faces transmit tracer. All quantities are dimensionless. One length unit is the cube root of the original grid box volume.</p>
+<div class="controls">
+<label>Tracer display<select id="tracer"><option value="off">Off</option><option value="on">Pair concentration</option><option value="network">Ten-label network</option><option value="slabs">Three section bands per label</option><option value="resolved">Connected pieces within bands</option></select></label>
+<label>Model time<input id="elapsed" type="range" min="0" max="2" step="0.001" value="0.1"></label>
+<label><input type="checkbox" id="adaptive"> Compare selective refinement at 6 or 12 blocks per axis</label>
+<label>Connected-piece internal rule<select id="distanceRule"><option value="fixed">Fixed per interface area</option><option value="axial">Axial diffusion</option></select></label>
+<label>Connected-piece resolution<select id="resolution"><option value="3">3 section bands</option><option value="6">6 section bands</option><option value="12">12 section bands</option><option value="27">3 × 3 × 3 spatial blocks</option><option value="216">6 &times; 6 &times; 6 spatial blocks</option><option value="1728">12 &times; 12 &times; 12 spatial blocks</option></select></label>
+<label>Internal mixing per model time (bands only)<select id="internalMix"><option value="linked">Same as coupling</option><option value="0">Sealed cuts</option><option value="0.01">0.01</option><option value="1">1</option><option value="100">100</option></select></label>
+<label>Coupling per model time<input id="coupling" type="range" min="0" max="1" step="0.01" value="0.1"></label>
+</div>
+<p>For six or twelve blocks per axis, each connected piece is compared with its parent at the same model time. Weighted difference is the volume-weighted root mean square concentration change over all included cells. Peak is the largest absolute change. Parent mean shift measures changes in average concentration across each original piece. Within-parent spread measures variation among its children around their new mean. Both use the same volume weighting. Their squares sum to the squared weighted difference. All values are dimensionless and can include solver differences. Selective refinement splits both sides of each source contact and keeps other coarse pieces intact. The display remains on the uniform fine grid. The comparison requires both grids. The tissue breakdown uses all included cells. Contact counts whole fine pieces sharing at least one face with the source. A share is undefined when its denominator is zero.</p>
+<p>Dark blue represents zero concentration and gold represents one. The target starts at one and every other region at zero. The model uses original grid volumes and face areas before alignment. Synthetic values have no established physiological or clinical interpretation.</p>
+<div id="exchangeResults" aria-live="polite"></div>
+</details>
+<p id="pieceNote" hidden>Orange marks sampled cells outside the largest face-connected piece of the target in each selected band or block. Ties use the first indexed root. Small pieces can escape sampling. Counts use every grid cell. Tracer display takes priority.</p>
+<p id="faceNote" hidden aria-live="polite"></p>
+<p id="contextNote" hidden>Grey dots show other sampled structures in each visible specimen under its current fit. Select one stage to isolate it. Context selection only affects the display. Omitted landmarks can still be shown. The ten shared labels cover part of the anatomy.</p>
+<p id="shiftKey" aria-live="polite" hidden></p>
+<label><input type="checkbox" id="showAxis" disabled> Show profile direction in the scene</label>
+<label>Profile landmark<select id="axisLandmark" disabled></select></label>
+<p id="axisNote" hidden></p>
+<label><input type="checkbox" id="showSlab" disabled> Highlight a cross-section through the target</label>
+<div id="slabControls" hidden>
+<label>Position along profile <input type="range" id="slabPosition" min="-3" max="3" step="0.025" value="0"></label>
+<label>Section thickness <input type="range" id="slabWidth" min="0.05" max="1" step="0.05" value="0.2"></label>
+<p>White dots mark sampled grid centres inside a slab perpendicular to the profile direction before fitting. Zero is the target centre. Positive positions move toward the landmark. Each stage uses its own root mean square sample radius as one unit.</p>
+<output id="slabCounts"></output>
+<label>Up in face-on sections<select id="sectionUp"></select></label>
+<p id="upNote"></p>
+<details><summary>How consistent are the landmark directions?</summary>
+<p>Each shared landmark is left out in turn. We compare its projected direction across stages after fitting the other landmarks. Smaller mean angular differences indicate closer agreement. These tests reuse the same specimens.</p>
+<p>Reflection check only. Each fit uses the remaining landmarks to choose whether to mirror coordinates relative to stage 13. The drawings stay unchanged. A lower error cannot establish anatomical left or right.</p>
+<div id="guideCheck"></div></details>
+<p><button type="button" id="countSlab">Measure full grid</button></p>
+<output id="fullSlabCounts" aria-live="polite"></output>
+<p><output id="sectionArea" aria-live="polite"></output></p>
+<label><input type="checkbox" id="commonCut" checked> Share scale and centre across visible cuts</label>
+<p id="cutLegend" hidden>Crosses mark the projected full tissue centre. Rings mark the area centroid of the cut. Offset is the in-plane distance between them. A centroid can lie outside the labeled region.</p>
+<div id="sectionCuts"></div>
+<button type="button" id="contextCut" hidden>Show all ten tissues on these planes</button>
+<div id="contextSlices"></div>
+<details id="overlapPanel" hidden><summary>Compare shared and distinct regions</summary>
+<div id="cutOverlap"></div></details>
+<p>Face-on cuts use the original specimen grids. With shared scale off, each cut fills its own view. Relative units depend on grid normalization. Compare scale bars before comparing size. Landmark alignment sets the upward direction only. Left and right anatomy remain unverified.</p>
+<p>Area uses the central plane through the original labeled grid boxes, including partial intersections. Thickness changes the count only. A plane on a grid face uses the positive grid side.</p>
+<p>Full counts use all labeled grid centres within the same sample-defined slab. They measure grid occupancy. The white dots remain a sample.</p>
+</div>
+<div id="contactStudy"></div><div id="gapStudy"></div>
+<figure><canvas id="scene" width="1100" height="690" role="img" aria-label="Rotatable comparison of sampled label cells and withheld centres" aria-describedby="explain axisNote slabCounts"></canvas>
+<figcaption id="explain">Dots sample occupied grid cells. Large rings mark full-grid centres. With an omission selected, dots and large rings move to the refit. Dashed rings mark the original centres. Small circles show refits with one additional landmark omitted. Overlapping circles can hide one another. Segments show changes in fit, not trajectories.</figcaption></figure>
+<p>Pairwise alignment fits each specimen to the reference separately. Joint alignment also accounts for agreement between the other two specimens. Each method withholds the selected candidate and any paired label. The reference only sets the coordinate frame in the joint fit.</p>
+<section>
+<h2>Earlier stages versus this specimen</h2>
+<p>Load the local report from <a href="stage_shares.html">Organ proportions</a> to compare the selected anatomy with its workbook observation. Original geometry stays unchanged.</p>
+<label>Local observation report<input id="shareFile" type="file" accept=".json"></label>
+<button id="unlink">Release report</button>
+<p id="shareStatus" role="status"></p>
+<div id="predictionControls" hidden>
+<div class="controls">
+<label>Forecast model<select id="predictionModel"><option value="baseline">Carry-forward</option><option value="linear">Linear trend</option><option value="limited">Limited slope</option><option value="logistic">Logistic curve</option><option value="adaptive">Choose from earlier errors</option></select></label>
+<label>Stages ahead<select id="ahead"><option>1</option><option>2</option><option>3</option></select></label>
+<label><input type="checkbox" id="trainingPairs"> Require two observations per training stage</label>
+</div>
+<p id="shareHeading"></p>
+<p>Teal shows workbook share and gold shows prediction on a zero to 100% scale. Shares use total intra-embryonic volume. Tissue names are candidate matches. A historical range uses the largest individual miss from at least four earlier tests. These cross-sectional comparisons cannot predict an individual pregnancy.</p>
+<div id="predictions" aria-live="polite"></div>
+</div></section>
+<section><h2>How does the tissue fill space?</h2>
+<p>Each curve runs from the nearest cells to the farthest from the tissue centre. Height shows radius divided by the root mean square radius of the sampled quantiles. Lower error means closer agreement.</p>
+<div id="radial"></div>
+<h3>Shape toward another tissue</h3>
+<p>Project sampled cells onto a line between tissue centres. Positive values point toward the chosen landmark. Bars show the middle 90% of the 200 ranked projections. The coloured tick marks the median and white marks zero. Units are the root mean square distance of sampled cells from the selected tissue centre.</p>
+<div id="directional"></div>
+<details id="samplingEvidence"><summary>How much does cell sampling matter?</summary>
+<p>Each tissue profile uses up to 6,000 cells. Shifting the sample independently at each stage gave 125 combinations per grid across four grids. Keeping stage 18 had lower average error across ten tissues in all 500 settings.</p>
+<p>For heart muscle alone, averaging stages 13 and 18 had lower error in all 500 settings. For the stomach it had lower error in 475. All 25 reversals occurred on the cube grid.</p>
+<h4>Every labeled grid cell &middot; ten tissues</h4>
+<p>This separate replay uses every occupied grid position to compute the same 200 ranks per direction. Each row gives dimensionless error against stage 23. The lowest error in each row is bold. The stomach estimates on the cube grid differ by only 0.000272, small enough for sampling to reverse their order.</p>
+<label><input type="checkbox" id="allGridTissues"> Show all ten tissues</label>
+<div style="overflow-x:auto"><table id="fullGridScores">
+<caption>Recorded full-grid results across all four spacing choices</caption>
+<thead><tr><th>Tissue</th><th>Grid</th><th>Keep stage 18</th><th>Two-stage mean</th><th>Extrapolate</th></tr></thead>
+<tbody>
+<tr data-tissue="Heart_lumen"><th scope="row">Heart lumen</th><td>cube</td><td>0.104458</td><td data-lowest="true">0.077441</td><td>0.251391</td></tr>
+<tr data-tissue="Heart_lumen"><th scope="row">Heart lumen</th><td>edges</td><td data-lowest="true">0.095071</td><td>0.103141</td><td>0.175663</td></tr>
+<tr data-tissue="Heart_lumen"><th scope="row">Heart lumen</th><td>centres</td><td data-lowest="true">0.095955</td><td>0.103705</td><td>0.176630</td></tr>
+<tr data-tissue="Heart_lumen"><th scope="row">Heart lumen</th><td>table</td><td data-lowest="true">0.057095</td><td>0.079280</td><td>0.138099</td></tr>
+<tr data-tissue="Liver"><th scope="row">Liver</th><td>cube</td><td>0.095760</td><td data-lowest="true">0.079457</td><td>0.264479</td></tr>
+<tr data-tissue="Liver"><th scope="row">Liver</th><td>edges</td><td data-lowest="true">0.139439</td><td>0.145646</td><td>0.203470</td></tr>
+<tr data-tissue="Liver"><th scope="row">Liver</th><td>centres</td><td data-lowest="true">0.140461</td><td>0.146778</td><td>0.203755</td></tr>
+<tr data-tissue="Liver"><th scope="row">Liver</th><td>table</td><td data-lowest="true">0.091337</td><td>0.093394</td><td>0.191619</td></tr>
+<tr data-tissue="Mesonephros"><th scope="row">Mesonephros</th><td>cube</td><td data-lowest="true">0.174754</td><td>0.207123</td><td>0.229106</td></tr>
+<tr data-tissue="Mesonephros"><th scope="row">Mesonephros</th><td>edges</td><td data-lowest="true">0.205102</td><td>0.228548</td><td>0.237939</td></tr>
+<tr data-tissue="Mesonephros"><th scope="row">Mesonephros</th><td>centres</td><td data-lowest="true">0.204416</td><td>0.228030</td><td>0.237213</td></tr>
+<tr data-tissue="Mesonephros"><th scope="row">Mesonephros</th><td>table</td><td data-lowest="true">0.239017</td><td>0.254506</td><td>0.275517</td></tr>
+<tr data-tissue="Myocardium"><th scope="row">Heart muscle</th><td>cube</td><td>0.075149</td><td data-lowest="true">0.051630</td><td>0.223248</td></tr>
+<tr data-tissue="Myocardium"><th scope="row">Heart muscle</th><td>edges</td><td>0.096356</td><td data-lowest="true">0.070388</td><td>0.188538</td></tr>
+<tr data-tissue="Myocardium"><th scope="row">Heart muscle</th><td>centres</td><td>0.097187</td><td data-lowest="true">0.070970</td><td>0.189556</td></tr>
+<tr data-tissue="Myocardium"><th scope="row">Heart muscle</th><td>table</td><td>0.060139</td><td data-lowest="true">0.052700</td><td>0.142539</td></tr>
+<tr data-tissue="Neural_canal"><th scope="row">Neural canal</th><td>cube</td><td data-lowest="true">0.167380</td><td>0.205562</td><td>0.302722</td></tr>
+<tr data-tissue="Neural_canal"><th scope="row">Neural canal</th><td>edges</td><td data-lowest="true">0.146380</td><td>0.237164</td><td>0.222568</td></tr>
+<tr data-tissue="Neural_canal"><th scope="row">Neural canal</th><td>centres</td><td data-lowest="true">0.145863</td><td>0.236902</td><td>0.222267</td></tr>
+<tr data-tissue="Neural_canal"><th scope="row">Neural canal</th><td>table</td><td data-lowest="true">0.173380</td><td>0.249430</td><td>0.245071</td></tr>
+<tr data-tissue="Neural_tube"><th scope="row">Neural tube</th><td>cube</td><td data-lowest="true">0.264176</td><td>0.313002</td><td>0.332774</td></tr>
+<tr data-tissue="Neural_tube"><th scope="row">Neural tube</th><td>edges</td><td data-lowest="true">0.313383</td><td>0.380873</td><td>0.352925</td></tr>
+<tr data-tissue="Neural_tube"><th scope="row">Neural tube</th><td>centres</td><td data-lowest="true">0.313700</td><td>0.381276</td><td>0.352814</td></tr>
+<tr data-tissue="Neural_tube"><th scope="row">Neural tube</th><td>table</td><td data-lowest="true">0.295473</td><td>0.358023</td><td>0.359193</td></tr>
+<tr data-tissue="Oesophagus"><th scope="row">Oesophagus</th><td>cube</td><td data-lowest="true">0.202427</td><td>0.241337</td><td>0.234253</td></tr>
+<tr data-tissue="Oesophagus"><th scope="row">Oesophagus</th><td>edges</td><td data-lowest="true">0.180196</td><td>0.236164</td><td>0.224570</td></tr>
+<tr data-tissue="Oesophagus"><th scope="row">Oesophagus</th><td>centres</td><td data-lowest="true">0.180558</td><td>0.236316</td><td>0.225043</td></tr>
+<tr data-tissue="Oesophagus"><th scope="row">Oesophagus</th><td>table</td><td data-lowest="true">0.161756</td><td>0.227525</td><td>0.202977</td></tr>
+<tr data-tissue="Stomach"><th scope="row">Stomach</th><td>cube</td><td>0.114402</td><td data-lowest="true">0.114130</td><td>0.232598</td></tr>
+<tr data-tissue="Stomach"><th scope="row">Stomach</th><td>edges</td><td>0.148125</td><td data-lowest="true">0.135816</td><td>0.322167</td></tr>
+<tr data-tissue="Stomach"><th scope="row">Stomach</th><td>centres</td><td>0.148961</td><td data-lowest="true">0.136585</td><td>0.322857</td></tr>
+<tr data-tissue="Stomach"><th scope="row">Stomach</th><td>table</td><td>0.110930</td><td data-lowest="true">0.100439</td><td>0.295384</td></tr>
+<tr data-tissue="Surrounding_mesenchyme_and_mesentery"><th scope="row">Surrounding mesenchyme and mesentery</th><td>cube</td><td data-lowest="true">0.118661</td><td>0.141989</td><td>0.299042</td></tr>
+<tr data-tissue="Surrounding_mesenchyme_and_mesentery"><th scope="row">Surrounding mesenchyme and mesentery</th><td>edges</td><td data-lowest="true">0.186310</td><td>0.190912</td><td>0.359256</td></tr>
+<tr data-tissue="Surrounding_mesenchyme_and_mesentery"><th scope="row">Surrounding mesenchyme and mesentery</th><td>centres</td><td data-lowest="true">0.186881</td><td>0.191184</td><td>0.360278</td></tr>
+<tr data-tissue="Surrounding_mesenchyme_and_mesentery"><th scope="row">Surrounding mesenchyme and mesentery</th><td>table</td><td data-lowest="true">0.159582</td><td>0.178229</td><td>0.312597</td></tr>
+<tr data-tissue="Thyroid_gland"><th scope="row">Thyroid gland</th><td>cube</td><td data-lowest="true">0.125222</td><td>0.130513</td><td>0.225114</td></tr>
+<tr data-tissue="Thyroid_gland"><th scope="row">Thyroid gland</th><td>edges</td><td>0.129972</td><td data-lowest="true">0.062543</td><td>0.348600</td></tr>
+<tr data-tissue="Thyroid_gland"><th scope="row">Thyroid gland</th><td>centres</td><td>0.131013</td><td data-lowest="true">0.062031</td><td>0.349908</td></tr>
+<tr data-tissue="Thyroid_gland"><th scope="row">Thyroid gland</th><td>table</td><td data-lowest="true">0.082487</td><td>0.096444</td><td>0.282284</td></tr>
+</tbody></table></div>
+<p>These settings reuse the same three specimens. The counts measure sensitivity to sampling and grid choice. They cannot estimate the chance of a correct prediction for another embryo.</p>
+</details>
+<p>Scores use all 200 ranks per direction. Stage 23 landmarks define its observed directions only. The two-stage mean gives equal weight to matching ranks at stages 13 and 18. Extrapolation continues the change between those stages. Both estimates treat each direction separately. The profiles may not describe a single realizable surface.</p>
+<details><summary>How this prediction works</summary>
+<p>Stages 13 and 18 supply the change in radius at each percentile. We repeat that change once, restore percentile order and normalize again. Stage 23 is used only for scoring. The comparison uses up to 6,000 cell centres per tissue before alignment and follows the selected grid proportions.</p>
+<p>Different tissues can share the same curve. It cannot recover direction, absolute size, individual development or a future organ surface.</p></details></section>
+<div id="stats" aria-live="polite"></div>
+<div id="contactPlanes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem"></div>
+<p id="notes"></p>
+<p>Centre error is the straight-line distance to the reference candidate. Largest shift measures sensitivity to leaving out one landmark at a time. Neither measure is a clinical confidence interval.</p>
+<p>All fits translate positions. Pairwise and Joint across three stages allow reflections. Joint axis rotations only tests all 576 pairs of orientation-preserving axis rotations. Axis rotations only fits each moving specimen separately. Continuous rotation allows any angle without reflections. All rotation-only models assume compatible file handedness, which has not been verified. Material names are candidate correspondences. No anatomy is inferred between stages. The display uses up to 6,000 occupied cells per candidate. Fit visible geometry also adjusts zoom with the camera, layer and omission. Use Fit candidates and refits to keep the camera scale fixed across omissions.</p>
+</main>
+<script src="slice_decode.js"></script><script src="middle_index.js"></script><script src="guided_catalog.js"></script><script src="guided_middle.js"></script><script src="landmark.js"></script><script src="atlas_spacing.js"></script><script src="stage_report.js"></script><script src="stage_forecast.js"></script><script src="stage_radial.js"></script><script src="label_surface.js"></script><script src="stage_local_surface.js"></script><script src="stage_native.js"></script><script src="stage_oblique.js"></script><script src="stage_assembly.js"></script><script src="stage_windows.js"></script><script src="stage_cut.js"></script><script src="stage_projection.js"></script><script src="stage_scale.js"></script><script src="stage_geometry.js"></script><script src="stage_sensitivity.js"></script><script src="stage_context.js"></script><script src="stage_distance.js"></script><script src="stage_evolution.js"></script><script src="stage_refine.js"></script><script src="stage_piece_graph.js"></script><script src="stage_adaptive.js"></script><script src="stage_blocks.js"></script><script src="stage_components.js"></script><script src="stage_slabs.js"></script><script src="stage_network.js"></script><script src="stage_exchange.js"></script><script src="stage_contact_forecast.js"></script><script src="stage_faces.js"></script><script src="stage_materials.js"></script><script src="palette_evidence.js"></script><script src="stage_palette_audit.js"></script><script src="stage_names.js"></script><script src="stage_pairs.js"></script><script src="stage_rank.js"></script><script src="stage_proper_joint.js"></script><script src="stage_benchmark.js"></script><script src="stage_gap_balance.js"></script><script src="stage_gap_network.js"></script><script src="stage_gap_volume.js"></script><script src="stage_gap.js"></script><script src="middle_components.js"></script><script src="contact_replay.js"></script><script src="face_history.js"></script><script src="contact_locator.js"></script><script src="contact_volume.js"></script><script src="intermediate_grids.js"></script><script src="sequence_grids.js"></script><script src="extent_forecast.js"></script><script src="sequence_frame.js"></script><script src="sequence_mesh.js"></script><script src="sequence_surface.js"></script><script src="intermediate_sample.js"></script><script src="specimen3512.js"></script><script src="contact_stages.js"></script><script src="contact_lens.js"></script><script src="stage_view.js"></script>
+</html>

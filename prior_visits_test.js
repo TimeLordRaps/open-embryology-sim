@@ -1,0 +1,37 @@
+const assert=require("node:assert/strict");
+const {access}=require("./trajectory");
+const {scanReading}=require("./growth");
+const {surgePlan}=require("./surge");
+const {surgeProjection}=require("./surge_projection");
+const required=access("Harbor",24).map(s=>s.name);
+const input={cases:Array.from({length:100},(_,i)=>({arrival:Math.floor(i/5),origin:"Harbor",deadline:24,budget:40,required})),
+ lanes:{Harbor:1,Valley:1,Ridge:1},outage:null,delay:0};
+const out=surgePlan(input,access);
+const choice={number:100,name:"Aster",visit:3,metric:"Head Circumference",hour:24};
+const {firstPlan}=require("./continuity");
+const priorPlans=[{...firstPlan},{...firstPlan,hold:6}];
+const run=(hour,number=100,reader=scanReading)=>surgeProjection(input,out,
+ {...choice,priorPlans,name:"Clover",visit:2,hour,number},reader);
+const pending=run(10,100,(name,week)=>{assert.equal(week,12);return null;});
+assert.equal(pending.earlier[1].status,"Pending");
+assert.equal(pending.maternal.rows[1].observed,123);
+assert.deepEqual(pending.selected.snapshot.forecast,[]);
+assert.equal(run(11).selected.snapshot.anchor.week,18);
+priorPlans[1].budget=0;
+assert.equal(run(168).earlier[1].status,"Unassigned");
+assert.equal(run(168).maternal.rows[1].status,"Unassigned");
+assert.equal(run(11).selected.snapshot.anchor,null);
+assert.equal(run(168).selected.snapshot.anchor.week,24);
+priorPlans[1]={...firstPlan,hold:6,mode:"queued"};
+const first=out.selected.encounters.find(e=>e.items.some(j=>j.name==="Ultrasound"&&j.finish-e.arrival<26));
+assert.ok(first);
+const earlier=run(25,first.caseNumber),later=run(26,first.caseNumber);
+assert.equal(earlier.earlier[1].status,"Pending");
+assert.equal(later.earlier[1].status,"Available");
+assert.equal(later.selected.snapshot.anchor.week,24);
+assert.deepEqual(earlier.selected.snapshot.forecast,later.selected.snapshot.forecast);
+assert.deepEqual(later.selected.snapshot.revisions,[]);
+assert.throws(()=>surgeProjection(input,out,{...choice,priorPlans}));
+priorPlans[1].hold=-1;
+assert.throws(()=>run(10));
+console.log("Earlier maternal and scan release, missing access, late older report, and invalid settings passed");

@@ -1,0 +1,9 @@
+{
+  "canonical_digest": "438fea1fc9862f5c494c2b749bfa54446685368f793f318297b925215c5ffa1e",
+  "files": {
+    "receipt.json": "3a2077213e386aab74d2d5379b19d901c57ed0e972d7183795cd2f5b297ada09"
+  },
+  "receipt_id": "EMBRYO-TISSUE-000001",
+  "receipt_kind": "generic_computational_run",
+  "schema_version": "VSTD-1"
+}
