@@ -62,8 +62,11 @@ jobs:
             src/observation_*.json
             src/middle_*.json
           key: ${{ steps.fixture-key.outputs.key }}
+      # --offline holds back tests whose own file names a browser or a download;
+      # a few still fetch the pinned atlas stacks through src/ helpers, and
+      # sequence_centres_test.py needs more than 5 minutes for that on a runner.
       - name: Offline suite (no browser, no network)
-        run: python -B tests/run_suite.py --offline --jobs 4 --timeout 300
+        run: python -B tests/run_suite.py --offline --jobs 4 --timeout 900
 
   browser:
     if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'browser' || inputs.tier == 'all')) }}
