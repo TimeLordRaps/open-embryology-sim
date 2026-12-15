@@ -14,7 +14,13 @@ assert.equal(policy[90].reset,false);
 const missing=input.map((v,i)=>i>=60&&i<80?null:v);
 const gap=choices(missing,10,true);
 assert.deepEqual(gap,choices(input,10,true));
-assert.deepEqual(gap.slice(0,70),policy.slice(0,70));
+// Day 70 (row 69) is the first booking inside the day 61-80 outage. Its decision is made
+// from earlier readings only, so it matches; only whether that reading was taken differs.
+const decision=({completed,...r})=>r;
+assert.deepEqual(gap.slice(0,70).map(decision),policy.slice(0,70).map(decision));
+assert.deepEqual(gap.slice(0,69),policy.slice(0,69));
+assert.equal(policy[69].completed,true);
+assert.equal(gap[69].completed,false);
 assert.ok(gap.slice(60,90).every(x=>x.reset));
 assert.equal(gap[90].reset,false);
 assert.notDeepEqual(gap,policy);
