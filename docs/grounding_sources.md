@@ -37,6 +37,14 @@ remains unknown. Access terms must be rechecked before any use.
   curves).
 - **Unknown:** License for redistribution; whether LMS parameters are
   published in reusable form.
+- **Cross-check (src/intergrowth_size.js):** the mean and SD equations of
+  Papageorghiou et al., Lancet 2014;384:869-79, Table 2
+  (doi:10.1016/S0140-6736(14)61490-2), for all five measurements. The 10th, 50th
+  and 90th centile tables for head circumference, abdominal circumference and
+  femur length already in `src/reference_data.js` agree with these equations
+  within 0.073 mm at all 243 values
+  (`node tests/intergrowth_size_test.js`). This checks the copied numbers; it
+  does not settle the reuse terms above.
 
 ## 3. PRISMA (Pregnancy Risk, Infant Surveillance, and Measurement Alliance)
 
