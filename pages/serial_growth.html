@@ -344,6 +344,51 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 <p>The calculation uses the exponential correlation with an independent variance term from <a href="https://doi.org/10.1177/0962280220905623">Correlation models for monitoring fetal growth, Table 5</a>. The time difference is in weeks. The five measurement types have separate models. No correlations between different measurements are assumed or estimated here.</p>
 <p class="warn">No individual records were used to validate these simulations. Do not enter patient measurements or use the estimates for care decisions.</p>
 </section>
-<script src="../src/anatomy.js"></script><script src="../src/serial_guide.js"></script><script src="../src/serial_growth_chart.js"></script><script src="../src/brain_overlap.js"></script><script src="../src/brain_centres.js"></script><script src="../src/brain_points.js"></script><script src="../src/brain_boundary.js"></script><script src="../src/brain_order.js"></script><script src="../src/brain_constrain.js"></script><script src="../src/brain_connect.js"></script><script src="../src/brain_contact_data.js"></script><script src="../src/brain_endpoint.js"></script><script src="../src/brain_field.js"></script><script src="../src/brain_warp.js"></script><script src="../src/brain_compare.js"></script><script src="../src/brain_joint_time.js"></script><script src="../src/brain_replay.js"></script><script src="../src/brain_spatial.js"></script><script src="../src/brain_time.js"></script><script src="../src/brain_weeks.js"></script><script src="../src/brain_projection.js"></script><script src="../src/brain_trend.js"></script><script src="../src/brain_exchange_data.js"></script><script src="../src/brain_band_data.js"></script><script src="../src/brain_miss.js"></script><script src="../src/brain_sectors_data.js"></script><script src="../src/brain_volume_pair.js"></script><script src="../src/brain_ventricles_data.js"></script><script src="../src/brain_rotation_data.js"></script><script src="../src/brain_shape_data.js"></script><script src="../src/brain_stationary.js"></script><script src="../src/brain_octants_data.js"></script><script src="../src/brain_bilateral_data.js"></script><script src="../src/brain_band.js"></script><script src="../src/brain_scale.js"></script><script src="../src/brain_hindcast.js"></script><script src="../src/brain_atlas.js"></script><script src="../src/brain_reference.js"></script><script src="../src/serial_head.js"></script><script src="../src/serial_growth.js"></script></html>
+<script src="../src/anatomy.js"></script><script src="../src/serial_guide.js"></script><script src="../src/serial_growth_chart.js"></script><script src="../src/brain_overlap.js"></script><script src="../src/brain_centres.js"></script><script src="../src/brain_points.js"></script><script src="../src/brain_boundary.js"></script><script src="../src/brain_order.js"></script><script src="../src/brain_constrain.js"></script><script src="../src/brain_connect.js"></script><script src="../src/brain_contact_data.js"></script><script src="../src/brain_endpoint.js"></script><script src="../src/brain_field.js"></script><script src="../src/brain_warp.js"></script><script src="../src/brain_compare.js"></script><script src="../src/brain_joint_time.js"></script><script src="../src/brain_replay.js"></script><script src="../src/brain_spatial.js"></script><script src="../src/brain_time.js"></script><script src="../src/brain_weeks.js"></script><script src="../src/brain_projection.js"></script><script src="../src/brain_trend.js"></script><script src="../src/brain_exchange_data.js"></script><script src="../src/brain_band_data.js"></script><script src="../src/brain_miss.js"></script><script src="../src/brain_sectors_data.js"></script><script src="../src/brain_volume_pair.js"></script><script src="../src/brain_ventricles_data.js"></script><script src="../src/brain_rotation_data.js"></script><script src="../src/brain_shape_data.js"></script><script src="../src/brain_stationary.js"></script><script src="../src/brain_octants_data.js"></script><script src="../src/brain_bilateral_data.js"></script><script src="../src/brain_band.js"></script><script src="../src/brain_scale.js"></script><script src="../src/brain_hindcast.js"></script><script src="../src/brain_atlas.js"></script><script src="../src/brain_reference.js"></script><script src="../src/serial_head.js"></script><script src="../src/serial_growth.js"></script><script src="../src/intergrowth_size.js"></script>
+<script>
+"use strict";
+// Regional calibration panel: shrinkage fit against the INTERGROWTH-21st prior.
+// Mirrors src/regional_calibration.py (priorStrength=50, minCellCount=20).
+document.addEventListener("DOMContentLoaded",function(){
+  const PRIOR_STRENGTH=50, MIN_COUNT=20;
+  const $=id=>document.getElementById(id);
+  function fit(localMean,priorMean,n,sd){
+    const w=n/(n+PRIOR_STRENGTH);
+    const estimate=w*localMean+(1-w)*priorMean;
+    const postSd=sd>0?sd/Math.sqrt(n+PRIOR_STRENGTH):0;
+    return {mult:estimate/priorMean,lo:(estimate-1.96*postSd)/priorMean,hi:(estimate+1.96*postSd)/priorMean};
+  }
+  $("calFit").addEventListener("click",()=>{
+    const region=$("calRegion").value.trim()||"(unnamed)";
+    const week=+$("calWeek").value, n=Math.floor(+$("calN").value);
+    const fl=+$("calFl").value, ac=+$("calAc").value;
+    const out=$("calResult");
+    if(!Number.isFinite(week)||week<14||week>40){out.textContent="Enter a gestational age between 14 and 40 weeks.";return;}
+    if(!Number.isFinite(n)||n<MIN_COUNT){out.textContent="Suppressed: cells with fewer than "+MIN_COUNT+" screenings are never fitted (n="+n+").";return;}
+    if(!(fl>0)||!(ac>0)){out.textContent="Enter positive mean measurements in millimetres.";return;}
+    const priorFl=sizeMoments("Femur Length",week), priorAc=sizeMoments("Abdominal Circumference",week);
+    const v=fit(fl,priorFl.mean,n,priorFl.sd), s=fit(ac,priorAc.mean,n,priorAc.sd);
+    out.textContent=region+" at week "+week+" (n="+n+"): femur-length multiplier "+v.mult.toPrecision(4)+
+      " ["+v.lo.toPrecision(3)+", "+v.hi.toPrecision(3)+"], abdominal-circumference multiplier "+s.mult.toPrecision(4)+
+      " ["+s.lo.toPrecision(3)+", "+s.hi.toPrecision(3)+"]. Prior: INTERGROWTH-21st mean at this age. Synthetic exercise only.";
+  });
+});
+</script></html>
 
+<section id="calibrationLab">
+<h2>Regional calibration · aggregate screenings only</h2>
+<p>Enter <strong>aggregate</strong> screening summaries for one region (never patient-level records).
+Cells with fewer than 20 screenings are suppressed and never fitted. The global prior is the
+INTERGROWTH-21st standard at the selected week; fitted multipliers shrink toward it when local
+evidence is thin. Fitted multipliers are model parameters, not measured physiology.</p>
+<label>Region name<input id="calRegion" type="text" value="example-region" style="width:100%"></label>
+<label>Gestational age (weeks, 14–40)<input id="calWeek" type="number" min="14" max="40" step="0.5" value="28" style="width:100%"></label>
+<label>Screenings in cell (n)<input id="calN" type="number" min="0" step="1" value="200" style="width:100%"></label>
+<label>Mean femur length, mm<input id="calFl" type="number" step="0.1" value="52" style="width:100%"></label>
+<label>Mean abdominal circumference, mm<input id="calAc" type="number" step="0.1" value="260" style="width:100%"></label>
+<button type="button" id="calFit">Fit regional multipliers</button>
+<p id="calResult" aria-live="polite"></p>
+<p><small>Prior strength 50 pseudo-observations; minimum cell count 20 (see src/parameters.js).
+Reference: Papageorghiou et al., Lancet 2014 (INTERGROWTH-21st). Synthetic exercise only.</small></p>
+</section>
 <footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>
