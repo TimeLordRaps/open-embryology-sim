@@ -7,12 +7,28 @@ The fictional-case labeling in each page is preserved verbatim.
 """
 from __future__ import annotations
 
+import hashlib
 import re
+import shutil
+import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 OUT_DIR = ROOT / "offline"
+ESBUILD = ROOT.parent / "claimgarden" / "node_modules" / ".bin" / "esbuild.cmd"
+
+
+def minify_js(js: str) -> str:
+    """Whitespace/syntax minify only (no name mangling: pages share globals)."""
+    if not ESBUILD.exists():
+        return js
+    proc = subprocess.run(
+        [str(ESBUILD), "--loader=js", "--minify-whitespace", "--minify-syntax"],
+        input=js.encode("utf-8"), capture_output=True, check=True,
+    )
+    return proc.stdout.decode("utf-8")
 
 
 def inline_page(page: Path) -> str:
@@ -32,7 +48,7 @@ def inline_page(page: Path) -> str:
         if src.startswith(("http://", "https://", "//")):
             raise ValueError(f"external script refused: {src}")
         js = (page.parent / src).read_text(encoding="utf-8")
-        return f"<script>\n{js}\n</script>"
+        return f"<script>\n{minify_js(js)}\n</script>"
 
     html = re.sub(r'<script src="([^"]+)"></script>', js_repl, html)
     # Point navigation at the sibling offline bundles so the pack works
@@ -49,6 +65,23 @@ def inline_page(page: Path) -> str:
     return banner + html
 
 
+def write_pack_zip() -> Path:
+    """One-download clinic pack: all bundles + index + SHA256SUMS.txt."""
+    files = sorted(OUT_DIR.glob("*-offline.html")) + [OUT_DIR / "index.html"]
+    sums = []
+    for f in files:
+        if f.exists():
+            sums.append(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}")
+    (OUT_DIR / "SHA256SUMS.txt").write_bytes(("\n".join(sums) + "\n").encode("utf-8"))
+    zip_path = OUT_DIR / "clinic-pack.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for f in files:
+            if f.exists():
+                zf.write(f, f.name)
+        zf.write(OUT_DIR / "SHA256SUMS.txt", "SHA256SUMS.txt")
+    return zip_path
+
+
 def main(pages: list[str]) -> int:
     OUT_DIR.mkdir(exist_ok=True)
     for name in pages:
@@ -57,6 +90,10 @@ def main(pages: list[str]) -> int:
         out = OUT_DIR / f"{page.stem}-offline.html"
         out.write_bytes(bundled.encode("utf-8"))
         print(f"{name}: {page.stat().st_size/1024:.0f} KB -> {out.name}: {out.stat().st_size/1024:.0f} KB")
+    zip_path = write_pack_zip()
+    total = sum(f.stat().st_size for f in OUT_DIR.glob("*-offline.html"))
+    print(f"clinic pack: {zip_path.name} {zip_path.stat().st_size/1024:.0f} KB "
+          f"(uncompressed bundles {total/1024:.0f} KB, esbuild={'on' if ESBUILD.exists() else 'off'})")
     return 0
 
 

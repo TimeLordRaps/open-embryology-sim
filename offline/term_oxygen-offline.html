@@ -53,6 +53,16 @@ a{color:#9debc8} svg{width:100%;display:block} .control{display:grid;grid-templa
 @media(max-width:520px){#rosterCompare{padding:8px}#rosterCompare table{font-size:12px}#rosterCompare td,#rosterCompare th{padding-right:2px}}
 footer{border-top:1px solid #395154;margin-top:28px;padding-top:14px;color:#8bdbbd;font-size:14px}
 footer .purpose{color:#bed0cf}
+:focus-visible{outline:3px solid #ffc289;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  body{background:#fff;color:#111;max-width:none;padding:12px}
+  header,nav,button,select,input,textarea,progress{display:none!important}
+  section{background:#fff;border:1px solid #999;break-inside:avoid}
+  p,small,summary,th,td,footer,footer .purpose{color:#222}
+  a{color:#111;text-decoration:none}
+  h1,h2,strong{color:#000}
+}
 
 </style>
 <style>
@@ -99,50 +109,6 @@ footer .purpose{color:#bed0cf}
 <p class="warn">Embryonic tissue rates remain UNKNOWN. These aggregate measurements cannot calibrate individual compartments, infer neonatal needs or establish an individual developmental trajectory.</p>
 </section>
 <script>
-"use strict";
-function termUptake(flow,difference){
- if(![flow,difference].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid scenario");
- const value=flow/1000*difference;
- if(!Number.isFinite(value))throw RangeError("Unrepresentable uptake");
- return value;
-}
-function contentAt(flow,uptake){
- if(!Number.isFinite(flow)||flow<=0||!Number.isFinite(uptake)||uptake<0)return null;
- const result=uptake/(flow/1000);
- return Number.isFinite(result)?result:null;
-}
-if(typeof module!=="undefined")module.exports={termUptake,contentAt};
-if(typeof document!=="undefined"){
- const get=id=>document.getElementById(id),plot=get("plot"),flow=get("flow"),diff=get("difference");
- function add(tag,attrs,label){
-   const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
-   for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
-   if(label!==undefined)node.textContent=label;
-   plot.append(node);return node;
- }
- const x=q=>64+2*(q-50),y=v=>274-40*v;
- for(let v=0;v<=6;v++){
-   add("line",{x1:64,x2:464,y1:y(v),y2:y(v),stroke:"#32565b"});
-   add("text",{x:51,y:y(v)+5,"text-anchor":"end"},v);
- }
- for(let q=50;q<=250;q+=50)add("text",{x:x(q),y:296,"text-anchor":"middle"},q);
- add("line",{x1:x(134),x2:x(134),y1:34,y2:274,stroke:"#bed0cf","stroke-dasharray":"5 6"});
- const means=[.25,.29];
- means.forEach((u,i)=>add("polyline",{fill:"none",stroke:["#9debc8","#ffc289"][i],"stroke-width":3,
-   points:Array.from({length:201},(_,j)=>x(50+j)+","+y(contentAt(50+j,u))).join(" ")}));
- const point=add("circle",{r:7,stroke:"#09181a","stroke-width":2,fill:"white"});
- function draw(){
-   const q=Number(flow.value),v=Number(diff.value),u=termUptake(q,v);
-   get("flowValue").value=q;get("differenceValue").value=v.toFixed(2);
-   get("uptake").textContent=u.toFixed(5);
-   get("formula").textContent=q+" ÷ 1,000 × "+v.toFixed(2)+" = "+u.toFixed(5);
-   get("inverse").textContent="At this flow, matching the two means would require content differences of "+
-     means.map(m=>contentAt(q,m).toFixed(3)).join(" and ")+" millimoles per litre, respectively.";
-   point.setAttribute("cx",x(q));point.setAttribute("cy",y(v));
- }
- flow.oninput=diff.oninput=draw;
- get("reset").onclick=()=>{flow.value=flow.defaultValue;diff.value=diff.defaultValue;draw()};
- draw();
-}
+"use strict";function termUptake(flow,difference){if(![flow,difference].every(v=>Number.isFinite(v)&&v>=0))throw RangeError("Invalid scenario");const value=flow/1e3*difference;if(!Number.isFinite(value))throw RangeError("Unrepresentable uptake");return value}function contentAt(flow,uptake){if(!Number.isFinite(flow)||flow<=0||!Number.isFinite(uptake)||uptake<0)return null;const result=uptake/(flow/1e3);return Number.isFinite(result)?result:null}if(typeof module<"u"&&(module.exports={termUptake,contentAt}),typeof document<"u"){let add=function(tag,attrs,label){const node=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const[k,v]of Object.entries(attrs))node.setAttribute(k,v);return label!==void 0&&(node.textContent=label),plot.append(node),node},draw=function(){const q=Number(flow.value),v=Number(diff.value),u=termUptake(q,v);get("flowValue").value=q,get("differenceValue").value=v.toFixed(2),get("uptake").textContent=u.toFixed(5),get("formula").textContent=q+" \xF7 1,000 \xD7 "+v.toFixed(2)+" = "+u.toFixed(5),get("inverse").textContent="At this flow, matching the two means would require content differences of "+means.map(m=>contentAt(q,m).toFixed(3)).join(" and ")+" millimoles per litre, respectively.",point.setAttribute("cx",x(q)),point.setAttribute("cy",y(v))};const get=id=>document.getElementById(id),plot=get("plot"),flow=get("flow"),diff=get("difference"),x=q=>64+2*(q-50),y=v=>274-40*v;for(let v=0;v<=6;v++)add("line",{x1:64,x2:464,y1:y(v),y2:y(v),stroke:"#32565b"}),add("text",{x:51,y:y(v)+5,"text-anchor":"end"},v);for(let q=50;q<=250;q+=50)add("text",{x:x(q),y:296,"text-anchor":"middle"},q);add("line",{x1:x(134),x2:x(134),y1:34,y2:274,stroke:"#bed0cf","stroke-dasharray":"5 6"});const means=[.25,.29];means.forEach((u,i)=>add("polyline",{fill:"none",stroke:["#9debc8","#ffc289"][i],"stroke-width":3,points:Array.from({length:201},(_,j)=>x(50+j)+","+y(contentAt(50+j,u))).join(" ")}));const point=add("circle",{r:7,stroke:"#09181a","stroke-width":2,fill:"white"});flow.oninput=diff.oninput=draw,get("reset").onclick=()=>{flow.value=flow.defaultValue,diff.value=diff.defaultValue,draw()},draw()}
 
 </script><footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer></body></html>
