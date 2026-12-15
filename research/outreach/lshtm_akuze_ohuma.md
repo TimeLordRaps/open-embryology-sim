@@ -48,11 +48,21 @@ bundled or redistributed.
    QA) is the model I would like our aggregate-screening intake to follow.
    I have read the open pipeline release (MIT) and would welcome any guidance
    on applying it at clinic-summary scale.
-2. **Grounding.** If published aggregate statistics from the harmonised
-   resource exist under reusable terms (e.g. country/region-level birthweight
-   or gestational-age distributions), they would ground our regional size
-   priors in measured populations instead of invented curves. I am not asking
-   for record-level data — aggregates under clear terms only.
+2. **Federated aggregates — we bring the calculator, you keep the data.**
+   I do not want record-level data, anonymised or otherwise. Instead, the
+   project provides a small, auditable, stdlib-only calculator
+   (`federated_aggregate_calculator.py`, enclosed/linked) that runs locally
+   on records that never leave your custody and emits only aggregate cells
+   (region × age band: count, mean velocity, mean size) in the exact format
+   our regional calibration consumes. Cells below n=20 are suppressed
+   entirely; optional Laplace noise (differential privacy, epsilon recorded
+   in a digest-bound manifest) can be applied to the means. The manifest
+   records the tool's own SHA-256, input row count, suppression count, and
+   privacy settings — so any aggregate we ever receive is accompanied by
+   proof of exactly how it was produced. If your team were willing to run
+   such a calculator over the harmonised resource (or advise on the cell
+   definitions), the resulting regional aggregates would ground our priors
+   in measured populations instead of invented curves.
 3. **INTERGROWTH-21st terms.** Professor Ohuma — as former INTERGROWTH-21st
    lead statistician, you may know the cleanest route: are the published
    fetal-growth centile tables reusable (with attribution) in an open-source

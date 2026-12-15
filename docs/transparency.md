@@ -69,7 +69,13 @@ bound into the receipt above. Anyone can rerun every check:
   standards (terms unverified), PRISMA (governed), DHS (registered access).
 - **Screening intake (regional calibration):** aggregate summaries only,
   minimum-count suppression (cells with n < 20 are never fitted), no
-  patient-level records by design.
+  patient-level records by design. Aggregation is designed to be
+  **federated**: a stdlib-only calculator
+  (`research/outreach/federated_aggregate_calculator.py`) runs locally on
+  records that never leave the data holder's custody and emits only
+  aggregate cells plus a digest-bound manifest (tool hash, suppression
+  count, optional differential-privacy epsilon). The project neither
+  requests nor accepts record-level data, anonymised or otherwise.
 
 ## Known limitations (stated plainly)
 
