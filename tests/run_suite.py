@@ -45,6 +45,15 @@ SKIP_RULES = [
 ]
 
 
+# Tests whose solo runtime exceeds any sane global timeout (measured locally:
+# sequence_centres 551s, stage_full_grid 674s). They verify hundreds of
+# atlas-derived quantities; the override is a floor, not a target.
+TIMEOUT_OVERRIDES = {
+    "sequence_centres_test.py": 1200,
+    "stage_full_grid_test.py": 1200,
+}
+
+
 def discover(keyword):
     files = sorted(p for p in TESTS.iterdir() if p.suffix in (".js", ".py") and p.name not in HELPERS and not p.name.startswith("_"))
     return [p for p in files if not keyword or any(k in p.name for k in keyword)]
@@ -114,7 +123,7 @@ def main():
         tests = [p for p in tests if p not in held]
         results += [{"test": p.name, "status": "SKIP", "reason": "needs browser or network (--offline)", "seconds": 0} for p in held]
     with ThreadPoolExecutor(args.jobs) as pool:
-        for result in pool.map(lambda p: run(p, args.timeout), tests):
+        for result in pool.map(lambda p: run(p, max(args.timeout, TIMEOUT_OVERRIDES.get(p.name, 0))), tests):
             results.append(result)
             if result["status"] == "FAIL":
                 print(f"FAIL {result['test']}: {result['reason']}", flush=True)
