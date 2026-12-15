@@ -31,12 +31,17 @@ remains unknown. Access terms must be rechecked before any use.
 - **Access:** Standards tables are downloadable from Oxford
   (intergrowth21.ndog.ox.ac.uk). **Redistribution/reuse terms NOT yet
   verified** — must be confirmed before any table is copied into this repo.
-- **Usable here:** If terms permit, the published centiles are the natural
-  global prior for the regional calibration layer (velocity/size
-  multipliers relative to an international standard, rather than invented
-  curves).
-- **Unknown:** License for redistribution; whether LMS parameters are
-  published in reusable form.
+- **In-tree status:** The published mean/SD *equations* (Papageorghiou et
+  al., Lancet 2014, Table 2) are implemented in `src/intergrowth_size.js`
+  and `src/intergrowth_prior.py`, cross-checked against the repo's
+  reference tables (max gap 0.073 mm) and against each other (4e-16).
+  Equations are facts about the standard; the *tables* remain subject to
+  the unverified terms above. The calibration layer can use equation
+  means as its global prior today.
+- **Usable here:** The equation means are the global prior for the regional
+  calibration layer (velocity/size multipliers relative to an international
+  standard, rather than invented curves).
+- **Unknown:** License for redistributing the published tables.
 - **Cross-check (src/intergrowth_size.js):** the mean and SD equations of
   Papageorghiou et al., Lancet 2014;384:869-79, Table 2
   (doi:10.1016/S0140-6736(14)61490-2), for all five measurements. The 10th, 50th

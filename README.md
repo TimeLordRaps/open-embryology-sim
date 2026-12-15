@@ -6,6 +6,13 @@ checked numerical solvers. Part of the Open-X-Sims family; verification
 evidence is issued under [verifier-standard](https://github.com/TimeLordRaps/verifier)
 2.0.0 and published to ClaimGarden.
 
+> **Intended home: in-browser on [claimgarden.com](https://claimgarden.com).**
+> The ClaimGarden listing is in preparation. This repository and the
+> [v0.1.0 release](https://github.com/TimeLordRaps/open-embryology-sim/releases/tag/v0.1.0)
+> (including the 1.2 MB offline clinic pack) are made freely available ahead
+> of that listing, in case some good comes from it sooner. Everything runs
+> locally in your browser — no account, server, or install required.
+
 > **Honest boundary.** All rates are synthetic and dimensionless. Results are
 > numerical identities on scenarios, not measured metabolism. Biological and
 > clinical validation are **NOT_ESTABLISHED**; physical validation is
