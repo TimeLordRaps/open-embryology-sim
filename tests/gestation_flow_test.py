@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
@@ -5,7 +6,7 @@ from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.parent
 data=json.loads((root/"src/gestation_flow_data.js").read_text().partition("=")[2].strip().removesuffix(";"))
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     errors=[]
     p.on("pageerror",lambda error:errors.append(str(error)))

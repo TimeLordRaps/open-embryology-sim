@@ -1,4 +1,5 @@
 """Replay matched distance summaries and check browser pixels against Euclidean transforms."""
+import os
 from brain_exchange_test import script,template,subprocess,np,root
 from brain_time_test import manifest
 from scipy.ndimage import distance_transform_edt,minimum_filter
@@ -57,7 +58,7 @@ observed=edge(template(30))
 reverse=distance_transform_edt(~observed)
 colors=np.array([[0,0,0,0],[114,181,204,255],[255,176,67,255],[255,255,255,255]],np.uint8)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     p.goto((root/'pages/serial_growth.html').as_uri())
     p.select_option('#atlasAge','30')

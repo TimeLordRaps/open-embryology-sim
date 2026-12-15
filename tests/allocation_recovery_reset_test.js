@@ -20,11 +20,11 @@ assert.equal(gap[90].reset,false);
 assert.notDeepEqual(gap,policy);
 assert.deepEqual(choices(input.map((v,i)=>i>=29?pair(8):v),10,false).slice(0,30),policy.slice(0,30));
 console.log("Threshold equality, no current-pair access, outage and reversible reset passed");
-const data=require("../fixtures/allocation_recovery_reset.json");
-const prior=require("../fixtures/allocation_retention_replication.json");
+const data=require("../src/allocation_recovery_reset.json");
+const prior=require("../src/allocation_retention_replication.json");
 assert.deepEqual(data.slice(0,8).map(p=>({...p,groups:p.groups.map(({reset,...g})=>g)})),prior);
 assert.deepEqual(data.slice(8).map(({groups,...p})=>p),manifests());
-const old=[require("../fixtures/allocation_cohort_replay.json").manifest,require("../fixtures/allocation_access_holdout.json").source,require("../fixtures/allocation_adaptive_width.json").source,require("../fixtures/allocation_guarded_width.json").fresh.source,require("../fixtures/allocation_repeat_switch.json").source,require("../fixtures/allocation_retention_trend.json").source,...prior.map(p=>p.source)];
+const old=[require("../src/allocation_cohort_replay.json").manifest,require("../src/allocation_access_holdout.json").source,require("../src/allocation_adaptive_width.json").source,require("../src/allocation_guarded_width.json").fresh.source,require("../src/allocation_repeat_switch.json").source,require("../src/allocation_retention_trend.json").source,...prior.map(p=>p.source)];
 const used=new Set(old.flat().flatMap(x=>[x.seed,x.noise]));
 for(const p of data){
  assert.equal(p.source.length,1440);

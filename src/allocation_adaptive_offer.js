@@ -51,7 +51,7 @@ function replay(result,plan,days,access,draw){
 }
 module.exports={makeQueue};
 if(require.main===module){
- const reference=require("../fixtures/allocation_calendar_draw.json");
+ const reference=require("./allocation_calendar_draw.json");
  const rows=new Map(reference.map(r=>[JSON.stringify(r.key),{key:r.key,n:0,base:[0,0,0,0],stats:{}}]));
  const ledger=build((result,plan,rule,trial,context)=>{
    if(rule!=="hold")return;
@@ -91,7 +91,7 @@ if(require.main===module){
      }
    }
  });
- assert.deepEqual(ledger,require("../fixtures/allocation_repeat_ledger.json"));
+ assert.deepEqual(ledger,require("./allocation_repeat_ledger.json"));
  for(const r of reference){
    const row=rows.get(JSON.stringify(r.key));
    assert.equal(row.n,r.n);

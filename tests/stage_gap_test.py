@@ -1,4 +1,5 @@
 """Exhaustive small-grid oracle for consecutive missing sections."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import numpy as np
 from stage_replacement_reference import rebuild
 

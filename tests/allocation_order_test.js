@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {chargeLearning,repeatDisruption,fillIdle,caseOrder,balanceSamples,compareOrders,learnAfterRelease,scoreLearning}=require("../src/allocation_learning_queue");
 const {simulate}=require("../src/allocation_queue");
-const groups=require("../fixtures/allocation_capacity.json").groups.filter(g=>g.shift===5);
+const groups=require("../src/allocation_capacity.json").groups.filter(g=>g.shift===5);
 const html=require("node:fs").readFileSync("pages/allocation_queue.html","utf8");
 const data=JSON.parse(html.split("const learning=").at(-1).split(";")[0]);
 const settings={capacity:5,surge:4,budget:2,lag:1,mode:"separate",policy:"nearest",outage:1,notice:"surprise"};

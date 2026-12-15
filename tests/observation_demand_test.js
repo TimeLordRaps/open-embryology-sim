@@ -4,7 +4,7 @@ const {clusterRequests}=require("../src/observation_demand");
 const {study}=require("../src/observation_replay");
 const {interleaveSites}=require("../src/observation_outage");
 const {routeReports}=require("../src/observation_routing");
-const base=interleaveSites(study()),{records}=require("../fixtures/observation_demand.json");
+const base=interleaveSites(study()),{records}=require("../src/observation_demand.json");
 assert.equal(new Set(records.map(x=>[x.site,x.start,x.policy,x.intake,x.period,x.rule].join("/"))).size,432);
 const counts={better:0,worse:0,tied:0};
 for(const [i,r] of records.entries()){

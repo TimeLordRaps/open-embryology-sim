@@ -65,4 +65,4 @@ function followupProjection(record,c,mode,daysAfter,lag){
  return {before,status,after,readings:record.later.follow};
 }
 module.exports={buildRecovery,reviewProjection,followupProjection};
-if(require.main===module)process.stdout.write(JSON.stringify(buildRecovery(require("../fixtures/allocation_capacity.json").groups)));
+if(require.main===module)process.stdout.write(JSON.stringify(buildRecovery(require("./allocation_capacity.json").groups)));

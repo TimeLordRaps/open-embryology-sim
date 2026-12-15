@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from fractions import Fraction
 from playwright.sync_api import sync_playwright
@@ -6,11 +7,11 @@ from section_shared_test import load
 a,b=load("section_errors.js").values()
 grids={"836":a,"6524":load("section_middle.js"),"9226":b}
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))
-    p.goto(Path("section_view.html").resolve().as_uri())
+    p.goto(Path("pages/section_view.html").resolve().as_uri())
     for width in (375,1200):
         p.set_viewport_size({"width":width,"height":820})
         for key,test in grids.items():

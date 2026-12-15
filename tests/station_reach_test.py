@@ -1,4 +1,5 @@
 """Disjoint within-specimen screening of a fixed, reference-free grid rule."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import json
 import subprocess
 import atlas_stream

@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {simulate,shareQueue}=require("../src/allocation_queue");
 const {network}=require("../src/allocation_network");
-const groups=require("../fixtures/allocation_capacity.json").groups.filter(g=>g.shift===5);
+const groups=require("../src/allocation_capacity.json").groups.filter(g=>g.shift===5);
 let count=0;
 for(const outageDay of [1,5,10])for(const outage of [0,2,4])for(const backup of [0,4]){
  const plans=simulate(groups,{capacity:5,demand:4,surge:4,budget:2,lag:1,policy:"nearest",mode:"separate",outageDay,outage,backup,staffLoss:1,delay:2,notice:"surprise"});

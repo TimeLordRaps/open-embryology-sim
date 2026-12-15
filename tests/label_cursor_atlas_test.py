@@ -1,4 +1,6 @@
 """Compare selected Amira sections to independently decoded atlas image planes."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 import io,json,re,sys
 from pathlib import Path
 import numpy as np
@@ -12,11 +14,11 @@ raw=fetch(case,'am')
 with Image.open(io.BytesIO(fetch(case,'tif'))) as im:
     labels=np.stack([np.array(page) for page in ImageSequence.Iterator(im)])
 with sync_playwright() as d:
-    b=d.chromium.launch(channel='msedge',headless=True)
+    b=d.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=b.new_page(viewport={'width':390,'height':850})
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
-    p.goto(Path('anatomy.html').resolve().as_uri())
+    p.goto(Path('pages/anatomy.html').resolve().as_uri())
     p.click('#reconstruct')
     p.set_input_files('#file',dict(name='labels.am',mimeType='application/octet-stream',buffer=raw))
     p.locator('#viewer').wait_for(state='visible',timeout=90000)

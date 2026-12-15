@@ -3,7 +3,7 @@ const {worlds,target}=require("./allocation_growth_stress");
 const {interval}=require("./velocity");
 const {makeCases}=require("./allocation_interval_calibration");
 const {scoreReading}=require("./allocation_recovery_scores");
-const {manifest}=require("../fixtures/allocation_cohort_replay.json");
+const {manifest}=require("./allocation_cohort_replay.json");
 const crypto=require("node:crypto");
 
 function components(fit,week,j){

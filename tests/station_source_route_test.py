@@ -1,4 +1,6 @@
 """Compare all source route samples against independent local calculations."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from playwright.sync_api import sync_playwright
 from station_route_fixture import extracts
 from station_domain_reference import local_trajectory
@@ -6,9 +8,9 @@ from pathlib import Path
 import numpy as np
 jobs=extracts()
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page()
-    page.goto(Path("anatomy.html").resolve().as_uri())
+    page.goto(Path("pages/anatomy.html").resolve().as_uri())
     for job in jobs:
         k=job["points"].index(job["centre"])
         result=page.evaluate("""async ([job,k])=>await routeOxygen(Uint16Array.from(job.labels),

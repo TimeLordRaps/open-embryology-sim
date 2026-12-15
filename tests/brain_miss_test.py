@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from brain_band import template,script,root,subprocess,np
 from scipy.ndimage import binary_erosion,distance_transform_edt
 from playwright.sync_api import sync_playwright
@@ -11,7 +13,7 @@ def edge(v):
 def misses(x,y,d):
     return x & (distance_transform_edt(~y)>np.sqrt(d))
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport={"width":960,"height":960})
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))

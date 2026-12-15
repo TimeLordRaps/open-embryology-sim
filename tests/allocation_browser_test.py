@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import hashlib
 import json
@@ -5,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parent.parent
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True,args=["--disable-gpu"])
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True,args=["--disable-gpu"])
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))

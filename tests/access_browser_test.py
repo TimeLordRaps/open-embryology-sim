@@ -1,13 +1,14 @@
+import os
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]
     page.on("pageerror",lambda error:errors.append(str(error)))
-    page.goto(Path(__file__).with_name("pregnancy.html").resolve().as_uri())
+    page.goto((Path(__file__).resolve().parent.parent / "pages" / "pregnancy.html").resolve().as_uri())
     def expect(text):
         assert text in page.inner_text("#networkResult"),page.inner_text("#networkResult")
     expect("22 units · 24 hours")

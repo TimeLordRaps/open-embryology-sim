@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"observation_replay.html"),"utf8");
+const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"..","pages","observation_replay.html"),"utf8");
 const read=name=>JSON.parse(html.split("const "+name+"=")[1].split(";")[0]);
 const {results,seeds}=read("adaptiveStudy");
 assert.equal(new Set([...seeds.flat(),...read("weightStudy").seeds.flat()]).size,20);

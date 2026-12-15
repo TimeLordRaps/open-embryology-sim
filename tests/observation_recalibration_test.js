@@ -18,7 +18,7 @@ for(const mode of modes){
  for(const method of ["mixture","fixed"])
    assert.deepEqual(score(results.map((r,i)=>[samples[i].target,r.after[method]])),expected[method]);
 }
-const report=require("../fixtures/observation_recalibration.json");
+const report=require("../src/observation_recalibration.json");
 validateSeeds([...report.calibration,...report.evaluation]);
 assert.equal(report.calibration.length,20);
 assert.equal(report.evaluation.length,40);
@@ -38,7 +38,7 @@ for(const mode of modes){
  console.log(mode,q.extra,...["known","fixed","mixture","widened"].map(k=>[q.all[k].coverage,q.all[k].intervalScore]));
 }
 const historical=[];
-for(const {seed} of require("../fixtures/observation_coverage_trials.json").rounds){
+for(const {seed} of require("../src/observation_coverage_trials.json").rounds){
  const sample=population(cases,seed);
  // Known settings bypass the resampling result.
  const {results}=predictions(cases,sample,"same",1,true);

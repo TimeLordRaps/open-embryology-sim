@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const rows=require("../fixtures/allocation_access_repeats.json"),base=require("../fixtures/allocation_mixed_access.json");
+const rows=require("../src/allocation_access_repeats.json"),base=require("../src/allocation_mixed_access.json");
 const metrics=[...new Set(base.map(r=>r.metric))];
 assert.equal(rows.length,216);
 assert.equal(new Set(rows.map(r=>[r.cohort,r.pattern,r.factor,r.j].join("/"))).size,216);

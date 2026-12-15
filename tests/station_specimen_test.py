@@ -1,4 +1,6 @@
 """Measure complete selected contact sections against the pinned specimen in memory."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 import numpy as np
 import subprocess, sys
 from station_domain_reference import local_trajectory
@@ -20,7 +22,7 @@ decoder="process.stdout.write(require('./src/amira_volume').decodeAmira(require(
 volume=np.frombuffer(subprocess.check_output(["node","-e",decoder],cwd=bench.ROOT,input=raw),
                      dtype=np.uint8).reshape(jobs[0]["dims"][::-1])
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page()
     page.goto((bench.ROOT/"pages/anatomy.html").as_uri())
     page.evaluate("""()=>{const f=document.createElement('input');f.type='file';f.id='specimen';document.body.append(f)}""")

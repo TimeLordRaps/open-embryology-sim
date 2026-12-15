@@ -13,7 +13,7 @@ from atlas_6524 import read
 
 ROOT = Path(__file__).parent.parent
 JS = """
-const {sectionPath}=require('./section_path'), {diffuseField}=require('./voxel_transport');
+const {sectionPath}=require('./src/section_path'), {diffuseField}=require('./src/voxel_transport');
 console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(a=>{
  const g=a.length/121-1;
  return sectionPath(a,[11,11,g+1],[5,5,g/2],1,2,[0,g],[2,2,2],diffuseField);

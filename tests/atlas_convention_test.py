@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_convention import *
 from itertools import combinations
 from statistics import median
@@ -9,7 +11,7 @@ identity=load('atlas_identity.js')
 assert data['identity']==sha256((ROOT/'src/atlas_identity.js').read_bytes()).hexdigest()
 assert data['workbook']==BOOK and data['archive']==ARCHIVE
 with sync_playwright() as driver:
-    b=driver.chromium.launch(channel='msedge',headless=True)
+    b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=b.new_page(viewport=dict(width=375,height=850))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

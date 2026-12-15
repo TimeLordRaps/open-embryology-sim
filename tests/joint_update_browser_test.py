@@ -1,15 +1,16 @@
+import os
 from pathlib import Path
 import json
 import numpy as np
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     errors=[]
     def open_case():
         page=browser.new_page(viewport={"width":390,"height":844})
         page.on("pageerror",lambda e:errors.append(str(e)))
-        page.goto(Path(__file__).with_name("pregnancy.html").resolve().as_uri())
+        page.goto((Path(__file__).resolve().parent.parent / "pages" / "pregnancy.html").resolve().as_uri())
         page.select_option("#person","1")
         page.select_option("#visit","3")
         page.select_option("#spacing","4")

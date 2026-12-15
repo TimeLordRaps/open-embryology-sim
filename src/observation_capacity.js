@@ -21,7 +21,7 @@ function minimal(plans,key){
 }
 function experiment(){
  const base=interleaveSites(study());
- const cases=require("../fixtures/observation_deadline.json").records.filter(r=>r.deadline===24);
+ const cases=require("./observation_deadline.json").records.filter(r=>r.deadline===24);
  return {labels,cases:cases.map(({site,start,policy,intake,period,witness,base:original})=>{
    const scenario={site,start,policy,intake,period};
    const rows=clusterRequests(base,site,start);
@@ -39,6 +39,7 @@ module.exports={simulate,minimal,experiment};
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path");
  const file=ext=>path.join(__dirname,"observation_capacity."+ext);
+ const page=ext=>path.join(__dirname,"..","pages","observation_capacity."+ext);
  const original=experiment();
  const backup=JSON.stringify(require("./observation_backup").backupExperiment(original.cases));
  fs.writeFileSync(path.join(__dirname,"observation_backup.json"),backup+"\n");
@@ -52,5 +53,5 @@ if(require.main===module){
  fs.writeFileSync(path.join(__dirname,"observation_budget.json"),budget+"\n");
  const data=JSON.stringify(original);
  fs.writeFileSync(file("json"),data+"\n");
- fs.writeFileSync(file("html"),fs.readFileSync(file("template.html"),"utf8").replace("__WEIGHTS__",[failureWeights,expectation,rankBudget,costFrontier,require("./observation_robust").robustPlans,...Object.values(require("./observation_redundancy"))].join("\n")).replace("__BUDGET__",budget).replace("__PROBABILITIES__",probabilities).replace("__RESILIENCE__",resilience).replace("__BACKUP__",backup).replace("__DATA__",data).replace("__MINIMAL__",minimal.toString()));
+ fs.writeFileSync(page("html"),fs.readFileSync(page("template.html"),"utf8").replace("__WEIGHTS__",[failureWeights,expectation,rankBudget,costFrontier,require("./observation_robust").robustPlans,...Object.values(require("./observation_redundancy"))].join("\n")).replace("__BUDGET__",budget).replace("__PROBABILITIES__",probabilities).replace("__RESILIENCE__",resilience).replace("__BACKUP__",backup).replace("__DATA__",data).replace("__MINIMAL__",minimal.toString()));
 }

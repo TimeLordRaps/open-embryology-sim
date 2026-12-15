@@ -87,7 +87,7 @@ function study(){
      values.push(standby(result,plan,trial,delay,attempts,show).totals);
    }
  });
- assert.deepEqual(baseline,require("../fixtures/allocation_repeat_ledger.json"));
+ assert.deepEqual(baseline,require("./allocation_repeat_ledger.json"));
  const offsets=new Map();
  // Ledger rows arrive in site, arrival-pattern, disruption, capacity order.
  const summary=baseline.map(({trials,...spec})=>{

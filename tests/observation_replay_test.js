@@ -4,7 +4,7 @@ const {study,project,sequential,modes}=require("../src/observation_replay");
 const rows=study();
 assert.equal(rows.length,211);
 assert.equal(new Set(rows.map(r=>[r.site,r.trial,r.cohort,r.planned].join("/"))).size,211);
-const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"observation_replay.html"),"utf8");
+const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"..","pages","observation_replay.html"),"utf8");
 const embedded=JSON.parse(html.split("const cases=")[1].split(",by=id")[0]);
 assert.equal(embedded.length,rows.length);
 for(const [i,r] of rows.entries()){

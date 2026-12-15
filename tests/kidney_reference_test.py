@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from dataclasses import replace
 import numpy as np
 from kidney_reference import load,parse,pooled,replay,predict

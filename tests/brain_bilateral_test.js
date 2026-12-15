@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
 for(const name of ["brain_weeks","brain_centres","brain_trend","brain_band_data","brain_bilateral_data","brain_band"])
- vm.runInThisContext(fs.readFileSync(__dirname+"/"+name+".js","utf8"));
+ vm.runInThisContext(fs.readFileSync(__dirname+"/../src/"+name+".js","utf8"));
 const sum=a=>a.reduce((s,v)=>s+v,0);
 for(const h of [1,2,4]){
  const results=[];

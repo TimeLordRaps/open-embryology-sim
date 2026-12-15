@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {blendWeights,blendForecast,build,transfer}=require("../src/observation_shift");
-const {records,seeds,scenarios,size}=require("../fixtures/observation_blend.json");
-const control=require("../fixtures/observation_switch.json");
+const {records,seeds,scenarios,size}=require("../src/observation_blend.json");
+const control=require("../src/observation_switch.json");
 assert.equal(new Set([...control.seeds,...seeds].flatMap(s=>[s,s+1,s+2,s+3])).size,320);
 assert.equal(records.length,3240);
 assert.equal(new Set(records.map(x=>[x.mode,x.name,x.review,x.weight,x.pair].join("/"))).size,3240);

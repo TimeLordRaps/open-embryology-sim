@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {monitor,replayAlarm}=require("../src/observation_alarm");
 const {build}=require("../src/observation_shift");
-const {seeds,records,size,onset,scenarios}=require("../fixtures/observation_alarm.json");
+const {seeds,records,size,onset,scenarios}=require("../src/observation_alarm.json");
 assert.throws(()=>monitor(0));
 assert.throws(()=>monitor(4)(NaN));
 for(const sign of [-1,1]){

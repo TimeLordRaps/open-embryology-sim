@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {middleComponents}=require("../src/middle_components");
-const code=require("node:fs").readFileSync(__dirname+"/contact_lens.js","utf8").split("const contactLens=")[0];
+const code=require("node:fs").readFileSync(__dirname+"/../src/contact_lens.js","utf8").split("const contactLens=")[0];
 const geometry=Function("middleComponents",code+";return lensGeometry")(middleComponents);
 const run=p=>({used:2,blocks:[Uint32Array.of(p,1)]});
 for(const [axis,step] of [1,3,9].entries()){

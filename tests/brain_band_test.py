@@ -1,4 +1,5 @@
 """Audit temporal selection, pooled radii and selected raw boundary distances."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from brain_band import script,template,root,json,subprocess,np
 from scipy.ndimage import distance_transform_edt
 from brain_band import histogram,boundary

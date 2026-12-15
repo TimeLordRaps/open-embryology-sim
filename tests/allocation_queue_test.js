@@ -1,6 +1,6 @@
 "use strict";
 const {simulate}=require("../src/allocation_queue");
-const data=require("../fixtures/allocation_capacity.json");
+const data=require("../src/allocation_capacity.json");
 const assert=require("node:assert/strict");
 let n=0;
 for(const shift of data.shifts)for(const mode of ["separate","shared"])for(const policy of ["nearest","order"])

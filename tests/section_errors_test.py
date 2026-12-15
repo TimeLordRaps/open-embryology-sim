@@ -1,4 +1,5 @@
 """Recompute the exported experiment with the paired image stacks."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import io,json
 from pathlib import Path
 import numpy as np
@@ -12,7 +13,7 @@ for a,s in [([0],1),([1],2),([1],0)]:
     try: metrics(np.array(a),s)
     except ValueError:continue
     raise AssertionError("Invalid sampling accepted")
-data=json.loads(Path(__file__).with_name("section_errors.js").read_text().split("=",1)[1].strip()[:-1])
+data=json.loads((Path(__file__).resolve().parent.parent / "src" / "section_errors.js").read_text().split("=",1)[1].strip()[:-1])
 assert data.keys()==PAIRS.keys()
 for key,entry in data.items():
     assert entry["source"]==PAIRS[key][0] and len(entry["labels"])==10

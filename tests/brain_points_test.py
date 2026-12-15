@@ -1,4 +1,6 @@
 """Check continuous point transfer against independent interpolation and image moments."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from scipy.ndimage import center_of_mass
 import numpy as np
 from playwright.sync_api import sync_playwright
@@ -11,7 +13,7 @@ for week,digest in COMPANION.items():
     points[week]=np.array(center_of_mass(labels>0,labels,codes))
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":900})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))

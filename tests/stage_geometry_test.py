@@ -1,4 +1,5 @@
 """Cross-check runtime fits against Python and previously computed profile errors."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_boundary import ROOT,load,fetch,json,np,subprocess
 from atlas_6524 import read
 from section_registration import anchors,fit

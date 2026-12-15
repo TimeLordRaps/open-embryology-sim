@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {chargeLearning,learnAfterRelease,scoreLearning}=require("../src/allocation_learning_queue");
 const {simulate}=require("../src/allocation_queue");
-const groups=require("../fixtures/allocation_capacity.json").groups.filter(g=>g.shift===5);
+const groups=require("../src/allocation_capacity.json").groups.filter(g=>g.shift===5);
 const settings={capacity:5,demand:5,surge:4,budget:2,lag:2,mode:"separate",policy:"nearest"};
 let checked=0;
 for(const capacity of [1,5,12])for(const demand of [0,4,12])for(const outage of [0,2,4])

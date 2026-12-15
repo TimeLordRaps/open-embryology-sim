@@ -1,14 +1,15 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json,statistics
-data=json.loads(Path('shared_paths.js').read_text().split('=',1)[1].strip()[:-1])
+data=json.loads(Path('src/shared_paths.js').read_text().split('=',1)[1].strip()[:-1])
 policies=['alternate','middle','vote']
 with sync_playwright() as driver:
-    b=driver.chromium.launch(channel='msedge',headless=True)
+    b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=b.new_page(viewport={'width':375,'height':900})
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
-    p.goto(Path('section_view.html').resolve().as_uri())
+    p.goto(Path('pages/section_view.html').resolve().as_uri())
     for case,groups in data.items():
         p.select_option('#pathCase',case)
         for gap,slabs in groups.items():

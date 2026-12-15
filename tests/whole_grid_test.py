@@ -1,4 +1,5 @@
 """Analytical disconnected pairs plus negative controls for containment."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from whole_grid import solve,np
 from whole_grid_check import verify,envelope
 edges=[(np.array([0]),np.array([1])),(np.array([2]),np.array([3])),(np.array([4]),np.array([5]))]

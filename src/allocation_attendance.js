@@ -56,7 +56,7 @@ function simulate(plan,readDay,early=false){
 }
 function build(){
  const rows=[];
- for(const site of require("../fixtures/allocation_irregular.json")){
+ for(const site of require("./allocation_irregular.json")){
    const plans=site.rows.filter(r=>r.mode==="end"&&r.policy==="match"&&r.direction==="fall");
    for(const kind of Object.keys(site.counts))for(const rate of [0,20,40])for(const shock of (rate?['individual','shared','cancel']:['individual'])){
      const cases=plans.filter(r=>r.kind===kind).map(plan=>({plan,trials:[]}));

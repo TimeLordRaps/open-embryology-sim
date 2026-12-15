@@ -56,7 +56,7 @@ function scoreRecovery(groups,records){
 }
 module.exports={scoreReading,scoreRecovery};
 if(require.main===module){
- const {groups}=require("../fixtures/allocation_capacity.json");
+ const {groups}=require("./allocation_capacity.json");
  const records=require("./allocation_recovery").buildRecovery(groups);
  process.stdout.write(JSON.stringify({records,scores:scoreRecovery(groups,records)}));
 }

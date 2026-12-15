@@ -1,4 +1,5 @@
 """Compare the display raster for the Amira input with independent image-stack sections."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_boundary import CASE, ROOT, fetch, np, Image, ImageSequence, io, subprocess, json
 from hashlib import sha256
 

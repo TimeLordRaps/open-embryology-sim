@@ -1,4 +1,5 @@
 """Compare each direction against an two-tissue reflecting chain with exact transverse symmetry."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import numpy as np
 from scipy.linalg import expm
 from station_domain_reference import trajectories

@@ -4,7 +4,7 @@ const {standby,availability}=require("./allocation_standby");
 const {summarize}=require("./allocation_queue_priority");
 const {build}=require("./allocation_repeat_ledger");
 const {profile}=require("./allocation_contact_access");
-const data=require("../fixtures/allocation_contact_access.json");
+const data=require("./allocation_contact_access.json");
 const key=r=>JSON.stringify([r.id,r.kind,r.rate,r.shock,r.cap,r.reserve,r.every]);
 const index=new Map(data.map(r=>[key(r),r]));
 const rows=new Map();
@@ -24,7 +24,7 @@ const ledger=build((result,plan,rule,trial,context)=>{
    else current.forEach((c,i)=>{for(const f in c)prev[i][f]+=c[f];});
  }
 });
-assert.deepEqual(ledger,require("../fixtures/allocation_repeat_ledger.json"));
+assert.deepEqual(ledger,require("./allocation_repeat_ledger.json"));
 assert.equal(rows.size,data.length);
 const output=data.map(r=>{
  const row=rows.get(key(r));

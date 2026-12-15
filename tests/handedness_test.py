@@ -1,4 +1,5 @@
 """Known coordinate transforms and deliberately exchanged holdouts."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import json, subprocess
 from pathlib import Path
 import numpy as np

@@ -1,7 +1,7 @@
 "use strict";
 const {build}=require("./observation_shift");
 const {scheduleReports,replayArrivals}=require("./observation_alarm");
-const {seeds,scenarios,onset,size}=require("../fixtures/observation_alarm.json");
+const {seeds,scenarios,onset,size}=require("./observation_alarm.json");
 const {rows}=build(seeds),records=[];
 for(const [i,seed] of seeds.entries()){
  const cohort=rows.slice(i*size,(i+1)*size);

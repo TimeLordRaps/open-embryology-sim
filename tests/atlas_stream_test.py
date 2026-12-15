@@ -1,4 +1,5 @@
 """Offline stream checks. Run python -B atlas_stream_test.py."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import hashlib
 import io
 import unittest

@@ -12,7 +12,7 @@ assert.deepEqual([...new Set(test.map(c=>c.block))],[93,94,95,96]);
 const all=training.concat(test,holdout);
 assert.equal(new Set(all.map(c=>c.seed)).size,440);
 assert.equal(new Set(all.flatMap(c=>[c.firstNoise,c.noiseSeed])).size,880);
-const previous=new Set(require("../fixtures/allocation_capacity.json").groups.flatMap(g=>g.rows.map(r=>r.seed)));
+const previous=new Set(require("../src/allocation_capacity.json").groups.flatMap(g=>g.rows.map(r=>r.seed)));
 assert.ok(all.every(c=>!previous.has(c.seed)));
 assert.throws(()=>scaleFor([]),RangeError);
 for(const r of rows){

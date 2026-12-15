@@ -20,8 +20,8 @@ const blocked=example([v(5,7),v(10,7)]);
 assert.equal(blocked.summary.capacity,1);
 assert.equal(example([v(10,2)]).summary.early,1);
 assert.equal(example([v(5,5),v(5,3,1)]).summary.same,1);
-const results=require("../fixtures/allocation_repeat_ledger.json");
-const old=require("../fixtures/allocation_eligibility.json");
+const results=require("../src/allocation_repeat_ledger.json");
+const old=require("../src/allocation_eligibility.json");
 assert.equal(results.length,old.length);
 let n=0;
 for(const [i,r] of results.entries()){
@@ -35,7 +35,7 @@ for(const [i,r] of results.entries()){
    n++;
  }
 }
-for(const site of require("../fixtures/allocation_irregular.json"))for(const p of site.rows.filter(x=>x.direction==="fall"&&x.mode==="end"&&x.policy==="match")){
+for(const site of require("../src/allocation_irregular.json"))for(const p of site.rows.filter(x=>x.direction==="fall"&&x.mode==="end"&&x.policy==="match")){
  const lists=visits(site.counts[p.kind],site.id,40,0,"individual");
  for(const rule of rules){
    const {entries,live}=ledger(p,lists,rule);

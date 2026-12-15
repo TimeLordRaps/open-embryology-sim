@@ -5,7 +5,7 @@ import json,subprocess
 
 script=r"""
 const fs=require('fs'),vm=require('vm');
-for(const file of ['brain_connect.js','brain_endpoint.js'])
+for(const file of ['src/brain_connect.js','src/brain_endpoint.js'])
  vm.runInThisContext(fs.readFileSync(file,'utf8'));
 const raw=fs.readFileSync(0),n=raw.length/2;
 console.log(JSON.stringify(endpointAudit(new Uint8Array(raw.subarray(0,n)),new Uint8Array(raw.subarray(n)))));

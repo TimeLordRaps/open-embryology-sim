@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const {cases,simulate,access,defaults}=require("./trajectory.js");
+const {cases,simulate,access,defaults}=require("../src/trajectory.js");
 for(const p of cases) for(let i=0;i<p.visits.length;i++){
  const base=simulate(p,i);
  const truncated={...p,visits:p.visits.slice(0,i+1)};
@@ -22,7 +22,7 @@ assert.equal(access("Valley",36)[1].status,"Within window");
 assert.throws(()=>simulate(cases[0],0,1,{...defaults,noise:NaN}));
 assert.throws(()=>access("missing",8));
 console.log("Passed truncated-history replay, paired effects, missingness and site access checks");
-const {replay}=require("./trajectory.js");
+const {replay}=require("../src/trajectory.js");
 for(const p of cases){
  const rows=replay(p,3);
  console.log(p.name,rows.map(r=>[r.week,r.error.toFixed(2)]));
@@ -34,7 +34,7 @@ for(const p of cases){
    assert.equal(replay(altered,j).at(-1).median,replay(p,j).at(-1).median);
  }
 }
-const {challenge}=require("./trajectory.js");
+const {challenge}=require("../src/trajectory.js");
 for(const p of cases){
  const scores=challenge(p,3);
  const altered=structuredClone(p);

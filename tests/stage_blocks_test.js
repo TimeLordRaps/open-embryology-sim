@@ -5,7 +5,7 @@ const {indexSections}=require("../src/middle_index"),{faceArea}=require("../src/
 const {pieceEvolution}=require("../src/stage_evolution"),{axialNetwork}=require("../src/stage_distance");
 const {checkPartition}=require("../src/stage_refine");
 const ctx=vm.createContext({pieceGraph,bandPieces});
-vm.runInContext(fs.readFileSync("stage_blocks.js","utf8"),ctx);
+vm.runInContext(fs.readFileSync("src/stage_blocks.js","utf8"),ctx);
 const dims=[7,8,10],entries={1:{axis:2,name:"A"}};
 const {result}=indexSections(null,dims,entries,(_,n,d,visit)=>{
  for(let z=0;z<d;z++)visit(new Uint8Array(n).fill(1),z);

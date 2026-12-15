@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import json,numpy as np
 from playwright.sync_api import sync_playwright
@@ -25,7 +26,7 @@ def score(w,h,c,m,key):
     return hist(w)[:j+1].sum()/hist(w).sum()
 
 with sync_playwright() as driver:
-    b=driver.chromium.launch(channel="msedge",headless=True)
+    b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=b.new_page(viewport={"width":1000,"height":900})
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))

@@ -2,9 +2,9 @@
 const assert=require("node:assert/strict");
 const {populations,aggregate}=require("../src/allocation_retention_replication");
 const {run}=require("../src/allocation_retention_trend");
-const data=require("../fixtures/allocation_retention_replication.json");
-const sixth=require("../fixtures/allocation_retention_trend.json");
-const old=[require("../fixtures/allocation_cohort_replay.json").manifest,require("../fixtures/allocation_access_holdout.json").source,require("../fixtures/allocation_adaptive_width.json").source,require("../fixtures/allocation_guarded_width.json").fresh.source,require("../fixtures/allocation_repeat_switch.json").source,sixth.source];
+const data=require("../src/allocation_retention_replication.json");
+const sixth=require("../src/allocation_retention_trend.json");
+const old=[require("../src/allocation_cohort_replay.json").manifest,require("../src/allocation_access_holdout.json").source,require("../src/allocation_adaptive_width.json").source,require("../src/allocation_guarded_width.json").fresh.source,require("../src/allocation_repeat_switch.json").source,sixth.source];
 const used=new Set(old.flat().flatMap(m=>[m.seed,m.noise]));
 assert.deepEqual(data.map(({id,source})=>({id,source})),populations());
 for(const p of data){

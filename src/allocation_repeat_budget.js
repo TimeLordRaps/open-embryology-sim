@@ -7,7 +7,7 @@ const {scoreReading}=require("./allocation_recovery_scores");
 const {priorVariance}=require("./allocation_interval_calibration");
 const assert=require("node:assert/strict");
 function sources(){
- const prior=[require("../fixtures/allocation_adaptive_width.json").source,require("../fixtures/allocation_guarded_width.json").fresh.source,require("../fixtures/allocation_repeat_switch.json").source,require("../fixtures/allocation_retention_trend.json").source,...require("../fixtures/allocation_recovery_reset.json").map(p=>p.source)];
+ const prior=[require("./allocation_adaptive_width.json").source,require("./allocation_guarded_width.json").fresh.source,require("./allocation_repeat_switch.json").source,require("./allocation_retention_trend.json").source,...require("./allocation_recovery_reset.json").map(p=>p.source)];
  return Array.from({length:4},(_,i)=>{
    const source=thirdManifest("repeat-budget-v1/"+i,prior.flat());
    prior.push(source);

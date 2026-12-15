@@ -42,9 +42,9 @@ function study(){
      else current.forEach((r,i)=>{for(const k in r)g.stats[policy][i][k]+=r[k];});
    }
  });
- assert.deepEqual(ledger,require("../fixtures/allocation_repeat_ledger.json"));
+ assert.deepEqual(ledger,require("./allocation_repeat_ledger.json"));
  const rows=[...groups.values()];
- const reference=require("../fixtures/allocation_standby.json");
+ const reference=require("./allocation_standby.json");
  const byKey=new Map(reference.map(x=>[[x.id,x.kind,x.rate,x.shock,x.cap,x.reserve,x.every].join("/"),x]));
  for(const r of rows){
    const original=byKey.get([r.id,r.kind,r.rate,r.shock,r.cap,r.reserve,r.every].join("/"));

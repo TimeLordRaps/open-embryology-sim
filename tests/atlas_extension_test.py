@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_extension import *
 from itertools import combinations
 from playwright.sync_api import sync_playwright
@@ -13,7 +15,7 @@ prior=load('atlas_convention.js')['cases']
 assert d['prior']==sha256((ROOT/'src/atlas_convention.js').read_bytes()).hexdigest()
 assert d['archive']==ARCHIVE and d['workbook']==BOOK and d['cases'].keys()==prior.keys()
 with sync_playwright() as driver:
-    b=driver.chromium.launch(channel='msedge',headless=True)
+    b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=b.new_page(viewport=dict(width=375,height=800))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

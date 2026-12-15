@@ -6,7 +6,7 @@ const {simulate}=require("./allocation_queue");
 const {chargeLearning,repeatDisruption,fillIdle,caseOrder,balanceSamples,learnAfterRelease,scoreLearning}=require("./allocation_learning_queue");
 
 function patterns(){
- const groups=require("../fixtures/allocation_capacity.json").groups.filter(g=>g.shift===5);
+ const groups=require("./allocation_capacity.json").groups.filter(g=>g.shift===5);
  const settings={capacity:5,surge:4,budget:2,lag:1,mode:"separate",policy:"nearest",outage:1,notice:"surprise"};
  const unique=new Map();
  for(const demand of [2,3,5])for(const change of [-2,0,2])for(const outageDay of [2,3])

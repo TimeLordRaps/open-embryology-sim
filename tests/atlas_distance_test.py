@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_distance import *
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
@@ -38,7 +40,7 @@ for _ in range(10):
             args=(grid,1,ps,grow,[2.2,3.1,7],16)
             assert capacity(*args)==oracle(*args)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport=dict(width=375,height=850))
     p.goto((ROOT/'pages/section_view.html').as_uri()+'#paths')
     p.select_option('#pathCase',CASE)

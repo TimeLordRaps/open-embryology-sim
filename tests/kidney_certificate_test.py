@@ -1,4 +1,5 @@
 """Independent checks of the depth floor, certificate and source binding."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from dataclasses import replace
 from fractions import Fraction as F
 from kidney_certificate import lower, margin, verify, ceiling_squared

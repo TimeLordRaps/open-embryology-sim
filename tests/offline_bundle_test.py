@@ -1,4 +1,5 @@
 """Smoke test: offline bundles render standalone with no external requests."""
+import os
 import pathlib
 
 from playwright.sync_api import sync_playwright
@@ -8,7 +9,12 @@ errors = []
 requests = []
 
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path="C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe")
+    edge = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    if os.environ.get("SIM_TEST_BROWSER") or not os.path.exists(edge):
+        kind = os.environ.get("SIM_TEST_BROWSER", "msedge")
+        browser = pw.chromium.launch(channel=None if kind == "bundled" else kind)
+    else:
+        browser = pw.chromium.launch(executable_path=edge)
     page = browser.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)

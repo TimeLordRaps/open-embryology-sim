@@ -1,4 +1,5 @@
 """Measure one extra face layer against an independently stepped uniform grid."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import json,sys
 import numpy as np
 import adaptive_station_benchmark as bench

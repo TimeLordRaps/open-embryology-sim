@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_boundary import *
 from playwright.sync_api import sync_playwright
 from itertools import product
@@ -28,7 +30,7 @@ for trial in range(25):
 ext=load('atlas_extension.js')['cases'][CASE]
 refs={'Q36':data['reference'],**{k:dict(count=v['code'],volume=v['volume']) for k,v in ext.items() if v['status']=='eligible' and k not in GROUPS}}
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport=dict(width=375,height=850))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
 const ctx=vm.createContext({});
-for(const p of ["stage_geometry.js","stage_proper_joint.js"])
+for(const p of ["src/stage_geometry.js","src/stage_proper_joint.js"])
  vm.runInContext(fs.readFileSync(p,"utf8"),ctx);
 const points=[[.1,.27,.4],[.23,.6,.18],[.62,.09,.42],[.7,.24,.12],[.6,.3,.6],[.37,.18,.5],[.9,.6,.24],[.75,.1,.33]];
 const names=["Heart_lumen","Myocardium","a","b","c","d","e","f"];

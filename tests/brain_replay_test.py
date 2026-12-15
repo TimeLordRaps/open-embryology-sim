@@ -4,7 +4,7 @@ import subprocess
 
 script=r"""
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-for(const file of ['brain_constrain.js','brain_joint_time.js','brain_replay.js'])
+for(const file of ['src/brain_constrain.js','src/brain_joint_time.js','src/brain_replay.js'])
  vm.runInThisContext(fs.readFileSync(file,'utf8'));
 const raw=fs.readFileSync(0),n=raw.length/2,a=new Uint8Array(raw.subarray(0,n)),b=new Uint8Array(raw.subarray(n));
 const f=atlasReplay(a,b),baseline=atlasReplay(a,b,135,189,false);

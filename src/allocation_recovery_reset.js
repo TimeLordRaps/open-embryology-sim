@@ -3,10 +3,10 @@ const {Worker,isMainThread,parentPort,workerData}=require("node:worker_threads")
 const {thirdManifest}=require("./allocation_adaptive_width");
 const {run}=require("./allocation_retention_trend");
 const {aggregate}=require("./allocation_retention_replication");
-const prior=require("../fixtures/allocation_retention_replication.json");
+const prior=require("./allocation_retention_replication.json");
 const assert=require("node:assert/strict");
 function manifests(){
- const exclude=[require("../fixtures/allocation_adaptive_width.json").source,require("../fixtures/allocation_guarded_width.json").fresh.source,require("../fixtures/allocation_repeat_switch.json").source,require("../fixtures/allocation_retention_trend.json").source,...prior.map(p=>p.source)];
+ const exclude=[require("./allocation_adaptive_width.json").source,require("./allocation_guarded_width.json").fresh.source,require("./allocation_repeat_switch.json").source,require("./allocation_retention_trend.json").source,...prior.map(p=>p.source)];
  return Array.from({length:4},(_,i)=>{
    const source=thirdManifest("recovery-reset-v1/"+i,exclude.flat());
    exclude.push(source);

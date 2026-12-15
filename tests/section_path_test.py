@@ -1,4 +1,5 @@
 """Independent voxel graph and matrix exponential comparison for sparse paths."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_path import shape_fill
 from pathlib import Path
 import json,subprocess

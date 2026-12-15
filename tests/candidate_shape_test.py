@@ -1,4 +1,5 @@
 """Compare normalized principal spreads against independent solid-cell moments."""
+import os
 import itertools, json, subprocess
 from pathlib import Path
 import numpy as np
@@ -60,7 +61,7 @@ Lattice { byte Labels } @1(HxByteRLE,10)
 @1
 """
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page()
     page.goto((Path(__file__).parent.parent/"pages/anatomy.html").as_uri())
     page.click("#compare")

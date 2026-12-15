@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from section_registration import *
 from playwright.sync_api import sync_playwright
 import sys
@@ -31,7 +33,7 @@ for name in ['Heart_lumen','Neural_tube','Stomach']:
     for k in set(names)-set(keep):b[k][:]=np.nan
     for x,y in zip(out,plan(train,b,name,[20]*3)):np.testing.assert_array_equal(x,y)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport=dict(width=375,height=850))
     page.goto((ROOT/'pages/section_view.html').as_uri()+'#target')
     page.select_option('#alignment','aligned')

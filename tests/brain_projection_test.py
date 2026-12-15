@@ -1,12 +1,13 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import base64,sys
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport={"width":1000,"height":980})
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))
-    p.goto(Path("serial_growth.html").resolve().as_uri())
+    p.goto(Path("pages/serial_growth.html").resolve().as_uri())
     p.locator("details:has(#trendRows) summary").click()
     p.select_option("#trendAhead","4")
     p.select_option("#trendStart","34")

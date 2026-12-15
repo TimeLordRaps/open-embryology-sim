@@ -1,4 +1,5 @@
 """Exercise all shared tissue charts through real atlas file selection."""
+import os
 from concurrent.futures import ThreadPoolExecutor
 from math import dist, isfinite, isclose
 import json
@@ -257,7 +258,7 @@ def check(page):
 
 if __name__ == '__main__':
     with sync_playwright() as driver:
-        browser = driver.chromium.launch(channel='msedge',headless=True)
+        browser = driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
         page = browser.new_page()
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))

@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {allocate}=require("../src/allocation_staggered");
-const prior=require("../fixtures/allocation_shared_repeats.json").filter(r=>!r.outage);
-const rows=require("../fixtures/allocation_staggered.json");
+const prior=require("../src/allocation_shared_repeats.json").filter(r=>!r.outage);
+const rows=require("../src/allocation_staggered.json");
 assert.equal(rows.length,2304);
 assert.deepEqual(rows.filter(r=>!r.stagger&&!r.reserve).map(({load,stagger,reserve,...x})=>x),prior);
 const seen=new Set();

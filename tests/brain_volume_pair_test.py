@@ -1,4 +1,6 @@
 """Recheck source counts and browser calculations using independent image histograms."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 import gzip,hashlib
 from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
@@ -33,7 +35,7 @@ for w in range(26,39):
     expected[w]=np.array(counts)*unit
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     p.goto((root/'pages/serial_growth.html').as_uri())
     p.click('#rankPanel summary')

@@ -1,6 +1,6 @@
 "use strict";
 const assert=require("node:assert/strict");
-const data=require("../fixtures/allocation_replication.json");
+const data=require("../src/allocation_replication.json");
 const {setup}=require("../src/cohort_calibration");
 const {profileReport}=require("../src/allocation_staffing");
 const {baselineSamples}=require("../src/allocation_ensemble");

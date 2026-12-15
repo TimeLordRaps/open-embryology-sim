@@ -1,4 +1,5 @@
 """Reconstruct each plan from scratch, including all censored starts."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from section_adaptive import adaptive
 from section_shared_test import load
 import numpy as np

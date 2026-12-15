@@ -1,4 +1,5 @@
 """Exercise the actual viewer worker with one injected synthetic, isolated-label specimen."""
+import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from playwright.sync_api import sync_playwright
@@ -7,22 +8,22 @@ root=Path(__file__).resolve().parent.parent
 js=(root/'src/specimen3512.js').read_text(encoding='utf8')
 html=(root/'pages/stage_view.html').read_text(encoding='utf8')
 hook='const models=new Map();'
-tag='<script src="specimen3512.js"></script>'
+tag='<script src="../src/specimen3512.js"></script>'
 assert js.count(hook)==html.count(tag)==1
 fixture="""
 const g=grids[0];
 const surfaces=g.counts.map((n,i)=>({contacts:{},interfaces:[],pieces:n&&i?[[i,n,i]]:[],owners:[]}));
 models.set(g.case,{...g,surfaces,step:[1,1,1],points:g.counts.map(()=>[])});
 """
-with NamedTemporaryFile(dir=root,suffix='.js',mode='w',encoding='utf8',delete=False) as script:
+with NamedTemporaryFile(dir=root/'pages',suffix='.js',mode='w',encoding='utf8',delete=False) as script:
     source=Path(script.name)
     script.write(js.replace(hook,hook+fixture))
-with NamedTemporaryFile(dir=root,suffix='.html',mode='w',encoding='utf8',delete=False) as f:
+with NamedTemporaryFile(dir=root/'pages',suffix='.html',mode='w',encoding='utf8',delete=False) as f:
     temp=Path(f.name)
-    f.write(html.replace(tag,tag.replace('specimen3512.js',source.name)))
+    f.write(html.replace(tag,tag.replace('../src/specimen3512.js',source.name)))
 try:
     with sync_playwright() as pw:
-        b=pw.chromium.launch(channel='msedge',headless=True)
+        b=pw.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
         p=b.new_page()
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))

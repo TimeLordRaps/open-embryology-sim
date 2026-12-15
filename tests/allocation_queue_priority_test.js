@@ -20,7 +20,7 @@ const boundary=summarize([item(1,106),item(1,107),item(1,50),item(1,30)],[
  {cohort:1,planned:106,day:120,accepted:true},{cohort:1,planned:30,day:45,accepted:false}])[0];
 assert.deepEqual(boundary,{open:4,offered:2,recovered:1,offers:2,eligible:3,within:1,capped:42});
 console.log("Priority, arrival isolation, missed offers and horizon checks passed");
-const rows=require("../fixtures/allocation_queue_priority.json");
+const rows=require("../src/allocation_queue_priority.json");
 assert.equal(rows.length,8064);
 let trials=0;
 for(const r of rows)for(const p of policies){

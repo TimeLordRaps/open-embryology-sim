@@ -1,4 +1,5 @@
 """Exercise the actual viewer worker with a synthetic connected pair at each atlas size."""
+import os
 from pathlib import Path
 import json, math, re
 import numpy as np
@@ -10,7 +11,7 @@ root=Path(__file__).resolve().parent.parent
 js=(root/'src/specimen3512.js').read_text(encoding='utf8')
 html=(root/'pages/stage_view.html').read_text(encoding='utf8')
 hook='const models=new Map();'
-tag='<script src="src/specimen3512.js"></script>'
+tag='<script src="../src/specimen3512.js"></script>'
 assert js.count(hook)==html.count(tag)==1
 fixture="""
 for(const g of grids){
@@ -22,15 +23,15 @@ surfaces[a].interfaces.push([a,b,1000,0,0]);
 models.set(g.case,{...g,surfaces,labels:{},step:[1,1,1],points:g.counts.map(()=>[])});
 }
 """
-with NamedTemporaryFile(dir=root,suffix='.js',mode='w',encoding='utf8',delete=False) as script:
+with NamedTemporaryFile(dir=root/'pages',suffix='.js',mode='w',encoding='utf8',delete=False) as script:
     source=Path(script.name)
     script.write(js.replace(hook,hook+fixture))
-with NamedTemporaryFile(dir=root,suffix='.html',mode='w',encoding='utf8',delete=False) as f:
+with NamedTemporaryFile(dir=root/'pages',suffix='.html',mode='w',encoding='utf8',delete=False) as f:
     temp=Path(f.name)
-    f.write(html.replace(tag,tag.replace('src/specimen3512.js',source.name)))
+    f.write(html.replace(tag,tag.replace('../src/specimen3512.js',source.name)))
 try:
     with sync_playwright() as pw:
-        b=pw.chromium.launch(channel='msedge',headless=True)
+        b=pw.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
         p=b.new_page()
         errors=[]
         p.on('pageerror',lambda e:errors.append(e.stack))

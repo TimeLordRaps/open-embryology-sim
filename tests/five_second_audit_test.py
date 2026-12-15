@@ -1,4 +1,5 @@
 """Guard the counting unit, duration, completeness and ambiguity rules."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from five_second_audit import summarize,ROOT,json
 from copy import deepcopy
 scan=json.loads((ROOT/'envelope_large_five.json').read_text())['scan']

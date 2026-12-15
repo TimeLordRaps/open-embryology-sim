@@ -1,4 +1,6 @@
 """Exercise paired worker reports at the two previously grid-dependent interior sites."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from station_branch_replay import locations,extract,bench,atlas_stream,classify
 from playwright.sync_api import sync_playwright
 import json
@@ -47,7 +49,7 @@ def check(page):
 
 if __name__=="__main__":
     with sync_playwright() as driver:
-        browser=driver.chromium.launch(channel="msedge",headless=True)
+        browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
         page=browser.new_page()
         page.goto((bench.ROOT/"pages/anatomy.html").as_uri())
         check(page)

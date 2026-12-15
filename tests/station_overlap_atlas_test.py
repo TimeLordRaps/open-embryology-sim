@@ -1,4 +1,6 @@
 """Probe overlapping 16-cell crops within existing 32-cell atlas extracts in memory."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from playwright.sync_api import sync_playwright
 from station_route_fixture import extracts
 from station_domain_reference import check_domains, trajectories
@@ -7,7 +9,7 @@ import numpy as np
 
 jobs=extracts()
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page()
     page.goto((bench.ROOT/"pages/anatomy.html").as_uri())
     for job in jobs:

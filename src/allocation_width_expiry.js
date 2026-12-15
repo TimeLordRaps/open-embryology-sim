@@ -1,6 +1,6 @@
 "use strict";
 const {run}=require("./allocation_reliability_shift");
-const baseline=require("../fixtures/allocation_reliability_shift.json");
+const baseline=require("./allocation_reliability_shift.json");
 const assert=require("node:assert/strict");
 function build(){
  const expanded=run(12,true);

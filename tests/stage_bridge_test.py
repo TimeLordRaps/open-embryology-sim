@@ -1,4 +1,5 @@
 """Synthetic controls for midpoint interpolation and exclusion of target observations."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import numpy as np
 from stage_bridge import matched,predict,score
 

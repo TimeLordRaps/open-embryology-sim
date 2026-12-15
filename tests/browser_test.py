@@ -1,13 +1,14 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
 
 with sync_playwright() as driver:
-    browser = driver.chromium.launch(channel="msedge", headless=True)
+    browser = driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"), headless=True)
     page = browser.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(Path(__file__).with_name("index.html").resolve().as_uri())
+    page.goto((Path(__file__).resolve().parent.parent / "pages" / "index.html").resolve().as_uri())
     for idx in range(4):
         page.locator("nav button").nth(idx).click()
         with page.expect_download() as download:

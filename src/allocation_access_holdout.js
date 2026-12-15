@@ -1,6 +1,6 @@
 "use strict";
 const {createHash}=require("node:crypto");
-const {manifest}=require("../fixtures/allocation_cohort_replay.json");
+const {manifest}=require("./allocation_cohort_replay.json");
 const {repeatAccess}=require("./allocation_access_repeats");
 function freshManifest(){
  const used=new Set(manifest.flatMap(m=>[m.seed,m.noise,0]));

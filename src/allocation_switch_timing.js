@@ -1,7 +1,7 @@
 "use strict";
 const {runMixed}=require("./allocation_mixed_growth");
 const {decisions}=require("./allocation_reliability_shift");
-const {source}=require("../fixtures/allocation_repeat_switch.json");
+const {source}=require("./allocation_repeat_switch.json");
 
 function timing(actions,key,target){
  if(actions.length!==120||!["recent","all","confirmed","confirmHigh","confirmLow"].includes(key)||!["guarded","adaptive"].includes(target))

@@ -4,7 +4,7 @@ const {forkPlan}=require("../src/kidney_forks");
 const {kidneyTree,regionalDepths}=require("../src/kidney_tree");
 const fs=require("node:fs"),vm=require("node:vm");
 const [rows,baseline,joint,flexible]=vm.runInNewContext(["data","balanced","joint","flexible"].map(
- k=>fs.readFileSync("kidney_"+k+".js","utf8")).join("\n")+"[kidneyRows,kidneyBalanced,kidneyJoint,kidneyFlexible]");
+ k=>fs.readFileSync("src/kidney_"+k+".js","utf8")).join("\n")+"[kidneyRows,kidneyBalanced,kidneyJoint,kidneyFlexible]");
 function summary(plan){
  const all=plan.flat();
  return [plan.map(l=>l.length),Math.max(...all),all.reduce((a,b)=>a+b)];
@@ -35,7 +35,7 @@ for(const v of [0,1]){
  assert.equal(after,15);
  assert.equal(relaxed,9);
 }
-const sweep=vm.runInNewContext(fs.readFileSync("kidney_sweep.js","utf8")+";kidneySweep");
+const sweep=vm.runInNewContext(fs.readFileSync("src/kidney_sweep.js","utf8")+";kidneySweep");
 const row=rows.find(r=>r.stage===22);
 for(const v of [0,1]){
  const earlier=kidneyTree(74,v,row.priorDepth,flexible[21]);

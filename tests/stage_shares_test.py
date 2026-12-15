@@ -1,4 +1,6 @@
 """Exercise the local report in Edge without importing any atlas geometry."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from stage_shares import compare,Path,json,sys
 from playwright.sync_api import sync_playwright
 import numpy as np
@@ -83,13 +85,13 @@ assert compare(1,5,.2,False)==['unpaired',None]
 path=Path(sys.argv[1]).resolve()
 data=json.loads(path.read_bytes())
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport=dict(width=375,height=850))
     decisions=[]
     previous=[]
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto(Path(__file__).with_name('stage_view.html').resolve().as_uri())
+    page.goto((Path(__file__).resolve().parent.parent / 'pages' / 'stage_view.html').resolve().as_uri())
     page.click('a[href="stage_shares.html"]')
     page.wait_for_load_state('load')
     page.wait_for_function("()=>typeof document.querySelector('#source').onchange==='function'")

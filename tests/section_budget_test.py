@@ -1,4 +1,5 @@
 """Check every nonempty binary section profile up to eight planes by cyclic rotation."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from itertools import product
 import numpy as np
 from section_errors import fixed_count

@@ -1,4 +1,5 @@
 """Reconstruct both viewer checks on a fixed irregular grid for all saved times."""
+import os
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import binary_dilation
@@ -82,9 +83,9 @@ def check(page,pitch,d,steps,alternate=False,extend=False):
         print(steps,axis,summary["peak"],flush=True)
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page()
-    page.goto(Path("anatomy.html").resolve().as_uri())
+    page.goto(Path("pages/anatomy.html").resolve().as_uri())
     check(page,[9,10,18],20,32,alternate=True)
     check(page,[4,4,4],10,64)
     check(page,[9,10,18],20,32,alternate=True,extend=True)

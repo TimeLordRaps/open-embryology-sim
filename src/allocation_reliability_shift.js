@@ -3,7 +3,7 @@ const {runMixed}=require("./allocation_mixed_growth");
 const {adaptive}=require("./allocation_adaptive_width");
 const {priorVariance}=require("./allocation_interval_calibration");
 const {scoreReading}=require("./allocation_recovery_scores");
-const {source}=require("../fixtures/allocation_repeat_switch.json");
+const {source}=require("./allocation_repeat_switch.json");
 
 function decisions(readings,every,outage,book=null){
  if(![5,10].includes(every)||typeof outage!=="boolean")throw RangeError("Invalid repeat schedule");

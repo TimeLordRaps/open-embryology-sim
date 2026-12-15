@@ -1,4 +1,5 @@
 """Live source comparison and rendered physical scale regression."""
+import os
 from pathlib import Path
 from urllib.request import urlopen
 import hashlib
@@ -17,11 +18,11 @@ block = text.split("Average volume (cm3)")[1].split("Relative growth rate")[0]
 rows = re.findall(r"At (\d+) GW\s+" + r"(\d+\.\d+)\s+"*5, block)
 assert [r[0] for r in rows] == ["22","26","30","34","38"]
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":900})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(Path("serial_growth.html").resolve().as_uri())
+    page.goto(Path("pages/serial_growth.html").resolve().as_uri())
     result=page.locator("#brainResult")
     for age,*values in rows:
         page.select_option("#referenceAge",age)

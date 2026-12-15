@@ -1,4 +1,5 @@
 """Check dependence between label misses under a shared systematic sample."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from itertools import product
 from pathlib import Path
 import json
@@ -24,8 +25,16 @@ def exhaustive():
                 checks+=1
     print("PASS synthetic",checks)
 
+def locate(name):
+    """Find a data file by name in tests/, src/, pages/ or the repository root."""
+    here=Path(__file__).resolve().parent
+    for base in (here,here.parent/"src",here.parent/"pages",here.parent):
+        if (base/name).is_file():
+            return base/name
+    raise FileNotFoundError(name)
+
 def load(name):
-    return json.loads(Path(__file__).with_name(name).read_text().split("=",1)[1].strip()[:-1])
+    return json.loads(locate(name).read_text().split("=",1)[1].strip()[:-1])
 
 if __name__=="__main__":
     exhaustive()

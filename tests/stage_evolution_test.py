@@ -1,4 +1,5 @@
 """Independent time integration on browser-equivalent, in-memory component graphs."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_boundary import ROOT,fetch,load,json,np,subprocess
 from atlas_6524 import read
 from scipy.sparse import coo_matrix,diags

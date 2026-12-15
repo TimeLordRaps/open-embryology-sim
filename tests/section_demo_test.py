@@ -5,7 +5,7 @@ with sync_playwright() as driver:
     p=b.new_page()
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
-    p.goto(Path('anatomy.html').resolve().as_uri()+'#gapDemo')
+    p.goto(Path('pages/anatomy.html').resolve().as_uri()+'#gapDemo')
     frame=lambda:p.locator('#demoPathCanvas').evaluate("e=>e.toDataURL()")
     status=lambda:p.inner_text('#demoPathSceneStatus')
     assert p.is_visible('#demoPathScene') and 'UNKNOWN' in status(),errors

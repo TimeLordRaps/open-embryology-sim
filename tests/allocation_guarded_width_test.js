@@ -2,9 +2,9 @@
 const assert=require("node:assert/strict");
 const {adaptive,run}=require("../src/allocation_adaptive_width");
 const {fourth}=require("../src/allocation_guarded_width");
-const {fresh,replay}=require("../fixtures/allocation_guarded_width.json");
-const third=require("../fixtures/allocation_adaptive_width.json");
-const old=new Set([...require("../fixtures/allocation_cohort_replay.json").manifest,...require("../fixtures/allocation_access_holdout.json").source,...third.source].flatMap(x=>[x.seed,x.noise]));
+const {fresh,replay}=require("../src/allocation_guarded_width.json");
+const third=require("../src/allocation_adaptive_width.json");
+const old=new Set([...require("../src/allocation_cohort_replay.json").manifest,...require("../src/allocation_access_holdout.json").source,...third.source].flatMap(x=>[x.seed,x.noise]));
 assert.deepEqual(fresh.source,fourth());
 const seeds=fresh.source.flatMap(x=>[x.seed,x.noise]);
 assert.ok(seeds.every(x=>x&&!old.has(x)));

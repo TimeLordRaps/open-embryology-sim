@@ -1,4 +1,5 @@
 """Independent scalar reference for the streaming interface counts."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from collections import Counter
 import numpy as np
 from mesentery_boundary import boundary

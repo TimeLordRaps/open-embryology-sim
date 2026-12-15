@@ -6,8 +6,8 @@ for(const pair of [[10,2],[3,3],[2,7],[null,6],[6,null],[null,null],[5,6]])tally
 assert.deepEqual(fixture,[1,1,2,1,1,1,8,6,5]);
 const events=dates([{day:4},{day:6,accepted:true}],()=>1);
 assert.deepEqual(events.get(1),[4,6]);
-const rows=require("../fixtures/allocation_interval.json");
-const ref=require("../fixtures/allocation_contact_access.json");
+const rows=require("../src/allocation_interval.json");
+const ref=require("../src/allocation_contact_access.json");
 assert.equal(rows.length,2016);
 for(const d of [28,14,7]){
  const sums=[Array(9).fill(0),Array(9).fill(0)];

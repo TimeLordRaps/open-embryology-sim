@@ -1,15 +1,16 @@
 """Independent pixel, perimeter and volume checks on fictional forecasts."""
+import os
 from pathlib import Path
 import math
 import re
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
-    browser = driver.chromium.launch(channel="msedge", headless=True)
+    browser = driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"), headless=True)
     page = browser.new_page(viewport={"width": 390, "height": 900})
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
-    page.goto(Path("serial_growth.html").resolve().as_uri())
+    page.goto(Path("pages/serial_growth.html").resolve().as_uri())
     page.select_option("#scale","size")
     pixel_span = """()=>{
       const context=document.getElementById('headView').getContext('2d');

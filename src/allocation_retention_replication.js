@@ -4,7 +4,7 @@ const {thirdManifest}=require("./allocation_adaptive_width");
 const {run}=require("./allocation_retention_trend");
 const assert=require("node:assert/strict");
 function populations(){
- const prior=[require("../fixtures/allocation_adaptive_width.json").source,require("../fixtures/allocation_guarded_width.json").fresh.source,require("../fixtures/allocation_repeat_switch.json").source,require("../fixtures/allocation_retention_trend.json").source];
+ const prior=[require("./allocation_adaptive_width.json").source,require("./allocation_guarded_width.json").fresh.source,require("./allocation_repeat_switch.json").source,require("./allocation_retention_trend.json").source];
  return Array.from({length:8},(_,i)=>{
    const source=thirdManifest("retention-replication-v1/"+i,prior.flat());
    prior.push(source);

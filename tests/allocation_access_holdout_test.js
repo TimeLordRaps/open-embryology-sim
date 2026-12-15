@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
-const {source,rows}=require("../fixtures/allocation_access_holdout.json");
-const {manifest}=require("../fixtures/allocation_cohort_replay.json");
+const {source,rows}=require("../src/allocation_access_holdout.json");
+const {manifest}=require("../src/allocation_cohort_replay.json");
 const {freshManifest}=require("../src/allocation_access_holdout");
 const {runMixed}=require("../src/allocation_mixed_growth");
 assert.deepEqual(source,freshManifest());

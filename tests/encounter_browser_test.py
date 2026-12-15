@@ -1,13 +1,14 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(Path(__file__).with_name("pregnancy.html").resolve().as_uri()+"?case=1&visit=2")
+    page.goto((Path(__file__).resolve().parent.parent / "pages" / "pregnancy.html").resolve().as_uri()+"?case=1&visit=2")
     page.click("#replayLink")
     page.wait_for_url("**/encounter.html**")
     def export():

@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const {joinStationWindows:join}=require("./voxel_transport.js");
+const {joinStationWindows:join}=require("../src/voxel_transport.js");
 for(const axis of [0,1,2]){
  const scope=n=>({originXYZ:[5,6,7].map((v,i)=>v+(i===axis?n:0)),dimensionsXYZ:[2,2,2]});
  const part=i=>({patch:new Uint16Array(8).fill(68),mask:new Uint8Array(8).fill(1),indices:[i,null]});

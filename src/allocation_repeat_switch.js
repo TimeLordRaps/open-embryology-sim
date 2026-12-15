@@ -1,7 +1,7 @@
 "use strict";
 const {thirdManifest,run}=require("./allocation_adaptive_width");
-const {source:third}=require("../fixtures/allocation_adaptive_width.json");
-const {fresh:{source:fourth}}=require("../fixtures/allocation_guarded_width.json");
+const {source:third}=require("./allocation_adaptive_width.json");
+const {fresh:{source:fourth}}=require("./allocation_guarded_width.json");
 const {priorVariance}=require("./allocation_interval_calibration");
 const fifth=()=>thirdManifest("paired-switch-v1",third.concat(fourth));
 function choose(readings,every){

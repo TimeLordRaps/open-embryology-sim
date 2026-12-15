@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {jointCohortData}=require("../src/joint_cohort");
 const {individualGrowth}=require("../src/individual_growth");
-const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"observation_replay.html"),"utf8");
+const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"..","pages","observation_replay.html"),"utf8");
 const {count,tables,alternatives,changes}=JSON.parse(html.split("const calibration=")[1].split(";")[0]);
 const profiles=JSON.parse(html.split("const profiles=")[1].split(";")[0]);
 assert.equal(count,2000);

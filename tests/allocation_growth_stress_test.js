@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 const {target,worlds}=require("../src/allocation_growth_stress");
 const {jointGrowth}=require("../src/joint_growth");
 const {measurements}=require("../src/growth");
-const {manifest,results}=require("../fixtures/allocation_cohort_replay.json");
+const {manifest,results}=require("../src/allocation_cohort_replay.json");
 const report=require("../src/cohort_calibration").setup().report;
 const profiles=Object.fromEntries(["earlier","later"].map(k=>[k,require("../src/allocation_staffing").profileReport(report,k)]));
 let checked=0;
@@ -25,7 +25,7 @@ for(const m of manifest.filter(m=>m.block%3===1&&m.i===m.batch)){
    checked++;
  }
 }
-const rows=require("../fixtures/allocation_growth_stress.json");
+const rows=require("../src/allocation_growth_stress.json");
 assert.equal(rows.length,120);
 for(const r of rows){
  assert.equal(r.n,155520);

@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -17,11 +18,11 @@ with TemporaryDirectory() as folder, sync_playwright() as driver:
     tifffile.imwrite(src,labels,photometric="minisblack")
     pack(src,dest)
     assert np.array_equal(np.fromfile(dest,dtype="<u2",offset=48).reshape(labels.shape),labels)
-    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else "msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport={"width":1060,"height":800})
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))
-    p.goto(Path("anatomy.html").resolve().as_uri())
+    p.goto(Path("pages/anatomy.html").resolve().as_uri())
     import hashlib,json
     p.click("#play")
     p.click("#reconstruct")
@@ -867,7 +868,7 @@ Lattice { byte Labels } @1(HxByteRLE,%d)
     p.locator("#status").filter(has_text="Cannot read stack").wait_for(timeout=3000)
     assert p.is_hidden("#receipt") and p.locator("#surface canvas").count()==0
     p.click('a[href="label_stack.html"]')
-    p.wait_for_url(Path("label_stack.html").resolve().as_uri(),wait_until="load")
+    p.wait_for_url(Path("pages/label_stack.html").resolve().as_uri(),wait_until="load")
     assert p.locator("#file").evaluate("e=>typeof e.onchange==='function'")
     p.set_input_files("#file",dest)
     p.select_option("#label","301",timeout=3000)

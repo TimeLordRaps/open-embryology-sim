@@ -1,14 +1,15 @@
+import os
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     page.set_default_timeout(5000)
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(Path(__file__).with_name("encounter.html").resolve().as_uri()+"?case=1&visit=1")
+    page.goto((Path(__file__).resolve().parent.parent / "pages" / "encounter.html").resolve().as_uri()+"?case=1&visit=1")
     page.locator("#hour").fill("11")
     page.locator("#archive summary").first.click()
     assert "219.94" in page.inner_text("#archive")

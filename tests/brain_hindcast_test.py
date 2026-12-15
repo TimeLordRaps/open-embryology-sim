@@ -1,4 +1,5 @@
 """Independent line fits and rendered volume comparisons."""
+import os
 from brain_time_test import root,manifest,np
 from scipy.stats import theilslopes
 from playwright.sync_api import sync_playwright
@@ -14,7 +15,7 @@ def forecast(w,h,c,omit=False):
     return np.array([y[-1],np.polyval(np.polyfit(x,y,1),w+h),intercept+slope*(w+h)])
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     p.goto((root/'pages/serial_growth.html').as_uri())
     p.click('#volumeTrial summary')

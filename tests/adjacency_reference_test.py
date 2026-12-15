@@ -1,4 +1,5 @@
 """Compare browser face counts with array differences on two local atlas pairs."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import hashlib
 import io
 import json

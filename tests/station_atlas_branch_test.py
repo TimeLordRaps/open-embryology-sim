@@ -1,4 +1,6 @@
 """Matched synthetic loss branches on two pinned reconstructions. No atlas output."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from collections import Counter
 import json
 import subprocess
@@ -71,7 +73,7 @@ def run(page):
 
 if __name__=="__main__":
     with sync_playwright() as driver:
-        browser=driver.chromium.launch(channel="msedge",headless=True)
+        browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
         page=browser.new_page()
         page.goto((bench.ROOT/"pages/anatomy.html").as_uri())
         run(page)

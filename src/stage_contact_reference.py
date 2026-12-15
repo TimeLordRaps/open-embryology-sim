@@ -20,7 +20,7 @@ function meet(a,b,k){
  if(a===b)total[3*a+k]-=2;
  else pairs[3*(Math.min(a,b)*256+Math.max(a,b))+k]++;
 }
-require("./slice_decode").slices(bytes.subarray(offset,offset+size),w*h,d,(plane,z)=>{
+require("./src/slice_decode").slices(bytes.subarray(offset,offset+size),w*h,d,(plane,z)=>{
  for(let i=0;i<plane.length;i++){
    const a=plane[i];
    if(!selected[a])continue;

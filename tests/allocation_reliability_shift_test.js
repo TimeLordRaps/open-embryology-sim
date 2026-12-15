@@ -2,8 +2,8 @@
 const assert=require("node:assert/strict");
 const {decisions,run}=require("../src/allocation_reliability_shift");
 const {choose}=require("../src/allocation_repeat_switch");
-const prior=require("../fixtures/allocation_repeat_switch.json").rows;
-const rows=require("../fixtures/allocation_reliability_shift.json");
+const prior=require("../src/allocation_repeat_switch.json").rows;
+const rows=require("../src/allocation_reliability_shift.json");
 assert.equal(rows.length,5184);
 const pair=x=>({noise:1,pair:[[0,0,0],[x,x,x]]});
 // An isolated proposal must clear when the next completed pair disagrees.
