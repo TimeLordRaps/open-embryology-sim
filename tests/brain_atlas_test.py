@@ -1,4 +1,5 @@
 """Live public atlas regression. No downloaded files are persisted."""
+import os
 import base64
 import gzip
 from pathlib import Path
@@ -9,11 +10,11 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":900})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(Path("serial_growth.html").resolve().as_uri())
+    page.goto(Path("pages/serial_growth.html").resolve().as_uri())
     def mask(name):
         encoded=page.evaluate("""id=>{
           const c=document.getElementById(id);

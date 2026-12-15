@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_identity import *
 from scipy.optimize import linear_sum_assignment
 from itertools import permutations
@@ -17,7 +19,7 @@ data=load('atlas_identity.js')
 crops=load('atlas_crop_hashes.js')
 assert data.keys()==crops.keys()
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport=dict(width=375,height=800))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

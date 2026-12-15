@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_boundary import ROOT,fetch
 from atlas_6524 import read
 from playwright.sync_api import sync_playwright
@@ -7,7 +8,7 @@ files=[dict(name=str(i)+'.am',mimeType='application/octet-stream',buffer=raw) fo
 print('Loaded inputs',flush=True)
 with sync_playwright() as driver:
     # Keep repeated canvas readbacks on the same software rasterization path.
-    browser=driver.chromium.launch(channel='msedge',headless=True,args=['--disable-accelerated-2d-canvas'])
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True,args=['--disable-accelerated-2d-canvas'])
     p=browser.new_page(viewport=dict(width=1100,height=880))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

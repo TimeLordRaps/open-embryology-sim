@@ -1,4 +1,6 @@
 """Check shared-name candidates against separately counted axial contacts without saving atlas files."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from pathlib import Path
 import json, subprocess
 import numpy as np
@@ -99,7 +101,7 @@ def coverage_reference(source,target,names,name):
 
 root=Path(__file__).parent.parent
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     p.goto((root/"pages/anatomy.html").resolve().as_uri())
     p.click("#compare")

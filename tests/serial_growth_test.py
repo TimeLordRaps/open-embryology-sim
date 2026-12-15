@@ -1,3 +1,4 @@
+import os
 import json,subprocess
 from pathlib import Path
 import numpy as np
@@ -24,7 +25,7 @@ console.log(JSON.stringify(out));
 """],cwd=root))
 assert set(answers)==set(parameters)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))

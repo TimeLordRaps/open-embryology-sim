@@ -1,4 +1,5 @@
 """Analytic checks for the rational reference."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from decimal import Decimal, localcontext
 from fractions import Fraction
 import numpy as np

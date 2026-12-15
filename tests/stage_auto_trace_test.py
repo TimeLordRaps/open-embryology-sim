@@ -1,13 +1,14 @@
 """Hold real worker results and deliver them out of order on a synthetic grid."""
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page()
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto(Path(__file__).with_name('stage_view.html').resolve().as_uri())
+    page.goto((Path(__file__).resolve().parent.parent / 'pages' / 'stage_view.html').resolve().as_uri())
     page.evaluate("""()=>{
       const Original=Worker;
       window.pending=[];window.stopped=[];window.launched=0;

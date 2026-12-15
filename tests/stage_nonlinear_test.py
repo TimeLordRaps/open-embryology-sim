@@ -1,4 +1,5 @@
 """Controls for local saturation, including a stationary and a large-motion case."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import json
 import numpy as np
 from unittest.mock import patch

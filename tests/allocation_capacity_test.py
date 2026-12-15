@@ -1,8 +1,9 @@
+import os
 from pathlib import Path
 import json,statistics
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_capacity.json").read_text())
+data=json.loads((root/"src/allocation_capacity.json").read_text())
 def score(r,key):
     return abs(statistics.median(x-y for x,y in zip(r["observed"],r[key])))
 assert len(data["results"])==252 and len(data["groups"])==70
@@ -24,7 +25,7 @@ for result in data["results"]:
     assert [used,misses,alarms]==[result[k] for k in ("used","misses","alarms")]
 print("252 budget, policy, shift and error combinations matched")
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel="msedge",headless=True)
+    browser=p.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))

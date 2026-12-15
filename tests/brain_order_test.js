@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),vm=require("node:vm"),fs=require("node:fs");
 const ctx=vm.createContext({Uint8Array});
-for(const file of ["brain_constrain.js","brain_order.js"])vm.runInContext(fs.readFileSync(file,"utf8"),ctx);
+for(const file of ["src/brain_constrain.js","src/brain_order.js"])vm.runInContext(fs.readFileSync(file,"utf8"),ctx);
 const source=new Uint8Array(7**3),at=(x,y)=>x+7*y+147;
 for(let i=1;i<=5;i++)source[at(i,3)]=1;
 // Both proposals reroute a bridge, but in opposite directions. Their common

@@ -1,4 +1,5 @@
 """Counterexamples for the paired-stack face audit, without network access."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import copy
 import numpy as np
 from middle_face_audit import reference,check

@@ -144,7 +144,7 @@ function build(seeds=[410011,410113,410219,410329,410431]){
 module.exports={outcomes,trajectories,target,summarize,learnResiduals,alternatives,selectForecast,blendWeights,blendForecast,transfer,build};
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path");
- const file=name=>path.join(__dirname,"observation_shift."+name);
+ const file=name=>path.join(__dirname,"..","pages","observation_shift."+name);
  const template=fs.readFileSync(file("template.html"),"utf8");
  fs.writeFileSync(file("html"),template.replace("__FUNCTIONS__",[target,require("./observation_deadline").intakeBound,require("./observation_demand").clusterRequests,require("./observation_routing").routeReports,...Object.values(require("./observation_outage")),...Object.values(require("./observation_alarm")),summarize,score,learnResiduals,alternatives,selectForecast,blendWeights,blendForecast,transfer].join("\n")).replace("__DATA__",JSON.stringify(build())));
 }

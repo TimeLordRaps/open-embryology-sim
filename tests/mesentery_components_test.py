@@ -1,4 +1,5 @@
 """Compare streaming connectivity with direct three-dimensional labeling."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from mesentery_components import components, np, label
 rng=np.random.default_rng(6524)
 for shape in [(1,1,1),(9,3,5),(3,7,1),(7,8,9)]:

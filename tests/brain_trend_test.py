@@ -1,4 +1,5 @@
 """Check every displayed forecast against independent least-squares calculations."""
+import os
 from brain_time_test import root, manifest
 from playwright.sync_api import sync_playwright
 import json,numpy as np
@@ -10,7 +11,7 @@ def points(w):
     return np.array([r['centres'][str(c)] for c in codes])
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={'width':390,'height':900})
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))

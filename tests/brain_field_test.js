@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
 const context=vm.createContext({Uint8Array});
-for(const file of ["brain_points.js","brain_field.js"])vm.runInContext(fs.readFileSync(file,"utf8"),context);
+for(const file of ["src/brain_points.js","src/brain_field.js"])vm.runInContext(fs.readFileSync(file,"utf8"),context);
 const {residualGrid,sampleResidual}=context;
 assert.equal(residualGrid([],1),null);
 const p=[67,94,77],volume=new Uint8Array(135*189*155);

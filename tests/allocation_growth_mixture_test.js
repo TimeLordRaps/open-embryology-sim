@@ -17,8 +17,8 @@ assert.equal(a[4].used,2);
 assert.ok(Math.abs(a[4].weights[4]/a[4].weights[2]-Math.exp(2))<1e-10);
 assert.deepEqual(a[3].weights,[.2,.2,.2,.2,.2]);
 assert.throws(()=>sequential([{...input[0],release:0}]));
-const rows=require("./allocation_growth_mixture.json");
-const baseline=require("./allocation_growth_stress.json");
+const rows=require("../src/allocation_growth_mixture.json");
+const baseline=require("../src/allocation_growth_stress.json");
 assert.equal(rows.length,360);
 for(const r of rows){
  for(const c of r.checkpoints){

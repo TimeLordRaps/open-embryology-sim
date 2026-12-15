@@ -1,12 +1,13 @@
+import os
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(Path(__file__).with_name("allocation.html").resolve().as_uri())
+    page.goto((Path(__file__).resolve().parent.parent / "pages" / "allocation.html").resolve().as_uri())
     for k,v in dict(credits=12,extra=3,duration=4,scanLag=3).items():
         page.fill("#"+k,str(v))
     page.click("#advance")

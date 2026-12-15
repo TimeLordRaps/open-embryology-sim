@@ -1,4 +1,5 @@
 """Recompute summaries from actual rendered leaf paths in both layouts."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import json
 from pathlib import Path
 from statistics import mean,median,stdev
@@ -7,7 +8,7 @@ from kidney_reference import load
 
 js="""
 const {kidneyTree,regionalDepths}=require('./src/kidney_tree');
-const data=require('vm').runInNewContext(require('fs').readFileSync('kidney_cohort.js','utf8')+';kidneyCohort');
+const data=require('vm').runInNewContext(require('fs').readFileSync('src/kidney_cohort.js','utf8')+';kidneyCohort');
 for(const fit of Object.values(data)){
  fit.actual=fit.trees.map(l=>{
    const t=l.flat(),stats=[t.reduce((a,b)=>a+b)/t.length,Math.max(...t)];

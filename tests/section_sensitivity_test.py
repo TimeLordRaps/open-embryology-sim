@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from section_sensitivity import *
 from playwright.sync_api import sync_playwright
 import sys
@@ -16,7 +18,7 @@ for n in (8,16,64):
     x=[rng.integers(1,40,n) for _ in range(2)]
     np.testing.assert_array_equal(control([{'a':[p]} for p in x],'a',0,n),boundaries(x,n))
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport=dict(width=375,height=850))
     p.goto((ROOT/'pages/section_view.html').as_uri()+'#target')
     for mode,left,right in [('resample','base','matched'),('matched','matched','aligned'),('1','aligned','1'),('5','aligned','5')]:

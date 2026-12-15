@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from dataclasses import replace
 from pathlib import Path
 import numpy as np
@@ -6,12 +8,12 @@ from kidney_branch import load,replay,predict,render,summary,transition
 
 from kidney_regions import render as render_regions
 groups,parts=load()
-assert Path("kidney_regions.js").read_text()==render_regions(groups)
+assert Path("src/kidney_regions.js").read_text()==render_regions(groups)
 assert groups[21].lobe_rows[3]==(5,3,7)
 assert groups[22].lobe_rows[3:]==((5,3,8),(5,3,7),(6,4,8))
 split=transition(groups,parts)
 rows=replay(groups)
-assert Path("kidney_data.js").read_text()==render(rows,split)
+assert Path("src/kidney_data.js").read_text()==render(rows,split)
 assert split["means"]==[4.86,11.05] and split["expanded"]==4
 # Synthetic controls with the exact published sample moments.
 samples=[m+np.tile([-1.,1.],n//2)*s*np.sqrt((n-1)/n) for n,m,s in parts]
@@ -32,11 +34,11 @@ for row in rows:
 with np.testing.assert_raises(ValueError):predict(groups,23)
 with np.testing.assert_raises(ValueError):predict({k:replace(groups[k],branch_tips=1) for k in range(14,18)},18)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     errors=[]
     p.on("pageerror",lambda err:errors.append(str(err)))
-    p.goto(Path("anatomy.html").resolve().as_uri())
+    p.goto(Path("pages/anatomy.html").resolve().as_uri())
     p.click('a[href="kidney.html"]')
     p.wait_for_selector("#bars strong")
     for row in rows:
@@ -210,7 +212,7 @@ with sync_playwright() as driver:
         p.select_option("#cohortMode",mode)
         assert center in p.inner_text("#cohortReport")
         import json,statistics
-        data=json.loads(Path("kidney_cohort.js").read_text().split("=",1)[1].strip()[:-1])
+        data=json.loads(Path("src/kidney_cohort.js").read_text().split("=",1)[1].strip()[:-1])
         groups_tips=[sum(t,[]) for t in data[mode]["trees"]]
         flat=sum(groups_tips,[])
         pooled=statistics.mean(flat)

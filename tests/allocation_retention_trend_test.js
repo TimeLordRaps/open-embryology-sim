@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {choices,run,sixth}=require("../src/allocation_retention_trend");
-const {source,rows}=require("./allocation_retention_trend.json");
-const old=[require("./allocation_cohort_replay.json").manifest,require("./allocation_access_holdout.json").source,require("./allocation_adaptive_width.json").source,require("./allocation_guarded_width.json").fresh.source,require("./allocation_repeat_switch.json").source];
+const {source,rows}=require("../src/allocation_retention_trend.json");
+const old=[require("../src/allocation_cohort_replay.json").manifest,require("../src/allocation_access_holdout.json").source,require("../src/allocation_adaptive_width.json").source,require("../src/allocation_guarded_width.json").fresh.source,require("../src/allocation_repeat_switch.json").source];
 const seeds=a=>a.flatMap(x=>[x.seed,x.noise]);
 const used=new Set(seeds(old.flat()));
 assert.deepEqual(sixth(),source);

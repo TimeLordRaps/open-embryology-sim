@@ -4,7 +4,7 @@ const {bandPieces}=require("../src/stage_components"),{pieceGraph}=require("../s
 const {indexSections}=require("../src/middle_index"),{faceArea}=require("../src/stage_faces");
 const {pieceEvolution}=require("../src/stage_evolution"),{contactNetwork}=require("../src/stage_adaptive");
 const ctx=vm.createContext({pieceGraph,bandPieces});
-vm.runInContext(fs.readFileSync("stage_blocks.js","utf8"),ctx);
+vm.runInContext(fs.readFileSync("src/stage_blocks.js","utf8"),ctx);
 for(let axis=0;axis<3;axis++){
  const dims=[6,6,6],entries={1:{axis:2,name:"A"},2:{axis:2,name:"B"}};
  const {result}=indexSections(null,dims,entries,(_,n,d,visit)=>{

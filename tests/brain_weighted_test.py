@@ -1,4 +1,6 @@
 """Check displayed ages and medians against the published tables, then repeat interpolation."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from io import BytesIO
 from zipfile import ZipFile
 import xml.etree.ElementTree as ET
@@ -26,7 +28,7 @@ def share(w,k):
     return (r['tissue'] if k==0 else sum(r['regional']))/r['total']
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     p.goto((ROOT/'pages/serial_growth.html').as_uri())
     p.click('#rankPanel summary')

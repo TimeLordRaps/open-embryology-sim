@@ -4,7 +4,7 @@ const {screen}=require("../src/allocation_abstain");
 const {profileReport,referenceTable}=require("../src/allocation_staffing");
 const {evaluateOffset}=require("../src/allocation_holdout");
 const {report}=require("../src/cohort_calibration").setup();
-const data=require("./allocation_abstain.json");
+const data=require("../src/allocation_abstain.json");
 const zeros=[0,0,0];
 for(const [input,status] of [[[3,5,1],"UNFLAGGED"],[[-4,1,-9],"UNKNOWN"],[[0,0,8],"UNFLAGGED"],[[NaN,0,0],"UNKNOWN"],[Array(3),"UNKNOWN"],[null,"UNKNOWN"]]){
  assert.equal(screen(zeros,input).status,status);

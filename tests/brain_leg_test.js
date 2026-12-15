@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("fs"),vm=require("vm");
-for(const file of ["brain_constrain.js","brain_joint_time.js","brain_replay.js","brain_spatial.js"])
- vm.runInThisContext(fs.readFileSync(require.resolve("./"+file),"utf8"));
+for(const file of ["src/brain_constrain.js","src/brain_joint_time.js","src/brain_replay.js","src/brain_spatial.js"])
+ vm.runInThisContext(fs.readFileSync(require.resolve("../src/"+file),"utf8"));
 let seed=17;
 function sample(){
  seed=(Math.imul(seed,1664525)+1013904223)>>>0;

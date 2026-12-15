@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from section_target import *
 from playwright.sync_api import sync_playwright
 import math,sys
@@ -24,7 +26,7 @@ for f,h in d['inputs'].items():
     assert sha256((ROOT/f).read_bytes()).hexdigest()==h
 grids={**load('src/section_errors.js'),'CS18-6524':load('src/section_middle.js')}
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport=dict(width=375,height=850))
     page.goto((ROOT/'pages/section_view.html').as_uri()+'#target')
     if len(sys.argv)>1:page.locator('#target').screenshot(path=sys.argv[1])

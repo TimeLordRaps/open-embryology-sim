@@ -13,8 +13,8 @@ live[14]=[];
 assert.deepEqual(simulate(false),[[15,false],[16,true]]);
 assert.deepEqual(simulate(14),[[14,false],[15,false]]);
 console.log("Same-day consistency and displaced return passed");
-const rows=require("./allocation_calendar_draw.json");
-const previous=require("./allocation_interval.json");
+const rows=require("../src/allocation_calendar_draw.json");
+const previous=require("../src/allocation_interval.json");
 assert.equal(rows.length,2016);
 for(const interval of [28,14,7]){
  const totals=[0,0,0,0,0,0];

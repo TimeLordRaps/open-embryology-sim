@@ -1,4 +1,5 @@
 """Local or explicit in-memory reference test, without redistributing atlas pixels."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import hashlib,json,re,sys,zlib,subprocess,os
 from pathlib import Path
 from urllib.request import build_opener
@@ -46,11 +47,11 @@ assert total==1305
 def file(data):
     return dict(name="local.am",mimeType="application/octet-stream",buffer=data)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))
-    p.goto(Path("anatomy.html").resolve().as_uri())
+    p.goto(Path("pages/anatomy.html").resolve().as_uri())
     p.click("#reconstruct")
     p.set_input_files("#file",file(labels))
     p.check("#paletteToggle")

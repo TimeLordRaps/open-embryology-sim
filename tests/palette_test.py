@@ -1,4 +1,5 @@
 """Synthetic color evidence checks. Includes near collisions and unoccupied indices."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_836_check import palette_audit
 import numpy as np
 

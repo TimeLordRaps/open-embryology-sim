@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 const {study,modes}=require("../src/observation_replay");
 const {population,score}=require("../src/observation_coverage");
 const {outcomes,target,summarize}=require("../src/observation_shift");
-const text=require("node:fs").readFileSync(require("node:path").join(__dirname,"observation_shift.html"),"utf8");
+const text=require("node:fs").readFileSync(require("node:path").join(__dirname,"..","pages","observation_shift.html"),"utf8");
 const {rows,seeds}=JSON.parse(text.split("const data=")[1].split(/;\r?\n/)[0]);
 const cases=study();
 assert.equal(rows.length,1055);

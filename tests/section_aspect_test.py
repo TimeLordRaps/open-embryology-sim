@@ -1,4 +1,5 @@
 """Exercise unequal viewing scales and hits without changing source samples."""
+import os
 from pathlib import Path
 import numpy as np
 from playwright.sync_api import sync_playwright
@@ -8,7 +9,7 @@ grid=np.ones(dims[::-1],dtype='<u2')
 grid[2:6,3:9,4:14]=2
 raw=b'OES1'+np.array(dims,dtype='<u4').tobytes()+bytes(32)+grid.tobytes()
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     for page,selector in [('anatomy.html','#sections'),('label_stack.html','main')]:
         p=browser.new_page(viewport={'width':1120,'height':880})
         errors=[]

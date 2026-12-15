@@ -1,4 +1,5 @@
 """Compare indexed masks and all profile bins with streamed image pages."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_6524 import read,Image,ImageSequence,io,np,hashlib
 from atlas_boundary import ROOT,load,json,subprocess
 g=next(iter(load('guided_middle.js')['catalog'].values()))

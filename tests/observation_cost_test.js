@@ -5,9 +5,9 @@ const {failureWeights}=require("../src/observation_probability");
 const {study}=require("../src/observation_replay");
 const {interleaveSites}=require("../src/observation_outage");
 const {clusterRequests}=require("../src/observation_demand");
-const base=interleaveSites(study()),cases=require("./observation_backup.json");
+const base=interleaveSites(study()),cases=require("../src/observation_backup.json");
 const size=[19,20,21,22].map(id=>base.filter(x=>x.site===id).length);
-const groups=require("./observation_budget.json");
+const groups=require("../src/observation_budget.json");
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,[a,b]);
 const weights=failureWeights(.1,.2,.5);
 for(const g of groups)for(const layer of Object.values(g.scores)){

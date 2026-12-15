@@ -3,6 +3,11 @@
 # Generated scenario outputs (regenerable; see README test commands)
 /allocation_*.html
 /allocation_*.json
+/src/allocation_*.json
+/src/observation_*.json
+/src/middle_tail.json
+/src/middle_exception_panel.json
+/src/*.json.tmp
 /*_stdout.txt
 
 # Receipt bundles: keep the small receipt.json/report, ignore copied sources

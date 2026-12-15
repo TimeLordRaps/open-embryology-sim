@@ -16,7 +16,7 @@ def audit():
     print('Materials',materials.count(b'{'),'Ids',materials.count(b' Id '),flush=True)
     if not marker or len(header)>16000000:raise ValueError('Unsupported header')
     n=int(re.search(rb'byte Labels \} @1\(HxByteRLE,(\d+)\)',header)[1])
-    code="""const {slices}=require('./slice_decode');
+    code="""const {slices}=require('./src/slice_decode');
     slices(require('fs').readFileSync(0),1383*2266,651,p=>console.log(require('crypto').createHash('sha256').update(p).digest('hex')))"""
     hashes=subprocess.check_output(['node','-e',code],cwd=ROOT,input=tail[:n]).decode().splitlines()
     print('Amira planes',len(hashes),flush=True)

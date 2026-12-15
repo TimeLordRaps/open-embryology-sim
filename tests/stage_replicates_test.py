@@ -1,4 +1,5 @@
 """Independent checks against Santos et al. Table 2, stages 13 through 18."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import numpy as np
 from stage_replicates import load,series,replay,forecast,parse
 

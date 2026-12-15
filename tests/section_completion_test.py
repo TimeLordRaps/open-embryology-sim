@@ -1,4 +1,5 @@
 """Compare analytic completion statistics to exact enumeration of both decision outcomes."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from fractions import Fraction as F
 import numpy as np
 from section_adaptive import adaptive

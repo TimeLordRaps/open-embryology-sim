@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from section_bias import *
 from playwright.sync_api import sync_playwright
 d=load('section_bias.js')
@@ -24,7 +26,7 @@ for n in (12,35,71):
             for j,c in enumerate(cuts[1:-1],1):
                 assert abs(cdf[c]-j/4)<=min(abs(cdf-j/4))+1e-12
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport=dict(width=375,height=850))
     page.goto((ROOT/'pages/section_view.html').as_uri()+'#target')
     for mode in ['bias','spread']:

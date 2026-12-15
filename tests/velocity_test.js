@@ -1,5 +1,5 @@
 const assert=require("node:assert/strict");
-const {interval,velocityAt,compareScans,scenarios}=require("./velocity.js");
+const {interval,velocityAt,compareScans,scenarios}=require("../src/velocity.js");
 const head="Head Circumference";
 const history=[{week:18,observed:149},{week:24,observed:217}];
 const actual=compareScans(head,history)[0];

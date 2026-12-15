@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {kidneyTree,regionalDepths}=require("../src/kidney_tree");
-const cohort=require("node:vm").runInNewContext(require("node:fs").readFileSync("kidney_ternary.js","utf8")+";kidneyTernary");
+const cohort=require("node:vm").runInNewContext(require("node:fs").readFileSync("src/kidney_ternary.js","utf8")+";kidneyTernary");
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 function check(a,m,s){
  const center=mean(a);

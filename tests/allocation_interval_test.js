@@ -11,7 +11,7 @@ for(const interval of [7,14,28]){
 assert.throws(()=>run(-1),RangeError);
 assert.equal(run(false).log.length,0);
 console.log("Full calendars and invalid interval passed");
-const data=require("./allocation_interval.json");
+const data=require("../src/allocation_interval.json");
 const groups=new Map();
 for(const r of data){
  const k=JSON.stringify(r.key.slice(0,6));

@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {mixture,compile}=require("../src/observation_mixture");
 const {weights,intervalScore}=require("../src/observation_weights");
-const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"observation_replay.html"),"utf8");
+const html=require("node:fs").readFileSync(require("node:path").join(__dirname,"..","pages","observation_replay.html"),"utf8");
 const study=JSON.parse(html.split("const weightStudy=")[1].split(";")[0]);
 assert.deepEqual(study.weights,weights);
 assert.equal(new Set([...study.seeds.flat(),73103,48571]).size,12);

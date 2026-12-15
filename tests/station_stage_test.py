@@ -1,4 +1,6 @@
 """Independent interface windows across two pinned human reconstructions."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 import json
 import atlas_stream
 import adaptive_station_benchmark as bench
@@ -93,7 +95,7 @@ def run(page):
 if __name__=="__main__":
     from playwright.sync_api import sync_playwright
     with sync_playwright() as driver:
-        browser=driver.chromium.launch(channel="msedge",headless=True)
+        browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
         page=browser.new_page()
         page.goto((bench.ROOT/"pages/anatomy.html").as_uri())
         run(page)

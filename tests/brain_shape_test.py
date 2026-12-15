@@ -1,4 +1,5 @@
 """Verify selected tissue distances by exhaustive point pairs, then all viewer rows."""
+import os
 from brain_time_test import root,manifest,template
 import json,numpy as np
 from scipy.spatial.distance import cdist
@@ -68,7 +69,7 @@ for w,h,c in [(34,1,6),(34,2,5),(34,4,6),(33,2,8),(28,4,8)]:
     np.testing.assert_allclose([row[k] for k in ["shift","factor","centred","matched"]],
         [step*np.linalg.norm(ca-cb),scale,step*gap(x-ca+cb,y),step*gap((x-ca)*scale+cb,y)],atol=1e-10,rtol=0)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     p.goto((root/"pages/serial_growth.html").as_uri())
     p.click("#rankPanel summary")

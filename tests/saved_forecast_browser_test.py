@@ -1,15 +1,16 @@
+import os
 from pathlib import Path
 import json
 import subprocess
 import tempfile
 from playwright.sync_api import sync_playwright
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     page.set_default_timeout(12000)
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(Path(__file__).with_name("encounter.html").resolve().as_uri()+"?case=1&visit=1")
+    page.goto((Path(__file__).resolve().parent.parent / "pages" / "encounter.html").resolve().as_uri()+"?case=1&visit=1")
     def download(selector):
         with page.expect_download() as d:
             page.click(selector)
@@ -30,7 +31,7 @@ with sync_playwright() as driver:
     assert result["forecast"]==saved and result["result"]["observed"]==217
     with tempfile.TemporaryDirectory() as folder:
         target=Path(folder)/"check.json"
-        cmd=["node",str(Path(__file__).with_name("verify_comparison.js")),str(target)]
+        cmd=["node",str((Path(__file__).resolve().parent.parent / "src" / "verify_comparison.js")),str(target)]
         target.write_text(json.dumps(result),encoding="utf-8")
         subprocess.run(cmd,check=True)
         for field in ["result","outcome","forecast"]:

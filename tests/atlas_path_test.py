@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_path import *
 from playwright.sync_api import sync_playwright
 
@@ -12,7 +14,7 @@ for key in ['bridge','lost','kept','absent']:
     cases.append((dict(examples={key:{}}),key,m))
 check(cases)
 with sync_playwright() as driver:
-    b=driver.chromium.launch(channel='msedge',headless=True)
+    b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=b.new_page()
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

@@ -1,11 +1,12 @@
 """Check selected cut faces by evaluating the inverse rotation at each pixel."""
+import os
 from pathlib import Path
 import base64,math,re
 import numpy as np
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport={'width':1120,'height':850})
     p.goto((Path(__file__).parent.parent/'pages/anatomy.html').resolve().as_uri())
     p.select_option('#part','6')

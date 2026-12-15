@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
-const data=require("./allocation_repeat_access_audit.json");
-const prior=require("./allocation_recovery_reset.json").slice(8);
+const data=require("../src/allocation_repeat_access_audit.json");
+const prior=require("../src/allocation_recovery_reset.json").slice(8);
 assert.deepEqual(data.map(p=>p.id),[15,16,17,18]);
 for(const [index,{bins}] of data.entries()){
  assert.equal(bins.length,72);

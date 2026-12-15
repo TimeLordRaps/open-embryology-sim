@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_transport import hashes,load,ROOT
 from playwright.sync_api import sync_playwright
 from statistics import mean
@@ -8,7 +10,7 @@ assert data['source']==hashes()
 baseline=load('atlas_paths.js')
 rows=[]
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport=dict(width=375,height=810))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

@@ -3,7 +3,7 @@ const assert=require("node:assert/strict");
 const {routeReports}=require("../src/observation_routing");
 const {interleaveSites}=require("../src/observation_outage");
 const {study}=require("../src/observation_replay");
-const {plans,records}=require("./observation_storage.json");
+const {plans,records}=require("../src/observation_storage.json");
 const rows=interleaveSites(study());
 assert.equal(plans.length,48);
 assert.equal(new Set(records.map(r=>[r.id,r.seed,r.name].join("/"))).size,5760);

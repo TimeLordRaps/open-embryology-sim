@@ -107,7 +107,7 @@ def replay():
 def check_table(scores):
     from pathlib import Path
     import xml.etree.ElementTree as ET
-    html=Path(__file__).with_name('stage_view.html').read_text(encoding='utf-8')
+    html=(Path(__file__).resolve().parent.parent / 'pages' / 'stage_view.html').read_text(encoding='utf-8')
     start=html.index('<table id="fullGridScores">')
     rows=ET.fromstring(html[start:html.index('</table>',start)+8]).findall('tbody/tr')
     assert len(rows)==40 and set(scores)=={(name,mode) for name in TARGETS for mode in MODES}

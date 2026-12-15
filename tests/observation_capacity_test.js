@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {minimal,simulate}=require("../src/observation_capacity");
-const {cases}=require("./observation_capacity.json");
+const {cases}=require("../src/observation_capacity.json");
 const {clusterRequests}=require("../src/observation_demand");
 const rows=require("../src/observation_outage").interleaveSites(require("../src/observation_replay").study());
 assert.equal(new Set(cases.map(c=>[c.site,c.start,c.policy,c.intake,c.period].join("/"))).size,144);

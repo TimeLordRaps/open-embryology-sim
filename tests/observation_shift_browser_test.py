@@ -1,12 +1,13 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 with sync_playwright() as engine:
-    browser=engine.chromium.launch(channel="msedge",headless=True)
+    browser=engine.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     for width in [390,1280]:
         page=browser.new_page(viewport={"width":width,"height":890})
         errors=[]
         page.on("pageerror",lambda error:errors.append(str(error)))
-        page.goto(Path(__file__).with_name("observation_shift.html").resolve().as_uri())
+        page.goto((Path(__file__).resolve().parent.parent / "pages" / "observation_shift.html").resolve().as_uri())
         baseline=page.inner_text("#coverage")
         assert page.locator("#chart rect").count()==82
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")

@@ -72,7 +72,7 @@ def verify(r):
     print(peak,"max crop vs full",np.nanmax(abs(fields-full)),flush=True)
 
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     for entry in ("anatomy.html","label_stack.html"):
         page=browser.new_page()
         page.goto(Path(entry).resolve().as_uri())

@@ -1,4 +1,5 @@
 """Independently enumerate paired positions for each guided atlas candidate."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_boundary import ROOT,load,fetch,json,np,subprocess
 catalog=load('guided_catalog.js')
 script="""

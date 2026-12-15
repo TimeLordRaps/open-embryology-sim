@@ -18,7 +18,7 @@ ids.forEach((key,i)=>map[key]=i);
 const gaps=JSON.parse(process.argv[2]),lags=[1,...gaps.map(g=>g+1)];
 const ring=Array.from({length:Math.max(...lags)+1},()=>new Int16Array(w*h));
 const out=[];
-require("./slice_decode").slices(bytes.subarray(pos,pos+n),w*h,d,(plane,z)=>{
+require("./src/slice_decode").slices(bytes.subarray(pos,pos+n),w*h,d,(plane,z)=>{
  const now=ring[z%ring.length],back=lags.map(l=>z>=l?ring[(z-l)%ring.length]:null);
  const cells=new Uint32Array(size),counts=new Uint32Array((2+lags.length)*size*size);
  for(let i=0;i<now.length;i++){

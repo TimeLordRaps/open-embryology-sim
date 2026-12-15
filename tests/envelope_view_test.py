@@ -1,4 +1,5 @@
 """Exercise the browser scanner with real pinned inputs and exported results."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import os,sys,json
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
@@ -8,7 +9,7 @@ folder=ROOT/sys.argv[1]
 study=json.loads((ROOT/'atlas_tail.json').read_text())
 prior=json.loads((ROOT/'envelope_scan.json').read_text())
 with TemporaryDirectory(dir=ROOT) as scratch,sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True,downloads_path=scratch,env={**os.environ,'TEMP':scratch,'TMP':scratch})
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True,downloads_path=scratch,env={**os.environ,'TEMP':scratch,'TMP':scratch})
     p=browser.new_page(viewport=dict(width=390,height=850))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

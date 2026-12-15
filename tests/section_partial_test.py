@@ -1,4 +1,5 @@
 """Exact enumeration using only acquired plane indices in each outcome."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from fractions import Fraction as F
 import numpy as np
 from section_adaptive import adaptive

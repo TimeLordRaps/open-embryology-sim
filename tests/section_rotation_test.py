@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import numpy as np
@@ -10,7 +11,7 @@ assert list(grids)==['CS13-836','CS23-9226','CS18-6524']
 scores=np.array([[g['labels'][name]['budget'] for name in sorted(g['labels'])] for g in grids.values()])[...,0]
 scores=scores.transpose(0,1,3,2).reshape(3,60,3)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={'width':375,'height':850})
     page.goto((root/'pages/section_view.html').as_uri()+'#rotation')
     table=page.locator('#foldRows')

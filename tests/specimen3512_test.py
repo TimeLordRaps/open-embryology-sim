@@ -1,3 +1,4 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_3512 import ROOT
 from sequence_grids import read as original
 from playwright.sync_api import sync_playwright
@@ -17,7 +18,7 @@ with ThreadPoolExecutor(max_workers=3) as pool:
     raw,s16,s17,s13,s18,s23=pool.map(load_verified,['CS15-3512','CS16-6517','CS17-6521','CS13-836','CS18-6524','CS23-9226'])
 print('Pinned file loaded',flush=True)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport=dict(width=1150,height=1050))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

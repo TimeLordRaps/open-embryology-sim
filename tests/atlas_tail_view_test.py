@@ -1,4 +1,5 @@
 """Exercise the two additional pinned specimens in one browser session."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_tail import ROOT,load,fetch,json,PAIRS,hashes
 from atlas_spacing import TABLE
 from playwright.sync_api import sync_playwright
@@ -11,7 +12,7 @@ catalog=load('guided_catalog.js')['catalog']
 published=load('atlas_convention.js')['cases']
 # Keep large browser artifacts on the project drive for this child process.
 with TemporaryDirectory(dir=ROOT) as scratch, sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True,downloads_path=scratch,env={**os.environ,'TEMP':scratch,'TMP':scratch})
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True,downloads_path=scratch,env={**os.environ,'TEMP':scratch,'TMP':scratch})
     p=browser.new_page(viewport=dict(width=390,height=850))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

@@ -13,8 +13,8 @@ for(let mask=0;mask<512;mask++)for(const cap of [[1,1,1],[2,0,1]]){
  assert.equal(new Set(slots.flat()).size,slots.flat().length);
  slots.forEach((ids,d)=>assert.ok(ids.length<=cap[d]&&ids.every(i=>options[i].includes(d))));
 }
-const sites=require("./allocation_irregular.json");
-const prior=require("./allocation_staggered.json").filter(x=>!x.stagger);
+const sites=require("../src/allocation_irregular.json");
+const prior=require("../src/allocation_staggered.json").filter(x=>!x.stagger);
 assert.equal(sites.length,4);
 let replay=0;
 for(const {id,rows,counts} of sites){

@@ -19,7 +19,7 @@ digest=hashlib.sha256(raw).hexdigest()
 if digest not in ("b018547ed4155cb95fb48b19eafba57cd3297022df4e8ef6765b767650d37568",
                   "ed3ac3a378014cd2a13d5ff8cb1b2506b19ce04258320c837d9f374e31719d2d"):
     raise ValueError("Unknown chapter revision")
-js=Path("label_stack.js").read_text(encoding="utf8")
+js=Path("src/label_stack.js").read_text(encoding="utf8")
 assert digest in js and url+"#page=41" in js
 with fitz.open(stream=raw,filetype="pdf") as doc:
     page=doc[40]
@@ -38,7 +38,7 @@ with fitz.open(stream=raw,filetype="pdf") as doc:
             assert str(values).replace(" ","") in js,values
         # The guided viewer uses section count and depth from each row.
         # Thickness and calculated spacing differ for specimen 9226.
-        viewer=Path("middle_view.js").read_text(encoding="utf8")
+        viewer=Path("src/middle_view.js").read_text(encoding="utf8")
         number,stage,_,_,sections,depth=values
         entry=f'"CS{stage}-{number}":{{number:{number},sections:{sections},depth:{depth}}}'
         assert entry in viewer,entry

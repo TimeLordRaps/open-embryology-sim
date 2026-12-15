@@ -1,8 +1,8 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {ratio,scale,threshold,train,evaluate}=require("../src/allocation_mixed_calibration");
-const {fits,rows}=require("./allocation_mixed_calibration.json");
-const holdout=require("./allocation_access_holdout.json").rows;
+const {fits,rows}=require("../src/allocation_mixed_calibration.json");
+const holdout=require("../src/allocation_access_holdout.json").rows;
 const m={mean:4,low:2,high:8};
 assert.equal(ratio(m,1),1.5);
 assert.equal(ratio(m,10),1.5);

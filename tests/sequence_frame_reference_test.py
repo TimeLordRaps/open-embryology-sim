@@ -1,4 +1,5 @@
 """Compare viewer alignment with independent rigid fits. Downloads pinned grids in memory."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from pathlib import Path
 import json
 import subprocess

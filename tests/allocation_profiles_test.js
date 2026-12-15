@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {profileReport}=require("../src/allocation_staffing");
 const {measurements}=require("../src/growth");
-const source=require("node:fs").readFileSync(require.resolve("./reference_data.js"),"utf8");
+const source=require("node:fs").readFileSync(require.resolve("../src/reference_data.js"),"utf8");
 const table=JSON.parse(source.trim().split(" = ")[1].slice(0,-1));
 const people=Array.from({length:8},(_,i)=>({name:String(i),anchor:{week:16+i%7},start:i}));
 const results=people.map((p,i)=>({study:{inputs:{step:4,seed:i,anchor:p.anchor}}}));

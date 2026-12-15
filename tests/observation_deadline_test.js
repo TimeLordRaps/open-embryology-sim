@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {intakeBound}=require("../src/observation_deadline");
 const {routeReports}=require("../src/observation_routing");
-const {records}=require("./observation_deadline.json");
+const {records}=require("../src/observation_deadline.json");
 // Exhaust all admissions and local service choices, including deliberate idling.
 // Each of the two origins has one guaranteed processor outside its outage.
 function minimumLate(rows,intake,d){

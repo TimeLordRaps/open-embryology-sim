@@ -1,4 +1,5 @@
 """Verify browser-produced volumes independently with connected-component labelling."""
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import base64
@@ -27,11 +28,11 @@ def read(name):
     return np.frombuffer(b"".join(map(base64.b64decode,chunks)),dtype=np.uint8).reshape(155,189,135)
 
 with sync_playwright() as d:
-    browser=d.chromium.launch(channel="msedge",headless=True)
+    browser=d.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport={"width":1080,"height":900})
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))
-    p.goto(Path("serial_growth.html").resolve().as_uri())
+    p.goto(Path("pages/serial_growth.html").resolve().as_uri())
     p.evaluate("""()=>{
       const fit=constrainBrainMap;
       constrainBrainMap=(held,proposal,...options)=>{

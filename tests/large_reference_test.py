@@ -1,4 +1,5 @@
 """Small heterogeneous grids, reflecting boundaries and finite propagation."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from large_reference import solve,remainder,np
 from scipy.linalg import expm
 from scipy.special import ive

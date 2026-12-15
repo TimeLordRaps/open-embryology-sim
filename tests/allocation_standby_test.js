@@ -19,7 +19,7 @@ assert.equal(standby({...input,live:input.live.map(()=>[1])},plan,0,1,1,1).total
 assert.throws(()=>run(0,1,1));
 const changed=standby({...input,entries:[...input.entries,request(5,60,72)]},plan,0,1,2,.5,(s,t,r,i)=>i?0:1);
 assert.deepEqual(changed.log.filter(x=>x.day<=71),a.log);
-const rows=require("./allocation_standby.json"),old=require("./allocation_repeat_ledger.json");
+const rows=require("../src/allocation_standby.json"),old=require("../src/allocation_repeat_ledger.json");
 assert.equal(rows.length,old.length);
 let n=0;
 for(const [i,row] of rows.entries()){

@@ -1,4 +1,5 @@
 """Exhaust all binary two-column stacks through four intervals."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from itertools import product
 from atlas_path import schedule, replay, classify, observe, load, ROOT
 import json, subprocess

@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
 const ctx=vm.createContext(require("../src/stage_forecast"));
-vm.runInContext(fs.readFileSync("stage_report.js","utf8"),ctx);
+vm.runInContext(fs.readFileSync("src/stage_report.js","utf8"),ctx);
 const grid={specimen:"CS13-836",entries:{1:{name:"Liver"}}};
 const records=Array.from({length:6},(_,i)=>[7+i,String(i),0,[["matched",.01*(i+1)]]]);
 const testRow=[13,"836",32,[["matched",.12]]];

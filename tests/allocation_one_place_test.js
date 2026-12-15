@@ -20,7 +20,7 @@ step(3,[],4,false);step(4,[],4,false);
 assert.deepEqual(calls,[1,2,3,4,2,1,4,3]);
 console.log("Once-only, disjoint swaps, invalid mode and original orders passed");
 if(process.argv[2]==="--fixture")process.exit(0);
-const rows=require("./allocation_one_place.json");
+const rows=require("../src/allocation_one_place.json");
 assert.equal(rows.length,2016);
 for(const d of [0,28,14,7])for(const b of [20,40,80,Infinity]){
  const totals=[0,0,0,0,0,0];

@@ -1,4 +1,5 @@
 """Compare rendered sections with independent three-dimensional Euclidean distances."""
+import os
 from brain_scale_test import script,template,root,np,subprocess
 from scipy.ndimage import binary_erosion,distance_transform_edt
 from playwright.sync_api import sync_playwright
@@ -12,7 +13,7 @@ raw=subprocess.check_output(['node','-e',script,'30','4'],input=source.tobytes()
 grids=np.frombuffer(raw[8:],dtype=np.uint8).reshape(2,*source.shape)
 colors=np.array([[0,0,0,0],[114,181,204,255],[255,176,67,255],[255,255,255,255]],np.uint8)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     p.goto((root/'pages/serial_growth.html').as_uri())
     p.select_option('#atlasAge','30')

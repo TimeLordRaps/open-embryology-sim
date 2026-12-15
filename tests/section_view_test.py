@@ -1,15 +1,16 @@
+import os
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
-data=json.loads(Path("section_errors.js").read_text().split("=",1)[1].strip()[:-1])
-middle=json.loads(Path("section_middle.js").read_text().split("=",1)[1].strip()[:-1])
+data=json.loads(Path("src/section_errors.js").read_text().split("=",1)[1].strip()[:-1])
+middle=json.loads(Path("src/section_middle.js").read_text().split("=",1)[1].strip()[:-1])
 assert all(e["labels"].keys()==middle["labels"].keys() for e in data.values())
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     errors=[]
     p.on("pageerror",lambda err:errors.append(str(err)))
-    p.goto(Path("anatomy.html").resolve().as_uri())
+    p.goto(Path("pages/anatomy.html").resolve().as_uri())
     p.click('a[href="section_view.html"]')
     p.wait_for_url("**/section_view.html",wait_until="load")
     assert "13.69%" in p.inner_text("#middleBaseline")

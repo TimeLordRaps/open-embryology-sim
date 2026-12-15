@@ -1,4 +1,5 @@
 """Check a cursor window against independent indexing and sparse diffusion."""
+import os
 import json
 import hashlib
 import sys
@@ -33,11 +34,11 @@ exact_delta=np.abs(exact-wide_exact[core])
 interior=np.s_[4:-4,4:-4,4:-4]
 print("sparse maxima",exact_delta.max(),exact_delta[interior].max(),flush=True)
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel="msedge",headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page()
     errors=[]
     p.on("pageerror",lambda e:errors.append(str(e)))
-    p.goto(Path("anatomy.html").resolve().as_uri())
+    p.goto(Path("pages/anatomy.html").resolve().as_uri())
     p.click("#reconstruct")
     p.set_input_files("#file",dict(name=name,mimeType="application/octet-stream",buffer=raw))
     p.select_option("#label",str(label))

@@ -5,6 +5,7 @@ fit from synthetic aggregate cells at several sample sizes and record the
 recovery error. The adopted doses (prior=50, min_count=20) must sit at a
 defensible knee: not the loosest, not the costliest.
 """
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import sys
 from pathlib import Path
 

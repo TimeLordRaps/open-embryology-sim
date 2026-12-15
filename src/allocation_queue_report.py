@@ -529,8 +529,8 @@ document.oninput=render;
 reset();
 </script></html>"""
 import subprocess
-code=subprocess.check_output(["node","-e","console.log(Object.values({...require('./allocation_queue'),...require('./allocation_network'),...require('./allocation_learning_queue'),priorVariance:require('./allocation_interval_calibration').priorVariance,propagate:require('./allocation_interval_calibration').propagate}).map(f=>f.toString()).join('\\n'))"],cwd=root,text=True)
-code+="\n"+subprocess.check_output(["node","-e","const m=require('./allocation_recovery');console.log(m.reviewProjection.toString(),m.followupProjection.toString())"],cwd=root,text=True)
+code=subprocess.check_output(["node","-e","console.log(Object.values({...require('./src/allocation_queue'),...require('./src/allocation_network'),...require('./src/allocation_learning_queue'),priorVariance:require('./src/allocation_interval_calibration').priorVariance,propagate:require('./src/allocation_interval_calibration').propagate}).map(f=>f.toString()).join('\\n'))"],cwd=root,text=True)
+code+="\n"+subprocess.check_output(["node","-e","const m=require('./src/allocation_recovery');console.log(m.reviewProjection.toString(),m.followupProjection.toString())"],cwd=root,text=True)
 bundle=json.loads(subprocess.check_output(["node","src/allocation_recovery_scores.js"],cwd=root,text=True))
 projections=json.dumps(bundle["records"],separators=(",",":"))
 calibration=subprocess.check_output(["node","src/allocation_interval_calibration.js"],cwd=root,text=True)

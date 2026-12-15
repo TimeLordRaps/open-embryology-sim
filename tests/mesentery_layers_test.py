@@ -1,4 +1,5 @@
 """Compare streamed distances against exhaustive point pairs on small grids."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from mesentery_layers import layers, np
 from scipy.spatial.distance import cdist
 

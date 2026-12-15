@@ -1,4 +1,5 @@
 """Check balanced exports and small cases by exhaustive subtree splitting."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import json
 from pathlib import Path
 from statistics import median
@@ -31,7 +32,7 @@ def exhaustive(original):
                for c,d,y in inside.get((n-count,total-depth),())
                if max(x,y)==cap)
 
-export=json.loads(Path(__file__).with_name("kidney_balanced.js").read_text().split("=",1)[1].strip().rstrip(";"))
+export=json.loads((Path(__file__).resolve().parent.parent / "src" / "kidney_balanced.js").read_text().split("=",1)[1].strip().rstrip(";"))
 for k,original in baseline().items():
     plan=export[k]
     assert summarize(plan)==summarize(original)

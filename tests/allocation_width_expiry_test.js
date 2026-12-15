@@ -17,8 +17,8 @@ assert.equal(a[46].week.n,1);
 assert.equal(a[47].week.n,1);
 assert.equal(a[54].week.n,0);
 assert.equal(a[54].released.n,2);
-const w=require("./allocation_width_expiry.json");
-const old=require("./allocation_reliability_shift.json");
+const w=require("../src/allocation_width_expiry.json");
+const old=require("../src/allocation_reliability_shift.json");
 assert.equal(w.length,5184);
 for(const [i,r] of w.entries()){
  for(const key of ["cohort","pattern","direction","every","outage","j","start"])assert.equal(r[key],old[i][key]);

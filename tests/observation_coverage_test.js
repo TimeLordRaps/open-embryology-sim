@@ -21,8 +21,8 @@ assert.notDeepEqual(changed.all.after,base.all.after);
 const shifted=run(samples.map(s=>({...s,target:s.target+1000})));
 assert.equal(shifted.all.after.mixture.width,base.all.after.mixture.width);
 assert.equal(shifted.all.after.mixture.covered,0);
-const report=require("./observation_coverage.json");
-const trials=require("./observation_coverage_trials.json").rounds;
+const report=require("../src/observation_coverage.json");
+const trials=require("../src/observation_coverage_trials.json").rounds;
 assert.equal(new Set(trials.map(t=>t.seed)).size,20);
 for(const {queues} of [report,...trials])for(const q of Object.values(queues)){
  for(const stage of ["before","after"])for(const method of ["fixed","mixture"]){

@@ -4,7 +4,7 @@ const {setup}=require("../src/cohort_calibration");
 const {profileReport}=require("../src/allocation_staffing");
 const {jointBatch,jointCohortData}=require("../src/joint_cohort");
 const {compare}=require("../src/allocation_repeat");
-const data=require("./allocation_repeat.json");
+const data=require("../src/allocation_repeat.json");
 const {report}=setup();
 const profiles=Object.fromEntries(["earlier","later"].map(k=>[k,profileReport(report,k)]));
 for(const r of data.rows.filter(r=>r.shift===0)){

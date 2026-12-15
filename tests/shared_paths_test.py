@@ -1,4 +1,5 @@
 """Independent shared replay checks using a flood from the lower face."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from scipy.ndimage import binary_propagation
 from shared_paths import np,load,verify,slab
 

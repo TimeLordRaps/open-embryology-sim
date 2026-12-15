@@ -12,11 +12,15 @@ license = {text = "Apache-2.0"}
 authors = [
     {name = "TimeLordRaps / Open-X-Sims"}
 ]
-dependencies = [
-    "verifier-standard>=2.0.0,<3.0.0",
-]
+# verifier-standard 2.x (which provides verifier.domains, used only by evidence.py)
+# is not on PyPI yet; PyPI stops at 1.5.0, so a hard dependency made the package
+# uninstallable. It lives in the "evidence" extra until 2.x is published.
+dependencies = []
 
 [project.optional-dependencies]
+evidence = [
+    "verifier-standard>=2.0.0,<3.0.0",
+]
 test = [
     "numpy>=1.20.0",
     "scipy>=1.7.0",

@@ -7,8 +7,8 @@ def node(script,data):
     return json.loads(subprocess.check_output(["node","-e",script],cwd=ROOT,input=data))
 
 extract=r"""
-const {dims,values:v,names,bounds}=require("./amira_volume").decodeAmira(require("fs").readFileSync(0));
-const {contactPaths,routeGeometry}=require("./adjacency");
+const {dims,values:v,names,bounds}=require("./src/amira_volume").decodeAmira(require("fs").readFileSync(0));
+const {contactPaths,routeGeometry}=require("./src/adjacency");
 const spacing=dims.map((n,i)=>(bounds[2*i+1]-bounds[2*i])/(n-1));
 if(Math.abs(spacing[2]-144.28212560386473)>1e-9)throw Error("Unexpected centre spacing");
 const excluded=new Set([0,...Array.from(names).filter(([i,n])=>n==="Exterior").map(([i])=>i)]);
@@ -32,7 +32,7 @@ for(const label of [114,68]){
 console.log(JSON.stringify(jobs));
 """
 solve=r"""
-const {adaptiveStation,diffuseField}=require("./voxel_transport");
+const {adaptiveStation,diffuseField}=require("./src/voxel_transport");
 const {labels,spacing,width:w,method}=JSON.parse(require("fs").readFileSync(0));
 const dims=[w,w,w],mask=Uint8Array.from(labels,v=>v!==0),N=labels.length;
 const start=performance.now();

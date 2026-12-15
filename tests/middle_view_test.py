@@ -1,3 +1,5 @@
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_6524 import read
 from atlas_boundary import ROOT, load, json, np
 from playwright.sync_api import sync_playwright
@@ -18,7 +20,7 @@ paired=read('tif')
 with Image.open(io.BytesIO(paired)) as image:
     faces=face_counts(np.asarray(page) for page in ImageSequence.Iterator(image))
 with sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True)
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=browser.new_page(viewport=dict(width=390,height=850))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
@@ -221,7 +223,7 @@ with sync_playwright() as driver:
         assert sorted(pair)==c['pair']
         assert [i['label'] for i in trial['adaptive']['cases']['table']['history'][-1]['intervals']]==pair
     assert len(addresses)==3
-    panel=json.loads((ROOT/'middle_exception_panel.json').read_text())
+    panel=json.loads((ROOT/'src/middle_exception_panel.json').read_text())
     assert panel['index']==options[0] and panel['selected']==74 and len(panel['exceptions'])==6
     exact=p.locator('#middleFaceNumber')
     for bad in ('0',str(total+1),'1.5',''):
@@ -331,7 +333,7 @@ with sync_playwright() as driver:
     with p.expect_download() as ev:p.click('#middleSave')
     searched=json.loads(ev.value.path().read_text())['tracer']
     assert searched['survey']==survey and searched['local']['crop']['contact']['face']==50588
-    ref=json.loads((ROOT/'middle_tail.json').read_text())
+    ref=json.loads((ROOT/'src/middle_tail.json').read_text())
     live=searched['targeted']
     assert live['screened']==ref['screened'] and live['bounds']==ref['bounds']
     assert sorted(live['sites'],key=lambda r:r['face'])==sorted(ref['exceptions']+ref['remaining'],key=lambda r:r['face'])

@@ -1,6 +1,6 @@
 const assert=require("node:assert/strict");
-const {repeatExperiment}=require("./repeat.js");
-const {scenarios}=require("./velocity.js");
+const {repeatExperiment}=require("../src/repeat.js");
+const {scenarios}=require("../src/velocity.js");
 const history=[{week:12,observed:null},{week:18,observed:149},{week:24,observed:217},{week:32,observed:295}];
 const original=structuredClone(history);
 const close=(a,b)=>assert(Math.abs(a-b)<1e-9);

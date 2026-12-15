@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {guidedSections,resolveGuidance}=require("../src/guided_sampling");
-const data=JSON.parse(require("fs").readFileSync("guided_catalog.js","utf8").split("=")[1].trim().slice(0,-1));
+const data=JSON.parse(require("fs").readFileSync("src/guided_catalog.js","utf8").split("=")[1].trim().slice(0,-1));
 let trials=0;
 for(const [hash,g] of Object.entries(data.catalog)){
  for(const key of Object.keys(g.entries)){

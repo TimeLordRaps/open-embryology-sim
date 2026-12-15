@@ -1,4 +1,5 @@
 """Offline controls for forward shape predictions."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from stage_forward import benchmark, freeze, score, normalize
 import json
 import numpy as np

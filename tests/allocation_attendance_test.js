@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict");
 const {attendance,simulate,build}=require("../src/allocation_attendance");
 const {reserved}=require("../src/allocation_staggered");
-const data=require("./allocation_attendance.json");
+const data=require("../src/allocation_attendance.json");
 assert.equal(data.length,2016);
 assert.deepEqual(data,build());
 let n=0;
@@ -11,7 +11,7 @@ for(const x of data)for(const [f,l,e,m] of x.trials){
  if(!x.rate)assert.deepEqual([f,l,e,m],Array(4).fill(x.planned));
  n++;
 }
-for(const site of require("./allocation_irregular.json")){
+for(const site of require("../src/allocation_irregular.json")){
  for(const plan of site.rows.filter(r=>r.direction==="fall"&&r.mode==="end"&&r.policy==="match")){
    const actual=attendance(site.counts[plan.kind],site.id,40,0);
    actual.forEach(c=>assert.ok(c.every(x=>x>=0)&&c.reduce((a,b)=>a+b)===120));
@@ -36,7 +36,7 @@ for(const site of require("./allocation_irregular.json")){
  }
 }
 console.log(n,"paired trials, exact replay, availability, capacity, prefix and duplicate checks passed");
-for(const site of require("./allocation_irregular.json")){
+for(const site of require("../src/allocation_irregular.json")){
  const c=site.counts.cluster;
  const shared=attendance(c,site.id,20,0,"shared");
  assert.ok(shared.every(x=>x.join()===shared[0].join()));

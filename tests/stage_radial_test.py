@@ -1,4 +1,5 @@
 """Replay radial predictions on viewer samples with a separate numerical check."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_boundary import ROOT,fetch,load,json,np,subprocess
 from atlas_6524 import read
 from scipy.optimize import isotonic_regression
@@ -11,7 +12,7 @@ def cloud(g,phases=None):
     raw=read('am') if g['specimen']=='CS18-6524' else fetch(g['specimen'],'am')
     samples=json.loads(node(r"""
 const fs=require('fs'),ctx={TextDecoder,...require('./src/middle_index'),...require('./src/slice_decode')};
-require('vm').runInNewContext(fs.readFileSync('stage_geometry.js','utf8'),ctx);
+require('vm').runInNewContext(fs.readFileSync('src/stage_geometry.js','utf8'),ctx);
 const bytes=fs.readFileSync(0),grid=JSON.parse(process.argv[1]);
 const samples=JSON.parse(process.argv[2]).map(phase=>{
 const labels=ctx.stageCloud(bytes,grid,phase);

@@ -9,7 +9,7 @@ const access={reachable:(c,d)=>c===1||d===2,attendance:()=>1};
 assert.deepEqual(run("window",access).log.map(x=>x.cohort),[2,1]);
 assert.deepEqual(run("oldest",access).log.map(x=>x.cohort),[1]);
 assert.deepEqual(run("window",profile(19,"baseline")),run("oldest",profile(19,"baseline")));
-const data=require("./allocation_contact_access.json"),windows=require("./allocation_window.json");
+const data=require("../src/allocation_contact_access.json"),windows=require("../src/allocation_window.json");
 assert.equal(windows.length,2016);
 for(const scenario of ["contact","both"]){
  const settings=new Map();

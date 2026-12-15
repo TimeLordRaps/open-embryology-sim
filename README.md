@@ -34,7 +34,7 @@ this repository: the de Bakker et al. (2016) reconstructions are
 CC BY-NC-ND 4.0 — see [anatomy_sources.md](anatomy_sources.md) for terms and
 the local-file workflow.
 
-**Verification suites.**
+**Verification suites.** Single tests run from the repository root:
 
 ```powershell
 node tests/stage_pool_test.js
@@ -42,6 +42,25 @@ python -B tests/tissue_series_test.py
 python -B tests/stage_network_test.py
 python -B tests/evidence_test.py
 ```
+
+The whole suite (about 600 Node and Python tests) runs with one command. First
+build the generated scenario fixtures (`allocation_*`, `observation_*`,
+`middle_*` JSON in `src/`, git-ignored; the first build takes a while):
+
+```powershell
+python -B tests/generate_fixtures.py          # builds what is missing, in dependency order
+python -B tests/run_suite.py                  # PASS / FAIL / SKIP for every test
+python -B tests/run_suite.py --offline        # leave out browser and network tests
+python -B tests/run_suite.py -k stage_pool    # only matching test files
+```
+
+A test is reported as SKIP, never PASS, when it cannot run for a reason outside
+the code: no browser, a missing third-party package, no network, atlas files
+not supplied (`--atlas`), or a fixture not yet built. Browser tests use
+Microsoft Edge by default; set `SIM_TEST_BROWSER=chrome`, or
+`SIM_TEST_BROWSER=bundled` for Playwright's own Chromium, to run them elsewhere.
+`evidence.py` needs `verifier-standard` 2.x (`pip install .[evidence]`), which is
+not on PyPI yet.
 
 ## Repository layout
 
@@ -58,8 +77,8 @@ python -B tests/evidence_test.py
 
 [INDEX.md](INDEX.md) maps every root-level file by family (regenerate with
 `python -B build_index.py`). Generated `allocation_*` / `observation_*`
-scenario outputs remain at the root because tracked tests read them by bare
-filename; they are regenerable from the corresponding sources.
+scenario outputs are written next to their generators in `src/` and are
+git-ignored; `tests/generate_fixtures.py` rebuilds them.
 
 ## Verification evidence
 

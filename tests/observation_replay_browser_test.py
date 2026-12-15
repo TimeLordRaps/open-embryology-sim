@@ -1,12 +1,13 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as engine:
-    browser=engine.chromium.launch(channel="msedge",headless=True)
+    browser=engine.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page()
     errors=[]
     page.on("pageerror",lambda error:errors.append(str(error)))
-    page.goto(Path(__file__).with_name("observation_replay.html").resolve().as_uri())
+    page.goto((Path(__file__).resolve().parent.parent / "pages" / "observation_replay.html").resolve().as_uri())
     def history():
         return [r.locator("td").all_text_contents()[1:3] for r in page.locator("#changes tr").all()
                 if r.locator("td").first.inner_text()=="Keep place"]

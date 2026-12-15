@@ -5,9 +5,9 @@ from pathlib import Path
 
 js="""
 const {kidneyTree,regionalDepths}=require('./src/kidney_tree');
-const rows=require("node:vm").runInNewContext(require('node:fs').readFileSync('kidney_data.js','utf8')+';kidneyRows');
-const plans=require("node:vm").runInNewContext(require("node:fs").readFileSync("kidney_plans.js","utf8")+";kidneyPlans");
-const balanced=require("node:vm").runInNewContext(require("node:fs").readFileSync("kidney_balanced.js","utf8")+";kidneyBalanced");
+const rows=require("node:vm").runInNewContext(require('node:fs').readFileSync('src/kidney_data.js','utf8')+';kidneyRows');
+const plans=require("node:vm").runInNewContext(require("node:fs").readFileSync("src/kidney_plans.js","utf8")+";kidneyPlans");
+const balanced=require("node:vm").runInNewContext(require("node:fs").readFileSync("src/kidney_balanced.js","utf8")+";kidneyBalanced");
 const out=[];
 for(const r of rows)for(const v of [0,1])for(const fitted of [0,1,2]){
  const t=kidneyTree(Math.round(r.observedTips),v,r.observedDepth,fitted===2?balanced[r.stage]:fitted?plans[r.stage]:null);

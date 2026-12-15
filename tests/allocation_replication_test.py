@@ -1,10 +1,11 @@
+import os
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_replication.json").read_text())
+data=json.loads((root/"src/allocation_replication.json").read_text())
 with sync_playwright() as p:
-    browser=p.chromium.launch(channel="msedge",headless=True)
+    browser=p.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     page=browser.new_page(viewport={"width":390,"height":844})
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))

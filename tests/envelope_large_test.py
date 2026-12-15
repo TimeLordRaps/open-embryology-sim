@@ -1,4 +1,5 @@
 """Browser replay on the large pinned atlas with a one-second synthetic exposure."""
+import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 from atlas_6524 import read,PINS
 from atlas_tail import ROOT,load,json,sha256
 from playwright.sync_api import sync_playwright
@@ -8,7 +9,7 @@ seconds=5 if '--five' in sys.argv else 1
 raw=read('am')
 g=load('src/guided_middle.js')['catalog'][PINS['am']]
 with TemporaryDirectory(dir=ROOT) as scratch,sync_playwright() as driver:
-    browser=driver.chromium.launch(channel='msedge',headless=True,downloads_path=scratch,env={**os.environ,'TEMP':scratch,'TMP':scratch})
+    browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True,downloads_path=scratch,env={**os.environ,'TEMP':scratch,'TMP':scratch})
     p=browser.new_page(viewport=dict(width=390,height=850))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))

@@ -36,7 +36,7 @@ for(const s of small)for(const t of small){
  assert.equal(forkPlan(flatten(s),flatten(t)).kept,optimum);
 }
 const [rows,regional,balanced]=vm.runInNewContext(["data","plans","balanced"].map(
- k=>fs.readFileSync("kidney_"+k+".js","utf8")).join("\n")+"[kidneyRows,kidneyPlans,kidneyBalanced]");
+ k=>fs.readFileSync("src/kidney_"+k+".js","utf8")).join("\n")+"[kidneyRows,kidneyPlans,kidneyBalanced]");
 let total=0;
 for(const [i,r] of rows.entries())for(const [j,plans] of [{},regional,balanced].entries())
  for(const v of [0,1])for(const ordered of [false,true]){
