@@ -22,7 +22,11 @@ jobs:
   fast:
     if: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.tier == 'fast' || inputs.tier == 'all') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # About 60 generators, many of which read others' output, take roughly
+    # 40 minutes to build from nothing even in parallel, and the offline suite
+    # about 17 more. The fixture cache below lets later runs skip the build, so
+    # only the first run after a generator change needs this long.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,15 +37,38 @@ jobs:
           python-version: "3.12"
       - name: Install Python test dependencies
         run: python -m pip install numpy scipy tifffile pillow
+      - name: Fixture cache key
+        id: fixture-key
+        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
+      - name: Restore scenario fixtures
+        id: fixture-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/allocation_*.json
+            src/observation_*.json
+            src/middle_*.json
+          key: ${{ steps.fixture-key.outputs.key }}
       - name: Generate scenario fixtures
-        run: python -B tests/generate_fixtures.py
+        run: python -B -u tests/generate_fixtures.py --jobs 4
+      # Saved right after generation, so a failing test does not throw the
+      # fixtures away.
+      - name: Save scenario fixtures
+        if: steps.fixture-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            src/allocation_*.json
+            src/observation_*.json
+            src/middle_*.json
+          key: ${{ steps.fixture-key.outputs.key }}
       - name: Offline suite (no browser, no network)
         run: python -B tests/run_suite.py --offline --jobs 4 --timeout 300
 
   browser:
     if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'browser' || inputs.tier == 'all')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,7 +81,18 @@ jobs:
         run: python -m pip install numpy scipy tifffile pillow playwright
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
+      - name: Fixture cache key
+        id: fixture-key
+        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
+      - name: Restore scenario fixtures
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/allocation_*.json
+            src/observation_*.json
+            src/middle_*.json
+          key: ${{ steps.fixture-key.outputs.key }}
       - name: Generate scenario fixtures
-        run: python -B tests/generate_fixtures.py
+        run: python -B -u tests/generate_fixtures.py --jobs 4
       - name: Full suite (browser tier included)
         run: python -B tests/run_suite.py --jobs 4 --timeout 600
