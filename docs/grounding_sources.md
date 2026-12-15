@@ -1,0 +1,70 @@
+# External grounding sources — verified access terms
+
+Candidate external data and standards that could ground the simulator's
+synthetic scenarios in measured populations. **Nothing below is bundled in
+this repository.** Each entry records what was verified, when, and what
+remains unknown. Access terms must be rechecked before any use.
+
+## 1. Harmonised perinatal data resource for sub-Saharan Africa (LSHTM, 2026)
+
+- **What:** Reproducible harmonisation + predictive-modelling pipeline over
+  5,996,390 birth records from 66 countries (ALERT, EN-INDEPTH, PTBi, PRECISE,
+  WHO MCS, NCOPS, DHS). Five-stage harmonisation framework; 13 harmonised
+  domains; environmental linkage (ERA5, CHIRPS, SRTM, ACAG, MODIS).
+- **Access:** Pipeline code is **open, MIT license** (Zenodo
+  [10.5281/zenodo.19037184](https://zenodo.org/records/19037183), verified
+  2026-12-15). The unified birth-record dataset is **governed data** held by
+  the contributing studies — not part of the open download.
+- **Usable here:** The harmonisation framework (variable mapping, recoding,
+  QA checks) is reusable methodology for any future aggregate-screening
+  intake. Published aggregate results could ground regional priors if/when
+  released with clear terms.
+- **Unknown:** Whether aggregate tables (by country/region) are published
+  under reusable terms.
+
+## 2. INTERGROWTH-21st fetal growth standards (Oxford)
+
+- **What:** International prescriptive fetal-growth standards (head
+  circumference, biparietal diameter, abdominal circumference, femur length,
+  occipitofrontal diameter, 14+0 to 40+0 weeks) and newborn size standards,
+  with published centile/z-score tables and calculator apps.
+- **Access:** Standards tables are downloadable from Oxford
+  (intergrowth21.ndog.ox.ac.uk). **Redistribution/reuse terms NOT yet
+  verified** — must be confirmed before any table is copied into this repo.
+- **Usable here:** If terms permit, the published centiles are the natural
+  global prior for the regional calibration layer (velocity/size
+  multipliers relative to an international standard, rather than invented
+  curves).
+- **Unknown:** License for redistribution; whether LMS parameters are
+  published in reusable form.
+
+## 3. PRISMA (Pregnancy Risk, Infant Surveillance, and Measurement Alliance)
+
+- **What:** Multi-country LMIC research network; 20,000+ participants across
+  6 countries since 2022, followed from early pregnancy to age 5; harmonised
+  protocol across sites; ~500,000 live births in analyses.
+- **Access:** Governed research data via the alliance; no open download
+  identified. Collaboration/data-access application would be required.
+- **Usable here:** Long-term grounding partner candidate; its harmonised
+  protocol is the model for what regional screening intake should capture.
+- **Unknown:** Data-access process, costs, and whether aggregate releases exist.
+
+## 4. Demographic and Health Surveys (DHS)
+
+- **What:** Population-representative household surveys including birth
+  histories and anthropometry in many African countries.
+- **Access:** Free registration for researchers; country datasets under DHS
+  terms (redistribution restricted).
+- **Usable here:** Country-level aggregate indicators (e.g. birthweight
+  distributions) could ground regional size priors at population level.
+- **Unknown:** Which specific indicators are published as reusable aggregates.
+
+## Grounding rules for this project
+
+1. No external dataset is bundled without verified redistribution terms.
+2. Published aggregate statistics (with terms permitting reuse) may ground
+   priors; record-level data stays with its governors.
+3. Any grounding changes the epistemic label only for the specific quantity
+   grounded (e.g. "size prior calibrated to INTERGROWTH-21st centiles"),
+   never for the whole model. Biological/clinical validation remains
+   NOT_ESTABLISHED until independent outcome evidence exists.
