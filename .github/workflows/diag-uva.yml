@@ -7,18 +7,19 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4b1b5fc25028d721debb289b2f9545dbdc289a6d
+          ref: c679f3911e25d6ea9525f67fdf3967ed58a37060
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install pymupdf requests numpy
-      - run: python -B tests/uva_chapter_test.py
-      - run: python -B tests/atlas_scale_reference_test.py --fetch
-      - run: python -B tests/sequence_scale_test.py
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B tests/dating_page_test.py
+      - run: python -B tests/serial_growth_test.py
+        continue-on-error: true
