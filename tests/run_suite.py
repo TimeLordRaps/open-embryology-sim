@@ -83,14 +83,27 @@ def local_output(output):
     return name
 
 
+# A reference test that reads a published source either from a local copy given on the
+# command line or, with --fetch, from the publisher. Run without arguments it stops with
+# this message; the runner then reruns it once with --fetch. --offline never starts these
+# (their source URLs match NETWORK_HINT).
+FETCH_PROMPT = re.compile(r"Supply a local [^\n]* or --fetch")
+
+
+def execute(cmd, timeout):
+    try:
+        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout, errors="replace")
+        return proc.returncode, proc.stdout + proc.stderr
+    except subprocess.TimeoutExpired as exc:
+        return None, (exc.stdout or "") + (exc.stderr or "") if isinstance(exc.stdout, str) else ""
+
+
 def run(path, timeout):
     cmd = ["node", str(path)] if path.suffix == ".js" else [sys.executable, "-B", str(path)]
     start = time.time()
-    try:
-        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout, errors="replace")
-        code, output = proc.returncode, proc.stdout + proc.stderr
-    except subprocess.TimeoutExpired as exc:
-        code, output = None, (exc.stdout or "") + (exc.stderr or "") if isinstance(exc.stdout, str) else ""
+    code, output = execute(cmd, timeout)
+    if code not in (0, None) and FETCH_PROMPT.search(output):
+        code, output = execute(cmd + ["--fetch"], max(1, timeout - int(time.time() - start)))
     seconds = round(time.time() - start, 1)
     if code == 0:
         return {"test": path.name, "status": "PASS", "seconds": seconds}

@@ -81,7 +81,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install Python test dependencies
-        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx playwright
+        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba playwright
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
       - name: Fixture cache key
