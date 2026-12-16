@@ -1,15 +1,15 @@
 {
   "claim": {
-    "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any PASS line absent, or any maximum absolute difference above the stated bounds, falsifies the recorded claim.",
     "id": "EMBRYO-NET-000001",
+    "title": "Sparse and joint pool solvers match independent matrix-exponential references on small networks",
+    "statement": "The recorded command ran stage_network_test.py, which compares the JavaScript sparsePiecePool solver against scipy expm references on 43 passive, 168 uptake, 61 sparse, 60 joint, 180 joint-single-rate equivalence, and 300 uniform-rate decay cases, and printed PASS lines with maximum absolute differences at or below 1.3e-13. An explicit rerun can compare the captured stdout bytes.",
+    "scope": "Bounded numerical verification on synthetic small graphs with a fixed RNG seed (59). This establishes solver agreement with an independent dense reference on those graphs only; it does not establish biological accuracy, measured metabolism, or correctness on atlas-scale graphs beyond the separately recorded browser checks.",
     "limitations": [
       "Synthetic graphs only; atlas specimens are exercised by the browser suite, not by this manifest.",
       "Agreement is against scipy expm as an independent implementation, not against measured data.",
       "Floating-point stdout is deterministic for the fixed seed on this platform; cross-platform byte identity is not claimed."
     ],
-    "scope": "Bounded numerical verification on synthetic small graphs with a fixed RNG seed (59). This establishes solver agreement with an independent dense reference on those graphs only; it does not establish biological accuracy, measured metabolism, or correctness on atlas-scale graphs beyond the separately recorded browser checks.",
-    "statement": "The recorded command ran stage_network_test.py, which compares the JavaScript sparsePiecePool solver against scipy expm references on 43 passive, 168 uptake, 61 sparse, 60 joint, 180 joint-single-rate equivalence, and 300 uniform-rate decay cases, and printed PASS lines with maximum absolute differences at or below 1.3e-13. An explicit rerun can compare the captured stdout bytes.",
-    "title": "Sparse and joint pool solvers match independent matrix-exponential references on small networks"
+    "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any PASS line absent, or any maximum absolute difference above the stated bounds, falsifies the recorded claim."
   },
   "command": [
     "python",
@@ -22,9 +22,9 @@
     "tests/stage_network_test.py"
   ],
   "cwd": ".",
-  "determinism_declared": "UNKNOWN",
-  "evaluator_claims": [],
-  "external_evaluation": null,
+  "repo_dir": "../..",
+  "target_name": "open-embryology-sim-stage-network-test",
+  "portable_repository_id": "local/open-embryology-sim",
   "inputs": [
     {
       "path": "tests/stage_network_test.py",
@@ -45,7 +45,10 @@
       "role": "primary_output"
     }
   ],
-  "portable_repository_id": "local/open-embryology-sim",
+  "determinism_declared": "UNKNOWN",
+  "seed": 59,
+  "evaluator_claims": [],
+  "external_evaluation": null,
   "provenance_roots": [],
   "refutation_surface": {
     "admissible_refutations": [
@@ -58,18 +61,15 @@
     ],
     "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
     "platform_comparability": {
+      "mechanism_id": "verifier-generic-embryology-stage-network-1",
       "compatible_platforms": [
         "Windows"
       ],
-      "mechanism_id": "verifier-generic-embryology-stage-network-1",
       "result_surfaces": [
         "execution",
         "declared_outputs",
         "stdio"
       ]
     }
-  },
-  "repo_dir": "../..",
-  "seed": 59,
-  "target_name": "open-embryology-sim-stage-network-test"
+  }
 }

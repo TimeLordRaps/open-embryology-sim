@@ -12,7 +12,7 @@ function forecastSpread(a,b,targetStage){
 }
 
 function spreadMeasurement(model,name){
- const v=model?.labels[name]?.extent;
+ const v=model?.labels?.[name]?.extent;
  if(v?.length!==3||!v.every(x=>Number.isFinite(x)&&x>0))return null;
  const size=Math.hypot(...v);
  return Number.isFinite(size)?{stage:Number(model.case.slice(2,4)),size}:null;

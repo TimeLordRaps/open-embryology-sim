@@ -91,7 +91,7 @@ for(let trial=0;trial<100;trial++){
 }
 console.log("Repeated-label bridge blocked and 100 independent flood-fill grids passed");
 
-const {pieceGraph,pieceStep,pieceRefinement}=require("../src/stage_network");
+const {pieceModelGraph:pieceGraph,pieceStep,pieceRefinement}=require("../src/stage_network");
 const split=pieceGraph(bridge,1);
 const blocked=pieceStep(split,1,.5,128);
 assert.equal(blocked.mass[3],0);

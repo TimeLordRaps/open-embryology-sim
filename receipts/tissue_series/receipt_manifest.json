@@ -1,7 +1,7 @@
 {
-  "canonical_digest": "9abaf97711023d67ce8c3d80e49bc2b20ac5f783588bb7747bd6ac5887bae26e",
+  "canonical_digest": "34a3b630413405823216d424fb963863b3559d0ee235c59aeaede95137c86e68",
   "files": {
-    "receipt.json": "ef7bdee52f6feef5c33ff291b70718a0aaa45c8078af4054b6611d6d042be4eb"
+    "receipt.json": "6ec2627aa6d09a5bd5999561a64ca4a2134d4829001a93b664ecf360504d0f49"
   },
   "receipt_id": "EMBRYO-TISSUE-000001",
   "receipt_kind": "generic_computational_run",

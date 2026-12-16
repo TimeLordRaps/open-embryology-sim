@@ -11,7 +11,7 @@ with sync_playwright() as driver:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto((root/"pages/pregnancy.html").as_uri())
-    page.click('a[href="pages/allocation.html"]')
+    page.click('a[href="allocation.html"]')
     page.wait_for_selector("#choices button.active")
     assert page.inner_text("#status").startswith("6 of 8")
     assert page.locator("#cases article").count()==8

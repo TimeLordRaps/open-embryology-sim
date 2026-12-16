@@ -46,11 +46,14 @@ SKIP_RULES = [
 
 
 # Tests whose solo runtime exceeds any sane global timeout (measured locally:
-# sequence_centres 551s, stage_full_grid 674s). They verify hundreds of
-# atlas-derived quantities; the override is a floor, not a target.
+# sequence_centres 551s, stage_full_grid 674s; specimen3512 and contact_lens
+# run the full six-specimen browser matrix with atlas downloads). They verify
+# hundreds of atlas-derived quantities; the override is a floor, not a target.
 TIMEOUT_OVERRIDES = {
     "sequence_centres_test.py": 1200,
     "stage_full_grid_test.py": 1200,
+    "specimen3512_test.py": 1800,
+    "contact_lens_test.py": 1800,
 }
 
 
