@@ -2,9 +2,11 @@
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const sources={},modules=[];
 function read(name){
- const bytes=fs.readFileSync(path.join(__dirname,name));
- sources[name]=crypto.createHash("sha256").update(bytes).digest("hex");
- return bytes.toString("utf8");
+ // Line endings are normalized first, so a Windows checkout (CRLF) and a Linux
+ // one (LF) build the same bundle and record the same digest for each source.
+ const text=fs.readFileSync(path.join(__dirname,name),"utf8").replace(/\r\n/g,"\n");
+ sources[name]=crypto.createHash("sha256").update(text).digest("hex");
+ return text;
 }
 function include(id){
  if(sources[id.slice(2)+".js"])return;

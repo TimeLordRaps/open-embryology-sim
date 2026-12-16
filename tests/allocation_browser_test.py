@@ -38,8 +38,9 @@ with sync_playwright() as driver:
     assert payload["capPercent"]==16.72 and payload["selectedBoth"]==5
     assert payload["results"]==page.evaluate("allocationSnapshot.results")
     assert sum(r["tested"] for r in payload["results"])==15148
+    # Digests are of the source text with CRLF normalized to LF (see src/build_allocation.js).
     for name,digest in payload["sources"].items():
-        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name
+        assert hashlib.sha256((root/"src"/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==digest,name
     assert not errors,errors
     print("Timeline link, cutoffs, manual choice, layout, export and source hashes passed")
     browser.close()
