@@ -2,9 +2,11 @@
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const sources={},modules=[];
 function read(name){
- const bytes=fs.readFileSync(path.join(__dirname,name));
- sources["src/"+name]=crypto.createHash("sha256").update(bytes).digest("hex");
- return bytes.toString("utf8");
+ // Embed and hash the text with every CRLF read as LF, so the worker and its digests
+ // are the same whether the checkout has CRLF, LF or mixed line endings.
+ const text=fs.readFileSync(path.join(__dirname,name),"utf8").replace(/\r\n/g,"\n");
+ sources["src/"+name]=crypto.createHash("sha256").update(text).digest("hex");
+ return text;
 }
 function include(id){
  if(sources["src/"+id.slice(2)+".js"])return;

@@ -39,7 +39,7 @@ with sync_playwright() as driver:
     assert payload["results"]==page.evaluate("allocationSnapshot.results")
     assert sum(r["tested"] for r in payload["results"])==15148
     for name,digest in payload["sources"].items():
-        assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name
+        assert hashlib.sha256((root/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==digest,name  # CRLF read as LF, as the builders do
     assert not errors,errors
     print("Timeline link, cutoffs, manual choice, layout, export and source hashes passed")
     browser.close()
