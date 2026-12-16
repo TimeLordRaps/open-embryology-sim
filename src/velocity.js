@@ -1,5 +1,7 @@
 "use strict";
-// Ohuma et al., table 6. Both outputs are millimetres per week.
+// Ohuma et al., Am J Obstet Gynecol 2021, Table 6 (gestational age is the midpoint
+// between two scans). Both outputs are millimetres per week. Checked against the
+// printed centile tables by tests/velocity_reference_test.js.
 function velocityAt(metric,week){
  if(!Number.isFinite(week)||week<16||week>38)throw RangeError("Midpoint outside reference");
  const t=week/10;
