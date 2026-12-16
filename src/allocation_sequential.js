@@ -67,24 +67,36 @@ function schedule(model,releases){
  }));
 }
 
+// The pass over the paths lives in its own function, so the objects for a
+// plan's rows are built outside the hot loop. On Node 24 the Maglev compiler,
+// when it optimised that loop mid-plan, could give earlier rows the average of
+// a later row.
+function score(means,k,j,used,weights,release,deviation,truth,errors,count){
+ let updated=0,flags=release===null?null:0,example;
+ for(let i=0;i<count;i++){
+   let prediction=means[k];
+   for(const t of used)prediction+=weights[t]*(truth[t][j][i]+errors[t][j][i]-means[t]);
+   const target=truth[k][j][i];
+   updated+=Math.abs(target-prediction);
+   const observation=release===null?null:target+errors[k][j][i];
+   if(!Number.isFinite(prediction)||!Number.isFinite(target)||release!==null&&!Number.isFinite(observation))
+     throw RangeError("Invalid follow-up replay");
+   const flag=release===null?null:Math.abs(observation-prediction)>2*deviation;
+   if(flag)flags++;
+   if(i===0)example={prediction,observation,flag};
+ }
+ return [updated/count,flags,example];
+}
+
 function delayed(model,plan,truth,errors){
  const count=truth[0][0].length;
- return plan.map((rows,j)=>rows.map(({week,release,used,weights,deviation},k)=>{
-   const means=model[j].means;
-   let updated=0,flags=release===null?null:0,example;
-   for(let i=0;i<count;i++){
-     let prediction=means[k];
-     for(const t of used)prediction+=weights[t]*(truth[t][j][i]+errors[t][j][i]-means[t]);
-     const target=truth[k][j][i];
-     updated+=Math.abs(target-prediction);
-     const observation=release===null?null:target+errors[k][j][i];
-     if(!Number.isFinite(prediction)||!Number.isFinite(target)||release!==null&&!Number.isFinite(observation))
-       throw RangeError("Invalid follow-up replay");
-     const flag=release===null?null:Math.abs(observation-prediction)>2*deviation;
-     if(flag)flags++;
-     if(i===0)example={prediction,observation,flag};
-   }
-   return {week,release,used:used.map(i=>rows[i].week),updated:updated/count,flags,example};
- }));
+ return plan.map((rows,j)=>{
+   const scores=rows.map(({release,used,weights,deviation},k)=>
+     score(model[j].means,k,j,used,weights,release,deviation,truth,errors,count));
+   return rows.map(({week,release,used},k)=>{
+     const [updated,flags,example]=scores[k];
+     return {week,release,used:used.map(i=>rows[i].week),updated,flags,example};
+   });
+ });
 }
 module.exports={prepare,replay,schedule,delayed};
