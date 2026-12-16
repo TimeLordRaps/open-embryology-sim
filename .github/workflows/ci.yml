@@ -98,4 +98,9 @@ jobs:
       - name: Generate scenario fixtures
         run: python -B -u tests/generate_fixtures.py --jobs 4
       - name: Full suite (browser tier included)
+        # Browser tests launch Microsoft Edge unless told otherwise. The runner only
+        # has Playwright's Chromium (installed above), so without this every browser
+        # test stops at launch and is reported as SKIP "browser unavailable".
+        env:
+          SIM_TEST_BROWSER: bundled
         run: python -B tests/run_suite.py --jobs 4 --timeout 600
