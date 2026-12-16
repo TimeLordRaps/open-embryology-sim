@@ -94,10 +94,13 @@ Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
 - **Embryonic and organ/brain volumes (MR microscopy):**
   - Shiraishi et al. (2015), *NeuroImage*,
     [doi:10.1016/j.neuroimage.2015.04.044](https://doi.org/10.1016/j.neuroimage.2015.04.044)
-    — whole embryonic and brain tissue volumes (mean ± SD) across CS13–23.
+    — whole embryonic and brain tissue volumes (mean ± SD) across CS13–23
+    (**n = 101** embryos total; CS13 total brain tissue `1.15 ± 0.43 mm³` to
+    CS23 `189.10 ± 36.91 mm³`).
   - Nakashima et al. (2012), *Congenital Anomalies*,
     [doi:10.1111/j.1741-4520.2011.00345.x](https://doi.org/10.1111/j.1741-4520.2011.00345.x)
-    — whole embryonic and brain-vesicle volumes (mean ± SD) across CS17–23.
+    — whole embryonic and brain-vesicle volumes (mean ± SD) across CS17–23
+    (`106.55 ± 21.08 mm³` at CS17 to `1,357.28 ± 392.20 mm³` at CS23).
   - Hirose et al. (2012), [PMID:22095951](https://pubmed.ncbi.nlm.nih.gov/22095951/).
 - **CRL and external morphometry:**
   - Nishimura et al. (1968), *Teratology*,
@@ -108,8 +111,54 @@ Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
     — external morphometry across CS14–23 (CRL 6.5–29.3 mm).
 - **Access:** **Not yet verified** (journal subscription / publisher reuse
   terms unverified; no tables bundled).
-- **Unknown:** Per-stage sample sizes (`n`), full per-stage summary tables,
+- **Unknown:** Per-stage `n` breakdown, full per-stage summary tables,
   and whether open-access author copies or reusable summary terms exist.
+
+## 6. UN IGME (child & neonatal mortality estimates with uncertainty intervals)
+
+- **What:** Modelled country/regional neonatal and child mortality estimates
+  with explicit uncertainty intervals, accessible via UNICEF Data
+  (`data.unicef.org`) SDMX REST API.
+- **Access:** **CC BY 3.0 IGO** (verified 2026-12-16 via UNICEF Data terms);
+  freely shareable and adaptable with attribution to UN IGME / UNICEF / WHO /
+  World Bank / UN Population Division and clear indication of any changes.
+- **Usable here:** Best-fit external source for regional/demographic
+  calibration priors with published uncertainty intervals (see
+  `docs/grounding_audit.md`).
+- **Unknown:** Which specific neonatal indicators align cleanest with
+  `ScreeningCell` regional strata without conflating mortality with growth.
+
+## 7. INTERGROWTH-21st ultrasound repeatability (Sarris et al., 2012)
+
+- **What:** Sarris et al., *Ultrasound Obstet Gynecol* 2012;39(3):266–273
+  ([doi:10.1002/uog.10082](https://doi.org/10.1002/uog.10082)) — intra- and
+  interobserver variability for fetal biometry:
+  - **Head Circumference:** 95% limits of agreement ±3.0% (`0.67` Z-score)
+    intraobserver; ±4.9% (`0.99` Z-score) interobserver.
+  - **Femur Length:** 95% limits of agreement ±6.6% (`0.94` Z-score)
+    intraobserver; ±11.1% (`1.43` Z-score) interobserver.
+- **Usable here:** Anchors the currently dimensionless/synthetic reading-noise
+  SDs in `docs/scenarios.md` and `pages/pregnancy.html` to measured scan–rescan
+  variability.
+- **Unknown:** Full-text sample `n` per gestational band and journal reuse
+  terms for copying full subgroup tables.
+
+## 8. First-trimester oxygen tension & placental transport parameters
+
+- **Oxygen tension (`pO2`, Jauniaux / Burton / Rodesch):**
+  - 8–10 weeks gestation: **17.9 ± 6.9 mmHg** (mean ± SD).
+  - 12–13 weeks gestation: **60.7 ± 8.5 mmHg** (mean ± SD).
+- **Transport parameters (Chernyavsky et al. 2010; Pearce et al. 2016; Jensen & Chernyavsky 2019):**
+  - Oxygen diffusivity in plasma/blood $D \sim 1.7 \times 10^{-9}\text{ m}^2/\text{s}$.
+  - Effective materno-fetal interface permeability $w \sim 2.8 \times 10^{-5}\text{ m/s}$.
+  - Dissolved intervillous entrance concentration $c_0 \sim 6.7 \times 10^{-2}\text{ mol/m}^3$;
+    hemoglobin-bound capacity $c_{\max} \approx 7.3\text{–}9.8\text{ mol/m}^3$.
+- **Usable here:** Provides physical-unit order-of-magnitude bounds to
+  parameterize Damköhler-like uptake-to-transport ratios in
+  `src/stage_network.js` as literature-bounded scenario envelopes (`S`),
+  replacing single invented rates (`G11`).
+- **Unknown:** Exact `n` and dispersion on $D$, $w$, and metabolic uptake
+  for weeks 4–8 specifically (pending researcher follow-up).
 
 ## Grounding rules for this project
 
