@@ -8,19 +8,16 @@ layout section in README.md for the grouped directories.
 
 `.recovery-grid.json`, `verification-receipt.json`, `vstd_stage_network_manifest.json`, `vstd_stage_pool_manifest.json`, `vstd_tissue_series_manifest.json`
 
-## documentation (11)
+## documentation (13)
 
-`anatomy_sources.md`, `ATLAS_STREAM.md`, `CONTACT_LENS.md`, `COPILOT_HANDOFF.md`, `FULL_GOAL.md`, `GOAL.md`
-`MIDDLE_FACE_AUDIT.md`, `README.md`, `SHIFT_STUDY.md`, `STAGE_3512.md`, `STAGE_ADDITIONAL.md`
+`AGENTS.md`, `anatomy_sources.md`, `ATLAS_STREAM.md`, `CONTACT_LENS.md`, `CONTRIBUTING.md`, `COPILOT_HANDOFF.md`
+`FULL_GOAL.md`, `GOAL.md`, `MIDDLE_FACE_AUDIT.md`, `README.md`, `SHIFT_STUDY.md`, `STAGE_3512.md`
+`STAGE_ADDITIONAL.md`
 
 ## other (6)
 
-`.gitignore`, `LICENSE`, `Open-Embryology-Sim.code-workspace`, `pyproject.toml`, `shared.css`, `tissue_series_stdout.txt`
+`.gitattributes`, `.gitignore`, `LICENSE`, `Open-Embryology-Sim.code-workspace`, `pyproject.toml`, `shared.css`
 
 ## python modules (3)
 
 `evidence.py`, `offline_bundle.py`, `vstd_capture.py`
-
-## stage (atlas viewer modules) (2)
-
-`stage_network_stdout.txt`, `stage_pool_stdout.txt`
