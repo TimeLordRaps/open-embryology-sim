@@ -31,6 +31,7 @@ with sync_playwright() as driver:
     p.on("pageerror",lambda e:errors.append(str(e)))
     p.goto((root/"pages/pregnancy.html").as_uri())
     p.get_by_text("Serial growth laboratory").click()
+    p.wait_for_selector("#paths line",state="attached")
     initial=p.locator("#paths").inner_html()
     p.select_option("#scope","all")
     assert p.locator("#rows tr").last.inner_text().endswith("-1.65 to 2.59")
