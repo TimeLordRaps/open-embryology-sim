@@ -51,6 +51,19 @@ remains unknown. Access terms must be rechecked before any use.
   (`node tests/intergrowth_size_test.js`). This checks the copied numbers; it
   does not settle the reuse terms above.
 
+- **Cross-check (src/crl_dating.js):** first-trimester dating from
+  crown-rump length, from Papageorghiou et al., Ultrasound Obstet Gynecol
+  2014;44:641-8 (doi:10.1002/uog.13448, open access, CC BY-NC-ND), 58 to 105
+  days and 15 to 95 mm. The four equations are checked against the paper's
+  Table 2 weekly means (within 0.21 SD), against each other (the two SD
+  equations agree within 9%; the size and dating equations invert within
+  0.7 days), and one-coefficient copying slips of 1 to 2% in the mean and
+  dating equations are shown to be caught (`node tests/crl_dating_test.js`).
+  The fitted centile chart is printed as an image and the Oxford online
+  tables could not be read, so neither is checked. A dating error keeps its
+  size in days, so `laterSizeZ` shows how one dating SD (about 3 days at
+  45 mm) moves a 20-week head circumference by about 0.8 SD.
+
 ## 3. PRISMA (Pregnancy Risk, Infant Surveillance, and Measurement Alliance)
 
 - **What:** Multi-country LMIC research network; 20,000+ participants across
