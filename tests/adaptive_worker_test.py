@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
-    for entry in ("anatomy.html","label_stack.html"):
+    for entry in ("pages/anatomy.html","pages/label_stack.html"):
         page=browser.new_page()
         errors=[]
         page.on("pageerror",lambda error:errors.append(str(error)))
