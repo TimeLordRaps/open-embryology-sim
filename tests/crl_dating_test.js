@@ -141,6 +141,9 @@ assert.ok(Math.abs(later.zIfYounger-shifted(20-later.datingSdDays/7))<1e-12);
 assert.ok(Math.abs(later.zIfOlder-shifted(20+later.datingSdDays/7))<1e-12);
 assert.ok(later.zIfYounger>0.7&&later.zIfYounger<0.85,"zIfYounger "+later.zIfYounger);
 assert.ok(later.zIfOlder<-0.7&&later.zIfOlder>-0.85,"zIfOlder "+later.zIfOlder);
+assert.ok(dated.sdFromCrl>0&&dated.sdDisagreement>=0);
+assert.ok(interval.envelopeLow<=interval.low&&interval.envelopeHigh>=interval.high);
+assert.ok(later.zIfYoungerEnvelope>=later.zIfYounger&&later.zIfOlderEnvelope<=later.zIfOlder);
 assert.throws(()=>crl.laterSizeZ("Head Circumference",scanCrl,-1,150),RangeError);
 assert.throws(()=>crl.laterSizeZ("Head Circumference",scanCrl,0,60),RangeError); // before 14 weeks
 

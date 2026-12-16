@@ -34,6 +34,9 @@ class ScreeningCell:
     n: int
     mean_velocity: float
     mean_size: float
+    sd_velocity: float | None = None
+    sd_size: float | None = None
+    n_effective: int | None = None
 
     def suppressed(self) -> bool:
         return self.n < MIN_COUNT
@@ -51,6 +54,9 @@ class ParameterPack:
     holdout_error: float
     previous_digest: str | None = None
     digest: str = ""
+    n_effective: int = 0
+    velocity_interval_kind: str = "prior_only"
+    size_interval_kind: str = "prior_only"
 
     def seal(self) -> "ParameterPack":
         body = {
@@ -61,6 +67,9 @@ class ParameterPack:
             "velocity_interval": list(self.velocity_interval),
             "size_interval": list(self.size_interval),
             "n_screenings": self.n_screenings,
+            "n_effective": self.n_effective,
+            "velocity_interval_kind": self.velocity_interval_kind,
+            "size_interval_kind": self.size_interval_kind,
             "holdout_error": self.holdout_error,
             "previous_digest": self.previous_digest,
         }
@@ -72,9 +81,29 @@ def _shrunk_estimate(local_mean: float, global_mean: float, n: int, local_sd: fl
     """Empirical-Bayes style shrinkage: weight local evidence by n/(n+prior)."""
     w = n / (n + PRIOR_STRENGTH)
     estimate = w * local_mean + (1.0 - w) * global_mean
-    # Posterior sd shrinks with total effective observations.
+    # Legacy proxy sd when only cell means are available.
     post_sd = local_sd / math.sqrt(n + PRIOR_STRENGTH) if local_sd > 0 else 0.0
     return estimate, (estimate - 1.96 * post_sd, estimate + 1.96 * post_sd)
+
+
+def _shrunk_pooled_estimate(
+    local_mean: float,
+    global_mean: float,
+    n_eff: int,
+    total_sd: float,
+    prior_sd: float | None = None,
+) -> tuple[float, tuple[float, float]]:
+    """Shrinkage estimate using effective sample size and within+between SD.
+
+    Unlike the legacy proxy, the local sampling SE uses w * total_sd / sqrt(n_eff)
+    so PRIOR_STRENGTH does not artificially narrow the interval when n_eff is small.
+    """
+    w = n_eff / (n_eff + PRIOR_STRENGTH)
+    estimate = w * local_mean + (1.0 - w) * global_mean
+    local_var = (w ** 2) * (total_sd ** 2) / n_eff
+    prior_var = ((1.0 - w) ** 2) * (prior_sd ** 2) if prior_sd is not None else 0.0
+    se = math.sqrt(local_var + prior_var)
+    return estimate, (estimate - 1.96 * se, estimate + 1.96 * se)
 
 
 def fit_pack(
@@ -84,6 +113,8 @@ def fit_pack(
     global_size: float,
     version: int,
     previous: ParameterPack | None = None,
+    prior_sd_velocity: float | None = None,
+    prior_sd_size: float | None = None,
 ) -> ParameterPack:
     """Fit velocity/size multipliers for one region from aggregate cells.
 
@@ -99,22 +130,68 @@ def fit_pack(
             velocity_interval=(1.0, 1.0), size_interval=(1.0, 1.0),
             n_screenings=0, holdout_error=1e9,  # sentinel: no usable data, never adoptable on merit
             previous_digest=previous.digest if previous else None,
+            n_effective=0,
+            velocity_interval_kind="prior_only",
+            size_interval_kind="prior_only",
         )
         return pack.seal()
 
+    n_eff_total = 0
+    for c in usable:
+        eff = c.n if c.n_effective is None else c.n_effective
+        if eff <= 0 or eff > c.n:
+            raise ValueError(f"Invalid n_effective={eff} for cell n={c.n}")
+        n_eff_total += eff
+
     local_velocity = sum(c.n * c.mean_velocity for c in usable) / n_total
     local_size = sum(c.n * c.mean_size for c in usable) / n_total
-    # Pooled within-cell spread proxy from cell means (conservative).
-    var_v = sum(c.n * (c.mean_velocity - local_velocity) ** 2 for c in usable) / max(n_total - 1, 1)
-    var_s = sum(c.n * (c.mean_size - local_size) ** 2 for c in usable) / max(n_total - 1, 1)
-    # A single cell (or identical cell means) yields zero variance and a
-    # degenerate zero-width interval. Floor the spread at 5% of the global
-    # mean so intervals stay honest when between-cell spread is unobserved.
-    var_v = max(var_v, (0.05 * global_velocity) ** 2)
-    var_s = max(var_s, (0.05 * global_size) ** 2)
+    between_v = sum(c.n * (c.mean_velocity - local_velocity) ** 2 for c in usable) / max(n_total - 1, 1)
+    between_s = sum(c.n * (c.mean_size - local_size) ** 2 for c in usable) / max(n_total - 1, 1)
 
-    est_v, int_v = _shrunk_estimate(local_velocity, global_velocity, n_total, math.sqrt(var_v))
-    est_s, int_s = _shrunk_estimate(local_size, global_size, n_total, math.sqrt(var_s))
+    has_within_v = all(c.sd_velocity is not None for c in usable)
+    has_within_s = all(c.sd_size is not None for c in usable)
+
+    if has_within_v:
+        for c in usable:
+            if not (math.isfinite(c.sd_velocity) and c.sd_velocity >= 0):
+                raise ValueError(f"Invalid sd_velocity={c.sd_velocity}")
+        within_v = sum((c.n - 1) * (c.sd_velocity ** 2) for c in usable) / max(n_total - len(usable), 1)
+        var_v = within_v + between_v
+        if var_v <= 0.0:
+            var_v = (0.05 * global_velocity) ** 2
+            vel_kind = "floored_assumption"
+        else:
+            vel_kind = "pooled_within_cell"
+        est_v, int_v = _shrunk_pooled_estimate(
+            local_velocity, global_velocity, n_eff_total, math.sqrt(var_v), prior_sd_velocity
+        )
+    else:
+        floor_v = (0.05 * global_velocity) ** 2
+        floored_v = between_v < floor_v
+        var_v = max(between_v, floor_v)
+        vel_kind = "floored_assumption" if floored_v else "between_cell_proxy"
+        est_v, int_v = _shrunk_estimate(local_velocity, global_velocity, n_eff_total, math.sqrt(var_v))
+
+    if has_within_s:
+        for c in usable:
+            if not (math.isfinite(c.sd_size) and c.sd_size >= 0):
+                raise ValueError(f"Invalid sd_size={c.sd_size}")
+        within_s = sum((c.n - 1) * (c.sd_size ** 2) for c in usable) / max(n_total - len(usable), 1)
+        var_s = within_s + between_s
+        if var_s <= 0.0:
+            var_s = (0.05 * global_size) ** 2
+            size_kind = "floored_assumption"
+        else:
+            size_kind = "pooled_within_cell"
+        est_s, int_s = _shrunk_pooled_estimate(
+            local_size, global_size, n_eff_total, math.sqrt(var_s), prior_sd_size
+        )
+    else:
+        floor_s = (0.05 * global_size) ** 2
+        floored_s = between_s < floor_s
+        var_s = max(between_s, floor_s)
+        size_kind = "floored_assumption" if floored_s else "between_cell_proxy"
+        est_s, int_s = _shrunk_estimate(local_size, global_size, n_eff_total, math.sqrt(var_s))
 
     # Holdout-style error: weighted absolute deviation of cell means from the
     # shrunk estimates, relative to the global means.
@@ -132,6 +209,9 @@ def fit_pack(
         n_screenings=n_total,
         holdout_error=err,
         previous_digest=previous.digest if previous else None,
+        n_effective=n_eff_total,
+        velocity_interval_kind=vel_kind,
+        size_interval_kind=size_kind,
     )
     return pack.seal()
 

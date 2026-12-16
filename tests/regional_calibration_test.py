@@ -62,4 +62,44 @@ tampered.seal()
 assert tampered.digest != pack.digest
 print("digest:", pack.digest[:16], "tamper-evident after reseal")
 
-print("PASS regional calibration: recovery, shrinkage, suppression, gate, digest")
+# 5. Interval provenance: prior_only, floored_assumption, pooled_within_cell, and n_effective.
+assert small.velocity_interval_kind == "prior_only"
+single_cell = fit_pack("flat", [ScreeningCell("flat", "28w", 40, 1.1, 110.0)], GLOBAL_V, GLOBAL_S, version=1)
+assert single_cell.velocity_interval_kind == "floored_assumption"
+assert single_cell.size_interval_kind == "floored_assumption"
+
+pooled_cells = [
+    ScreeningCell("pooled", "20-24w", 100, 1.10, 95.0, sd_velocity=0.12, sd_size=6.0, n_effective=50),
+    ScreeningCell("pooled", "25-29w", 100, 1.14, 99.0, sd_velocity=0.14, sd_size=7.0, n_effective=50),
+]
+pooled = fit_pack(
+    "pooled", pooled_cells, GLOBAL_V, GLOBAL_S, version=1,
+    prior_sd_velocity=0.05, prior_sd_size=5.0,
+)
+assert pooled.velocity_interval_kind == "pooled_within_cell"
+assert pooled.size_interval_kind == "pooled_within_cell"
+assert pooled.n_screenings == 200 and pooled.n_effective == 100
+assert pooled.velocity_interval[0] < pooled.velocity_multiplier < pooled.velocity_interval[1]
+
+# Lower n_effective must widen the pooled interval rather than shrinking it.
+pooled_full_neff = fit_pack(
+    "pooled",
+    [ScreeningCell("pooled", c.age_band, c.n, c.mean_velocity, c.mean_size, c.sd_velocity, c.sd_size, n_effective=100) for c in pooled_cells],
+    GLOBAL_V, GLOBAL_S, version=1,
+    prior_sd_velocity=0.05, prior_sd_size=5.0,
+)
+assert (pooled.velocity_interval[1] - pooled.velocity_interval[0]) > (
+    pooled_full_neff.velocity_interval[1] - pooled_full_neff.velocity_interval[0]
+), "smaller n_effective must produce a wider interval"
+
+for bad in (
+    [ScreeningCell("bad", "28w", 30, 1.0, 100.0, n_effective=31)],
+    [ScreeningCell("bad", "28w", 30, 1.0, 100.0, sd_velocity=-0.1)],
+):
+    try:
+        fit_pack("bad", bad, GLOBAL_V, GLOBAL_S, version=1)
+        raise AssertionError("expected ValueError for invalid cell dispersion/n_effective")
+    except ValueError:
+        pass
+
+print("PASS regional calibration: recovery, shrinkage, suppression, gate, digest, interval provenance")

@@ -4,8 +4,12 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { PARAMETERS } = require("../src/parameters");
+const { PARAMETERS, EPISTEMIC_CLASSES } = require("../src/parameters");
 const { sparsePiecePool } = require("../src/stage_network");
+
+for (const [name, entry] of Object.entries(PARAMETERS)) {
+  assert.ok(EPISTEMIC_CLASSES.has(entry.epistemicClass), `${name}: missing/invalid epistemicClass`);
+}
 
 const source = fs.readFileSync(path.join(__dirname, "..", "src", "stage_network.js"), "utf8");
 
