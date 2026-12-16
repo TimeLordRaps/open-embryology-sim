@@ -1,5 +1,5 @@
 {
-  "canonical_hash_sha256": "842e1ec43e21c6bf0aacc9e74144589176919d87ebb541f310f3c2c172eaa59f",
+  "canonical_hash_sha256": "e1f4f5cbefcfb63a07117d9adb180ac70281db6a132552d7a4011759224331b6",
   "claim_id": "claim_03_joint_equivalences",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
@@ -14,9 +14,9 @@
   "falsification_condition": "Any case where the joint result differs from the individual solver or from exp(-rate*time) by more than 1e-12 refutes this claim.",
   "generator": "research/claimgarden_seeds/build_seeds.py",
   "generic_run_receipt_digests": {
-    "stage_network": "9a5bab879e4df05077b2e5a6f94f4021bcfc598aec5b546f35cb0ea8e07544da",
-    "stage_pool": "bc9e827c7692fed0e76ad268f3101af11fc2bedbcba89089c3c6f0398c0477a8",
-    "tissue_series": "ce2dc6fc21ba307257e83d727ecb233b514707a6181c963c39f506fc98469b77"
+    "stage_network": "d62b7a837abe383392586eb8a0371107fc8fc7133a7b2ca16ee9694ae70d4683",
+    "stage_pool": "4b500a78066219bb3fa3db551274a81d8ed5b012c7ca4d89cc01a54e91fc09e4",
+    "tissue_series": "22c78199f1882f5710111328f22b80baff199ac7a53ac82f59eb84469f52b86c"
   },
   "scope": "Synthetic dimensionless scenarios on small graphs and six atlas specimens (stages 13-23). No measured metabolic rates, elapsed hours, or physiological requirements are claimed.",
   "statement": "180 joint-single-rate cases match the individual solver (maximum absolute difference 5.9e-15); 300 uniform-rate cases match exp(-rate*time) on every piece (maximum absolute difference 1.0e-14) with zero background use.",
