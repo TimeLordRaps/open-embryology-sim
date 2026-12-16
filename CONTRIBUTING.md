@@ -6,7 +6,7 @@ Contributions are welcome from software engineers, biostatisticians, embryologis
 
 1. **Early-embryo morphometry with dispersion (`G1a` in [docs/grounding_audit.md](docs/grounding_audit.md))**
    - INTERGROWTH-21st starts at 14 weeks, while the atlas specimens are Carnegie stages 13–23 (~weeks 4–8).
-   - We need open-license or clearly termed morphometric datasets covering stages 13–23 (beyond [src/stage_replicates.py](src/stage_replicates.py) stages 13–18) that publish **both means and dispersion (`SD` / `CI`) plus sample size (`n`)**, and help resolving the Table S1 physical spacing conflict on specimen 836 (`16.55` vs `15 µm`).
+   - Beyond [src/stage_replicates.py](src/stage_replicates.py) (stages 13–18), Kyoto Collection volumetric/CRL studies (Shiraishi et al. 2015, Nakashima et al. 2012, Otani et al. 2008) are logged in [docs/grounding_sources.md](docs/grounding_sources.md) §5 as candidates; we need help verifying per-stage `n` and reuse terms (or finding open-access CS19–23 tables with **mean, SD, and `n`**), plus resolving the Table S1 spacing conflict on specimen 836 (`16.55` vs `15 µm`).
 2. **Bound-bearing demographic and regional priors ([docs/grounding_sources.md](docs/grounding_sources.md))**
    - [src/regional_calibration.py](src/regional_calibration.py) supports `ScreeningCell(..., sd_velocity=..., sd_size=..., n_effective=...)`, but no external aggregate dataset is bundled yet.
    - Help verifying reuse terms and wiring aggregate tables with uncertainty intervals (e.g., UN IGME, WHO GHO, INTERGROWTH-21st, DHS) is high value.

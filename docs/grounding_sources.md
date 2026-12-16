@@ -85,6 +85,32 @@ remains unknown. Access terms must be rechecked before any use.
   distributions) could ground regional size priors at population level.
 - **Unknown:** Which specific indicators are published as reusable aggregates.
 
+## 5. Kyoto Collection early-embryo morphometry & volumetric series (CS13–23)
+
+Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
+2026-12-16) as candidate references for closing the early-embryo scale gap
+(`G1a` in `docs/grounding_audit.md`, Carnegie stages 13–23):
+
+- **Embryonic and organ/brain volumes (MR microscopy):**
+  - Shiraishi et al. (2015), *NeuroImage*,
+    [doi:10.1016/j.neuroimage.2015.04.044](https://doi.org/10.1016/j.neuroimage.2015.04.044)
+    — whole embryonic and brain tissue volumes (mean ± SD) across CS13–23.
+  - Nakashima et al. (2012), *Congenital Anomalies*,
+    [doi:10.1111/j.1741-4520.2011.00345.x](https://doi.org/10.1111/j.1741-4520.2011.00345.x)
+    — whole embryonic and brain-vesicle volumes (mean ± SD) across CS17–23.
+  - Hirose et al. (2012), [PMID:22095951](https://pubmed.ncbi.nlm.nih.gov/22095951/).
+- **CRL and external morphometry:**
+  - Nishimura et al. (1968), *Teratology*,
+    [doi:10.1002/tera.1420010306](https://doi.org/10.1002/tera.1420010306)
+    — 1,213 intact embryos baseline.
+  - Otani et al. (2008), *Congenital Anomalies*,
+    [doi:10.1111/j.1741-4520.2007.00176.x](https://doi.org/10.1111/j.1741-4520.2007.00176.x)
+    — external morphometry across CS14–23 (CRL 6.5–29.3 mm).
+- **Access:** **Not yet verified** (journal subscription / publisher reuse
+  terms unverified; no tables bundled).
+- **Unknown:** Per-stage sample sizes (`n`), full per-stage summary tables,
+  and whether open-access author copies or reusable summary terms exist.
+
 ## Grounding rules for this project
 
 1. No external dataset is bundled without verified redistribution terms.

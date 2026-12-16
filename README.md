@@ -108,12 +108,14 @@ targeting the open grounding gaps tracked in
 
 1. **Close the early-embryo morphometry gap (`G1a`, Carnegie stages 13–23).**
    Fetal standards such as INTERGROWTH-21st start at 14 weeks, whereas the
-   atlas reconstructions cover weeks 4–8 (Carnegie stages 13–23). We need
-   open-access or clearly termed morphometric summary tables reporting **means,
-   dispersion (`SD` / `CI`), and sample size (`n`)** extending beyond
-   stages 13–18 ([src/stage_replicates.py](src/stage_replicates.py)) into
-   stages 19–23, plus resolution of the CS13 specimen 836 spacing discrepancy
-   (`16.55` vs `15 µm`).
+   atlas reconstructions cover weeks 4–8 (Carnegie stages 13–23). Beyond
+   stages 13–18 ([src/stage_replicates.py](src/stage_replicates.py)),
+   Kyoto Collection volumetric and CRL studies (Shiraishi et al. 2015,
+   Nakashima et al. 2012, Otani et al. 2008) are now queued in
+   [docs/grounding_sources.md](docs/grounding_sources.md) §5; we still need
+   full-text per-stage `n` and verified reuse terms (or open-access
+   equivalents) for CS13–23, plus resolution of the CS13 specimen 836 spacing
+   discrepancy (`16.55` vs `15 µm`).
 2. **Ground dimensionless transport/uptake rates in physiological envelopes (`G11`).**
    Compartment exchange and uptake rates in
    [src/stage_network.js](src/stage_network.js) are currently synthetic and
