@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
-from source_digest import same_source  # line-ending-neutral source check
 import os
 from atlas_distance import *
 from scipy.sparse import coo_matrix
@@ -9,7 +8,7 @@ import subprocess,sys
 
 data=load('src/atlas_distance.js')
 for name,digest in data['source'].items():
-    assert same_source(name,digest)
+    assert sha256((ROOT/name).read_bytes()).hexdigest()==digest
 
 def oracle(grid,k,partners,grow,pitch,limit):
     inside=grid==k

@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
-from source_digest import same_source  # line-ending-neutral source check
 import os
 from section_sensitivity import *
 from playwright.sync_api import sync_playwright
@@ -7,7 +6,7 @@ import sys
 d=load('src/section_sensitivity.js')
 base=load('src/section_target.js')
 grids={**load('src/section_errors.js'),'CS18-6524':load('src/section_middle.js')}
-for f,h in d['inputs'].items():assert same_source(f,h)
+for f,h in d['inputs'].items():assert sha256((ROOT/f).read_bytes()).hexdigest()==h
 assert d['runs']==32 and d['seed']==SEED
 a={'A':np.array([.01,.6,.99])}
 noise={'A':np.array([-1,.5,1])}

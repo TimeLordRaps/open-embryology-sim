@@ -1,12 +1,11 @@
 """Exercise file identity, actual plane indices, weights, cursor and receipt."""
-from source_digest import same_source  # line-ending-neutral source check
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
 import os
 from atlas_boundary import ROOT, load, fetch, json, np
 from playwright.sync_api import sync_playwright
 from hashlib import sha256
 catalog=load('guided_catalog.js')
-assert same_source('src/section_bias.js',catalog['input'])
+assert catalog['input']==sha256((ROOT/'src/section_bias.js').read_bytes()).hexdigest()
 grids=load('section_errors.js')
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)

@@ -1,9 +1,8 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
-import os
 from atlas_boundary import ROOT,fetch
 from atlas_6524 import read
 from playwright.sync_api import sync_playwright
-import tempfile
+import os, tempfile
 files=[dict(name=str(i)+'.am',mimeType='application/octet-stream',buffer=raw) for i,raw in enumerate(
     [fetch('CS23-9226','am'),read('am'),fetch('CS13-836','am')])]
 print('Loaded inputs',flush=True)

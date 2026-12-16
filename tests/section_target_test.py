@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
-from source_digest import same_source  # line-ending-neutral source check
 import os
 from section_target import *
 from playwright.sync_api import sync_playwright
@@ -24,7 +23,7 @@ for train in [[np.zeros(8)]*2,[np.array([1,np.nan])]*2,[np.ones(6)]]:
     raise AssertionError('invalid input')
 d=load('src/section_target.js')
 for f,h in d['inputs'].items():
-    assert same_source(f,h)
+    assert sha256((ROOT/f).read_bytes()).hexdigest()==h
 grids={**load('src/section_errors.js'),'CS18-6524':load('src/section_middle.js')}
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)

@@ -10,12 +10,12 @@ grid[2:6,3:9,4:14]=2
 raw=b'OES1'+np.array(dims,dtype='<u4').tobytes()+bytes(32)+grid.tobytes()
 with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
-    for page,selector in [('anatomy.html','#sections'),('label_stack.html','main')]:
+    for page,selector in [('pages/anatomy.html','#sections'),('pages/label_stack.html','main')]:
         p=browser.new_page(viewport={'width':1120,'height':880})
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
-        p.goto((Path(__file__).resolve().parent.parent/"pages"/page).as_uri())
-        if page=='anatomy.html':
+        p.goto(Path(page).resolve().as_uri())
+        if page=='pages/anatomy.html':
             p.click('#reconstruct')
         p.set_input_files('#file',dict(name='test.oes',mimeType='application/octet-stream',buffer=raw))
         p.select_option('#label','2',timeout=4000)
