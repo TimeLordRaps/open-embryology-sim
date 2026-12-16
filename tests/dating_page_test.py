@@ -17,7 +17,7 @@ const d=require('./src/crl_dating'),o=require('./src/dating_offset');
 const [crls,scans]=JSON.parse(process.argv[1]);
 console.log(JSON.stringify({
  crl:crls.map(c=>{const i=d.datingInterval(c);return {...i,ga:d.formatGestation(i.days),
-   low:d.formatGestation(i.low),high:d.formatGestation(i.high)}}),
+   from:d.formatGestation(i.low),to:d.formatGestation(i.high)}}),
  scans:scans.map(([c,s,m])=>{const r=o.datingOffset(c,s,m);
    return {...r,at:d.formatGestation(r.datedWeeks*7),best:d.formatGestation(r.datedWeeks*7+r.offsetDays)}})}));
 """, json.dumps([CRLS, SCANS])], cwd=root))
@@ -36,7 +36,7 @@ with sync_playwright() as driver:
         p.fill("#crl", str(crl))
         assert p.inner_text("#ga") == want["ga"], (crl, p.inner_text("#ga"))
         interval = p.inner_text("#interval")
-        assert f"{want['low']} to {want['high']}" in interval and f"±{want['high'] - want['days']:.1f} days" in interval, interval
+        assert f"{want['from']} to {want['to']}" in interval and f"±{want['high'] - want['days']:.1f} days" in interval, interval
         dot = p.locator("#crlChart circle")
         assert abs(float(dot.get_attribute("cx")) - (60 + (want["days"] - 58) * 520 / 47)) < 1e-6
         assert abs(float(dot.get_attribute("cy")) - (330 - crl * 3)) < 1e-6
