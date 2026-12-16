@@ -80,7 +80,7 @@ not on PyPI yet.
 | `offline/` | Single-file clinic bundles + pack index |
 | `receipts/` | verifier-standard generic-run receipt bundles |
 | `research/` | ClaimGarden seed claims and study notes |
-| `docs/` | Archived scenario notes (`scenarios.md`) |
+| `docs/` | Scenario notes, grounding sources and external benchmark records |
 | `snapshots/`, `scratch/`, `generated/` | Gitignored working material (preserved on disk) |
 
 [INDEX.md](INDEX.md) maps every root-level file by family (regenerate with
@@ -104,6 +104,7 @@ git-ignored; `tests/generate_fixtures.py` rebuilds them.
 - [STAGE_3512.md](STAGE_3512.md) — atlas viewer methods, numerical results, limitations.
 - [anatomy_sources.md](anatomy_sources.md) — anatomy source registry and licensing.
 - [docs/scenarios.md](docs/scenarios.md) — archived versioned scenario notes.
+- [docs/benchmarks.md](docs/benchmarks.md) — the NeurIPS 2026 Virtual Embryo Challenge: species, stages, tasks, evaluation and data rights, and what it can establish.
 - [FULL_GOAL.md](FULL_GOAL.md) — the long-term objective (fertilization to neonatal research).
 
 ## License
