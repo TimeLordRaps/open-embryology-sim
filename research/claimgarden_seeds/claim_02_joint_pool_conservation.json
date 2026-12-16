@@ -1,5 +1,5 @@
 {
-  "canonical_hash_sha256": "e0c67babd6c20a0127170b1b9026339f48f443a970bb6eb8754e98ab670fdd66",
+  "canonical_hash_sha256": "35f4d5aa0c6501ffb27c2f91e2c0a59b243407b343627fa82907080a398ed1f3",
   "claim_id": "claim_02_joint_pool_conservation",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
@@ -15,9 +15,9 @@
   "falsification_condition": "A joint run whose displayed uses and remaining do not sum to 100% within 1e-4 percentage points, or nonzero use at rate 0, refutes this claim.",
   "generator": "research/claimgarden_seeds/build_seeds.py",
   "generic_run_receipt_digests": {
-    "stage_network": "9a5bab879e4df05077b2e5a6f94f4021bcfc598aec5b546f35cb0ea8e07544da",
-    "stage_pool": "bc9e827c7692fed0e76ad268f3101af11fc2bedbcba89089c3c6f0398c0477a8",
-    "tissue_series": "ce2dc6fc21ba307257e83d727ecb233b514707a6181c963c39f506fc98469b77"
+    "stage_network": "d62b7a837abe383392586eb8a0371107fc8fc7133a7b2ca16ee9694ae70d4683",
+    "stage_pool": "4b500a78066219bb3fa3db551274a81d8ed5b012c7ca4d89cc01a54e91fc09e4",
+    "tissue_series": "34a3b630413405823216d424fb963863b3559d0ee235c59aeaede95137c86e68"
   },
   "scope": "Synthetic dimensionless scenarios on small graphs and six atlas specimens (stages 13-23). No measured metabolic rates, elapsed hours, or physiological requirements are claimed.",
   "statement": "In joint mode the eleven named uses plus background use plus whole-pool remaining sum to 1 within 1e-9 (enforced by a hard throw in sparsePiecePool); the browser gate verified all six specimen balances and zero consumption at rate 0.",
