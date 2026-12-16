@@ -99,12 +99,54 @@ git-ignored; `tests/generate_fixtures.py` rebuilds them.
 - `research/claimgarden_seeds/` — three bounded seed claims with canonical
   hashes and epistemic status fields.
 
+## Next research directions
+
+Domain specialists (embryologists, perinatal epidemiologists, and
+developmental biophysicists) can move the simulator forward fastest by
+targeting the open grounding gaps tracked in
+[docs/grounding_audit.md](docs/grounding_audit.md):
+
+1. **Close the early-embryo morphometry gap (`G1a`, Carnegie stages 13–23).**
+   Fetal standards such as INTERGROWTH-21st start at 14 weeks, whereas the
+   atlas reconstructions cover weeks 4–8 (Carnegie stages 13–23). We need
+   open-access or clearly termed morphometric summary tables reporting **means,
+   dispersion (`SD` / `CI`), and sample size (`n`)** extending beyond
+   stages 13–18 ([src/stage_replicates.py](src/stage_replicates.py)) into
+   stages 19–23, plus resolution of the CS13 specimen 836 spacing discrepancy
+   (`16.55` vs `15 µm`).
+2. **Ground dimensionless transport/uptake rates in physiological envelopes (`G11`).**
+   Compartment exchange and uptake rates in
+   [src/stage_network.js](src/stage_network.js) are currently synthetic and
+   dimensionless. Literature-backed ranges for first-trimester embryonic
+   oxygen tension, tissue diffusivity, interface permeability, and
+   histiotrophic/metabolic uptake (weeks 4–10, with `n` and species caveats)
+   will turn invented point rates into bounded scenario envelopes (`S`/`B`).
+3. **Wire bound-bearing aggregate demographic priors (`docs/grounding_sources.md`).**
+   [src/regional_calibration.py](src/regional_calibration.py) supports
+   federated aggregate calibration (`n >= 20` suppression, within-cell SD, and
+   effective sample size `n_effective`) with zero patient-level data, but no
+   external aggregate dataset is bundled yet. Verifying reuse terms and
+   integrating aggregate regional tables with uncertainty intervals (e.g.
+   UN IGME, WHO GHO, INTERGROWTH-21st, LSHTM SSA, PRISMA, DHS) is high value.
+4. **Anchor longitudinal ultrasound repeatability & error-correlation knobs.**
+   Multi-visit forecast exercises in [docs/scenarios.md](docs/scenarios.md)
+   sweep dimensionless inter-visit error correlation (`[-1, 1]`) and persistence
+   parameters; published scan–rescan reproducibility studies with `n` can
+   anchor default operating bands.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for data-governance rules and PR
+workflow.
+
 ## Documentation
 
 - [STAGE_3512.md](STAGE_3512.md) — atlas viewer methods, numerical results, limitations.
 - [anatomy_sources.md](anatomy_sources.md) — anatomy source registry and licensing.
+- [docs/grounding_audit.md](docs/grounding_audit.md) — epistemic classification (`B/T/F/S/I`) and open grounding gaps.
+- [docs/grounding_sources.md](docs/grounding_sources.md) — candidate external sources and verified access terms.
+- [docs/transparency.md](docs/transparency.md) — public disclosure, verification receipts, and known limitations.
 - [docs/scenarios.md](docs/scenarios.md) — archived versioned scenario notes.
 - [docs/benchmarks.md](docs/benchmarks.md) — the NeurIPS 2026 Virtual Embryo Challenge: species, stages, tasks, evaluation and data rights, and what it can establish.
+- [CONTRIBUTING.md](CONTRIBUTING.md) & [AGENTS.md](AGENTS.md) — contributor and agent guidelines.
 - [FULL_GOAL.md](FULL_GOAL.md) — the long-term objective (fertilization to neonatal research).
 
 ## License
