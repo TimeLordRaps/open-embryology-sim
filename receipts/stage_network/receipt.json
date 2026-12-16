@@ -13,7 +13,7 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:2f859a55509db011e0045f49354a7227e612cccc2b4474c2485985b89b8b5a26",
+        "inner_digest": "sha256:c778bbbdb7f1ca851ea8079362f837e845c23c30c7f5fd3e8bbb2d3b7a017be5",
         "launch": {
           "argv": [
             "python",
@@ -29,7 +29,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "76db0a1dcd4f32225213fcd7b6674af3eb1c16293acde72334208752e023b4d9",
+          "launch_identity": "3b608a57ad713187c1ce1deca46cd84fd2d2f8b0caa7a2a7a2629e6520d73f46",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -108,7 +108,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "9a1e08f9abbd9e475bf64814930b4f3fa4b5a4e35fe7920c653295c85ec2b610",
+  "canonical_digest": "9a5bab879e4df05077b2e5a6f94f4021bcfc598aec5b546f35cb0ea8e07544da",
   "claim_limitations": [
     "Synthetic graphs only; atlas specimens are exercised by the browser suite, not by this manifest.",
     "Agreement is against scipy expm as an independent implementation, not against measured data.",
@@ -137,14 +137,14 @@
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 9946.290200001386,
-    "ended_at_utc": "2026-12-16T04:42:26.538968+00:00",
+    "elapsed_ms": 12258.014300001378,
+    "ended_at_utc": "2026-12-16T05:53:01.660738+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": "59",
-    "started_at_utc": "2026-12-16T04:42:16.592610+00:00",
+    "started_at_utc": "2026-12-16T05:52:49.402508+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "c08538b487d1fa20e54a8826d790e56254bd928b24535fe625ffeb4296ac0c47",
@@ -160,18 +160,18 @@
       "sha256": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19"
     },
     {
-      "byte_size": 38626,
+      "byte_size": 37877,
       "path": "src/stage_network.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "c830deb739b20bc1f2fcd0efb1db742fc422ccdcc66e32ef179ecea3e6c24508"
+      "sha256": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5"
     },
     {
-      "byte_size": 847,
+      "byte_size": 821,
       "path": "vstd_capture.py",
       "present": true,
       "role": "entrypoint_source",
-      "sha256": "a5484f23164264387c2b256e4e24b3f6284d6c94e9737514ae1e19893926772a"
+      "sha256": "d117049185041af73160956f349d944f9ad49a64f1aae7c92d1badab33fb23b5"
     }
   ],
   "outputs": [
@@ -196,7 +196,7 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-16T04:42:26.639534+00:00",
+    "captured_at_utc": "2026-12-16T05:53:01.876008+00:00",
     "command_executed": "python -B vstd_capture.py stage_network_stdout.txt -- python -B tests/stage_network_test.py",
     "git": {
       "branch": "UNKNOWN",
@@ -217,9 +217,9 @@
       "python_version": "3.12.8"
     },
     "source_file_hashes": {
-      "open-embryology-sim/src/stage_network.js": "c830deb739b20bc1f2fcd0efb1db742fc422ccdcc66e32ef179ecea3e6c24508",
+      "open-embryology-sim/src/stage_network.js": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5",
       "open-embryology-sim/tests/stage_network_test.py": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19",
-      "open-embryology-sim/vstd_capture.py": "a5484f23164264387c2b256e4e24b3f6284d6c94e9737514ae1e19893926772a"
+      "open-embryology-sim/vstd_capture.py": "d117049185041af73160956f349d944f9ad49a64f1aae7c92d1badab33fb23b5"
     },
     "target_name": "open-embryology-sim-stage-network-test"
   }

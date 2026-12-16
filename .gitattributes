@@ -1,6 +1,5 @@
-# Recorded SHA-256 digests in src/*.js data files were computed over CRLF
-# bytes (Windows-authored). Pin CRLF on checkout for js/py so digests match
-# on every platform; without this, Linux CI checks out LF and digest
-# assertions fail spuriously.
-*.js text eol=crlf
-*.py text eol=crlf
+* text=auto eol=lf
+# Canonical LF checkout everywhere: recorded SHA-256 digests in src/*.js
+# data files must match byte-for-byte on every platform. Blobs are LF;
+# without this pin, Windows checkouts (autocrlf) produce CRLF/mixed bytes
+# and digests recorded there fail on Linux CI.
