@@ -14,7 +14,7 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:534f441f06a3b40fba8696ccb20a82c18067d26e4a34fedd984191e44fcc94da",
+        "inner_digest": "sha256:1ff0c770e247afd65b06331b3f4037460617d7cd6545bf709f8706496d35cafd",
         "launch": {
           "argv": [
             "python",
@@ -30,7 +30,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "e7ad0e03fc06236fa1f71603dc521881f66c214a17996586d344c3569aa9097a",
+          "launch_identity": "0ba19e9b826fbde8ab83729c4528ae41212429b87808e99ded5f8de715dd3404",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -109,7 +109,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "22c78199f1882f5710111328f22b80baff199ac7a53ac82f59eb84469f52b86c",
+  "canonical_digest": "34a3b630413405823216d424fb963863b3559d0ee235c59aeaede95137c86e68",
   "claim_limitations": [
     "Atlas inputs are pinned local files; their redistribution terms are inventoried separately and are not granted by this receipt.",
     "All rates are hypothetical and dimensionless."
@@ -137,14 +137,14 @@
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 3015.1981999988493,
-    "ended_at_utc": "2026-12-16T06:43:26.541592+00:00",
+    "elapsed_ms": 2973.2987000024877,
+    "ended_at_utc": "2026-12-16T06:46:05.511965+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": null,
-    "started_at_utc": "2026-12-16T06:43:23.526745+00:00",
+    "started_at_utc": "2026-12-16T06:46:02.538015+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "09f7108be0ff0e3846dc9ce89cffcd4b552a7d0ae99102955d4456403b0a8f06",
@@ -623,7 +623,7 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-16T06:43:26.617928+00:00",
+    "captured_at_utc": "2026-12-16T06:46:05.585881+00:00",
     "command_executed": "python -B vstd_capture.py tissue_series_stdout.txt -- python -B tests/tissue_series_test.py",
     "git": {
       "branch": "UNKNOWN",
