@@ -11,7 +11,7 @@ with sync_playwright() as driver:
     errors=[]
     page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto((root/"pages/pregnancy.html").as_uri())
-    page.click('a[href="pages/allocation.html"]')
+    page.click('a[href="allocation.html"]')
     page.wait_for_selector("#choices button.active")
     assert page.inner_text("#status").startswith("6 of 8")
     assert page.locator("#cases article").count()==8
@@ -38,9 +38,8 @@ with sync_playwright() as driver:
     assert payload["capPercent"]==16.72 and payload["selectedBoth"]==5
     assert payload["results"]==page.evaluate("allocationSnapshot.results")
     assert sum(r["tested"] for r in payload["results"])==15148
-    # Digests are of the source text with CRLF normalized to LF (see src/build_allocation.js).
     for name,digest in payload["sources"].items():
-        assert hashlib.sha256((root/"src"/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==digest,name
+        assert hashlib.sha256((root/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==digest,name  # CRLF read as LF, as the builders do
     assert not errors,errors
     print("Timeline link, cutoffs, manual choice, layout, export and source hashes passed")
     browser.close()

@@ -16,7 +16,7 @@ with sync_playwright() as driver:
     html=Path("pages/stage_view.html").read_text(encoding="utf8")
     js=Path("src/specimen3512.js").read_text(encoding="utf8")
     p.set_content(html[html.index("<style>"):html.index("</style>")+8]+"</head><body><main>"+html[html.index('<div class="controls">',html.index('The first two readings measure')):html.index('<p id="s15Score"')]+"</main></body>")
-    p.add_script_tag(path="stage_network.js")
+    p.add_script_tag(path="src/stage_network.js")
     p.add_script_tag(content="""const el=id=>document.getElementById("s15"+id);
     const playback={ensemble:{rows:[.48,.52].map(x=>({weight:.5,inventory:[x,x,x],remaining:x}))}};
     """+js[js.index(" function sensorRows("):js.index(" function updateForecast()")]+"updatePlan();")

@@ -134,7 +134,9 @@ function regionEquilibrium(model,target){
 if(typeof module!=="undefined")module.exports.regionEquilibrium=regionEquilibrium;
 
 // Build compact piece indices only after the last row can no longer join roots.
-function pieceGraph(model,target){
+// Named pieceModelGraph: stage_piece_graph.js owns the global pieceGraph
+// (records,dims,partition) used by the stage_view worker; the two collided.
+function pieceModelGraph(model,target){
  const {counts,surfaces,dims,step}=model;
  const index=new Map(),codes=[],sizes=[],regions=[],left=[],right=[],weights=[];
  const scale=Math.cbrt(dims.reduce((v,n,k)=>v*n*step[k],1));
@@ -237,7 +239,7 @@ function pieceStep(graph,time,coupling,steps,capture=null,uptake=[0,0],supply=[0
  return {mass,residual,c,consumed,remaining,removed,supplied,unused:Math.max(0,capacity-supplied),added};
 }
 function pieceRefinement(model,target,t,k,record=false,uptake=[0,0],supply=[0,0]){
- const graph=pieceGraph(model,target),changes=[];
+ const graph=pieceModelGraph(model,target),changes=[];
  let previous,answer;
  const frames=[],coarse=[];
  for(const n of [32,64,128]){
@@ -387,7 +389,7 @@ function sparsePiecePool(graph,time,speed,ratio,joint=null){
  const change=Math.max(...["remaining","concentration","selected"].map(k=>Math.abs(fine[k]-coarse[k])));
  return {...fine,change,delta,sparse:true};
 }
-if(typeof module!=="undefined")Object.assign(module.exports,{pieceGraph,pieceStep,pieceRefinement,piecePool,sparsePiecePool});
+if(typeof module!=="undefined")Object.assign(module.exports,{pieceModelGraph,pieceStep,pieceRefinement,piecePool,sparsePiecePool});
 
 // Exact small ensembles or balanced samples across all anatomical labels.
 function pieceEnsemble(graph,time,coupling,uptake,supply,steps=128,independent=null){

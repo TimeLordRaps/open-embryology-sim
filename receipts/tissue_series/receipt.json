@@ -14,7 +14,7 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:aeb5173058fa7d8e61b6ea5523cf3d2a9ec38375a4586f576afffbc2940d147a",
+        "inner_digest": "sha256:169e4f8cd363072ff0c60000b62f43d561237aa6e37ac7b8d652547fe845ed2a",
         "launch": {
           "argv": [
             "python",
@@ -30,7 +30,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "bae21777d13571ab92db88b250132ffc6c19c243a227ad40d354e0ee1e34c8f4",
+          "launch_identity": "df62b79ac4e090ad370179ed83ab734c3a6310e3dc2d100e1a5f185644011b1c",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -109,7 +109,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "9abaf97711023d67ce8c3d80e49bc2b20ac5f783588bb7747bd6ac5887bae26e",
+  "canonical_digest": "e6f9db270717d1665c080ffed2ff1b5ae46e7902a53454959191c3de336d9360",
   "claim_limitations": [
     "Atlas inputs are pinned local files; their redistribution terms are inventoried separately and are not granted by this receipt.",
     "All rates are hypothetical and dimensionless."
@@ -137,14 +137,14 @@
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 2929.9897000000783,
-    "ended_at_utc": "2026-12-16T03:09:02.836280+00:00",
+    "elapsed_ms": 3989.7915000001376,
+    "ended_at_utc": "2026-12-16T04:42:53.195729+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": null,
-    "started_at_utc": "2026-12-16T03:08:59.905766+00:00",
+    "started_at_utc": "2026-12-16T04:42:49.206135+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "09f7108be0ff0e3846dc9ce89cffcd4b552a7d0ae99102955d4456403b0a8f06",
@@ -188,25 +188,25 @@
       "sha256": "fb1f9a3c0d8b01ca20004513d3e0d15ea66244b85584c1710a54ddb33811dae4"
     },
     {
-      "byte_size": 119434,
+      "byte_size": 119459,
       "path": "src/specimen3512.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07"
+      "sha256": "0d2d0d106370fbe91f64ac7d1a33f2bc862cccc4ae3b6f2830f85dad04d4da7b"
     },
     {
-      "byte_size": 38458,
+      "byte_size": 38626,
       "path": "src/stage_network.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b"
+      "sha256": "c830deb739b20bc1f2fcd0efb1db742fc422ccdcc66e32ef179ecea3e6c24508"
     },
     {
-      "byte_size": 40646,
+      "byte_size": 40674,
       "path": "src/atlas_spacing.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "5bd8557c824b746dd869bee45405548afb34fcd5d1a29f9e27c9ba81886955c3"
+      "sha256": "8aa374cb2afb8acfb74b8214d8ab4d3aa6afce5e05ce70f855c94a5c801f07fe"
     },
     {
       "byte_size": 17229,
@@ -244,11 +244,11 @@
       "sha256": "e294aff179c5f6d0bfd7d4190045117ff76211f5c20a285fd794d6437f657173"
     },
     {
-      "byte_size": 7273,
+      "byte_size": 7275,
       "path": "src/extent_forecast.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "d49233e8833f955d4fbe39d2c7b7699df521a38199744ed32aaf0d015e778bbf"
+      "sha256": "f01f4dd5648dadddad571079901e9f0643cf1641bce9e8bed2deebb3db5921b2"
     },
     {
       "byte_size": 4896,
@@ -262,14 +262,14 @@
       "path": "src/guided_catalog.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "e756a898a62f625c059aecdcc94effa6c0cce787fe6d624b302ad628c2363933"
+      "sha256": "990d08005eae6933ee4904bb8ab603bf577724553297945fc02e192297daac2f"
     },
     {
       "byte_size": 1265,
       "path": "src/guided_middle.js",
       "present": true,
       "role": "primary_input",
-      "sha256": "fb8682aca2cc9aab7e03970e6e4448ec49789e75d32ae009e20368f094f53f24"
+      "sha256": "cd90a400f24509e676f70914e7828c52203bb86126aec5e53c03a3ee4ad61b5d"
     },
     {
       "byte_size": 2985,
@@ -623,7 +623,7 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-16T03:09:02.927146+00:00",
+    "captured_at_utc": "2026-12-16T04:42:53.358620+00:00",
     "command_executed": "python -B vstd_capture.py tissue_series_stdout.txt -- python -B tests/tissue_series_test.py",
     "git": {
       "branch": "UNKNOWN",
@@ -645,16 +645,16 @@
     },
     "source_file_hashes": {
       "open-embryology-sim/pages/stage_view.html": "fb1f9a3c0d8b01ca20004513d3e0d15ea66244b85584c1710a54ddb33811dae4",
-      "open-embryology-sim/src/atlas_spacing.js": "5bd8557c824b746dd869bee45405548afb34fcd5d1a29f9e27c9ba81886955c3",
+      "open-embryology-sim/src/atlas_spacing.js": "8aa374cb2afb8acfb74b8214d8ab4d3aa6afce5e05ce70f855c94a5c801f07fe",
       "open-embryology-sim/src/contact_lens.js": "7261bd8eccdeeaf85f693d42b95fbb55ab353f61625b09dc746e3edc909611e0",
       "open-embryology-sim/src/contact_locator.js": "ad57468a11fd3c9708d4c5c8a6209fbdfa6e7b420cc08ddda0e1ab3b0372ad58",
       "open-embryology-sim/src/contact_replay.js": "82f2b88c6a7cdc76b366a1ca5d342c192bc30251e273cc04032db6165fbd118d",
       "open-embryology-sim/src/contact_stages.js": "171cc1cb30de67994de0b0637a90aafeb5216cece8ce37b74956fd90d0a44564",
       "open-embryology-sim/src/contact_volume.js": "e294aff179c5f6d0bfd7d4190045117ff76211f5c20a285fd794d6437f657173",
-      "open-embryology-sim/src/extent_forecast.js": "d49233e8833f955d4fbe39d2c7b7699df521a38199744ed32aaf0d015e778bbf",
+      "open-embryology-sim/src/extent_forecast.js": "f01f4dd5648dadddad571079901e9f0643cf1641bce9e8bed2deebb3db5921b2",
       "open-embryology-sim/src/face_history.js": "4c12c646bc3d153e09df55e2551d1c298224fff8091e2fc1a8104410c54a7e25",
-      "open-embryology-sim/src/guided_catalog.js": "e756a898a62f625c059aecdcc94effa6c0cce787fe6d624b302ad628c2363933",
-      "open-embryology-sim/src/guided_middle.js": "fb8682aca2cc9aab7e03970e6e4448ec49789e75d32ae009e20368f094f53f24",
+      "open-embryology-sim/src/guided_catalog.js": "990d08005eae6933ee4904bb8ab603bf577724553297945fc02e192297daac2f",
+      "open-embryology-sim/src/guided_middle.js": "cd90a400f24509e676f70914e7828c52203bb86126aec5e53c03a3ee4ad61b5d",
       "open-embryology-sim/src/intermediate_grids.js": "167fb067afda5350d1f72d7f1ddf8433a0321953b8e6e23ea52c54376d326b0c",
       "open-embryology-sim/src/intermediate_sample.js": "8a004cdc1adbd42ebb7a32b8c6987fd7cc8aa428912a398eca4623ef0ebefd1b",
       "open-embryology-sim/src/label_surface.js": "364ea1fb038e7c72c941a0146534a96e95e0d730bf46636f5ac00da8d9766ac2",
@@ -667,7 +667,7 @@
       "open-embryology-sim/src/sequence_mesh.js": "04431fb265142aa93967c902891532d5f62e10e419f1eb1e49815f2b9102ffdd",
       "open-embryology-sim/src/sequence_surface.js": "447b94baa890cb78edfebd7311bdb2f42f3f5de7c5aacd5e6d39465cfb33c21b",
       "open-embryology-sim/src/slice_decode.js": "5f0e0941e0028819fd348d3aba5c63446016d255a76879c43d2fe4eae73d31ab",
-      "open-embryology-sim/src/specimen3512.js": "8d188691f9f8e4206a58a616e703b71784190320be320102abdf59c39eaecd07",
+      "open-embryology-sim/src/specimen3512.js": "0d2d0d106370fbe91f64ac7d1a33f2bc862cccc4ae3b6f2830f85dad04d4da7b",
       "open-embryology-sim/src/stage_adaptive.js": "d83324ad62be5e00a5dd9252078d42f9c773746fd792051d330db78659bb1857",
       "open-embryology-sim/src/stage_assembly.js": "9d58e2726410e68d45c4e6d96747e5644f25e4fa773edfd474f87a7f747e686e",
       "open-embryology-sim/src/stage_benchmark.js": "937c4190b8ae09ef7127d13cdf18ffa61bc4543d610369291760f4d652385dae",
@@ -690,7 +690,7 @@
       "open-embryology-sim/src/stage_materials.js": "23c40bbe0c6dec66264b65300f1a183c4b9dd764ebf611dab526670f9c0239ff",
       "open-embryology-sim/src/stage_names.js": "20fe54ec5da5fae57521c19aa6f20f065256e101217e50567a17b41a55311fda",
       "open-embryology-sim/src/stage_native.js": "8a5876cceb425cd4c23814f545cff634f516a983ed68b66b1f6041c01c9ddc0f",
-      "open-embryology-sim/src/stage_network.js": "f06ce6f01c914eca888ea9a8983b50d0246b5883666656d2d54862fc5d85a78b",
+      "open-embryology-sim/src/stage_network.js": "c830deb739b20bc1f2fcd0efb1db742fc422ccdcc66e32ef179ecea3e6c24508",
       "open-embryology-sim/src/stage_oblique.js": "d7ac0a253f17bc13a0b459cc971bd45b8b557bcf7004f5a813996bdf11daaab3",
       "open-embryology-sim/src/stage_pairs.js": "7a525e742be6016687d8e2b46109bf1dc53f7375e9cfa0f5cb6f1dd8624d6cf8",
       "open-embryology-sim/src/stage_palette_audit.js": "97fc5c71da46111a1280659ff3bb530e4fce8a214967ac5ad5970818a98ee7f0",

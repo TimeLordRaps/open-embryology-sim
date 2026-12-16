@@ -2,14 +2,14 @@
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const sources={},modules=[];
 function read(name){
- // Line endings are normalized first, so a Windows checkout (CRLF) and a Linux
- // one (LF) build the same bundle and record the same digest for each source.
+ // Embed and hash the text with every CRLF read as LF, so the worker and its digests
+ // are the same whether the checkout has CRLF, LF or mixed line endings.
  const text=fs.readFileSync(path.join(__dirname,name),"utf8").replace(/\r\n/g,"\n");
- sources[name]=crypto.createHash("sha256").update(text).digest("hex");
+ sources["src/"+name]=crypto.createHash("sha256").update(text).digest("hex");
  return text;
 }
 function include(id){
- if(sources[id.slice(2)+".js"])return;
+ if(sources["src/"+id.slice(2)+".js"])return;
  const source=read(id.slice(2)+".js");
  modules.push(JSON.stringify(id)+":function(module,require){\n"+source+"\n}");
  for(const m of source.matchAll(/require\("(\.\/[a-z_]+)"\)/g))include(m[1]);

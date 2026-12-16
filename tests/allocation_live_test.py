@@ -42,10 +42,9 @@ with sync_playwright() as driver:
         page.click("#save")
     data=json.loads(dl.value.path().read_text())
     assert data["selectedBoth"]==8
-    assert "reference_data.js" in data["sources"]
-    # Digests are of the source text with CRLF normalized to LF (see src/build_allocation_worker.js).
+    assert "src/reference_data.js" in data["sources"]
     for name,digest in data["sources"].items():
-        assert hashlib.sha256((root/"src"/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==digest,name
+        assert hashlib.sha256((root/name).read_bytes().replace(b"\r\n",b"\n")).hexdigest()==digest,name  # CRLF read as LF, as the builders do
     expected=json.loads(subprocess.check_output(["node","src/allocation_steps.js","0","0","6","2","0","16"],cwd=root))
     for key,value in expected.items():
         compare(data[key],value,key)
