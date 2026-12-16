@@ -1,14 +1,14 @@
 {
   "claim": {
-    "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing specimen row or balance outside the printed values falsifies the recorded claim.",
     "id": "EMBRYO-TISSUE-000001",
+    "title": "Tissue series, pool, replenished-liver, and finite-supply scenarios compute over the six atlas specimens",
+    "statement": "The recorded command ran tissue_series_test.py over the six pinned atlas specimens (stages 13, 15, 16, 17, 18, 23), printing per-specimen grid counts, closed-pool balances, replenished-liver scenarios, and finite-supply scenarios. An explicit rerun can compare the captured stdout bytes.",
+    "scope": "Scenario computation over pinned atlas inputs with synthetic dimensionless rates. Balances are internal-consistency checks; the scenarios do not measure embryonic metabolism and must not be read as individual developmental trajectories.",
     "limitations": [
       "Atlas inputs are pinned local files; their redistribution terms are inventoried separately and are not granted by this receipt.",
       "All rates are hypothetical and dimensionless."
     ],
-    "scope": "Scenario computation over pinned atlas inputs with synthetic dimensionless rates. Balances are internal-consistency checks; the scenarios do not measure embryonic metabolism and must not be read as individual developmental trajectories.",
-    "statement": "The recorded command ran tissue_series_test.py over the six pinned atlas specimens (stages 13, 15, 16, 17, 18, 23), printing per-specimen grid counts, closed-pool balances, replenished-liver scenarios, and finite-supply scenarios. An explicit rerun can compare the captured stdout bytes.",
-    "title": "Tissue series, pool, replenished-liver, and finite-supply scenarios compute over the six atlas specimens"
+    "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing specimen row or balance outside the printed values falsifies the recorded claim."
   },
   "command": [
     "python",
@@ -21,9 +21,9 @@
     "tests/tissue_series_test.py"
   ],
   "cwd": ".",
-  "determinism_declared": "UNKNOWN",
-  "evaluator_claims": [],
-  "external_evaluation": null,
+  "repo_dir": "../..",
+  "target_name": "open-embryology-sim-tissue-series-test",
+  "portable_repository_id": "local/open-embryology-sim",
   "inputs": [
     {
       "path": "tests/tissue_series_test.py",
@@ -288,7 +288,10 @@
       "role": "primary_output"
     }
   ],
-  "portable_repository_id": "local/open-embryology-sim",
+  "determinism_declared": "UNKNOWN",
+  "seed": null,
+  "evaluator_claims": [],
+  "external_evaluation": null,
   "provenance_roots": [],
   "refutation_surface": {
     "admissible_refutations": [
@@ -302,18 +305,15 @@
     ],
     "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
     "platform_comparability": {
+      "mechanism_id": "verifier-generic-embryology-tissue-series-1",
       "compatible_platforms": [
         "Windows"
       ],
-      "mechanism_id": "verifier-generic-embryology-tissue-series-1",
       "result_surfaces": [
         "execution",
         "declared_outputs",
         "stdio"
       ]
     }
-  },
-  "repo_dir": "../..",
-  "seed": null,
-  "target_name": "open-embryology-sim-tissue-series-test"
+  }
 }

@@ -14,7 +14,7 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:8bc99e4dee84650cbaa69e163956b6d9764bd9ea6bd1e07aad095a50e62cc892",
+        "inner_digest": "sha256:aeb5173058fa7d8e61b6ea5523cf3d2a9ec38375a4586f576afffbc2940d147a",
         "launch": {
           "argv": [
             "python",
@@ -30,7 +30,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "c884b65aac80c1ee65c7e796fc22ae3006ce461668dfcfd21e75230308b8ef32",
+          "launch_identity": "bae21777d13571ab92db88b250132ffc6c19c243a227ad40d354e0ee1e34c8f4",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -109,7 +109,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "68150cdee57100b72e1932217ebb358f7d79da129455056dc1b65b1ae66df255",
+  "canonical_digest": "9abaf97711023d67ce8c3d80e49bc2b20ac5f783588bb7747bd6ac5887bae26e",
   "claim_limitations": [
     "Atlas inputs are pinned local files; their redistribution terms are inventoried separately and are not granted by this receipt.",
     "All rates are hypothetical and dimensionless."
@@ -137,14 +137,14 @@
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 8463.828199997806,
-    "ended_at_utc": "2026-12-15T14:51:31.055499+00:00",
+    "elapsed_ms": 2929.9897000000783,
+    "ended_at_utc": "2026-12-16T03:09:02.836280+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": null,
-    "started_at_utc": "2026-12-15T14:51:22.591524+00:00",
+    "started_at_utc": "2026-12-16T03:08:59.905766+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "09f7108be0ff0e3846dc9ce89cffcd4b552a7d0ae99102955d4456403b0a8f06",
@@ -153,11 +153,11 @@
   "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing specimen row or balance outside the printed values falsifies the recorded claim.",
   "inputs": [
     {
-      "byte_size": 17708,
+      "byte_size": 18131,
       "path": "tests/tissue_series_test.py",
       "present": true,
       "role": "entrypoint_source",
-      "sha256": "01125b957c81f11aa0842d6f87c1e93feb8b1dfdee5fe8843a32bea72162e0a9"
+      "sha256": "efe0da9eec17ae8bf43d36f632e5c7be1aaef772986f3bf7000cef1bfb078a99"
     },
     {
       "byte_size": 847,
@@ -623,7 +623,7 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-15T14:51:31.355946+00:00",
+    "captured_at_utc": "2026-12-16T03:09:02.927146+00:00",
     "command_executed": "python -B vstd_capture.py tissue_series_stdout.txt -- python -B tests/tissue_series_test.py",
     "git": {
       "branch": "UNKNOWN",
@@ -706,7 +706,7 @@
       "open-embryology-sim/src/stage_slabs.js": "1d0a33ad3462e6dc0937f87f98e2831b2f3cbd2895b5c699fa4b4800ac016104",
       "open-embryology-sim/src/stage_view.js": "59fa76e03c6df0d8baa7c7e71f28e4731e563e05ccda844b92f99d9a693a71aa",
       "open-embryology-sim/src/stage_windows.js": "ce59ef4083e6813cb2d41c87a6aa849b365ab15016d7c933f9ff5543f8afed19",
-      "open-embryology-sim/tests/tissue_series_test.py": "01125b957c81f11aa0842d6f87c1e93feb8b1dfdee5fe8843a32bea72162e0a9",
+      "open-embryology-sim/tests/tissue_series_test.py": "efe0da9eec17ae8bf43d36f632e5c7be1aaef772986f3bf7000cef1bfb078a99",
       "open-embryology-sim/vstd_capture.py": "a5484f23164264387c2b256e4e24b3f6284d6c94e9737514ae1e19893926772a"
     },
     "target_name": "open-embryology-sim-tissue-series-test"

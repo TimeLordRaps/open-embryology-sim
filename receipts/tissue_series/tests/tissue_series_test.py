@@ -4,7 +4,7 @@ import json, math, os
 root=Path(__file__).resolve().parent.parent
 grids=sorted([g for name in ('sequence_grids.js','intermediate_grids.js') for g in json.loads((root/'src'/name).read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))],key=lambda g:g['case'])
 with sync_playwright() as driver:
-    b=driver.chromium.launch(channel='msedge',headless=True)
+    b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     p=b.new_page(viewport=dict(width=1160,height=900))
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
