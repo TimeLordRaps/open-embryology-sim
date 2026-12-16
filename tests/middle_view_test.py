@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+from source_digest import same_source  # line-ending-neutral source check
 import os
 from atlas_6524 import read
 from atlas_boundary import ROOT, load, json, np
@@ -7,7 +8,7 @@ from hashlib import sha256
 import tempfile
 catalog=load('guided_middle.js')
 digest,g=next(iter(catalog['catalog'].items()))
-assert catalog['input']==sha256((ROOT/'src/section_bias.js').read_bytes()).hexdigest()
+assert same_source('src/section_bias.js',catalog['input'])
 from atlas_spacing import scenarios
 published=load('atlas_convention.js')['cases']['CS18-6524']
 raw=read('am')

@@ -75,7 +75,7 @@ with sync_playwright() as driver:
     browser=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)
     for entry in ("anatomy.html","label_stack.html"):
         page=browser.new_page()
-        page.goto(Path(entry).resolve().as_uri())
+        page.goto((Path(__file__).resolve().parent.parent/"pages"/entry).as_uri())
         page.evaluate("""values=>{
           const data=Uint16Array.from(values),dims=[24,4,4],scale={centres:[4,4,4]};
           const path=Array.from({length:24},(_,i)=>120+i);

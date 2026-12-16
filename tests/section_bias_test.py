@@ -1,9 +1,10 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+from source_digest import same_source  # line-ending-neutral source check
 import os
 from section_bias import *
 from playwright.sync_api import sync_playwright
 d=load('section_bias.js')
-assert d['input']==sha256((ROOT/'src/section_sensitivity.js').read_bytes()).hexdigest()
+assert same_source('src/section_sensitivity.js',d['input'])
 prior=load('section_sensitivity.js')
 for key,group in d['scores'].items():
     for name,r in group.items():

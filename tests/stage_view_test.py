@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+import os
 from atlas_boundary import ROOT,fetch
 from atlas_6524 import read
 from playwright.sync_api import sync_playwright

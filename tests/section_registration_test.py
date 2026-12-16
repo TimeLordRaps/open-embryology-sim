@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+from source_digest import same_source  # line-ending-neutral source check
 import os
 from section_registration import *
 from playwright.sync_api import sync_playwright
@@ -21,7 +22,7 @@ np.testing.assert_allclose(project(p,-1,1,4)[0],p[::-1])
 assert project(p,1,.5,4)[1]==7/12
 assert project(p,1,2,4)[0][-1]==12
 d=load('section_registration.js')
-assert sha256((ROOT/'src/section_target.js').read_bytes()).hexdigest()==d['input']
+assert same_source('src/section_target.js',d['input'])
 base=load('section_target.js')
 grids={**load('section_errors.js'),'CS18-6524':load('section_middle.js')}
 names=sorted(grids['CS18-6524']['labels'])

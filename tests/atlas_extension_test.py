@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+from source_digest import same_source  # line-ending-neutral source check
 import os
 from atlas_extension import *
 from itertools import combinations
@@ -12,7 +13,7 @@ trial=list(match(dict(A='a',B='c',C='e',D='d',E='f',F='f',G='b'),entries,{'G'}))
 assert [s for _,s,_ in trial]==['ambiguous identifier','ambiguous name','no exact name','matched','ambiguous name','ambiguous name','original']
 d=load('atlas_extension.js')
 prior=load('atlas_convention.js')['cases']
-assert d['prior']==sha256((ROOT/'src/atlas_convention.js').read_bytes()).hexdigest()
+assert same_source('src/atlas_convention.js',d['prior'])
 assert d['archive']==ARCHIVE and d['workbook']==BOOK and d['cases'].keys()==prior.keys()
 with sync_playwright() as driver:
     b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)

@@ -14,7 +14,7 @@ with sync_playwright() as driver:
         p=browser.new_page(viewport={'width':1120,'height':880})
         errors=[]
         p.on('pageerror',lambda e:errors.append(str(e)))
-        p.goto(Path(page).resolve().as_uri())
+        p.goto((Path(__file__).resolve().parent.parent/"pages"/page).as_uri())
         if page=='anatomy.html':
             p.click('#reconstruct')
         p.set_input_files('#file',dict(name='test.oes',mimeType='application/octet-stream',buffer=raw))

@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent / "src"))  # local modules live in src/
+from source_digest import same_source  # line-ending-neutral source check
 import os
 from atlas_convention import *
 from itertools import combinations
@@ -8,7 +9,7 @@ from playwright.sync_api import sync_playwright
 
 data=load('atlas_convention.js')
 identity=load('atlas_identity.js')
-assert data['identity']==sha256((ROOT/'src/atlas_identity.js').read_bytes()).hexdigest()
+assert same_source('src/atlas_identity.js',data['identity'])
 assert data['workbook']==BOOK and data['archive']==ARCHIVE
 with sync_playwright() as driver:
     b=driver.chromium.launch(channel=None if os.environ.get("SIM_TEST_BROWSER")=="bundled" else os.environ.get("SIM_TEST_BROWSER","msedge"),headless=True)

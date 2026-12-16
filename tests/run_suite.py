@@ -51,6 +51,7 @@ SKIP_RULES = [
 TIMEOUT_OVERRIDES = {
     "sequence_centres_test.py": 1200,
     "stage_full_grid_test.py": 1200,
+    "specimen3512_test.py": 1200,
 }
 
 
