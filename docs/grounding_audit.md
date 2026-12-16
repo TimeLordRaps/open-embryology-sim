@@ -140,7 +140,7 @@ stratification plus (ideally) early gestation.
 | IHME Global Burden of Disease | Uncertainty intervals are standard in GBD output; regional strata | Licence is restrictive for redistribution; terms for derived aggregates |
 | DHS Program | Country/region birth histories, anthropometry | Free registration; redistribution restricted; whether aggregate tables publish CI |
 | INTERGROWTH-21st (existing) | Already the best size prior | Table reuse terms still unverified; does not cover Carnegie stages |
-| Early-embryo morphometry (any source covering weeks 4–8) | Needed to close G1a | Existence, licence, and whether dispersion is published |
+| Kyoto Collection series (`docs/grounding_sources.md` §5: Shiraishi 2015, Nakashima 2012, Hirose 2012, Otani 2008, Nishimura 1968) | Covers Carnegie stages 13–23 with mean ± SD brain/embryo volumes and CRL (closes G1a) | Full-text per-stage `n` and publisher/open-access reuse terms |
 | LSHTM SSA harmonised resource (existing, `docs/grounding_sources.md` §1) | 5.9M birth records, harmonised | Aggregate tables not part of the open download; reuse terms unknown |
 
 The UN IGME row is the only candidate whose *defining feature* is published
