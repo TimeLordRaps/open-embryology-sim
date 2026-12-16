@@ -14,7 +14,7 @@ for i in range(24):
     cases.append(dict(dims=list(grid.shape[::-1]),step=[2,3,5],values=grid.flatten().tolist()))
 script="""
 const {boundaryRows}=require('./src/sequence_surface');
-const {pieceGraph,pieceStep}=require('./src/stage_network');
+const {pieceModelGraph:pieceGraph,pieceStep}=require('./src/stage_network');
 const output=JSON.parse(require('fs').readFileSync(0)).map(model=>{
  const counts=[0,0,0,0];
  for(const id of model.values)counts[id]++;

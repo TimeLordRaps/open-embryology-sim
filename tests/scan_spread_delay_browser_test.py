@@ -31,7 +31,9 @@ with sync_playwright() as driver:
     page.fill("#scanSpread","2.5")
     assert not page.is_disabled("#saveProjection")
     page.fill("#priorDelayWeeks","16")
-    assert not panel.locator("svg").count()
+    # The band chart (selected-schedule intervals) is suppressed when no week
+    # is fully covered; the separate futures projection chart legitimately remains.
+    assert not panel.locator('svg[aria-label^="Selected schedule intervals"]').count()
     assert "Unavailable" in panel.inner_text()
     assert not errors,errors
     browser.close()

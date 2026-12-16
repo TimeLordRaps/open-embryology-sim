@@ -3,11 +3,11 @@ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypt
 const sources={},modules=[];
 function read(name){
  const bytes=fs.readFileSync(path.join(__dirname,name));
- sources[name]=crypto.createHash("sha256").update(bytes).digest("hex");
+ sources["src/"+name]=crypto.createHash("sha256").update(bytes).digest("hex");
  return bytes.toString("utf8");
 }
 function include(id){
- if(sources[id.slice(2)+".js"])return;
+ if(sources["src/"+id.slice(2)+".js"])return;
  const source=read(id.slice(2)+".js");
  modules.push(JSON.stringify(id)+":function(module,require){\n"+source+"\n}");
  for(const m of source.matchAll(/require\("(\.\/[a-z_]+)"\)/g))include(m[1]);

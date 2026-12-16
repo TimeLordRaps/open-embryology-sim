@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Canonical LF checkout everywhere: recorded SHA-256 digests in src/*.js
+# data files must match byte-for-byte on every platform. Blobs are LF;
+# without this pin, Windows checkouts (autocrlf) produce CRLF/mixed bytes
+# and digests recorded there fail on Linux CI.

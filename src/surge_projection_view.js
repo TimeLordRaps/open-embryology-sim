@@ -185,9 +185,12 @@ function mountProjection(input,out,settings,supply){
            };
          }
        }catch(error){
+         const rendered=delays!==null;
          delays=null;
          if(!(error instanceof RangeError))throw error;
-         read("delayResults").textContent=error.message;
+         const panel=read("delayResults");
+         if(rendered)panel.insertAdjacentHTML("beforeend","<p>"+error.message+"</p>");
+         else panel.textContent=error.message;
        }
        showReadiness();
        save.disabled=!delays||!save.onclick;

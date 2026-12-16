@@ -1,5 +1,5 @@
 {
-  "canonical_hash_sha256": "819382bece05724dab80ba2c398f4c13d6d91941dec389c2d881c9cd18292dac",
+  "canonical_hash_sha256": "11e78b9ac18cead1c36166a64d4c7535157002b4075759ded4885d027fc57872",
   "claim_id": "claim_01_sparse_solver_matches_matrix_exponential",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
@@ -14,12 +14,12 @@
   "falsification_condition": "Any network where the solver and the dense exponential differ by more than 1e-10, or a digest mismatch on the bound test source, refutes this claim.",
   "generator": "research/claimgarden_seeds/build_seeds.py",
   "generic_run_receipt_digests": {
-    "stage_network": "24dd6ae547dca4732574fdb9eca9baf15e8c669fbc62bdc0a764f52a1f9d149b",
-    "stage_pool": "f09c0fc304564978982bad11d7b847020ae406eefd9a3acb8655a2e314ce128c",
-    "tissue_series": "9abaf97711023d67ce8c3d80e49bc2b20ac5f783588bb7747bd6ac5887bae26e"
+    "stage_network": "d62b7a837abe383392586eb8a0371107fc8fc7133a7b2ca16ee9694ae70d4683",
+    "stage_pool": "4b500a78066219bb3fa3db551274a81d8ed5b012c7ca4d89cc01a54e91fc09e4",
+    "tissue_series": "34a3b630413405823216d424fb963863b3559d0ee235c59aeaede95137c86e68"
   },
   "scope": "Synthetic dimensionless scenarios on small graphs and six atlas specimens (stages 13-23). No measured metabolic rates, elapsed hours, or physiological requirements are claimed.",
   "statement": "stage_network_test.py compares sparsePiecePool against scipy expm on 61 sparse networks (maximum absolute difference 1.29e-13) and the joint mode on 60 networks (maximum absolute difference 6.51e-15), at tolerance 1e-10.",
   "title": "Sparse uniformization solver matches independent matrix exponential on small networks",
-  "verification_receipt_digest": "91ca37fc7fa914ae57e2ab4b0ee6f3f01a34c6c4ee0fe43596e499b77d6f7827"
+  "verification_receipt_digest": "9835375b1b2fe3e56768ab3ae6a12e31818c32f3645ea70108180ae64e87c16c"
 }

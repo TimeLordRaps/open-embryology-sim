@@ -768,7 +768,7 @@ else (()=>{
          display(rows);
        };
        worker.onmessage=e=>finish(e.data);worker.onerror=()=>finish(null);
-       worker.postMessage({graph:pieceGraph(entry.model,entry.anchorId),t,speed:run.speed,targets:entry.targets});
+       worker.postMessage({graph:pieceModelGraph(entry.model,entry.anchorId),t,speed:run.speed,targets:entry.targets});
      }catch{timeWorker?.terminate();timeWorker=null;display(null)}
      finally{URL.revokeObjectURL(url)}
    }
@@ -811,7 +811,7 @@ else (()=>{
            step();
          };
          worker.onmessage=e=>finish(e.data);worker.onerror=()=>finish(null);
-         worker.postMessage({graph:pieceGraph(entry.model,entry.anchorId),t,speed:run.speed,targets:entry.targets});
+         worker.postMessage({graph:pieceModelGraph(entry.model,entry.anchorId),t,speed:run.speed,targets:entry.targets});
        }catch{timeWorker?.terminate();timeWorker=null;step()}
        finally{URL.revokeObjectURL(url)}
      };
@@ -929,7 +929,7 @@ else (()=>{
      }
      const group=queue[0],{model,row}=group[0];
      try{
-       const graph=pieceGraph(model,row.id);
+       const graph=pieceModelGraph(model,row.id);
        const targets=group.map(({row},i)=>({target:row.id,initial:model.counts[row.id],rate:rates[i]}));
        if(joint){
          for(const job of group)job.targets=targets;
@@ -1050,7 +1050,7 @@ else (()=>{
        }
        const {model,row}=jobs[i];
        out.textContent="Resolving stage "+row.specimen.slice(2,4)+" · "+(i+1)+" of "+jobs.length;
-       try{worker.postMessage([pieceGraph(model,row.id),time,speed,ratio])}catch{record(null)}
+       try{worker.postMessage([pieceModelGraph(model,row.id),time,speed,ratio])}catch{record(null)}
      }
      function record(result){
        if(worker!==poolWorker)return;
@@ -1474,7 +1474,7 @@ else (()=>{
        area.value="";
        el("Observations").hidden=false;el("Field").value="spread";updateForecast();
      };
-     current.graph=pieceGraph(data,pairId);
+     current.graph=pieceModelGraph(data,pairId);
      scenarioWorker.postMessage([current.graph,current.t,current.k,current.uptake,current.supply,128,independent]);
    }catch{fail()}
  };
