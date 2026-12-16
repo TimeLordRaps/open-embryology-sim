@@ -58,7 +58,7 @@ assert.equal(caught,27*3*2);
 
 // 4. Falsification: a small change in any one coefficient is caught. The three mean
 // terms and the SD intercept are pinned to 0.5%. The SD slope moves the 10th and
-// 90th centiles by only 1.28*0.0337*GA*change g/dL, so with whole-g/L cells it is
+// 90th centiles by only 1.28*0.0033721*GA*change g/dL (about 0.017 g/L per 1% at 40 weeks), so with whole-g/L cells it is
 // pinned to 3% (it first slips at about 1.3% upward and 2.7% downward).
 const meanTerms=[12.43805,-0.0001386961,0.0936269], sdTerms=[0.9853879,0.0033721];
 const build=(m,s)=>({
