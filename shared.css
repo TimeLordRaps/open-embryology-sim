@@ -19,6 +19,8 @@ a{color:#9debc8} svg{width:100%;display:block} .control{display:grid;grid-templa
 #calendarComparison #sitePlans th:first-child{width:24%}
 #calendarComparison select{max-width:100%}
 @media(max-width:520px){#calendarComparison table{font-size:12px}}
+#jointModels table{font-variant-numeric:tabular-nums;table-layout:fixed;overflow-wrap:anywhere}
+@media(max-width:520px){#jointModels table{font-size:12px}}
 #readiness{margin-top:24px}
 #readiness table{table-layout:fixed;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #readiness .supplyControls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px 24px;margin-bottom:20px}
