@@ -11,10 +11,12 @@ with sync_playwright() as driver:
     page.goto((Path(__file__).resolve().parent.parent / "pages" / "surge.html").resolve().as_uri())
     page.click("#scanDelays summary")
     panel=page.locator("#delayResults")
+    # The scan-spread band chart; later sections of the panel draw their own charts.
+    band=panel.locator('svg[aria-label^="Selected schedule intervals"]')
     page.fill("#elapsed","50")
     page.fill("#reportDelay","6")
     page.fill("#scanSpread","5")
-    assert panel.locator("svg line").count()==4
+    assert band.locator("line").count()==4
     assert "Fixed scan" in panel.inner_text()
     assert page.evaluate("document.documentElement.scrollWidth<=390")
     with page.expect_download() as download:
@@ -31,7 +33,7 @@ with sync_playwright() as driver:
     page.fill("#scanSpread","2.5")
     assert not page.is_disabled("#saveProjection")
     page.fill("#priorDelayWeeks","16")
-    assert not panel.locator("svg").count()
+    assert not band.count()
     assert "Unavailable" in panel.inner_text()
     assert not errors,errors
     browser.close()

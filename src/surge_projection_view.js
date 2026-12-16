@@ -51,9 +51,10 @@ function mountProjection(input,out,settings,supply){
      let readiness=null,networkTiming=null,placement=null,showReadiness=()=>{};
      function refreshDelays(){
        delays=null;
+       let studyShown=false;
        try{
          delays=reportDelayStudy(replay,read("reportDelay").valueAsNumber,read("priorDelayWeeks").valueAsNumber,read("sharedPriorDelay").checked,read("scanSpread").valueAsNumber,read("combineScans").checked);
-         showReportDelays(delays);
+         showReportDelays(delays);studyShown=true;
          if(!out.baseline||!out.selected)throw RangeError("Network timing unavailable without an assigned schedule.");
          backlog=forecastBacklog(out,replay,delays);
          read("delayResults").insertAdjacentHTML("beforeend",'<h3>How many scan updates are outstanding?</h3>'+
@@ -187,7 +188,9 @@ function mountProjection(input,out,settings,supply){
        }catch(error){
          delays=null;
          if(!(error instanceof RangeError))throw error;
-         read("delayResults").textContent=error.message;
+         // Keep the report delay study when only the network sections are unavailable.
+         if(studyShown){const note=document.createElement("p");note.textContent=error.message;read("delayResults").append(note);}
+         else read("delayResults").textContent=error.message;
        }
        showReadiness();
        save.disabled=!delays||!save.onclick;

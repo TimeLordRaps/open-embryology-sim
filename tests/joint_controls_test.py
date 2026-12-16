@@ -13,7 +13,8 @@ assert js.count(hook)==html.count(tag)==1
 fixture="""
 const g=grids[0];
 const surfaces=g.counts.map((n,i)=>({contacts:{},interfaces:[],pieces:n&&i?[[i,n,i]]:[],owners:[]}));
-models.set(g.case,{...g,surfaces,step:[1,1,1],points:g.counts.map(()=>[])});
+// Build labels the way loaded specimens get them, so per-tissue lookups work.
+models.set(g.case,{...intermediateModel(g,{sums:g.counts.map(()=>[0,0,0])}),surfaces,step:[1,1,1],points:g.counts.map(()=>[])});
 """
 with NamedTemporaryFile(dir=root/'pages',suffix='.js',mode='w',encoding='utf8',delete=False) as script:
     source=Path(script.name)
