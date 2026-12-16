@@ -160,6 +160,44 @@ Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
 - **Unknown:** Exact `n` and dispersion on $D$, $w$, and metabolic uptake
   for weeks 4–8 specifically (pending researcher follow-up).
 
+## 9. WHO Global Health Observatory (GHO) OData API
+
+- **What:** Country- and region-level maternal, neonatal, and perinatal health
+  indicators via the public OData endpoint (`ghoapi.azureedge.net`, no
+  authentication or API key required).
+- **Access:** **CC BY 4.0** (WHO Terms and Conditions for Datasets, verified
+  2026-12-16; third-party-credited indicators excluded from WHO CC BY).
+- **Usable here:** Programmatic source for meta-aggregate regional priors
+  alongside UN IGME (§6).
+- **Unknown:** Indicator-by-indicator availability of `n` and uncertainty
+  bounds for specific perinatal/growth metrics.
+
+## 10. Open-access CS14–23 morphometry candidate (*PLOS ONE*, urinary collecting system)
+
+- **What:** *"Branching morphogenesis of the urinary collecting system in the
+  human embryonic metanephros"* (*PLOS ONE*, open access / PMC) — reports
+  crown-rump length means, SDs, and stage sample sizes (`n ≈ 10–12` per
+  stage) across Carnegie stages 19–23 (plus metanephros/UCS morphometry).
+- **Access:** *PLOS ONE* articles are **CC BY 4.0** (per-article license and
+  exact DOI/PMC ID still to be pinned in-tree before any table transcription).
+- **Usable here:** Can be combined as a **meta-aggregate** with Santos et al.
+  (*eLife* 88584, CS13–18, `src/stage_replicates.py`) and Kyoto Collection
+  summaries (§5) to span CS13–23 with explicit per-stage `n` and SD.
+- **Unknown:** Exact DOI, exact per-stage `n` (including CS14–18), and
+  fixation-shrinkage comparability across collections.
+
+## 11. Maternal haemoglobin cohort context (PMC7788439, `src/maternal.js`)
+
+- **What:** *"International values for haemoglobin distributions in healthy
+  pregnant women"* (*EClinicalMedicine* 2020, PMC7788439; INTERGROWTH-21st
+  Fetal Growth Longitudinal Study).
+- **Cohort & variance:** **n = 3,502** women across 8 sites (Brazil, China,
+  India, Italy, Kenya, Oman, UK, USA); within-site variance accounted for
+  **47%** of total variance vs. **13%** between-site variance.
+- **Remaining gap (`G3`):** `src/maternal.js` still stores 10th/50th/90th
+  centiles without per-week `n` or CIs; per-week sample counts from the full
+  text remain to be checked.
+
 ## Grounding rules for this project
 
 1. No external dataset is bundled without verified redistribution terms.
