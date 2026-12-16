@@ -25,8 +25,8 @@ with sync_playwright() as driver:
     p.goto((ROOT/'pages/stage_view.html').as_uri())
     if os.getenv("UPTAKE_STUDY"):
         p.evaluate("""()=>{
-          const build=pieceGraph;
-          pieceGraph=(...args)=>window.studyGraph=build(...args);
+          const build=pieceModelGraph;
+          pieceModelGraph=(...args)=>window.studyGraph=build(...args);
         }""")
     p.click('#s15 > summary')
     def load(data):

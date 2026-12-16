@@ -1,6 +1,7 @@
 
 *{box-sizing:border-box}body{background:#0d2023;color:#eff6ee;font:16px/1.5 system-ui;margin:auto;padding:30px 5%;max-width:1350px}
 header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row>*{min-width:0}select{max-width:100%}
 header{border-bottom:1px solid #395154;padding-bottom:16px}small,summary{color:#8bdbbd;letter-spacing:.06em}
 h1{font:normal clamp(36px,5vw,64px) Georgia;margin:28px 0 6px}h2{font:normal 26px Georgia;margin:0 0 14px}
 p{color:#bed0cf;margin:4px 0 20px}button,select,input{background:#102629;color:inherit;border:1px solid #527476;border-radius:6px;padding:9px;font:inherit}
