@@ -13,7 +13,7 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:470107ff5650d2bc2c6a355fa65364ee170ac4ace8af3c11b5bf00248f012aed",
+        "inner_digest": "sha256:d7e86ab099d9fc2dc23f9500bfffa600d69d5b5d4fde47a930e0aee04cfb00a6",
         "launch": {
           "argv": [
             "python",
@@ -28,7 +28,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "f07c7b49b6a57b75572aa65223aeec472dbb61979a431e468b34b16aadf3e663",
+          "launch_identity": "a7062a391473a3caf63ff6651e8bc0bac5b27be965a40c361dab3ff7b5aef557",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -107,7 +107,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "bc9e827c7692fed0e76ad268f3101af11fc2bedbcba89089c3c6f0398c0477a8",
+  "canonical_digest": "4b500a78066219bb3fa3db551274a81d8ed5b012c7ca4d89cc01a54e91fc09e4",
   "claim_limitations": [
     "Synthetic fixtures only.",
     "Convergence is demonstrated on the declared fixtures, not proven for arbitrary graphs."
@@ -134,14 +134,14 @@
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 188.87719999838737,
-    "ended_at_utc": "2026-12-16T05:52:39.235338+00:00",
+    "elapsed_ms": 148.43329999712296,
+    "ended_at_utc": "2026-12-16T06:42:57.437037+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": null,
-    "started_at_utc": "2026-12-16T05:52:39.045644+00:00",
+    "started_at_utc": "2026-12-16T06:42:57.288220+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "9ee7ce4197a2bc95cd11846b49aa37d46472632d7931992f7bff799fa18208b4",
@@ -200,7 +200,7 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-16T05:52:39.396897+00:00",
+    "captured_at_utc": "2026-12-16T06:42:57.503946+00:00",
     "command_executed": "python -B vstd_capture.py stage_pool_stdout.txt -- node tests/stage_pool_test.js",
     "git": {
       "branch": "UNKNOWN",

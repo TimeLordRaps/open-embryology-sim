@@ -13,7 +13,7 @@
       "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
       "parent_process_observation": {
         "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
-        "inner_digest": "sha256:c778bbbdb7f1ca851ea8079362f837e845c23c30c7f5fd3e8bbb2d3b7a017be5",
+        "inner_digest": "sha256:084f1a58b476537dde0f378d2703bd9a5a45e0d5c721d3317a53d8a668b34870",
         "launch": {
           "argv": [
             "python",
@@ -29,7 +29,7 @@
           "declared_cwd": ".",
           "declared_cwd_portability": "PORTABLE_RELATIVE",
           "launch_attempted": "YES",
-          "launch_identity": "3b608a57ad713187c1ce1deca46cd84fd2d2f8b0caa7a2a7a2629e6520d73f46",
+          "launch_identity": "05103e3936ebee98f9eadb1d5d048c49a11a6add1fbb51d5a5fcd4199de8e3da",
           "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
           "shell": false,
           "stderr_retention_limit_bytes": 65536,
@@ -108,7 +108,7 @@
       "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
     }
   },
-  "canonical_digest": "9a5bab879e4df05077b2e5a6f94f4021bcfc598aec5b546f35cb0ea8e07544da",
+  "canonical_digest": "d62b7a837abe383392586eb8a0371107fc8fc7133a7b2ca16ee9694ae70d4683",
   "claim_limitations": [
     "Synthetic graphs only; atlas specimens are exercised by the browser suite, not by this manifest.",
     "Agreement is against scipy expm as an independent implementation, not against measured data.",
@@ -137,14 +137,14 @@
     ],
     "cwd": ".",
     "determinism_declared": "UNKNOWN",
-    "elapsed_ms": 12258.014300001378,
-    "ended_at_utc": "2026-12-16T05:53:01.660738+00:00",
+    "elapsed_ms": 7387.099800002034,
+    "ended_at_utc": "2026-12-16T06:43:10.279896+00:00",
     "exit_code": 0,
     "outcome": "COMPLETED",
     "platform_system": "Windows",
     "python_version": "3.12.8",
     "seed_declared": "59",
-    "started_at_utc": "2026-12-16T05:52:49.402508+00:00",
+    "started_at_utc": "2026-12-16T06:43:02.893003+00:00",
     "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "stderr_snippet": "",
     "stdout_sha256": "c08538b487d1fa20e54a8826d790e56254bd928b24535fe625ffeb4296ac0c47",
@@ -196,7 +196,7 @@
   },
   "schema_version": "VSTD-1",
   "source_state": {
-    "captured_at_utc": "2026-12-16T05:53:01.876008+00:00",
+    "captured_at_utc": "2026-12-16T06:43:10.362389+00:00",
     "command_executed": "python -B vstd_capture.py stage_network_stdout.txt -- python -B tests/stage_network_test.py",
     "git": {
       "branch": "UNKNOWN",
