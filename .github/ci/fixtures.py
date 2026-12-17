@@ -119,6 +119,12 @@ def validate(root, strict=False, report_path=None):
                 for n in have:
                     if n in problems:
                         continue
+                    sibling = next((m for m in problems if m in entries and m != n
+                                    and entries[m]["generator"] == entries[n]["generator"]), None)
+                    if sibling:  # built by the same generator run as an invalid fixture
+                        problems[n] = f"built together with invalid {sibling}"
+                        changed = True
+                        continue
                     for rel, digest in entries[n]["inputs"].items():
                         name = Path(rel).name
                         if FIXTURE.match(name) and name in problems:
@@ -166,35 +172,46 @@ def build(root, jobs, report_path=None):
     by_pid = {}
     for f in trace.glob("*.jsonl"):
         pid = f.name.split("-")[0]
-        rec = by_pid.setdefault(pid, {"argv": None, "files": set()})
+        rec = by_pid.setdefault(pid, {"argv": None, "files": set(), "writes": set()})
         for line in f.read_text(encoding="utf-8").splitlines():
             item = json.loads(line)
             if "argv" in item and item["argv"]:
                 rec["argv"] = item["argv"]
-            for kind in ("read", "exists"):
+            for kind in ("read", "exists", "write"):
                 if kind in item:
                     p = Path(item[kind])
                     if root in p.parents:
-                        rec["files"].add(p.relative_to(root).as_posix())
+                        rec["writes" if kind == "write" else "files"].add(p.relative_to(root).as_posix())
     shutil.rmtree(trace, ignore_errors=True)
-    inputs_of = {}
+    inputs_of, writer_of = {}, {}
     for rec in by_pid.values():
         if rec["argv"]:
-            inputs_of.setdefault(tuple(Path(rec["argv"][0]).name if i == 0 else a for i, a in enumerate(rec["argv"])), set()).update(rec["files"])
+            cmd = tuple(Path(rec["argv"][0]).name if i == 0 else a for i, a in enumerate(rec["argv"]))
+            inputs_of.setdefault(cmd, set()).update(rec["files"])
+            for w in rec["writes"]:
+                writer_of.setdefault(w, cmd)
     path = root / MANIFEST
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     entries = old.get("fixtures", {}) if old.get("schema") == SCHEMA and old.get("tools") == tools() else {}
     built_now = [n for n in present(root) if n not in before]
+    orphans = []
     for n in built_now:
-        gen, _mode = plan[n]
-        files = inputs_of.get((gen, *gf.ARGS.get(n, [])), set())
+        if n in plan:  # a planned output
+            gen, _mode = plan[n]
+            cmd = (gen, *gf.ARGS.get(n, []))
+        elif f"src/{n}" in writer_of:  # a side output, written by another fixture's generator
+            cmd = writer_of[f"src/{n}"]
+        else:
+            orphans.append(n)
+            continue
+        files = set(inputs_of.get(cmd, set()))
         files.discard(f"src/{n}")  # its own output (stdout fixtures are written by the wrapper)
-        entries[n] = {"generator": " ".join(["node", "src/" + gen, *gf.ARGS.get(n, [])]),
+        entries[n] = {"generator": " ".join(["node", "src/" + cmd[0], *cmd[1:]]),
                       "sha256": sha(root / "src" / n),
                       "inputs": {f: (sha(root / f) if (root / f).is_file() else None) for f in sorted(files)}}
     entries = {n: e for n, e in entries.items() if (root / "src" / n).exists()}
     path.write_text(json.dumps({"schema": SCHEMA, "tools": tools(), "fixtures": entries}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    untraced = [n for n in built_now if not entries[n]["inputs"]]
+    untraced = [n for n in built_now if n not in entries or not entries[n]["inputs"]]
     print(f"build: {len(built_now)} built in {seconds}s, {len(before)} reused, {len(entries)} in manifest"
           + (f", {len(untraced)} with no traced inputs: {untraced}" if untraced else ""))
     write_report(report_path, {"built": len(built_now), "reused": len(before), "seconds": seconds,

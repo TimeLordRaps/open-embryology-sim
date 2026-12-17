@@ -22,6 +22,7 @@ const helper = require("./helper");
 const table = fs.readFileSync(require.resolve("./table_data.js"), "utf8");
 const out = { total: helper.total(JSON.parse(table.replace("module.exports=", ""))) };
 fs.writeFileSync(path.join(__dirname, "allocation_alpha.json"), JSON.stringify(out) + "\\n"); // write
+fs.writeFileSync(path.join(__dirname, "allocation_alpha_side.json"), JSON.stringify({ side: out.total }) + "\\n"); // side output
 """
 BETA = """const fs = require("node:fs"), path = require("node:path");
 const alpha = require("./allocation_alpha.json");
@@ -74,7 +75,8 @@ def main():
         code, out = quiet(fixtures.build, repo, 2)
         assert code == 0, out
         manifest = json.loads((repo / fixtures.MANIFEST).read_text())["fixtures"]
-        assert {"allocation_alpha.json", "allocation_beta.json"} <= set(manifest), manifest
+        assert {"allocation_alpha.json", "allocation_alpha_side.json", "allocation_beta.json"} <= set(manifest), manifest
+        assert manifest["allocation_alpha_side.json"]["generator"] == manifest["allocation_alpha.json"]["generator"], manifest
         alpha_inputs = set(manifest["allocation_alpha.json"]["inputs"])
         assert {"src/allocation_alpha.js", "src/helper.js", "src/table_data.js"} <= alpha_inputs, alpha_inputs
         assert "src/allocation_alpha.json" in manifest["allocation_beta.json"]["inputs"], manifest["allocation_beta.json"]
@@ -84,7 +86,7 @@ def main():
 
         # 1. Nothing changed: the restored fixtures are valid and kept.
         code, out = quiet(fixtures.validate, repo)
-        assert code == 0 and "3 valid, 0 invalid (warm)" in out, out
+        assert code == 0 and "4 valid, 0 invalid (warm)" in out, out
 
         # 2. A data file read only through readFileSync changes. The old key misses
         #    it; the new key and the manifest both catch it, and the dependent
@@ -98,7 +100,7 @@ def main():
         assert not (repo / "src" / "allocation_alpha.json").exists() and not (repo / "src" / "allocation_beta.json").exists()
         # ... and the rebuild picks up the new input.
         code, out = quiet(fixtures.build, repo, 2)
-        assert code == 0 and "2 built" in out and "1 reused" in out, out
+        assert code == 0 and "3 built" in out and "1 reused" in out, out
         assert json.loads((repo / "src" / "allocation_beta.json").read_text()) == {"doubled": 14}
         restore(repo, built)
         (repo / "src" / "table_data.js").write_text("module.exports=[1,2,3]\n")
@@ -115,24 +117,33 @@ def main():
         # 4. Edited fixture bytes are rejected even when every input is unchanged.
         (repo / "src" / "allocation_beta.json").write_text('{"doubled": 999}\n')
         code, out = quiet(fixtures.validate, repo)
-        assert "INVALID allocation_beta.json: fixture bytes differ" in out and "2 valid, 1 invalid (partial)" in out, out
+        assert "INVALID allocation_beta.json: fixture bytes differ" in out and "3 valid, 1 invalid (partial)" in out, out
         code, out = quiet(fixtures.build, repo, 2)
-        assert code == 0 and "1 built" in out and "2 reused" in out, out
+        assert code == 0 and "1 built" in out and "3 reused" in out, out
         assert json.loads((repo / "src" / "allocation_beta.json").read_text()) == {"doubled": 12}
+
+        # 4b. An edited side output (a second file one generator writes) takes its
+        #     planned sibling with it, so the generator really reruns.
+        (repo / "src" / "allocation_alpha_side.json").write_text('{"side": 0}\n')
+        code, out = quiet(fixtures.validate, repo)
+        assert "INVALID allocation_alpha.json: built together with invalid allocation_alpha_side.json" in out, out
+        code, out = quiet(fixtures.build, repo, 2)
+        assert code == 0 and "3 built" in out, out
+        assert json.loads((repo / "src" / "allocation_alpha_side.json").read_text()) == {"side": 6}
 
         # 5. A different Node or Python than the one that built them rejects all.
         data = json.loads((repo / fixtures.MANIFEST).read_text())
         data["tools"] = dict(data["tools"], node="v0.0.0")
         (repo / fixtures.MANIFEST).write_text(json.dumps(data))
         code, out = quiet(fixtures.validate, repo)
-        assert "0 valid, 3 invalid (rejected)" in out, out
+        assert "0 valid, 4 invalid (rejected)" in out, out
 
         # 6. Fixtures restored without a manifest are not trusted.
         restore(repo, built)
         (repo / fixtures.MANIFEST).unlink()
         code, out = quiet(fixtures.validate, repo)
         assert "no fixture manifest was restored" in out, out
-    print("PASS fixture cache: unchanged inputs reuse; a changed data file, helper module, fixture byte, "
+    print("PASS fixture cache: unchanged inputs reuse; a changed data file, helper module, fixture byte, side output, "
           "tool version or missing manifest each invalidates (with dependents) and rebuilds")
     return 0
 

@@ -11,7 +11,7 @@ if (dir) {
   try { threadId = require("worker_threads").threadId; } catch (e) {}
   const out = path.join(dir, `${process.pid}-${threadId}.jsonl`);
   const seen = new Set();
-  const write = fs.appendFileSync;
+  const write = fs.appendFileSync.bind(fs);
   write(out, JSON.stringify({ argv: process.argv.slice(1), cwd: process.cwd() }) + "\n");
   const note = (kind, file) => {
     if (typeof file !== "string" && !(file instanceof URL)) return;
@@ -34,11 +34,22 @@ if (dir) {
       return orig.call(this, file, flags, ...rest);
     };
   }
+  // Writes are recorded too, so a file a generator writes besides its planned
+  // output (a side output) is attributed to the generator that wrote it.
+  for (const name of ["writeFileSync", "writeFile", "createWriteStream", "appendFileSync"]) {
+    const orig = fs[name];
+    fs[name] = function (file, ...rest) { if (file !== out) note("write", file); return orig.call(this, file, ...rest); };
+  }
+  for (const name of ["renameSync", "copyFileSync"]) {
+    const orig = fs[name];
+    fs[name] = function (from, to, ...rest) { note("write", to); return orig.call(this, from, to, ...rest); };
+  }
   const origExists = fs.existsSync;
   fs.existsSync = function (file) { note("exists", file); return origExists.call(this, file); };
   if (fs.promises) {
-    const origP = fs.promises.readFile;
+    const origP = fs.promises.readFile, origW = fs.promises.writeFile;
     fs.promises.readFile = function (file, ...rest) { note("read", file); return origP.call(this, file, ...rest); };
+    fs.promises.writeFile = function (file, ...rest) { note("write", file); return origW.call(this, file, ...rest); };
   }
   for (const ext of [".js", ".json"]) {
     const orig = Module._extensions[ext];
