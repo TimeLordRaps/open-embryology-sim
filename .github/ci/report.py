@@ -129,6 +129,42 @@ def gate(directory, needs, config_path):
     return 1 if problems else 0
 
 
+def full(directory, needs, sha):
+    """Fail unless every full-suite job succeeded and both test tiers reported
+    on the commit under test with no failure and no unexpected skip."""
+    problems = [f"job `{job}` finished as `{info.get('result')}`, not success"
+                for job, info in sorted(needs.items()) if info.get("result") != "success"]
+    reports = {}
+    for p in Path(directory).rglob("*.json"):
+        try:
+            r = json.loads(p.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if isinstance(r, dict) and "tier" in r:
+            reports[r["tier"]] = r
+    rows = []
+    for tier in ("offline", "outside"):
+        r = reports.get(tier)
+        if not r:
+            problems.append(f"no {tier}-tier report")
+            continue
+        c = r["counts"]
+        rows.append(f"| {tier} | {r['selected']} | {c['PASS']} | {c['FAIL']} | {c['SKIP']} | {r.get('wall_seconds')} s |")
+        if c["FAIL"] or r.get("unexpected_skips"):
+            problems.append(f"{tier} tier: {c['FAIL']} failed, unexpected skips {r.get('unexpected_skips') or 'none'}")
+        if r.get("sha") != sha:
+            problems.append(f"{tier} report is for {r.get('sha')}, not {sha}")
+    text = (f"## Full suite at `{sha}`\n\n| tier | selected | passed | failed | skipped | wall |\n|---|---:|---:|---:|---:|---:|\n"
+            + "\n".join(rows) + "\n\n" + "".join(f"- `{j}`: {i.get('result')}\n" for j, i in sorted(needs.items()))
+            + ("\n**Problems:**\n" + "".join(f"- {x}\n" for x in problems) if problems else "\nAll full-suite jobs passed.\n"))
+    print(text)
+    out = os.environ.get("GITHUB_STEP_SUMMARY")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+    return 1 if problems else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -138,7 +174,13 @@ def main(argv=None):
     g.add_argument("--dir", required=True)
     g.add_argument("--needs", required=True, help="the workflow's toJSON(needs)")
     g.add_argument("--config", default=str(HERE / "tiers.json"))
+    f = sub.add_parser("full")
+    f.add_argument("--dir", required=True)
+    f.add_argument("--needs", required=True)
+    f.add_argument("--sha", required=True)
     args = ap.parse_args(argv)
+    if args.command == "full":
+        return full(args.dir, json.loads(args.needs), args.sha)
     if args.command == "summary":
         return summary(args.reports)
     return gate(args.dir, json.loads(args.needs), args.config)

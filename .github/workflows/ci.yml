@@ -396,18 +396,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Every full-suite job succeeded
-        shell: bash
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/ci
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: reports
+          pattern: "full-*-report"
+      - name: Every full-suite job and test tier passed
         env:
           NEEDS: ${{ toJSON(needs) }}
           SHA: ${{ needs.target.outputs.sha }}
-        run: |
-          set -o pipefail
-          echo "## Full suite at \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "$NEEDS" | python3 -c '
-          import json, sys
-          needs = json.load(sys.stdin)
-          bad = {j: i["result"] for j, i in needs.items() if i["result"] != "success"}
-          for j, i in sorted(needs.items()):
-              print(f"- `{j}`: {i[\"result\"]}")
-          sys.exit(1 if bad else 0)' | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 -B .github/ci/report.py full --dir reports --needs "$NEEDS" --sha "$SHA"
