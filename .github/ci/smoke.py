@@ -55,7 +55,9 @@ def offline_sources(root):
 
 
 def plan(root, config, base, everything):
-    pages = sorted(p for p in (root / "pages").glob("*.html") if not p.name.endswith(".template.html"))
+    # Hidden files (e.g. a stray editor recovery copy) are not app pages: nothing links to them.
+    pages = sorted(p for p in (root / "pages").glob("*.html")
+                   if not p.name.endswith(".template.html") and not p.name.startswith("."))
     bundles = offline_sources(root)
     targets = {}
     for name in config["baseline"]:
