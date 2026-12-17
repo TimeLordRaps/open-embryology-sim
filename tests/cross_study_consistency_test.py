@@ -1,12 +1,7 @@
-"""Cross-study consistency and contradiction checks across grounding sources.
+"""Descriptive comparisons, not validation or interchangeability tests.
 
-Tests quantitative agreement and known discrepancies between independent
-published standards without modifying or extrapolating them:
-  1. Rousian (2010) Predict Study EV(GA) vs EV(INTERGROWTH meanCRL(GA))
-     across their shared 58-90 day gestational age window.
-  2. Live 3D-US EV (Rousian 2010) vs fixed Kyoto Collection MR microscopy
-     (Nakashima 2012) at CS17 and CS23 (fixation shrinkage vs live tissue).
-  3. Santos et al. (2024) eLife 88584 CS18 CRL vs PLOS ONE CS19 CRL.
+Compare the corrected Rousian age fit to its CRL fit fed with INTERGROWTH
+mean CRL, and record the Kyoto CS23 comparison without treating stage as age.
 """
 import json
 import subprocess
@@ -31,24 +26,16 @@ for ga_days, mean_crl in pairs:
     ev_crl = ev_cm3_from_crl_mm(mean_crl)
     ratios.append((ga_days, mean_crl, ev_crl / ev_ga))
 
-# Known cross-study contradiction: plugging INTERGROWTH-21st meanCrl(GA) into
-# Rousian (2010) EV(CRL) yields 1.53x to 2.49x higher volume than Rousian's
-# own EV(GA) across 58-90d (peak 2.49x at 70d: INTERGROWTH meanCrl=32.63 mm vs
-# Rousian's implied ~23.3 mm at 70d). Mixing standards without aligning GA
-# definition / population baseline introduces >2x volume error.
-peak_ratio = max(r for _, _, r in ratios)
-assert 2.4 < peak_ratio < 2.6, ratios
-assert all(1.5 < r < 2.6 for _, _, r in ratios), ratios
-print("Rousian EV(INTERGROWTH meanCRL) / EV(GA) ratios (58-90d):",
-      [(d, round(r, 3)) for d, _, r in ratios])
-
-# 2. Fixed Kyoto MR microscopy (Nakashima 2012) vs live 3D-US EV (Rousian 2010) at CS23.
-# CS23 (~56d post-fertilization ≈ 70d LMP; classic CRL 27-31 mm):
-# Nakashima 2012 fixed volume = 1.357 cm^3 (1357.28 ± 392.20 mm^3).
-nakashima_cs23_cm3 = 1.35728
+# Rousian's 2012 corrigendum: doi:10.1093/humrep/des135.
+assert [d for d, _, _ in ratios] == list(range(58, 91, 4))
+assert all(0.609 < r < 0.992 for _, _, r in ratios), ratios
+peak_day, _, peak_ratio = max(ratios, key=lambda row: row[2])
+assert peak_day == 70 and abs(peak_ratio - 0.990536) < 1e-6
+print("CRL-fed / corrected age-fit ratios:", [(d, round(r, 3)) for d, _, r in ratios])
+# Nakashima et al. (2012), doi:10.1111/j.1741-4520.2011.00345.x.
+# This is fixed specimen MRI by Carnegie stage, not a matched 70-day cohort.
+nakashima_cs23_cm3 = 1357.28 / 1000
 rousian_70d_cm3 = ev_cm3_from_ga_days(70.0)
-# Fixed tissue should not exceed 2x live GA-predicted volume and stays within ~20% here.
-assert 0.5 < nakashima_cs23_cm3 / rousian_70d_cm3 < 1.5, (nakashima_cs23_cm3, rousian_70d_cm3)
-print(f"CS23 volume check: Nakashima fixed={nakashima_cs23_cm3:.3f} cm^3 vs Rousian(70d)={rousian_70d_cm3:.3f} cm^3")
-
-print("PASS cross_study_consistency: Rousian/INTERGROWTH and Kyoto/Predict cross-checks verified")
+assert abs(rousian_70d_cm3 - 3.6411225920152037) < 1e-12
+assert abs(nakashima_cs23_cm3 / rousian_70d_cm3 - 0.37276418) < 1e-6
+print(f"Descriptive CS23/70-day comparison: {nakashima_cs23_cm3:.3f} vs {rousian_70d_cm3:.3f} cm^3")

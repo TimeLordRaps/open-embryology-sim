@@ -62,7 +62,7 @@ function gaFromCrl(millimetres){
 // Range of gestational age that a CRL leaves open, at +/- z SD (default 1.96, 95%).
 // envelopeLow/envelopeHigh widen the interval to the larger of sdGa and sdFromCrl.
 function datingInterval(millimetres,z=1.96){
- if(!(z>0))throw RangeError("z must be positive");
+ if(!Number.isFinite(z)||!(z>0))throw RangeError("z must be finite and positive");
  const {days,sd,sdFromCrl,sdDisagreement}=gaFromCrl(millimetres);
  const sdMax=Math.max(sd,sdFromCrl);
  return {

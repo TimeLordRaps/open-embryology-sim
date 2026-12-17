@@ -39,18 +39,23 @@ assert abs(borderline.velocity_multiplier - 1.0) < abs(pack.velocity_multiplier 
     "low-n estimate must shrink closer to prior than high-n estimate")
 print("shrinkage: borderline velocity multiplier", round(borderline.velocity_multiplier, 4), "vs recovered", round(pack.velocity_multiplier, 4))
 
-# 3. Adoption gate: worse holdout rejected, better adopted, rollback digest chain.
-worse = fit_pack("north", cells("north", 1.15, 0.90, 500), GLOBAL_V, GLOBAL_S, version=2, previous=pack)
-assert worse.previous_digest == pack.digest
-chosen, reason = adopt_if_better(worse, pack)
-assert chosen is pack and "rejected" in reason, reason
-better_cells = cells("north", 1.15, 0.90, 500)
-better = fit_pack("north", better_cells, GLOBAL_V, GLOBAL_S, version=3, previous=pack)
-better.holdout_error = pack.holdout_error / 2
-better.seal()
-chosen, reason = adopt_if_better(better, pack)
-assert chosen is better and "adopted" in reason, reason
-print("gate:", reason)
+# 3. A common disjoint panel, not training fit, controls adoption.
+train = cells("north", 1.15, 0.90, 500)
+better = fit_pack("north", cells("north", 1.30, 0.80, 500), GLOBAL_V, GLOBAL_S, version=2, previous=pack)
+assert better.previous_digest == pack.digest
+assert adopt_if_better(better, pack)[0] is pack
+assert adopt_if_better(better, None)[0] is None
+assert adopt_if_better(better, pack, validation_cells=train)[0] is pack
+p = [ScreeningCell("north", "independent-1", 100, 1.30, 80.0)]
+assert adopt_if_better(better, pack, validation_cells=p)[0] is better
+p2 = [ScreeningCell("north", "independent-2", 100, 1.15, 90.0)]
+assert adopt_if_better(better, pack, validation_cells=p2)[0] is pack
+try:
+    fit_pack("north", [train[0], train[0]], GLOBAL_V, GLOBAL_S, version=3)
+except ValueError as exc:
+    assert "Duplicate" in str(exc)
+else:
+    raise AssertionError("Duplicate inputs inflated n")
 
 # 4. Digest integrity: seal is reproducible and tamper-evident.
 again = fit_pack("north", cells("north", 1.15, 0.90, 500), GLOBAL_V, GLOBAL_S, version=1)
@@ -121,7 +126,7 @@ mix_pack = fit_pack("mix", mixed_sd, GLOBAL_V, GLOBAL_S, version=1)
 assert mix_pack.velocity_interval_kind in ("between_cell_proxy", "floored_assumption")
 
 tie_pack = fit_pack("north", cells("north", 1.15, 0.90, 500), GLOBAL_V, GLOBAL_S, version=2, previous=pack)
-chosen_tie, reason_tie = adopt_if_better(tie_pack, pack)
+chosen_tie, reason_tie = adopt_if_better(tie_pack, pack, validation_cells=p)
 assert chosen_tie is pack and "rejected" in reason_tie, reason_tie
 
 print("PASS regional calibration: recovery, shrinkage, suppression, gate, digest, interval provenance, regression guards")

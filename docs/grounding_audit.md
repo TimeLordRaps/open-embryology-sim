@@ -1,6 +1,6 @@
 # Grounding audit: confidence bounds, sample size, and demographic conditioning
 
-Date of audit: after merge 41d68bb (main). Working tree clean.
+Baseline audit: after merge 41d68bb. Updated for the v0.2.1 corrections.
 
 ## The standard proposed
 
@@ -50,7 +50,7 @@ of measurement that the source does not have.
 
 ## Detailed findings
 
-### G7 — the shrinkage interval has three problems
+### G7 — historical: the original shrinkage interval had three problems
 
 `_shrunk_estimate` at `src/regional_calibration.py:71-77` returns a 95%-style
 interval. Read carefully against the LLN rule:
@@ -112,20 +112,19 @@ and `zIfOlderEnvelope`/`zIfYoungerEnvelope`.)*
 
 ### Cross-study contradictions and calibration conflicts (`tests/cross_study_consistency_test.py`)
 
-1. **INTERGROWTH-21st `meanCrl(GA)` vs. Rousian (2010) `EV(GA)` (2.49× volume mismatch at 70 d):**
-   Across their `58–90` day overlap, plugging INTERGROWTH-21st `meanCrl(GA)` into
-   Rousian (2010) `EV(CRL)` yields **1.53× to 2.49×** larger volumes than
-   Rousian's own `EV(GA)` (peaking at `70 d`: INTERGROWTH `meanCrl = 32.63 mm`
-   implies `3.61 cm³` vs. Rousian `EV(70 d) = 1.45 cm³`, which implies
-   `CRL ≈ 23.3 mm`). Meanwhile, Rousian `EV(70 d) = 1.450 cm³` sits within ~7%
-   of Nakashima et al. (2012) fixed Kyoto CS23 volume (`1.357 cm³`). Mixing
-   standards without aligning GA-zeroing and cohort baselines introduces >2×
-   volume error.
+1. **INTERGROWTH-21st CRL vs. Rousian age fit (corrected):** The
+   [2012 corrigendum](https://doi.org/10.1093/humrep/des135) changes the
+   log10 intercept from −16.50 to −16.10. Across nine sampled ages (58–90
+   days, every four days), the CRL-fed volume divided by the corrected
+   age-fit volume is 0.610–0.991 (peak at 70 days). The previous >2× claim
+   is withdrawn. Nakashima's fixed CS23 mean is 1.357 cm³ versus a 3.641 cm³
+   age-fit estimate at 70 days; this is descriptive, not a matched-stage or
+   clinical validation. A nonlinear equation evaluated at a cohort's mean
+   CRL is not the cohort's mean volume.
 2. **Fixed-histology shrinkage vs. live 3D ultrasound:**
-   Carnegie/Kyoto serial histology undergoes initial 10% formalin distention
-   (Carnegie protocol waited ~2 weeks before measuring) followed by **10–20%**
-   linear/volume shrinkage during alcohol dehydration and paraffin embedding,
-   plus `CRL` vs. `Greatest Length (GL)` measurement-plane differences.
+   Fixed specimens and live ultrasound may differ because of preparation,
+   modality, and measurement definitions. No numerical shrinkage correction
+   is established here, and linear and volumetric changes are not equivalent.
 3. **First-trimester dating standards (Robinson 1975 / Hadlock 1992 vs. INTERGROWTH-21st 2014):**
    Published clinical comparisons report **0–2 day** systematic offsets across
    dating formulas (with INTERGROWTH-21st reading ~1–2 days older in some
@@ -133,6 +132,16 @@ and `zIfOlderEnvelope`/`zIfYoungerEnvelope`.)*
 4. **CS13 specimen 836 spacing conflict (`G5`):**
    Table S1 / source notes conflict between `16.55 µm` and `15 µm` on CS13
    specimen 836 (unresolved).
+
+## v0.2.1 regional calibration safeguards
+
+The in-sample fit error cannot select a pack. Adoption compares the
+candidate and incumbent (or the global baseline) on one explicitly
+supplied panel, and rejects missing provenance or age bands shared with
+either fit. Duplicate age bands within a region are rejected before they
+can inflate counts. Callers still must establish subject independence and
+effective sample sizes. Floored and between-cell intervals are assumptions,
+not calibrated confidence intervals.
 
 ## Demographic / regional conditioning: current state
 

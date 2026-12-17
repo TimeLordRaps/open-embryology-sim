@@ -51,12 +51,14 @@ class ParameterPack:
     velocity_interval: tuple[float, float]
     size_interval: tuple[float, float]
     n_screenings: int
-    holdout_error: float
+    fit_error: float
     previous_digest: str | None = None
     digest: str = ""
     n_effective: int = 0
     velocity_interval_kind: str = "prior_only"
     size_interval_kind: str = "prior_only"
+    training_bands: tuple[str, ...] | None = None
+    reference_means: tuple[float, float] | None = None
 
     def seal(self) -> "ParameterPack":
         body = {
@@ -70,7 +72,9 @@ class ParameterPack:
             "n_effective": self.n_effective,
             "velocity_interval_kind": self.velocity_interval_kind,
             "size_interval_kind": self.size_interval_kind,
-            "holdout_error": self.holdout_error,
+            "fit_error": self.fit_error,
+            "training_bands": self.training_bands,
+            "reference_means": self.reference_means,
             "previous_digest": self.previous_digest,
         }
         self.digest = sha256(canonical(body))
@@ -126,13 +130,15 @@ def fit_pack(
     if not (math.isfinite(global_size) and global_size > 0):
         raise ValueError(f"global_size must be finite and positive, got {global_size}")
     usable = [c for c in cells if c.region == region and not c.suppressed()]
+    bands = _checked_bands(usable)
     n_total = sum(c.n for c in usable)
     if not usable or n_total == 0:
         pack = ParameterPack(
             region=region, version=version,
             velocity_multiplier=1.0, size_multiplier=1.0,
             velocity_interval=(1.0, 1.0), size_interval=(1.0, 1.0),
-            n_screenings=0, holdout_error=1e9,  # sentinel: no usable data, never adoptable on merit
+            n_screenings=0, fit_error=0.0,
+            training_bands=bands, reference_means=(global_velocity, global_size),
             previous_digest=previous.digest if previous else None,
             n_effective=0,
             velocity_interval_kind="prior_only",
@@ -143,7 +149,7 @@ def fit_pack(
     n_eff_total = 0
     for c in usable:
         eff = c.n if c.n_effective is None else c.n_effective
-        if eff <= 0 or eff > c.n:
+        if type(eff) is not int or eff <= 0 or eff > c.n:
             raise ValueError(f"Invalid n_effective={eff} for cell n={c.n}")
         n_eff_total += eff
 
@@ -197,8 +203,7 @@ def fit_pack(
         size_kind = "floored_assumption" if floored_s else "between_cell_proxy"
         est_s, int_s = _shrunk_estimate(local_size, global_size, n_eff_total, math.sqrt(var_s))
 
-    # Holdout-style error: weighted absolute deviation of cell means from the
-    # shrunk estimates, relative to the global means.
+    # In-sample diagnostic only. Never used to decide adoption.
     err = 0.0
     for c in usable:
         err += c.n * (abs(c.mean_velocity - est_v) / global_velocity + abs(c.mean_size - est_s) / global_size)
@@ -211,7 +216,8 @@ def fit_pack(
         velocity_interval=(int_v[0] / global_velocity, int_v[1] / global_velocity),
         size_interval=(int_s[0] / global_size, int_s[1] / global_size),
         n_screenings=n_total,
-        holdout_error=err,
+        fit_error=err,
+        training_bands=bands, reference_means=(global_velocity, global_size),
         previous_digest=previous.digest if previous else None,
         n_effective=n_eff_total,
         velocity_interval_kind=vel_kind,
@@ -220,10 +226,53 @@ def fit_pack(
     return pack.seal()
 
 
-def adopt_if_better(candidate: ParameterPack, current: ParameterPack | None) -> tuple[ParameterPack, str]:
-    """Adoption gate: a pack activates only if its holdout error improves."""
-    if current is None:
-        return candidate, "adopted: no current pack"
-    if candidate.holdout_error < current.holdout_error:
-        return candidate, f"adopted: holdout {candidate.holdout_error:.4f} < {current.holdout_error:.4f}"
-    return current, f"rejected: holdout {candidate.holdout_error:.4f} >= {current.holdout_error:.4f}; rolled back to v{current.version}"
+def _checked_bands(cells: list[ScreeningCell]) -> tuple[str, ...]:
+    bands = []
+    for cell in cells:
+        if not isinstance(cell.age_band, str) or not cell.age_band.strip():
+            raise ValueError("Each aggregate cell needs an age band")
+        if type(cell.n) is not int or cell.n <= 0 or any(
+            not math.isfinite(x) or x <= 0 for x in (cell.mean_velocity, cell.mean_size)
+        ):
+            raise ValueError("Cell needs a positive integer count and positive finite means")
+        bands.append(cell.age_band.strip().casefold())
+    if len(set(bands)) != len(bands):
+        raise ValueError("Duplicate age band in region; reconcile overlapping counts first")
+    return tuple(sorted(bands))
+
+
+def adopt_if_better(
+    candidate: ParameterPack, current: ParameterPack | None, *,
+    validation_cells: list[ScreeningCell] | None = None,
+) -> tuple[ParameterPack | None, str]:
+    """Compare both packs on one caller-supplied independent panel.
+
+    Disjoint band labels are a guard, not proof of subject independence.
+    The caller must ensure validation participants were not used in either fit.
+    Without validation evidence, retain the incumbent (or no pack).
+    """
+    panel = [c for c in (validation_cells or [])
+             if c.region == candidate.region and not c.suppressed()]
+    bands = _checked_bands(panel)
+    if not panel or not candidate.training_bands or not candidate.reference_means:
+        return current, "rejected: missing independent validation or fit provenance"
+    if current is not None and (
+        current.region != candidate.region or current.reference_means != candidate.reference_means
+        or current.training_bands is None
+    ):
+        return current, "rejected: incompatible incumbent or missing fit provenance"
+    fitted = set(candidate.training_bands) | set(current.training_bands if current else ())
+    if fitted.intersection(bands):
+        return current, "rejected: validation contains a fitted age band"
+    gv, gs = candidate.reference_means
+    total = sum(c.n for c in panel)
+
+    def loss(vm: float, sm: float) -> float:
+        return sum(c.n * (abs(c.mean_velocity / gv - vm) + abs(c.mean_size / gs - sm))
+                   for c in panel) / (2 * total)
+
+    new = loss(candidate.velocity_multiplier, candidate.size_multiplier)
+    old = loss(current.velocity_multiplier, current.size_multiplier) if current else loss(1.0, 1.0)
+    if new < old:
+        return candidate, f"adopted: validation {new:.4f} < {old:.4f}"
+    return current, f"rejected: validation {new:.4f} >= {old:.4f}"

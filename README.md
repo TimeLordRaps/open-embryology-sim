@@ -4,11 +4,11 @@ A multiscale computational simulation of human development, built on pinned
 Carnegie-stage atlas specimens (stages 13–23) with bounded, independently
 checked numerical solvers. Part of the Open-X-Sims family; verification
 evidence is issued under [verifier-standard](https://github.com/TimeLordRaps/verifier)
-2.0.0 and published to ClaimGarden.
+2.0.0 and available in this repository.
 
 > **Intended home: in-browser on [claimgarden.com](https://claimgarden.com).**
 > The ClaimGarden listing is in preparation. This repository and the
-> [v0.1.0 release](https://github.com/TimeLordRaps/open-embryology-sim/releases/tag/v0.1.0)
+> [latest release](https://github.com/TimeLordRaps/open-embryology-sim/releases/latest)
 > (including the 1.2 MB offline clinic pack) are made freely available ahead
 > of that listing, in case some good comes from it sooner. Everything runs
 > locally in your browser — no account, server, or install required.
@@ -115,7 +115,7 @@ targeting the open grounding gaps tracked in
    [docs/grounding_sources.md](docs/grounding_sources.md) §5; we still need
    full-text per-stage `n` and verified reuse terms (or open-access
    equivalents) for CS13–23, plus resolution of the CS13 specimen 836 spacing
-   discrepancy (`16.55` vs `15 µm`).
+   discrepancy (`16.55` vs `15 µm`). Neither value is a resolved absolute calibration. For the same voxel grid, the higher spacing changes depth and volume by 10.3%; report these as separate scenarios, not confidence bounds.
 2. **Ground dimensionless transport/uptake rates in physiological envelopes (`G11`).**
    Compartment exchange and uptake rates in
    [src/stage_network.js](src/stage_network.js) are currently synthetic and
@@ -126,7 +126,7 @@ targeting the open grounding gaps tracked in
 3. **Wire bound-bearing aggregate demographic priors (`docs/grounding_sources.md`).**
    [src/regional_calibration.py](src/regional_calibration.py) supports
    federated aggregate calibration (`n >= 20` suppression, within-cell SD, and
-   effective sample size `n_effective`) with zero patient-level data, but no
+   effective sample size `n_effective`) with zero patient-level data. Adoption compares both packs on a separate validation panel. Disjoint age bands alone do not prove independent participants. No
    external aggregate dataset is bundled yet. Verifying reuse terms and
    integrating aggregate regional tables with uncertainty intervals (e.g.
    UN IGME, WHO GHO, INTERGROWTH-21st, LSHTM SSA, PRISMA, DHS) is high value.

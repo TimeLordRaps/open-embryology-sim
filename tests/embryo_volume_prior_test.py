@@ -26,6 +26,8 @@ assert 6.5 < ratio < 6.7
 ev_40 = ev_cm3_from_ga_days(40.0)
 ev_90 = ev_cm3_from_ga_days(90.0)
 assert 0.0 < ev_40 < ev_90
+# Independent numerical anchor from the 2012 corrigendum (doi:10.1093/humrep/des135).
+assert math.isclose(ev_cm3_from_ga_days(70.0), 3.6411225920152037, rel_tol=1e-12)
 
 # Domain guards must refuse extrapolation.
 for bad_crl in (0.5, 1.9, 70.1, float("nan")):
@@ -52,6 +54,9 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(rows) == 1 and rows[0].stage == "CS19" and rows[0].n == 10
 
     for bad_row in (
+        [{"stage": None, "n": 10, "mean": 15.4, "sd": 2.4, "unit": "mm", "source_license": "ok"}],
+        [{"stage": "CS19", "n": 10, "mean": 15.4, "sd": 2.4, "unit": [], "source_license": None}],
+        [{"stage": "CS19", "n": 10, "mean": -2, "sd": 2.4, "unit": "mm", "source_license": "ok"}],
         [{"stage": "CS19", "n": 0, "mean": 15.4, "sd": 2.4, "unit": "mm", "source_license": "ok"}],
         [{"stage": "CS19", "n": 10, "mean": 15.4, "unit": "mm", "source_license": "ok"}],
         [{"stage": "CS19", "n": 10, "mean": 15.4, "sd": 2.4, "unit": "mm", "source_license": ""}],

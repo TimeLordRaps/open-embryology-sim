@@ -2,7 +2,7 @@
 
 Implements the published logarithmic regression equations from:
   Rousian M et al. (2010), Human Reproduction (Rotterdam Periconceptional
-  Cohort / Predict Study), spanning 5+5 to 12+6 weeks (40 to 90 days).
+  Cohort / Predict Study; GA fit corrected by doi:10.1093/humrep/des135), spanning 5+5 to 12+6 weeks (40 to 90 days).
 
 Epistemic status: "T" (transcribed mean equations only; residual SD and n are
 not yet extracted into this module, so no confidence interval is emitted).
@@ -35,11 +35,11 @@ def ev_cm3_from_crl_mm(crl_mm: float) -> float:
 def ev_cm3_from_ga_days(ga_days: float) -> float:
     """Return expected Embryonic Volume (cm^3) from gestational age (days).
 
-    log10(EV [cm^3]) = -16.50 + 9.03 * log10(GA [days])
+    log10(EV [cm^3]) = -16.10 + 9.03 * log10(GA [days])
     """
     if not (math.isfinite(ga_days) and GA_DAYS_RANGE[0] <= ga_days <= GA_DAYS_RANGE[1]):
         raise ValueError(f"GA {ga_days} days outside supported range {GA_DAYS_RANGE}")
-    return 10.0 ** (-16.50 + 9.03 * math.log10(ga_days))
+    return 10.0 ** (-16.10 + 9.03 * math.log10(ga_days))
 
 
 @dataclass(frozen=True)
@@ -55,7 +55,7 @@ class MorphometryRow:
 def load_authorized_morphometry_json(path: str | Path) -> list[MorphometryRow]:
     """Validate and load a user-supplied local morphometry summary JSON file.
 
-    Required per-row fields: stage (str), n (int > 0), mean (finite float),
+    Required per-row fields: stage (str), n (int > 0), mean (finite float >= 0),
     sd (finite float >= 0), unit (non-empty str), source_license (non-empty str).
     This enforces the bound-bearing rule (docs/grounding_audit.md) on any
     locally supplied external table without bundling restricted data.
@@ -67,9 +67,10 @@ def load_authorized_morphometry_json(path: str | Path) -> list[MorphometryRow]:
     for idx, item in enumerate(raw):
         if not isinstance(item, dict):
             raise ValueError(f"Row {idx} must be a JSON object")
-        stage = str(item.get("stage", "")).strip()
-        unit = str(item.get("unit", "")).strip()
-        source_license = str(item.get("source_license", "")).strip()
+        fields = [item.get(k) for k in ("stage", "unit", "source_license")]
+        if any(not isinstance(value, str) or not value.strip() for value in fields):
+            raise ValueError(f"Row {idx} requires non-empty string stage, unit, and source_license")
+        stage, unit, source_license = (value.strip() for value in fields)
         n = item.get("n")
         mean = item.get("mean")
         sd = item.get("sd")
@@ -77,8 +78,8 @@ def load_authorized_morphometry_json(path: str | Path) -> list[MorphometryRow]:
             raise ValueError(f"Row {idx} missing stage, unit, or source_license")
         if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
             raise ValueError(f"Row {idx} must have positive integer n")
-        if not (isinstance(mean, (int, float)) and not isinstance(mean, bool) and math.isfinite(mean)):
-            raise ValueError(f"Row {idx} must have finite numeric mean")
+        if not (isinstance(mean, (int, float)) and not isinstance(mean, bool) and math.isfinite(mean) and mean >= 0):
+            raise ValueError(f"Row {idx} must have finite non-negative numeric mean")
         if not (isinstance(sd, (int, float)) and not isinstance(sd, bool) and math.isfinite(sd) and sd >= 0):
             raise ValueError(f"Row {idx} must have finite non-negative numeric sd")
         rows.append(MorphometryRow(stage=stage, n=n, mean=float(mean), sd=float(sd), unit=unit, source_license=source_license))
