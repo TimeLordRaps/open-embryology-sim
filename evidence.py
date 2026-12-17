@@ -24,6 +24,8 @@ SOURCE_FILES = [
     "src/specimen3512.js",
     "src/parameters.js",
     "src/regional_calibration.py",
+    "src/embryo_volume_prior.py",
+    "src/transport_bounds.py",
     "pages/stage_view.html",
     "tests/stage_network_test.py",
     "tests/stage_pool_test.js",
@@ -32,6 +34,9 @@ SOURCE_FILES = [
     "tests/parameter_sweep_test.js",
     "tests/calibration_sweep_test.py",
     "tests/regional_calibration_test.py",
+    "tests/embryo_volume_prior_test.py",
+    "tests/transport_bounds_test.py",
+    "tests/cross_study_consistency_test.py",
 ]
 
 

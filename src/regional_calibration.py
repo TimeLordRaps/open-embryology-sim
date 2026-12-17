@@ -121,6 +121,10 @@ def fit_pack(
     Suppressed cells (n < MIN_COUNT) are excluded. Multipliers are ratios of
     the shrunk local mean to the global mean, so 1.0 means 'matches global'.
     """
+    if not (math.isfinite(global_velocity) and global_velocity > 0):
+        raise ValueError(f"global_velocity must be finite and positive, got {global_velocity}")
+    if not (math.isfinite(global_size) and global_size > 0):
+        raise ValueError(f"global_size must be finite and positive, got {global_size}")
     usable = [c for c in cells if c.region == region and not c.suppressed()]
     n_total = sum(c.n for c in usable)
     if not usable or n_total == 0:
