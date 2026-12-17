@@ -45,3 +45,4 @@ function setParameter(name, value) {
 }
 
 if (typeof module !== "undefined") Object.assign(module.exports, { PARAMETERS, EPISTEMIC_CLASSES, parameter, setParameter });
+// CI demonstration only: edits a receipt-bound source without re-issuing the receipt.
