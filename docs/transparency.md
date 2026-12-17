@@ -42,9 +42,20 @@ Issued under [verifier-standard](https://github.com/TimeLordRaps/verifier)
 2.0.0 (alpha release candidate; PyPI latest is 1.5.0 — the pin is deliberate
 for the integration trial and disclosed as such).
 
+From v0.2.1 the receipt is issued only from a pinned environment:
+verifier-standard at commit `15ccd7ccf2ac35ab376a6d36568ea0a7e5a89012` of
+TimeLordRaps/verifier (`requirements-evidence.txt`; that commit is the head of
+an unmerged pull request, not a published release), CPython 3.12, and
+`cryptography` not installed. The certificate's mechanism digest depends on all
+three, so `evidence.py` refuses to write a receipt elsewhere. Every pull
+request runs `python evidence.py --check`, which fails if any bound source or
+the receipt itself is stale or missing. The v0.2.0 receipt's mechanism digest
+could not be reproduced from any published verifier commit, so that receipt's
+issuing environment remains unknown.
+
 | Evidence | Digest / result |
 |---|---|
-| SIM domain certificate (`verification-receipt.json`) | `e8de8d225c4dbe34c2d0428400682ea754ab2e83aefabc0b93ab8b75d3b35f01` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
+| SIM domain certificate (`verification-receipt.json`) | `3c6a1ad3417355bb456323e801837dc3ebfec44f46cff7845c6df1219f4dada6` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
 | Generic-run receipt: stage pool tests | `e1563dfe8424c3976c082575a879151854d173e596e9acc1cd285d3add8ef370` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: stage network tests | `db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: tissue series tests | `0ded02009b5c2e6011fc6e3f289dc6d0289f18cfc3314f47dfbf7183644947fa` — validate OK, reproduce CONTENT_IDENTICAL |
@@ -55,7 +66,7 @@ differences at or below 1.3e-13 — plus conservation balances enforced to 1e-9.
 Adopted model weights are named in `src/parameters.js`, dose-swept in
 `tests/parameter_sweep_test.js` and `tests/calibration_sweep_test.py`, and
 bound into the receipt above. Anyone can rerun every check:
-`python -B tests/evidence_test.py`, `node tests/stage_pool_test.js`,
+`python -B evidence.py --check`, `python -B tests/evidence_test.py`, `node tests/stage_pool_test.js`,
 `python -B tests/stage_network_test.py`, `python -B tests/tissue_series_test.py`.
 
 ## Data provenance

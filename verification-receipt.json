@@ -1,5 +1,5 @@
 {
-  "digest_sha256": "e8de8d225c4dbe34c2d0428400682ea754ab2e83aefabc0b93ab8b75d3b35f01",
+  "digest_sha256": "3c6a1ad3417355bb456323e801837dc3ebfec44f46cff7845c6df1219f4dada6",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
     "clinical_validation": "NOT_ESTABLISHED",
@@ -20,7 +20,7 @@
   "schema": "open-embryology-sim.verification-receipt.v1",
   "scope": "Bounded numerical identities on synthetic scenarios: the declared closed-pool transition replays the retained trajectory exactly and conservation holds on every retained state. Solver correctness against independent matrix-exponential references is established by the recorded test suites, whose sources are digest-bound above; this receipt does not upgrade that evidence. Adopted model weights are bound in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed hours, or physiological requirements are measured or claimed.",
   "sim_certificate": {
-    "certificate_digest": "sha256:2ad4b9ecdc4757579f653dc55c9941da17a01762e4daebcdcf662845f1882782",
+    "certificate_digest": "sha256:a0506dae89058f29ec1f670c347eac6d6169b5d6335a64afb913907d8c3ab30f",
     "evidence": {
       "artifact": {
         "entropy_digest": "sha256:840d64733e06fc9e2c3030c259aabfdc0183b3115366c68dae050c2f322f307c",
@@ -541,8 +541,8 @@
       "schema_version": "verifier-domain-evidence-1",
       "subject_id": "open-embryology-sim/closed-pool-trajectory"
     },
-    "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
-    "policy_digest": "sha256:f8c6835068d5f28a3b68d337119d35509b4deb7f8dfc3b2bc4d939e9471d2244",
+    "mechanism_digest": "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461",
+    "policy_digest": "sha256:a1d22c91c1fec63edeb408626255dd33f0360f55ad05eb3f320c0b313076975e",
     "request": {
       "artifact_digest": "sha256:1036d8af9f85bb690c14e2f0eab1e124b6fcf6925a199de6a8516d7c8bf15271",
       "domain": "SIM",
@@ -557,12 +557,12 @@
           "blocked_by": [],
           "established": false,
           "evaluation": {
-            "binding_digest": "e15469754abfcdc73967335915efe1572ee399f4eedeba44f5963597ebb67a05",
+            "binding_digest": "dcc348a19e927ea9c23ce51d9104193c8ac1f604a865d1de048d477902955bbb",
             "details": "required evidence absent: observation",
             "evidence_refs": [
               "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
             ],
-            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_digest": "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461",
             "mechanism_id": "vstd.native-domain.sim.1",
             "observations": {},
             "observed_evidence_bytes": 6978,
@@ -578,12 +578,12 @@
           "blocked_by": [],
           "established": true,
           "evaluation": {
-            "binding_digest": "643a64b7a28dad0b3edf20862903cb812f8cf09aaa3737d8c6fdbdb57f2b1284",
+            "binding_digest": "58425a5f6d312340384a44c6e9ae6bbc1899a35a6c25c46be5e27c73ca7eca0f",
             "details": "bound domain computation reproduced",
             "evidence_refs": [
               "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
             ],
-            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_digest": "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461",
             "mechanism_id": "vstd.native-domain.sim.1",
             "observations": {
               "operations": 2314,
@@ -603,12 +603,12 @@
           "blocked_by": [],
           "established": false,
           "evaluation": {
-            "binding_digest": "a0ff59a82fb895864a960596ceeb63b5b6d51a72ba98860c4b5f3e3423e7e244",
+            "binding_digest": "b05a6b0d28fcd5e12d1cca00b3ea2841394c9ef75712ab7e3b0bb56d18cca687",
             "details": "required evidence absent: projection",
             "evidence_refs": [
               "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
             ],
-            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_digest": "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461",
             "mechanism_id": "vstd.native-domain.sim.1",
             "observations": {},
             "observed_evidence_bytes": 6978,
@@ -624,12 +624,12 @@
           "blocked_by": [],
           "established": true,
           "evaluation": {
-            "binding_digest": "c7a2c03da2947b3ee59620f7ceca98115a1ef38201f4ee37f4aecd46132f2bec",
+            "binding_digest": "6b680bf9eefb266dd055e8c013a1ca58a77ae902492e1e6b4d9270460f776450",
             "details": "bound domain computation reproduced",
             "evidence_refs": [
               "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
             ],
-            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_digest": "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461",
             "mechanism_id": "vstd.native-domain.sim.1",
             "observations": {
               "operations": 4308,
@@ -649,12 +649,12 @@
           "blocked_by": [],
           "established": false,
           "evaluation": {
-            "binding_digest": "c3d548409a02ed5fce20ba1b7718fdff9fea9252990e9b9777e7ceb2ed0d6dfc",
+            "binding_digest": "9bbe6ed38fca0108416c023f1e84f83024670ff2aca87685e16cec03ecb58262",
             "details": "required evidence absent: shards",
             "evidence_refs": [
               "sha256:4e3c89d4e64b8ee5079e68a36498ae753d87b3949856d95b5468d45b0a0074ca"
             ],
-            "mechanism_digest": "sha256:628c066f0237813f67a16415f8db940455dbfb5e9bd691e606923266793a5931",
+            "mechanism_digest": "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461",
             "mechanism_id": "vstd.native-domain.sim.1",
             "observations": {},
             "observed_evidence_bytes": 6978,
@@ -677,17 +677,18 @@
   },
   "source_digests": {
     "pages/stage_view.html": "fb1f9a3c0d8b01ca20004513d3e0d15ea66244b85584c1710a54ddb33811dae4",
-    "src/embryo_volume_prior.py": "bc18e914cdf1cd67707dcffa4e3bd0d462a1fab133d34c838e85257cbfee8bc5",
+    "src/embryo_volume_prior.py": "88a0e462926f066a5ae7ebe26a7dd102908094a24e20ad5055b61073bc60c33c",
     "src/parameters.js": "cd21239d944bb92fe29f7ef10073fcda36032d6c5ac9d7a9a86cc3171286a3f2",
-    "src/regional_calibration.py": "60f2387b72e864faab5e6b1f983ce0ce1e50eeafea301e8385a7e241408c9d15",
+    "src/regional_calibration.py": "a74262a44bd38fc5c106f421f5580fda4d5d30006800bafe12916c7ec3674605",
     "src/specimen3512.js": "542e5dcfaf06360161197aeda33eabc5c50329677cc88a4c0276d2168f04f5c7",
     "src/stage_network.js": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5",
     "src/transport_bounds.py": "ef4fc673b00c34076257cf319e148fc47e2be44da0216d703e5eab67c6399d0b",
+    "tests/calibration_pack_io_test.py": "0e49891ea7d084b6fd8feb145299a043fe557d6225a90b718d240715a00cb766",
     "tests/calibration_sweep_test.py": "ba63ef1309820f6b9bdf6297672ce5b878fec95108779a386e1bc8fe346b2385",
-    "tests/cross_study_consistency_test.py": "560a95ab59da58735bca5dad7d9095f485f11b840d083f7de43d47ca9fa129f7",
-    "tests/embryo_volume_prior_test.py": "8b100ef0fa5b75333bd2c3548030b85e5d4166464b713093ec304c963c574f57",
+    "tests/cross_study_consistency_test.py": "f5fb4e08b29d4456bded30d5960635ab4fa8948cf33edb794da579fd89abacd3",
+    "tests/embryo_volume_prior_test.py": "ffea0c7040604438c388e2bc3c4fbfaa06c64e418452e8383d521b348d376fec",
     "tests/parameter_sweep_test.js": "05bb2917966987f869a5dcf82f4ed8e87e9ac42377b5a152ef02009892da2ded",
-    "tests/regional_calibration_test.py": "37f342a8b82575699b60df88ab7e24fc55e865daab1b22aa6a27c845224bfe54",
+    "tests/regional_calibration_test.py": "b02432fe7539819c9e59c97a07d7f37949ea0f379d63aff51e8d5f136efb584a",
     "tests/specimen3512_test.py": "f9a6addadbc6c3189638c489a4d98b3676b7fe2a1144a2a9691a48082c4039ff",
     "tests/stage_network_test.py": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19",
     "tests/stage_pool_test.js": "b72e40be4374c8943cc4ce32568848ecf1dd9a189429881be5b89090c90704b8",
