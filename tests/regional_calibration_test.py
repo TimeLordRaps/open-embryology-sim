@@ -102,4 +102,26 @@ for bad in (
     except ValueError:
         pass
 
-print("PASS regional calibration: recovery, shrinkage, suppression, gate, digest, interval provenance")
+# 6. Regression guards: global_* <= 0, MIN_COUNT exact boundary (19 vs 20), mixed SD fallback, tie rejection.
+for gv, gs in ((0.0, 100.0), (-1.0, 100.0), (1.0, 0.0), (float("nan"), 100.0)):
+    try:
+        fit_pack("north", cells("north", 1.0, 1.0, 30), gv, gs, version=1)
+        raise AssertionError(f"expected ValueError for global_velocity={gv}, global_size={gs}")
+    except ValueError:
+        pass
+
+assert fit_pack("edge", [ScreeningCell("edge", "28w", 19, 1.0, 100.0)], GLOBAL_V, GLOBAL_S, version=1).n_screenings == 0
+assert fit_pack("edge", [ScreeningCell("edge", "28w", 20, 1.0, 100.0)], GLOBAL_V, GLOBAL_S, version=1).n_screenings == 20
+
+mixed_sd = [
+    ScreeningCell("mix", "20-24w", 30, 1.05, 98.0, sd_velocity=0.05),
+    ScreeningCell("mix", "25-29w", 30, 1.15, 102.0, sd_velocity=None),
+]
+mix_pack = fit_pack("mix", mixed_sd, GLOBAL_V, GLOBAL_S, version=1)
+assert mix_pack.velocity_interval_kind in ("between_cell_proxy", "floored_assumption")
+
+tie_pack = fit_pack("north", cells("north", 1.15, 0.90, 500), GLOBAL_V, GLOBAL_S, version=2, previous=pack)
+chosen_tie, reason_tie = adopt_if_better(tie_pack, pack)
+assert chosen_tie is pack and "rejected" in reason_tie, reason_tie
+
+print("PASS regional calibration: recovery, shrinkage, suppression, gate, digest, interval provenance, regression guards")
