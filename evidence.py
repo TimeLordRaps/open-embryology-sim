@@ -51,6 +51,7 @@ SOURCE_FILES = [
     "tests/parameter_sweep_test.js",
     "tests/calibration_sweep_test.py",
     "tests/regional_calibration_test.py",
+    "tests/calibration_pack_io_test.py",
     "tests/embryo_volume_prior_test.py",
     "tests/transport_bounds_test.py",
     "tests/cross_study_consistency_test.py",

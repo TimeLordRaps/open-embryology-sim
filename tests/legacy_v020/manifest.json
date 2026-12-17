@@ -1,0 +1,18 @@
+{
+ "inputs": {
+  "bands": [
+   "20-24w",
+   "25-29w",
+   "30-34w",
+   "35-40w"
+  ],
+  "global_size": 100.0,
+  "global_velocity": 1.0,
+  "note": "synthetic aggregate cells; no real screening data",
+  "region": "north"
+ },
+ "produced_by": "tests/legacy_v020/make_pack.py",
+ "python": "3.13.18",
+ "v0.2.0_regional_calibration_sha256": "60f2387b72e864faab5e6b1f983ce0ce1e50eeafea301e8385a7e241408c9d15",
+ "v0.2.0_tag_commit": "af9da1ed1a128c46ae3b1de150b0d11b39b84bf7"
+}

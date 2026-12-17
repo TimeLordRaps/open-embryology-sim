@@ -6,7 +6,10 @@ All notable changes to `open-embryology-sim` are documented in this file.
 
 - Apply the published [Rousian corrigendum](https://doi.org/10.1093/humrep/des135). At day 70 the age-fit estimate is 3.641 cm³, not 1.450 cm³. The nine sampled CRL-fed/age-fit ratios are 0.610–0.991; the old >2× divergence and the claimed CS23 agreement are withdrawn.
 - Reject invalid morphometry metadata, negative summary means, and nonfinite dating-interval multipliers. Local imports do not verify license rights.
-- Prevent duplicate age bands from inflating calibration counts. Use one independently supplied validation panel for both models; fit error no longer drives adoption. Refit legacy packs before comparing them through the adoption gate.
+- Prevent duplicate or overlapping age bands from inflating calibration counts; labels are compared after normalizing dashes, case, spacing and day/week units. Use one independently supplied validation panel for both models; fit error no longer drives adoption, and the gate rechecks both packs' seals.
+- Save and reload packs with `pack_to_json` / `pack_from_json`. A reloaded pack can be the incumbent again; its recorded bands and means stay self-reported, so validation panels must still avoid them. Malformed, edited, nonfinite or unsealed packs are refused.
+- v0.2.0 packs load read-only through `load_legacy_pack` and must be refit before they can be adopted or compared. See [docs/migration_v0.2.1.md](docs/migration_v0.2.1.md).
+- The evidence receipt is now checked in CI on every pull request; a tracked source changed without regenerating the receipt fails `python evidence.py --check`.
 - Clarify ClaimGarden status and the distinction between raw datasets and embedded reference tables. Specimen 836's source-spacing discrepancy remains unresolved. This release does not establish clinical validity.
 
 ## [0.2.0] - 2026-12-16
