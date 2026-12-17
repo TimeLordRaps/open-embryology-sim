@@ -109,10 +109,13 @@ Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
   - Otani et al. (2008), *Congenital Anomalies*,
     [doi:10.1111/j.1741-4520.2007.00176.x](https://doi.org/10.1111/j.1741-4520.2007.00176.x)
     — external morphometry across CS14–23 (CRL 6.5–29.3 mm).
-- **Access:** **Not yet verified** (journal subscription / publisher reuse
-  terms unverified; no tables bundled).
-- **Unknown:** Per-stage `n` breakdown, full per-stage summary tables,
-  and whether open-access author copies or reusable summary terms exist.
+- **Access:** Shiraishi et al. (2015) is **open access under CC BY-NC-ND 4.0**
+  (confirmed by Prof. Shigehito Yamada, 2026-12-17 JST; same `NC-ND`
+  constraint as de Bakker et al. 2016 — do not bundle adapted/modified
+  tables into the Apache-2.0 repo). Access/reuse terms for Nakashima et al.
+  (2012), Hirose et al. (2012), Otani et al. (2008), and Nishimura et al.
+  (1968) remain **not yet verified**.
+- **Unknown:** Per-stage `n` breakdown and full per-stage summary tables.
 
 ## 6. UN IGME (child & neonatal mortality estimates with uncertainty intervals)
 
