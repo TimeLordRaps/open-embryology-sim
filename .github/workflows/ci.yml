@@ -306,7 +306,7 @@ jobs:
           node-version: ${{ needs.full-fixtures.outputs.node }}
       - name: Install Python test packages and the pinned Verifier issuer
         run: |
-          python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
+          python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba
           python -m pip install -r requirements-evidence.txt
       - uses: actions/cache/restore@v4
         with:

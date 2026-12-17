@@ -185,12 +185,23 @@
   "stage_size_test.py",
   "station_reach_test.py"
  ],
- "expected_skips": {},
+ "expected_skips": {
+  "five_second_audit_test.py": "input file not in the repository: envelope_large_five\\.json",
+  "whole_grid_test.py": "input file not in the repository: atlas_tail\\.json",
+  "atlas_tail_view_test.py": "input file not in the repository: atlas_tail\\.json",
+  "middle_tail_test.js": "atlas data not supplied",
+  "contact_stage_test.py": "atlas data not supplied",
+  "grey_browser_test.py": "atlas data not supplied",
+  "middle_view_test.py": "atlas data not supplied",
+  "envelope_view_test.py": "needs a local data folder on the command line",
+  "stage_shares_test.py": "needs a local data folder on the command line"
+ },
  "smoke": {
   "baseline": [
    "pages/index.html",
    "offline/index-offline.html"
   ],
   "allow_requests": {}
- }
+ },
+ "_expected_skips_about": "Measured in the full run on 7364801 (Actions run 50175221914): the same 9 data-absent skips the nightly reports (atlas data and two JSON files that are not in the repository, two tests that need a local data folder). Each is tied to its test and reason; any other skip fails the tier."
 }
