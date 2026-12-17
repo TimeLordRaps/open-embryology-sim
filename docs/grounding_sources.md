@@ -201,6 +201,47 @@ Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
   centiles without per-week `n` or CIs; per-week sample counts from the full
   text remain to be checked.
 
+## 12. Rotterdam Periconceptional Cohort ("Predict Study", Erasmus MC)
+
+- **What:** Prospective periconceptional cohort using 3D transvaginal
+  ultrasound + Virtual Reality (V-Scope) longitudinally at ~7, 9, and 11 weeks
+  to measure Embryonic Volume (EV) and CRL and link early trajectories to SGA,
+  preterm birth, and congenital anomalies.
+- **In-tree status:** Published regression mean equations from Rousian et al.
+  (2010, *Human Reproduction*, 5+5 to 12+6 weeks / 40–90 days) are implemented
+  in `src/embryo_volume_prior.py` (`EPISTEMIC_CLASS = "T"`). No cohort data or
+  tables are bundled; `load_authorized_morphometry_json()` lets users load and
+  validate their own locally authorized summary tables.
+- **Access:** Cohort datasets are governed by Erasmus MC; published equations
+  are non-copyrightable facts.
+- **Unknown:** Residual SDs and per-week `n` from Rousian et al. (2010) and
+  subsequent Predict Study curves (needed to upgrade `G12` from `T` to `B`).
+
+## 13. Kyoto Collection 3D anomaly studies (holoprosencephaly & cardiac)
+
+- **What:** Yamada et al. (2004, *Birth Defects Res A*,
+  [doi:10.1002/bdra.20048](https://doi.org/10.1002/bdra.20048),
+  [PMID:17096815](https://pubmed.ncbi.nlm.nih.gov/17096815/)) and Yamada et al.
+  (2007, *Anat Rec*,
+  [doi:10.1002/ar.20427](https://doi.org/10.1002/ar.20427),
+  [PMID:17525942](https://pubmed.ncbi.nlm.nih.gov/17525942/)) — 3D
+  reconstruction of holoprosencephalic and normal/malformed embryonic hearts
+  and great vessels in the Kyoto Collection.
+- **Access:** Publisher/reuse terms **not yet verified**; no tables or 3D
+  models bundled.
+- **Unknown:** Sample counts, quantitative dispersion tables, and reuse terms.
+
+## 14. 3DISCO light-sheet human embryo atlas (Belle, Chédotal et al., 2017)
+
+- **What:** Belle et al., *Cell* 2017;169(1):161–173.e12
+  ([doi:10.1016/j.cell.2017.03.008](https://doi.org/10.1016/j.cell.2017.03.008),
+  [PMID:28340341](https://pubmed.ncbi.nlm.nih.gov/28340341/)) — whole-mount
+  immunostaining, 3DISCO clearing, and light-sheet 3D mapping of first-trimester
+  peripheral nervous, vascular, cardiopulmonary, and urogenital systems.
+- **Access:** Imaging datasets require academic request / MTA via Institut de
+  la Vision; reuse terms for any derivative summary tables **not yet verified**.
+- **Unknown:** Whether open aggregate morphometric tables (`mean, SD, n`) exist.
+
 ## Grounding rules for this project
 
 1. No external dataset is bundled without verified redistribution terms.
