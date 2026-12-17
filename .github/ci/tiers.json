@@ -1,0 +1,181 @@
+{
+ "_about": "Which tests run in which CI tier. See README.md in this folder. quick runs on every PR with the network blocked and allows no skips. offline is every test that needs neither a browser nor the network (measured, see network_tests), run with the network blocked. outside is the rest. expected_skips lists the only skips the full suite accepts, by test and reason.",
+ "quick": [
+  {
+   "test": "receipt_freshness_test.py",
+   "group": "receipt"
+  },
+  {
+   "test": "evidence_test.py",
+   "group": "receipt"
+  },
+  {
+   "test": "version_consistency_test.py",
+   "group": "version"
+  },
+  {
+   "test": "calibration_pack_io_test.py",
+   "group": "saved packs and v0.2.0 migration"
+  },
+  {
+   "test": "receipt_test.js",
+   "group": "receipt"
+  },
+  {
+   "test": "regional_calibration_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "cross_study_consistency_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "embryo_volume_prior_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "intergrowth_prior_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "crl_dating_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "dating_offset_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "intergrowth_size_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "maternal_reference_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "velocity_reference_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "repeat_reference_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "allocation_size_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "arrival_calibration_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "observation_calibration_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "site_calibration_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "stage_size_test.js",
+   "group": "numerical regression"
+  },
+  {
+   "test": "alignment_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "boundary_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "component_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "interface_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "landmark_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "large_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "oxygen_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "piece_flow_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "pressure_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "reservoir_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "sphere_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "stage_adaptive_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "stage_geometry_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "station_domain_reference_test.py",
+   "group": "numerical regression"
+  },
+  {
+   "test": "voxel_reference_test.py",
+   "group": "numerical regression"
+  }
+ ],
+ "network_tests": [
+  "brain_axis_test.py",
+  "brain_band_test.py",
+  "brain_block_test.py",
+  "brain_contact_history_test.py",
+  "brain_endpoint_test.py",
+  "brain_exchange_test.py",
+  "brain_joint_time_test.py",
+  "brain_late_test.py",
+  "brain_path_test.py",
+  "brain_replay_test.py",
+  "brain_scale_test.py",
+  "brain_spatial_test.py",
+  "brain_stationary_test.py",
+  "brain_time_test.py",
+  "guided_follow_atlas_test.py",
+  "kidney_certificate_test.py",
+  "kidney_cohort_test.py",
+  "kidney_plan_test.py",
+  "kidney_reference_test.py",
+  "local_extent_test.py",
+  "middle_index_test.py",
+  "plane_stack_atlas_test.py",
+  "section_errors_test.py",
+  "sequence_frame_reference_test.py",
+  "stage_section_reference_test.py",
+  "stage_size_test.py"
+ ],
+ "expected_skips": {},
+ "smoke": {
+  "baseline": [
+   "pages/index.html",
+   "offline/index-offline.html"
+  ],
+  "allow_requests": {}
+ }
+}

@@ -1,114 +1,406 @@
 name: CI
 
+# What runs where (details in .github/ci/README.md):
+#   pull_request, push to main  -> quick tier + browser smoke, then "PR gate"
+#                                  (the one check to require). About 5 minutes.
+#   schedule (nightly)          -> quick tier + full suite (offline, browser and
+#                                  network tiers) on main's head.
+#   workflow_dispatch           -> choose quick, full or both; optionally give an
+#                                  exact 40-character commit (a release
+#                                  candidate) to test instead of the branch head.
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
   schedule:
-    # Full browser tier nightly (slow; keeps push/PR feedback fast).
     - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       tier:
-        description: "Which tier to run"
+        description: "quick (PR gate), full (whole suite), or both"
         type: choice
-        options: [fast, browser, all]
-        default: fast
+        options: [quick, full, both]
+        default: both
+      sha:
+        description: "Exact commit to test, 40 hex characters (empty: the branch head)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || inputs.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "24"
+  # The scripts in .github/ci are taken from the workflow's own commit and
+  # checked out into _ci, so a release candidate is tested with this harness
+  # even if the candidate predates it.
+  CI: _ci/.github/ci
+
 jobs:
-  fast:
-    if: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.tier == 'fast' || inputs.tier == 'all') }}
+  target:
+    name: Resolve the commit under test
     runs-on: ubuntu-latest
-    # About 60 generators, many of which read others' output, take roughly
-    # 40 minutes to build from nothing even in parallel, and the offline suite
-    # about 17 more. The fixture cache below lets later runs skip the build, so
-    # only the first run after a generator change needs this long.
-    timeout-minutes: 90
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.pick.outputs.sha }}
+      quick: ${{ steps.pick.outputs.quick }}
+      full: ${{ steps.pick.outputs.full }}
+      base: ${{ steps.pick.outputs.base }}
+    steps:
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+          INPUT_SHA: ${{ inputs.sha }}
+          INPUT_TIER: ${{ inputs.tier }}
+        run: |
+          quick=true full=false base=""
+          case "$EVENT" in
+            pull_request) sha="$PR_HEAD"; base="$PR_BASE" ;;
+            push) sha="$GITHUB_SHA"; [[ "$BEFORE" =~ ^0+$ ]] || base="$BEFORE" ;;
+            schedule) sha="$GITHUB_SHA"; full=true ;;
+            workflow_dispatch)
+              sha="${INPUT_SHA:-$GITHUB_SHA}"
+              if ! [[ "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+                echo "::error::sha must be a full 40-character lowercase commit id, got '$sha'"; exit 1
+              fi
+              [[ "$INPUT_TIER" == quick ]] && full=false || full=true
+              [[ "$INPUT_TIER" == full ]] && quick=false ;;
+            *) echo "::error::unhandled event $EVENT"; exit 1 ;;
+          esac
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "quick=$quick" >> "$GITHUB_OUTPUT"
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Commit under test: \`$sha\`"
+            echo "Event \`$EVENT\`; quick tier: $quick; full suite: $full; harness from \`$GITHUB_SHA\`${base:+; smoke diff base \`$base\`}."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  quick:
+    name: "Quick: receipt, versions, packs, numerics"
+    needs: target
+    if: needs.target.outputs.quick == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          ref: ${{ needs.target.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: _ci
+          sparse-checkout: .github/ci
+          persist-credentials: false
+      - name: Confirm the checkout is the commit under test
+        run: test "$(git rev-parse HEAD)" = "${{ needs.target.outputs.sha }}"
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install Python test dependencies
-        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
-      # Required gate: the receipt must match the committed sources, and must
-      # rebuild byte for byte in the pinned issuer environment. Runs before the
-      # long fixture build so a stale receipt fails fast. `cryptography` must
-      # stay uninstalled here: its presence changes the checker digest.
-      - name: Install pinned verifier-standard (evidence extra)
-        run: python -m pip install -r requirements-evidence.txt
-      - name: Evidence receipt (required)
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # The receipt is issued against one pinned verifier-standard commit, in
+      # CPython 3.12 with `cryptography` absent. Install exactly that, show it,
+      # and refuse to go on if the pin is not an immutable commit.
+      - name: Install the pinned Verifier issuer and test packages
         run: |
-          python -B evidence.py --check
-          python -B tests/receipt_freshness_test.py
-          python -B tests/evidence_test.py
-      - name: Fixture cache key
-        id: fixture-key
-        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
-      - name: Restore scenario fixtures
-        id: fixture-cache
+          python -m pip install -r requirements-evidence.txt
+          python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
+      - name: Disclose and check the Verifier pin
+        run: python -B "$CI/issuer.py" --root .
+      - name: Evidence receipt is fresh and reproduces (evidence.py --check)
+        run: python -B evidence.py --check
+      - name: Quick tier, network blocked
+        env:
+          SIM_REQUIRE_PACKAGES: verifier
+        run: CI_PATH="$PATH" "$CI/offline.sh" python -B "$CI/run_tier.py" --tier quick --root . --json reports/quick.json --logs logs/quick --jobs 4
+      - name: Fixture cache invalidation test
+        if: ${{ !cancelled() }}
+        run: python -B "$CI/tests/fixture_cache_test.py" --root .
+      - name: Summary
+        if: always()
+        run: python -B "$CI/report.py" summary reports/quick.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quick-report
+          path: reports/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: quick-logs
+          path: logs/
+
+  smoke:
+    name: "Quick: browser smoke"
+    needs: target
+    if: needs.target.outputs.quick == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.target.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: _ci
+          sparse-checkout: .github/ci
+          persist-credentials: false
+      - name: Fetch the diff base
+        if: needs.target.outputs.base != ''
+        run: git -c protocol.version=2 fetch --no-tags --depth=1 "https://github.com/${{ github.repository }}" "${{ needs.target.outputs.base }}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Build the offline pack and smoke the changed pages
+        env:
+          BASE: ${{ needs.target.outputs.base }}
+        run: |
+          if [ -n "$BASE" ]; then scope=(--base "$BASE"); else scope=(--all); fi
+          python -B "$CI/smoke.py" --root . "${scope[@]}" --json reports/smoke.json
+      - name: Summary
+        if: always()
+        run: python -B "$CI/report.py" summary reports/smoke.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-report
+          path: reports/
+          if-no-files-found: error
+
+  gate:
+    name: PR gate
+    needs: [target, quick, smoke]
+    if: always() && (github.event_name == 'pull_request' || github.event_name == 'push' || needs.target.outputs.quick == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/ci
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: reports
+          pattern: "*-report"
+      - name: Every expected job and test ran and passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: python -B .github/ci/report.py gate --dir reports --needs "$NEEDS"
+
+  full-fixtures:
+    name: "Full: scenario fixtures"
+    needs: target
+    if: needs.target.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.target.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: _ci
+          sparse-checkout: .github/ci
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Cache key
+        id: key
+        run: |
+          echo "key=$(python -B "$CI/fixtures.py" key --root .)" >> "$GITHUB_OUTPUT"
+          echo "prefix=$(python -B "$CI/fixtures.py" prefix --root .)" >> "$GITHUB_OUTPUT"
+      - name: Restore fixtures (exact key, else newest with the same tools)
+        id: restore
         uses: actions/cache/restore@v4
         with:
           path: |
             src/allocation_*.json
             src/observation_*.json
             src/middle_*.json
-          key: ${{ steps.fixture-key.outputs.key }}
-      - name: Generate scenario fixtures
-        run: python -B -u tests/generate_fixtures.py --jobs 4
-      # Saved right after generation, so a failing test does not throw the
-      # fixtures away.
-      - name: Save scenario fixtures
-        if: steps.fixture-cache.outputs.cache-hit != 'true'
+            src/.fixtures-manifest.json
+          key: ${{ steps.key.outputs.key }}
+          restore-keys: ${{ steps.key.outputs.prefix }}
+      - name: Validate restored fixtures against their recorded inputs
+        run: python -B "$CI/fixtures.py" validate --root . --report validate.json
+      - name: Build missing or rejected fixtures
+        run: python -B "$CI/fixtures.py" build --root . --jobs 4 --report build.json
+      - name: Save fixtures
+        if: steps.restore.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: |
             src/allocation_*.json
             src/observation_*.json
             src/middle_*.json
-          key: ${{ steps.fixture-key.outputs.key }}
-      # --offline holds back tests whose own file names a browser or a download;
-      # a few still fetch the pinned atlas stacks through src/ helpers, and
-      # sequence_centres_test.py needs more than 5 minutes for that on a runner.
-      - name: Offline suite (no browser, no network)
+            src/.fixtures-manifest.json
+          key: ${{ steps.key.outputs.key }}
+      - name: Report
+        if: always()
         env:
-          SIM_REQUIRE_PACKAGES: verifier
-        run: python -B tests/run_suite.py --offline --jobs 4 --timeout 900
+          KEY: ${{ steps.key.outputs.key }}
+          RESTORED: ${{ steps.restore.outputs.cache-matched-key }}
+        run: |
+          mkdir -p reports
+          python - <<'PY'
+          import json, os
+          load = lambda p: json.load(open(p)) if os.path.exists(p) else {}
+          json.dump({"tier": "fixtures", "sha": os.popen("git rev-parse HEAD").read().strip(), "key": os.environ["KEY"],
+                     "restored_key": os.environ.get("RESTORED"), "validate": load("validate.json"), "build": load("build.json"),
+                     "counts": {"PASS": 0, "FAIL": 0, "SKIP": 0}}, open("reports/fixtures.json", "w"), indent=1)
+          PY
+          python -B "$CI/report.py" summary reports/fixtures.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-fixtures-report
+          path: reports/
 
-  browser:
-    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'browser' || inputs.tier == 'all')) }}
+  full-offline:
+    name: "Full: offline tier (network blocked)"
+    needs: [target, full-fixtures]
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          ref: ${{ needs.target.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: _ci
+          sparse-checkout: .github/ci
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install Python test dependencies
-        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba requests playwright
-      - name: Install Playwright Chromium
-        run: python -m playwright install --with-deps chromium
-      - name: Fixture cache key
-        id: fixture-key
-        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
-      - name: Restore scenario fixtures
-        uses: actions/cache/restore@v4
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install Python test packages and the pinned Verifier issuer
+        run: |
+          python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
+          python -m pip install -r requirements-evidence.txt
+      - uses: actions/cache/restore@v4
         with:
           path: |
             src/allocation_*.json
             src/observation_*.json
             src/middle_*.json
-          key: ${{ steps.fixture-key.outputs.key }}
-      - name: Generate scenario fixtures
-        run: python -B -u tests/generate_fixtures.py --jobs 4
-      - name: Full suite (browser tier included)
-        run: python -B tests/run_suite.py --jobs 4 --timeout 600
+            src/.fixtures-manifest.json
+          key: ${{ needs.full-fixtures.outputs.key }}
+          fail-on-cache-miss: true
+      - name: Validate fixtures (strict)
+        run: python -B "$CI/fixtures.py" validate --root . --strict
+      - name: Offline tier, network blocked
+        env:
+          SIM_REQUIRE_PACKAGES: verifier
+        run: CI_PATH="$PATH" "$CI/offline.sh" python -B "$CI/run_tier.py" --tier offline --root . --json reports/offline.json --logs logs/offline --jobs 4 --timeout 900
+      - name: Summary
+        if: always()
+        run: python -B "$CI/report.py" summary reports/offline.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-offline-report
+          path: reports/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: full-offline-logs
+          path: logs/
+
+  full-outside:
+    name: "Full: browser and network tier"
+    needs: [target, full-fixtures]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.target.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: _ci
+          sparse-checkout: .github/ci
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install Python test packages and Playwright Chromium
+        run: |
+          python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba requests playwright
+          python -m playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/allocation_*.json
+            src/observation_*.json
+            src/middle_*.json
+            src/.fixtures-manifest.json
+          key: ${{ needs.full-fixtures.outputs.key }}
+          fail-on-cache-miss: true
+      - name: Validate fixtures (strict)
+        run: python -B "$CI/fixtures.py" validate --root . --strict
+      - name: Browser and network tier
+        run: python -B "$CI/run_tier.py" --tier outside --root . --json reports/outside.json --logs logs/outside --jobs 4 --timeout 600
+      - name: Summary
+        if: always()
+        run: python -B "$CI/report.py" summary reports/outside.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-outside-report
+          path: reports/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: full-outside-logs
+          path: logs/
+
+  full-result:
+    name: Full suite result
+    needs: [target, full-fixtures, full-offline, full-outside]
+    if: always() && needs.target.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every full-suite job succeeded
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          SHA: ${{ needs.target.outputs.sha }}
+        run: |
+          echo "## Full suite at \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "$NEEDS" | python3 -c '
+          import json, sys
+          needs = json.load(sys.stdin)
+          bad = {j: i["result"] for j, i in needs.items() if i["result"] != "success"}
+          for j, i in sorted(needs.items()):
+              print(f"- `{j}`: {i[\"result\"]}")
+          sys.exit(1 if bad else 0)' | tee -a "$GITHUB_STEP_SUMMARY"
