@@ -8,15 +8,16 @@ layout section in README.md for the grouped directories.
 
 `.recovery-grid.json`, `verification-receipt.json`, `vstd_stage_network_manifest.json`, `vstd_stage_pool_manifest.json`, `vstd_tissue_series_manifest.json`
 
-## documentation (13)
+## documentation (14)
 
-`AGENTS.md`, `anatomy_sources.md`, `ATLAS_STREAM.md`, `CONTACT_LENS.md`, `CONTRIBUTING.md`, `COPILOT_HANDOFF.md`
-`FULL_GOAL.md`, `GOAL.md`, `MIDDLE_FACE_AUDIT.md`, `README.md`, `SHIFT_STUDY.md`, `STAGE_3512.md`
-`STAGE_ADDITIONAL.md`
+`AGENTS.md`, `anatomy_sources.md`, `ATLAS_STREAM.md`, `CHANGELOG.md`, `CONTACT_LENS.md`, `CONTRIBUTING.md`
+`COPILOT_HANDOFF.md`, `FULL_GOAL.md`, `GOAL.md`, `MIDDLE_FACE_AUDIT.md`, `README.md`, `SHIFT_STUDY.md`
+`STAGE_3512.md`, `STAGE_ADDITIONAL.md`
 
-## other (6)
+## other (7)
 
-`.gitattributes`, `.gitignore`, `LICENSE`, `Open-Embryology-Sim.code-workspace`, `pyproject.toml`, `shared.css`
+`.gitattributes`, `.gitignore`, `CITATION.cff`, `LICENSE`, `Open-Embryology-Sim.code-workspace`, `pyproject.toml`
+`shared.css`
 
 ## python modules (3)
 

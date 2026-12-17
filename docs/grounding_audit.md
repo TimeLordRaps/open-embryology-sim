@@ -106,7 +106,33 @@ source, and that source must publish both values and dispersion.
 `src/crl_dating.js` agree within 9%. That 9% *is* an uncertainty measure that
 currently appears in prose and not in any interval. Under the bound-bearing rule
 it should be propagated: a dating SD of ~3 days at 45 mm moving a 20-week HC by
-~0.8 SD is a bound the repo already computed and already discards.
+~0.8 SD is a bound the repo already computed and already discards. *(Note:
+`src/crl_dating.js` now exposes `sdDisagreement`, `envelopeLow`/`envelopeHigh`,
+and `zIfOlderEnvelope`/`zIfYoungerEnvelope`.)*
+
+### Cross-study contradictions and calibration conflicts (`tests/cross_study_consistency_test.py`)
+
+1. **INTERGROWTH-21st `meanCrl(GA)` vs. Rousian (2010) `EV(GA)` (2.49× volume mismatch at 70 d):**
+   Across their `58–90` day overlap, plugging INTERGROWTH-21st `meanCrl(GA)` into
+   Rousian (2010) `EV(CRL)` yields **1.53× to 2.49×** larger volumes than
+   Rousian's own `EV(GA)` (peaking at `70 d`: INTERGROWTH `meanCrl = 32.63 mm`
+   implies `3.61 cm³` vs. Rousian `EV(70 d) = 1.45 cm³`, which implies
+   `CRL ≈ 23.3 mm`). Meanwhile, Rousian `EV(70 d) = 1.450 cm³` sits within ~7%
+   of Nakashima et al. (2012) fixed Kyoto CS23 volume (`1.357 cm³`). Mixing
+   standards without aligning GA-zeroing and cohort baselines introduces >2×
+   volume error.
+2. **Fixed-histology shrinkage vs. live 3D ultrasound:**
+   Carnegie/Kyoto serial histology undergoes initial 10% formalin distention
+   (Carnegie protocol waited ~2 weeks before measuring) followed by **10–20%**
+   linear/volume shrinkage during alcohol dehydration and paraffin embedding,
+   plus `CRL` vs. `Greatest Length (GL)` measurement-plane differences.
+3. **First-trimester dating standards (Robinson 1975 / Hadlock 1992 vs. INTERGROWTH-21st 2014):**
+   Published clinical comparisons report **0–2 day** systematic offsets across
+   dating formulas (with INTERGROWTH-21st reading ~1–2 days older in some
+   windows), which shifts 20-week size z-scores by ~0.25–0.5 SD.
+4. **CS13 specimen 836 spacing conflict (`G5`):**
+   Table S1 / source notes conflict between `16.55 µm` and `15 µm` on CS13
+   specimen 836 (unresolved).
 
 ## Demographic / regional conditioning: current state
 
