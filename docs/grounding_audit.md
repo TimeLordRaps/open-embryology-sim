@@ -46,6 +46,7 @@ of measurement that the source does not have.
 | G9 | `src/atlas_joint.py` three-scenario spread | "neither a continuous spacing bound nor a confidence interval" | **S** | Correctly disclaimed. Keep as scenario range. Do not upgrade to an interval. |
 | G10 | `src/parameters.js` — `priorStrength: 50`, `minCellCount: 20` | Justified in prose, dose-swept | **I** | Chosen constants, not measured. Fine as model choices; must never be presented as empirical. |
 | G11 | Exchange/uptake rates (e.g. loss 0.10/s, range 0.05–0.15) | Invented | **I** | No physiological calibration. Correctly labelled. |
+| G12 | `src/embryo_volume_prior.py` — Rousian et al. (2010) first-trimester EV equations (40–90 d) | Transcribed regression mean equations (`EPISTEMIC_CLASS = "T"`); local authorized loader | **T** | Needs residual SD and per-week `n` extracted before emitting intervals (`B`). |
 
 ## Detailed findings
 
@@ -140,7 +141,9 @@ stratification plus (ideally) early gestation.
 | IHME Global Burden of Disease | Uncertainty intervals are standard in GBD output; regional strata | Licence is restrictive for redistribution; terms for derived aggregates |
 | DHS Program | Country/region birth histories, anthropometry | Free registration; redistribution restricted; whether aggregate tables publish CI |
 | INTERGROWTH-21st (existing) | Already the best size prior | Table reuse terms still unverified; does not cover Carnegie stages |
-| Kyoto Collection series (`docs/grounding_sources.md` §5: Shiraishi 2015, Nakashima 2012, Hirose 2012, Otani 2008, Nishimura 1968) | Covers Carnegie stages 13–23 with mean ± SD brain/embryo volumes and CRL (closes G1a) | Full-text per-stage `n` and publisher/open-access reuse terms |
+| Kyoto Collection series (`docs/grounding_sources.md` §5, §13: Shiraishi 2015, Nakashima 2012, Hirose 2012, Otani 2008, Nishimura 1968, Yamada 2004/2007) | Covers CS13–23 normal & anomaly 3D morphometry with mean ± SD | Full-text per-stage `n` and publisher reuse terms (Shiraishi 2015 is CC BY-NC-ND 4.0) |
+| Rotterdam Periconceptional Cohort ("Predict Study", `docs/grounding_sources.md` §12) | Longitudinal 3D US EV & CRL (weeks 7–11) linked to congenital anomalies & SGA | Extract residual SD and `n` for `src/embryo_volume_prior.py` |
+| 3DISCO Human Embryo Atlas (Belle et al. 2017, `docs/grounding_sources.md` §14) | Cellular/vascular 3D mapping in unsectioned first-trimester embryos | Availability of open aggregate morphometric tables (`mean, SD, n`) |
 | LSHTM SSA harmonised resource (existing, `docs/grounding_sources.md` §1) | 5.9M birth records, harmonised | Aggregate tables not part of the open download; reuse terms unknown |
 
 The UN IGME row is the only candidate whose *defining feature* is published
