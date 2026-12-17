@@ -1,6 +1,10 @@
-"""Bounded verification receipt for Open Embryology Sim (verifier-standard 2.0.0).
+"""Bounded synthetic evidence receipt for Open Embryology Sim.
 
-Builds a SIM domain certificate over a retained closed-pool trajectory whose
+Generated with an unreleased verifier-standard 2.0.0 candidate (pinned in
+requirements-evidence.txt). The receipt is bounded synthetic numerical
+evidence, not certification and not biological or clinical validation. It
+wraps the Verifier library's SIM "domain certificate" structure (a schema
+name, not a certification claim) over a retained closed-pool trajectory whose
 declared transition program the checker replays exactly, with conservation
 invariants on every state. Also records digests of the solver sources and the
 bounded numerical test evidence. Epistemic boundary: numerical identities on
