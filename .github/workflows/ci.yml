@@ -35,7 +35,9 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.12"
-  NODE_VERSION: "24"
+  # Exact, so a runner image update cannot silently change the Node that builds
+  # fixtures (it is part of the fixture cache key). Bump deliberately.
+  NODE_VERSION: "24.22.3"
   # The scripts in .github/ci are taken from the workflow's own commit and
   # checked out into _ci, so a release candidate is tested with this harness
   # even if the candidate predates it.
@@ -211,6 +213,7 @@ jobs:
     timeout-minutes: 75
     outputs:
       key: ${{ steps.key.outputs.key }}
+      node: ${{ steps.key.outputs.node }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -231,6 +234,8 @@ jobs:
         id: key
         run: |
           echo "key=$(python -B "$CI/fixtures.py" key --root .)" >> "$GITHUB_OUTPUT"
+          # The test jobs install this exact Node, so they run on the Node that built the fixtures.
+          echo "node=$(node --version)" >> "$GITHUB_OUTPUT"
           echo "prefix=$(python -B "$CI/fixtures.py" prefix --root .)" >> "$GITHUB_OUTPUT"
       - name: Restore fixtures (exact key, else newest with the same tools)
         id: restore
@@ -298,7 +303,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: ${{ needs.full-fixtures.outputs.node }}
       - name: Install Python test packages and the pinned Verifier issuer
         run: |
           python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
@@ -352,7 +357,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: ${{ needs.full-fixtures.outputs.node }}
       - name: Install Python test packages and Playwright Chromium
         run: |
           python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba requests playwright
@@ -392,10 +397,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Every full-suite job succeeded
+        shell: bash
         env:
           NEEDS: ${{ toJSON(needs) }}
           SHA: ${{ needs.target.outputs.sha }}
         run: |
+          set -o pipefail
           echo "## Full suite at \`$SHA\`" >> "$GITHUB_STEP_SUMMARY"
           echo "$NEEDS" | python3 -c '
           import json, sys
