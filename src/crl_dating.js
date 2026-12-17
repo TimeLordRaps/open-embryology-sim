@@ -40,7 +40,9 @@ function crlMoments(days){
 function crlAtZ(days,z){
  if(!Number.isFinite(z))throw RangeError("z must be a finite number");
  const {mean,sd}=crlMoments(days);
- return mean+z*sd;
+ const millimetres=mean+z*sd;
+ if(!(millimetres>0))throw RangeError("z gives a crown-rump length of zero or less");
+ return millimetres;
 }
 // A CRL measurement -> z-score against the standard at that age.
 function crlZ(days,millimetres){
@@ -75,6 +77,8 @@ function datingInterval(millimetres,z=1.96){
  };
  if(!Object.values(interval).every(Number.isFinite))
    throw RangeError("z produces non-finite dating interval bounds");
+ if(interval.envelopeLow<0)
+   throw RangeError("z produces a negative gestational age");
  return interval;
 }
 // Days -> "weeks+days", rounding down to whole days as dating reports do.

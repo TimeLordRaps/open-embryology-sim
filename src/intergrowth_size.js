@@ -72,6 +72,9 @@ function compareTable(metric,rows){
 }
 // Ramanujan's second approximation to an ellipse perimeter from its two diameters.
 function ellipsePerimeter(major,minor){
+ for(const d of [major,minor])
+   if(typeof d!=="number"||!Number.isFinite(d)||!(d>0))
+     throw RangeError("Ellipse diameters must be finite positive numbers");
  const a=major/2,b=minor/2,h=((a-b)/(a+b))**2;
  return Math.PI*(a+b)*(1+3*h/(10+Math.sqrt(4-3*h)));
 }

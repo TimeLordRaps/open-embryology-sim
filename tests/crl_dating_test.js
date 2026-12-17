@@ -9,6 +9,10 @@ const {crlEquations}=crl;
 assert.throws(()=>crl.datingInterval(30,Number.MAX_VALUE), RangeError);
 assert.ok(Object.values(crl.datingInterval(30)).every(Number.isFinite));
 for (const z of [Infinity, -Infinity, NaN, 0, "2"]) assert.throws(()=>crl.datingInterval(45,z), RangeError);
+// Finite but extreme z used to return a negative CRL and negative gestational ages.
+assert.throws(()=>crl.crlAtZ(58,-10), RangeError);
+assert.throws(()=>crl.datingInterval(15,40), RangeError);
+assert.ok(crl.crlAtZ(58,-3)>0 && crl.datingInterval(15,3.29).envelopeLow>=0);
 
 // Table 2 of the paper: CRL in mm, mean and SD of all scans in each completed week.
 const TABLE2=[[9,27.47,4.83],[10,36.23,6.10],[11,49.39,6.62],[12,60.78,7.07],[13,72.53,7.29]];

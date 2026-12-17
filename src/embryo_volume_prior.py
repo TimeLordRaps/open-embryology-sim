@@ -52,18 +52,32 @@ class MorphometryRow:
     source_license: str
 
 
+def _finite_non_negative(value: object) -> bool:
+    """A real int or float that converts to a finite float >= 0 (bool and 10**400 do not)."""
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(float(value)) and value >= 0
+    except OverflowError:
+        return False
+
+
 def load_authorized_morphometry_json(path: str | Path) -> list[MorphometryRow]:
     """Validate and load a user-supplied local morphometry summary JSON file.
 
     Required per-row fields: stage (str), n (int > 0), mean (finite float >= 0),
     sd (finite float >= 0), unit (non-empty str), source_license (non-empty str).
+    Each stage may appear only once (compared after trimming and case folding).
     This enforces the bound-bearing rule (docs/grounding_audit.md) on any
     locally supplied external table without bundling restricted data.
+    source_license is recorded as supplied; this loader does not verify that
+    the caller holds rights to the data, and it does not check units.
     """
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(raw, list) or not raw:
         raise ValueError("Expected a non-empty JSON list of morphometry rows")
     rows: list[MorphometryRow] = []
+    seen_stages: dict[str, int] = {}
     for idx, item in enumerate(raw):
         if not isinstance(item, dict):
             raise ValueError(f"Row {idx} must be a JSON object")
@@ -78,9 +92,13 @@ def load_authorized_morphometry_json(path: str | Path) -> list[MorphometryRow]:
             raise ValueError(f"Row {idx} missing stage, unit, or source_license")
         if not isinstance(n, int) or isinstance(n, bool) or n <= 0:
             raise ValueError(f"Row {idx} must have positive integer n")
-        if not (isinstance(mean, (int, float)) and not isinstance(mean, bool) and math.isfinite(mean) and mean >= 0):
+        if not _finite_non_negative(mean):
             raise ValueError(f"Row {idx} must have finite non-negative numeric mean")
-        if not (isinstance(sd, (int, float)) and not isinstance(sd, bool) and math.isfinite(sd) and sd >= 0):
+        if not _finite_non_negative(sd):
             raise ValueError(f"Row {idx} must have finite non-negative numeric sd")
+        key = stage.casefold()
+        if key in seen_stages:
+            raise ValueError(f"Row {idx} repeats stage {stage!r} from row {seen_stages[key]}")
+        seen_stages[key] = idx
         rows.append(MorphometryRow(stage=stage, n=n, mean=float(mean), sd=float(sd), unit=unit, source_license=source_license))
     return rows

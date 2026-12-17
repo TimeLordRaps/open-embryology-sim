@@ -52,7 +52,7 @@ of measurement that the source does not have.
 
 ### G7 — historical: the original shrinkage interval had three problems
 
-`_shrunk_estimate` at `src/regional_calibration.py:71-77` returns a 95%-style
+`_shrunk_estimate` in `src/regional_calibration.py` (as of v0.2.0) returned a 95%-style
 interval. Read carefully against the LLN rule:
 
 1. **The `local_sd` passed in is a between-cell spread, not within-cell.**

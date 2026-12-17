@@ -60,6 +60,9 @@ assert.ok(worstEllipse<0.02);
 console.log("Ellipse perimeter from OFD and BPD vs HC, largest relative gap 14-40 weeks:",(100*worstEllipse).toFixed(2)+"%");
 // Ramanujan's approximation is exact for a circle.
 assert.ok(Math.abs(ellipsePerimeter(10,10)-10*Math.PI)<1e-12);
+// Zero, negative or non-numeric diameters used to return NaN or a negative perimeter.
+for (const [major,minor] of [[0,0],[-10,-5],[10,-5],[NaN,5],[Infinity,5],["10",5]])
+ assert.throws(()=>ellipsePerimeter(major,minor),RangeError,String([major,minor]));
 
 // 5. z-scores invert centiles; inputs outside the standard are refused.
 for(const [c,z] of Object.entries(centileZ)){

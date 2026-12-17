@@ -60,6 +60,12 @@ with tempfile.TemporaryDirectory() as tmp:
         [{"stage": "CS19", "n": 0, "mean": 15.4, "sd": 2.4, "unit": "mm", "source_license": "ok"}],
         [{"stage": "CS19", "n": 10, "mean": 15.4, "unit": "mm", "source_license": "ok"}],
         [{"stage": "CS19", "n": 10, "mean": 15.4, "sd": 2.4, "unit": "mm", "source_license": ""}],
+        # Huge integers used to escape as OverflowError instead of ValueError.
+        [{"stage": "CS19", "n": 10, "mean": 10 ** 400, "sd": 2.4, "unit": "mm", "source_license": "ok"}],
+        [{"stage": "CS19", "n": 10, "mean": 15.4, "sd": 10 ** 400, "unit": "mm", "source_license": "ok"}],
+        # A stage listed twice (after trimming and case folding) would be double-counted.
+        [{"stage": "CS19", "n": 10, "mean": 15.4, "sd": 2.4, "unit": "mm", "source_license": "ok"},
+         {"stage": " cs19 ", "n": 12, "mean": 15.9, "sd": 2.1, "unit": "mm", "source_license": "ok"}],
     ):
         bad_path = Path(tmp) / "bad.json"
         bad_path.write_text(json.dumps(bad_row), encoding="utf-8")
