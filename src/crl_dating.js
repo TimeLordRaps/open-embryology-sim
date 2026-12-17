@@ -65,7 +65,7 @@ function datingInterval(millimetres,z=1.96){
  if(!Number.isFinite(z)||!(z>0))throw RangeError("z must be finite and positive");
  const {days,sd,sdFromCrl,sdDisagreement}=gaFromCrl(millimetres);
  const sdMax=Math.max(sd,sdFromCrl);
- return {
+ const interval={
    days,
    low:days-z*sd,
    high:days+z*sd,
@@ -73,6 +73,9 @@ function datingInterval(millimetres,z=1.96){
    envelopeHigh:days+z*sdMax,
    sdDisagreement
  };
+ if(!Object.values(interval).every(Number.isFinite))
+   throw RangeError("z produces non-finite dating interval bounds");
+ return interval;
 }
 // Days -> "weeks+days", rounding down to whole days as dating reports do.
 function formatGestation(days){

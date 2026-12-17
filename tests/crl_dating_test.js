@@ -6,6 +6,8 @@
 const assert=require("node:assert/strict");
 const crl=require("../src/crl_dating");
 const {crlEquations}=crl;
+assert.throws(()=>crl.datingInterval(30,Number.MAX_VALUE), RangeError);
+assert.ok(Object.values(crl.datingInterval(30)).every(Number.isFinite));
 for (const z of [Infinity, -Infinity, NaN, 0, "2"]) assert.throws(()=>crl.datingInterval(45,z), RangeError);
 
 // Table 2 of the paper: CRL in mm, mean and SD of all scans in each completed week.
