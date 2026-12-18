@@ -67,9 +67,36 @@ with sync_playwright() as driver:
     assert "Aster 4" in page.inner_text("#budgetCases")
     page.select_option("#budgetPeriod",value="all")
     assert "30 case reviews" in page.inner_text("#budgetResult")
+    # The expanded search takes about a second on a fast runner, so a separate
+    # Playwright click can land after it finishes and the panel re-renders.
+    # Press Cancel from the first progress update, before the next chunk runs.
+    page.evaluate("""() => {
+      const panel=document.querySelector('#rosterPanel');
+      window.rosterCancel=new Promise(resolve => {
+        const watch=new MutationObserver(() => {
+          const status=panel.querySelector('[role=status]');
+          if(status?.textContent.includes('Comparing schedule')){
+            watch.disconnect();
+            const cancel=[...panel.querySelectorAll('button')].find(b=>b.textContent==='Cancel search');
+            const usable=!!cancel&&cancel.checkVisibility()&&!cancel.disabled;
+            if(usable)cancel.click();
+            resolve({cancelled:usable,found:!!cancel,usable});
+          }else if(!panel.querySelector('#expandRoster')){
+            watch.disconnect();
+            resolve({cancelled:false,found:false,usable:false});
+          }
+        });
+        watch.observe(panel,{subtree:true,childList:true,characterData:true});
+      });
+    }""")
     page.click("#expandRoster")
-    page.locator("#rosterPanel [role=status]").filter(has_text="Comparing schedule").wait_for()
-    page.get_by_text("Cancel search",exact=True).click()
+    cancel=page.evaluate("() => window.rosterCancel")
+    assert cancel["found"], "search finished before its first progress update"
+    assert cancel["usable"], "Cancel search was hidden or disabled during the search"
+    assert page.locator("#expandRoster").inner_text()=="Search 64 direction patterns"
+    # Longer than the whole search takes, so a search that kept running would
+    # have replaced the panel by now.
+    page.wait_for_timeout(5000)
     assert page.locator("#rosterPlan option").count()==5
     assert page.locator("#saveRoster").inner_text()=="Export five schedules"
     assert page.locator("#rosterPanel [role=status]").count()==0
@@ -500,6 +527,8 @@ with sync_playwright() as driver:
     page.get_by_text("Cancel comparison",exact=False).click()
     assert page.inner_text("#sweepOutput")==""
     page.click("#runRosterSweep")
+    # The 30 settings take tens of seconds on a busy runner, like the other long searches here.
+    page.locator("#saveRosterSweep").wait_for(timeout=90000)
     with page.expect_download() as saved:
         page.click("#saveRosterSweep")
     sweep=json.loads(saved.value.path().read_text())

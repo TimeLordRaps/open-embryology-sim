@@ -8,11 +8,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'src'))
 import uva_chapter  # noqa: E402
 
 
-def copy(date, pages=uva_chapter.PAGES, table='Table S1 836 6524 9226'):
+def copy(date, pages=uva_chapter.PAGES, table='Table S1 836 6524 9226',
+         cover_lines=('UvA-DARE (Digital Academic Repository)', 'Download date:{date}')):
     doc = fitz.open()
     cover = doc.new_page()
-    cover.insert_text((72, 72), 'UvA-DARE (Digital Academic Repository)')
-    cover.insert_text((72, 96), f'Download date:{date}')
+    for row, line in enumerate(cover_lines):
+        cover.insert_text((72, 72 + 24*row), line.format(date=date))
     for i in range(1, pages):
         doc.new_page().insert_text((72, 72), table if i == 40 else f'Chapter page {i}')
     raw = doc.tobytes()
@@ -32,6 +33,12 @@ assert uva_chapter.fingerprint(copy('14 Dec 2026', pages=44)) is None, 'a missin
 doc = fitz.open(stream=monday, filetype='pdf')
 doc.delete_page(0)
 assert uva_chapter.fingerprint(doc.tobytes()) is None
+
+# With the full page count, a first page that is not the repository's dated
+# cover is refused too, so only that cover is ever left out of the digest.
+for lines in (('UvA-DARE (Digital Academic Repository)',), ('Download date:{date}',), ('Chapter page 0',)):
+    assert uva_chapter.fingerprint(copy('14 Dec 2026', cover_lines=lines)) is None, \
+        f'a first page with only {lines} was taken for the cover'
 
 # A reviewed whole-file digest is accepted as before, and anything else is refused
 # with its size and both digests, so a failing run says what it downloaded.
