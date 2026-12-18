@@ -2029,8 +2029,6 @@ function mountRosterComparison(out,report){
      let cancelled=false;
      b.textContent="Cancel search";
      b.onclick=()=>{
-       cancelled=true;
-       steps.return();
        status.remove();
        b.textContent=label;
        b.onclick=restart;

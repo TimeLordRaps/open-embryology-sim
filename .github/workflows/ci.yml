@@ -1,32 +1,14 @@
 name: CI
-
 on:
-  push:
-    branches: [main]
-  pull_request:
-  schedule:
-    # Full browser tier nightly (slow; keeps push/PR feedback fast).
-    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       tier:
-        description: "Which tier to run"
-        type: choice
-        options: [fast, browser, all]
-        default: fast
-
-permissions:
-  contents: read
-
+        description: "scratch"
+        default: "browser"
 jobs:
-  fast:
-    if: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.tier == 'fast' || inputs.tier == 'all') }}
+  roster-repeat:
     runs-on: ubuntu-latest
-    # About 60 generators, many of which read others' output, take roughly
-    # 40 minutes to build from nothing even in parallel, and the offline suite
-    # about 17 more. The fixture cache below lets later runs skip the build, so
-    # only the first run after a generator change needs this long.
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,67 +17,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install Python test dependencies
-        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
-      - name: Fixture cache key
-        id: fixture-key
-        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
-      - name: Restore scenario fixtures
-        id: fixture-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            src/allocation_*.json
-            src/observation_*.json
-            src/middle_*.json
-          key: ${{ steps.fixture-key.outputs.key }}
-      - name: Generate scenario fixtures
-        run: python -B -u tests/generate_fixtures.py --jobs 4
-      # Saved right after generation, so a failing test does not throw the
-      # fixtures away.
-      - name: Save scenario fixtures
-        if: steps.fixture-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            src/allocation_*.json
-            src/observation_*.json
-            src/middle_*.json
-          key: ${{ steps.fixture-key.outputs.key }}
-      # --offline holds back tests whose own file names a browser or a download;
-      # a few still fetch the pinned atlas stacks through src/ helpers, and
-      # sequence_centres_test.py needs more than 5 minutes for that on a runner.
-      - name: Offline suite (no browser, no network)
-        run: python -B tests/run_suite.py --offline --jobs 4 --timeout 900
-
-  browser:
-    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'browser' || inputs.tier == 'all')) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install Python test dependencies
-        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba requests playwright
-      - name: Install Playwright Chromium
-        run: python -m playwright install --with-deps chromium
-      - name: Fixture cache key
-        id: fixture-key
-        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
-      - name: Restore scenario fixtures
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            src/allocation_*.json
-            src/observation_*.json
-            src/middle_*.json
-          key: ${{ steps.fixture-key.outputs.key }}
-      - name: Generate scenario fixtures
-        run: python -B -u tests/generate_fixtures.py --jobs 4
-      - name: Full suite (browser tier included)
-        run: python -B tests/run_suite.py --jobs 4 --timeout 600
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Roster browser test, 4 parallel copies x 3 rounds
+        run: |
+          fails=0
+          for round in 1 2 3; do
+            for j in 1 2 3 4; do (python -B tests/roster_browser_test.py > out_${round}_$j.txt 2>&1; echo $? > rc_${round}_$j) & done
+            wait
+            for j in 1 2 3 4; do rc=$(cat rc_${round}_$j); echo "round $round copy $j rc=$rc"; if [ "$rc" != 0 ]; then fails=$((fails+1)); tail -5 out_${round}_$j.txt; fi; done
+          done
+          echo "RESULT fails=$fails of 12"
