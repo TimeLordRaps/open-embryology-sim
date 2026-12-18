@@ -60,7 +60,7 @@ issuing environment remains unknown.
 
 | Evidence | Digest / result |
 |---|---|
-| Bounded synthetic evidence receipt (`verification-receipt.json`) | `3c6a1ad3417355bb456323e801837dc3ebfec44f46cff7845c6df1219f4dada6` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
+| Bounded synthetic evidence receipt (`verification-receipt.json`) | `6ef0e69478bf45f31af741375694f2d4f72878888fe4ae6796216b08005f7742` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
 | Generic-run receipt: stage pool tests | `e1563dfe8424c3976c082575a879151854d173e596e9acc1cd285d3add8ef370` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: stage network tests | `db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: tissue series tests | `0ded02009b5c2e6011fc6e3f289dc6d0289f18cfc3314f47dfbf7183644947fa` — validate OK, reproduce CONTENT_IDENTICAL |
@@ -68,8 +68,8 @@ issuing environment remains unknown.
 On the synthetic networks in the test suites, the solvers agree with
 independent dense matrix-exponential references (scipy `expm`), with maximum
 absolute differences at or below 1.3e-13, and conservation balances hold to
-1e-9. That is agreement on the tested networks, not a general proof of solver
-correctness.
+1e-9. That is agreement on the tested networks only; solver correctness has
+not been independently established.
 Adopted model weights are named in `src/parameters.js`, dose-swept in
 `tests/parameter_sweep_test.js` and `tests/calibration_sweep_test.py`, and
 bound into the receipt above. Anyone can rerun these checks:

@@ -1,5 +1,5 @@
 {
-  "digest_sha256": "3c6a1ad3417355bb456323e801837dc3ebfec44f46cff7845c6df1219f4dada6",
+  "digest_sha256": "6ef0e69478bf45f31af741375694f2d4f72878888fe4ae6796216b08005f7742",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
     "clinical_validation": "NOT_ESTABLISHED",
@@ -18,7 +18,7 @@
     "priorStrength": 50.0
   },
   "schema": "open-embryology-sim.verification-receipt.v1",
-  "scope": "Bounded numerical identities on synthetic scenarios: the declared closed-pool transition replays the retained trajectory exactly and conservation holds on every retained state. Solver correctness against independent matrix-exponential references is established by the recorded test suites, whose sources are digest-bound above; this receipt does not upgrade that evidence. Adopted model weights are bound in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed hours, or physiological requirements are measured or claimed.",
+  "scope": "Bounded numerical identities on synthetic scenarios: the declared closed-pool transition replays the retained trajectory exactly and conservation holds on every retained state. The recorded test suites, whose sources are digest-bound above, compare the solvers with dense matrix-exponential reference calculations on synthetic test cases; that is agreement on the tested cases, not an independent proof of solver correctness, and this receipt does not upgrade it. Adopted model weights are bound in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed hours, or physiological requirements are measured or claimed.",
   "sim_certificate": {
     "certificate_digest": "sha256:a0506dae89058f29ec1f670c347eac6d6169b5d6335a64afb913907d8c3ab30f",
     "evidence": {

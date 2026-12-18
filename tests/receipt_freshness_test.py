@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from evidence import SOURCE_FILES, load_receipt, stale_receipt_problems
+from evidence import SOURCE_FILES, canonical_json, load_receipt, sha256_digest, stale_receipt_problems
 
 # 1. The committed receipt is current.
 receipt = load_receipt()
@@ -58,7 +58,17 @@ narrowed = json.loads(json.dumps(receipt))
 del narrowed["source_digests"][SOURCE_FILES[-1]]
 assert f"tracked source not bound by the receipt: {SOURCE_FILES[-1]}" in stale_receipt_problems(narrowed)
 
-# 7. A missing receipt fails loudly rather than passing.
+# 7. A properly resealed receipt whose scope or falsification text no longer
+# matches evidence.py fails (an old claim cannot linger in the receipt).
+for field in ("scope", "falsification"):
+    reworded = json.loads(json.dumps(receipt))
+    reworded[field] = reworded[field] + " Solver correctness is established."
+    body = {k: v for k, v in reworded.items() if k != "digest_sha256"}
+    reworded["digest_sha256"] = sha256_digest(canonical_json(body))
+    found = stale_receipt_problems(reworded)
+    assert found == [f"{field} statement differs from the one declared in evidence.py"], (field, found)
+
+# 8. A missing receipt fails loudly rather than passing.
 try:
     load_receipt(ROOT / "no-such-receipt.json")
 except FileNotFoundError as exc:
@@ -66,4 +76,4 @@ except FileNotFoundError as exc:
 else:
     raise AssertionError("a missing receipt must fail")
 
-print("PASS receipt freshness:", len(SOURCE_FILES), "bound sources current; stale, missing and edited receipts fail")
+print("PASS receipt freshness:", len(SOURCE_FILES), "bound sources current; stale, missing, edited and reworded receipts fail")
