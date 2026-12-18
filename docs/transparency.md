@@ -44,7 +44,7 @@ for the integration trial and disclosed as such).
 
 | Evidence | Digest / result |
 |---|---|
-| SIM domain certificate (`verification-receipt.json`) | `905a41c86f933694ff37938c62a7c8eb2491b987a408762756b225a1ee7c9f4a` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
+| SIM domain certificate (`verification-receipt.json`) | `e8de8d225c4dbe34c2d0428400682ea754ab2e83aefabc0b93ab8b75d3b35f01` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
 | Generic-run receipt: stage pool tests | `e1563dfe8424c3976c082575a879151854d173e596e9acc1cd285d3add8ef370` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: stage network tests | `db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: tissue series tests | `0ded02009b5c2e6011fc6e3f289dc6d0289f18cfc3314f47dfbf7183644947fa` — validate OK, reproduce CONTENT_IDENTICAL |

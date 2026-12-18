@@ -49,15 +49,30 @@ function crlZ(days,millimetres){
  return (millimetres-mean)/sd;
 }
 // Gestational age in days, with its SD in days, estimated from a CRL measurement.
+// Also reports sdFromCrl (sdCrl / d(meanCrl)/d(ga)) and sdDisagreement so the
+// ~9% discrepancy between the two published SD equations is not discarded.
 function gaFromCrl(millimetres){
  checkCrl(millimetres);
- return {days:crlEquations.meanGa(millimetres),sd:crlEquations.sdGa(millimetres)};
+ const days=crlEquations.meanGa(millimetres);
+ const sd=crlEquations.sdGa(millimetres);
+ const slope=0.815118+2*0.00535302*days;
+ const sdFromCrl=crlEquations.sdCrl(days)/slope;
+ return {days,sd,sdFromCrl,sdDisagreement:Math.abs(sd-sdFromCrl)};
 }
 // Range of gestational age that a CRL leaves open, at +/- z SD (default 1.96, 95%).
+// envelopeLow/envelopeHigh widen the interval to the larger of sdGa and sdFromCrl.
 function datingInterval(millimetres,z=1.96){
  if(!(z>0))throw RangeError("z must be positive");
- const {days,sd}=gaFromCrl(millimetres);
- return {days,low:days-z*sd,high:days+z*sd};
+ const {days,sd,sdFromCrl,sdDisagreement}=gaFromCrl(millimetres);
+ const sdMax=Math.max(sd,sdFromCrl);
+ return {
+   days,
+   low:days-z*sd,
+   high:days+z*sd,
+   envelopeLow:days-z*sdMax,
+   envelopeHigh:days+z*sdMax,
+   sdDisagreement
+ };
 }
 // Days -> "weeks+days", rounding down to whole days as dating reports do.
 function formatGestation(days){
@@ -73,13 +88,17 @@ function formatGestation(days){
 function laterSizeZ(metric,crlMillimetres,daysSinceScan,millimetres){
  if(!Number.isFinite(daysSinceScan)||daysSinceScan<0)throw RangeError("Days since the scan must be zero or more");
  const size=typeof require==="function"?require("./intergrowth_size"):globalThis;
- const {days,sd}=gaFromCrl(crlMillimetres),at=offset=>(days+daysSinceScan+offset)/7;
+ const {days,sd,sdFromCrl}=gaFromCrl(crlMillimetres),at=offset=>(days+daysSinceScan+offset)/7;
+ const sdMax=Math.max(sd,sdFromCrl);
  return {
    weeks:at(0),
    z:size.sizeZ(metric,at(0),millimetres),
    zIfOlder:size.sizeZ(metric,at(sd),millimetres),
    zIfYounger:size.sizeZ(metric,at(-sd),millimetres),
-   datingSdDays:sd};
+   zIfOlderEnvelope:size.sizeZ(metric,at(sdMax),millimetres),
+   zIfYoungerEnvelope:size.sizeZ(metric,at(-sdMax),millimetres),
+   datingSdDays:sd,
+   datingSdFromCrlDays:sdFromCrl};
 }
 if(typeof module!=="undefined")
  module.exports={crlEquations,crlRange,crlMoments,crlAtZ,crlZ,gaFromCrl,datingInterval,formatGestation,laterSizeZ};
