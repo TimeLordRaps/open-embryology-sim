@@ -1,6 +1,10 @@
-"""Bounded verification receipt for Open Embryology Sim (verifier-standard 2.0.0).
+"""Bounded synthetic evidence receipt for Open Embryology Sim.
 
-Builds a SIM domain certificate over a retained closed-pool trajectory whose
+Generated with an unreleased verifier-standard 2.0.0 candidate (pinned in
+requirements-evidence.txt). The receipt is bounded synthetic numerical
+evidence, not certification and not biological or clinical validation. It
+wraps the Verifier library's SIM "domain certificate" structure (a schema
+name, not a certification claim) over a retained closed-pool trajectory whose
 declared transition program the checker replays exactly, with conservation
 invariants on every state. Also records digests of the solver sources and the
 bounded numerical test evidence. Epistemic boundary: numerical identities on
@@ -36,6 +40,23 @@ EPISTEMIC = {
 # can rebuild them byte for byte. See docs/transparency.md.
 ISSUER_PYTHON = (3, 12)
 ISSUER_MECHANISM_DIGEST = "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461"
+SCOPE = (
+    "Bounded numerical identities on synthetic scenarios: the declared closed-pool "
+    "transition replays the retained trajectory exactly and conservation holds on "
+    "every retained state. The recorded test suites, whose sources are digest-bound above, "
+    "compare the solvers with dense matrix-exponential reference calculations on synthetic "
+    "test cases; that is agreement on the tested cases, not an independent proof of solver "
+    "correctness, and this receipt does not upgrade it. Adopted model weights are bound "
+    "in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in "
+    "tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed "
+    "hours, or physiological requirements are measured or claimed."
+)
+FALSIFICATION = (
+    "A replay mismatch, an invariant violation on any retained state, or a digest "
+    "mismatch on any bound source file falsifies this receipt."
+)
+# The receipt must carry exactly these statements; --check fails if the
+# committed receipt still says something else (for example an older claim).
 SOURCE_FILES = [
     "src/stage_network.js",
     "src/specimen3512.js",
@@ -219,20 +240,8 @@ def build_receipt() -> dict:
         "source_digests": source_digests(),
         "parameter_registry": registry_values(),
         "epistemic": dict(EPISTEMIC),
-        "scope": (
-            "Bounded numerical identities on synthetic scenarios: the declared closed-pool "
-            "transition replays the retained trajectory exactly and conservation holds on "
-            "every retained state. Solver correctness against independent matrix-exponential "
-            "references is established by the recorded test suites, whose sources are digest-bound "
-            "above; this receipt does not upgrade that evidence. Adopted model weights are bound "
-            "in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in "
-            "tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed "
-            "hours, or physiological requirements are measured or claimed."
-        ),
-        "falsification": (
-            "A replay mismatch, an invariant violation on any retained state, or a digest "
-            "mismatch on any bound source file falsifies this receipt."
-        ),
+        "scope": SCOPE,
+        "falsification": FALSIFICATION,
     }
     return {**body, "digest_sha256": sha256_digest(canonical_json(body))}
 
@@ -268,6 +277,10 @@ def stale_receipt_problems(receipt: dict, root: Path = ROOT) -> list[str]:
         problems.append(f"status is {receipt.get('status')!r}, expected {STATUS!r}")
     if receipt.get("epistemic") != EPISTEMIC:
         problems.append("epistemic boundary differs from the declared one")
+    if receipt.get("scope") != SCOPE:
+        problems.append("scope statement differs from the one declared in evidence.py")
+    if receipt.get("falsification") != FALSIFICATION:
+        problems.append("falsification statement differs from the one declared in evidence.py")
     recorded = receipt.get("source_digests")
     if not isinstance(recorded, dict):
         return problems + ["receipt has no source_digests"]

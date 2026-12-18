@@ -20,25 +20,37 @@ function prepare(columns,visits,noise){
  });
 }
 
+// One visit's pass over the paths. Like score() below, it lives in its own
+// function so the row objects are built outside the hot loop: on Node 24 the
+// Maglev compiler, optimising this loop mid-replay, could give every row of a
+// measurement the same later average for both fixed and updated.
+function replayStep(means,predictions,k,j,deviation,gain,truth,errors,count){
+ let fixed=0,updated=0,flags=0,example;
+ for(let i=0;i<count;i++){
+   const target=truth[k][j][i],prediction=predictions[k][i];
+   const observation=target+errors[k][j][i];
+   if(!Number.isFinite(observation))throw RangeError("Invalid simulated observation");
+   // Record both errors before the current reading can affect a forecast.
+   fixed+=Math.abs(target-means[k]);
+   updated+=Math.abs(target-prediction);
+   const residual=observation-prediction,flag=Math.abs(residual)>2*deviation;
+   if(flag)flags++;
+   if(i===0)example={prediction,observation,flag};
+   for(let t=0;t<gain.length;t++)predictions[k+t+1][i]+=gain[t]*residual;
+ }
+ return [fixed/count,updated/count,flags,example];
+}
 function replay(model,truth,errors){
  const count=truth[0][0].length;
  return model.map(({means,steps},j)=>{
    const predictions=means.map(m=>new Float64Array(count).fill(m));
-   return steps.map(({week,deviation,gain},k)=>{
-     let fixed=0,updated=0,flags=0,example;
-     for(let i=0;i<count;i++){
-       const target=truth[k][j][i],prediction=predictions[k][i];
-       const observation=target+errors[k][j][i];
-       if(!Number.isFinite(observation))throw RangeError("Invalid simulated observation");
-       // Record both errors before the current reading can affect a forecast.
-       fixed+=Math.abs(target-means[k]);
-       updated+=Math.abs(target-prediction);
-       const residual=observation-prediction,flag=Math.abs(residual)>2*deviation;
-       if(flag)flags++;
-       if(i===0)example={prediction,observation,flag};
-       for(let t=0;t<gain.length;t++)predictions[k+t+1][i]+=gain[t]*residual;
-     }
-     return {week,fixed:fixed/count,updated:updated/count,flags,example};
+   // Steps run in order: each one's readings update the later predictions.
+   const results=[];
+   for(const [k,{deviation,gain}] of steps.entries())
+     results.push(replayStep(means,predictions,k,j,deviation,gain,truth,errors,count));
+   return steps.map(({week},k)=>{
+     const [fixed,updated,flags,example]=results[k];
+     return {week,fixed,updated,flags,example};
    });
  });
 }
@@ -67,24 +79,36 @@ function schedule(model,releases){
  }));
 }
 
+// The pass over the paths lives in its own function, so the objects for a
+// plan's rows are built outside the hot loop. On Node 24 the Maglev compiler,
+// when it optimised that loop mid-plan, could give earlier rows the average of
+// a later row.
+function score(means,k,j,used,weights,release,deviation,truth,errors,count){
+ let updated=0,flags=release===null?null:0,example;
+ for(let i=0;i<count;i++){
+   let prediction=means[k];
+   for(const t of used)prediction+=weights[t]*(truth[t][j][i]+errors[t][j][i]-means[t]);
+   const target=truth[k][j][i];
+   updated+=Math.abs(target-prediction);
+   const observation=release===null?null:target+errors[k][j][i];
+   if(!Number.isFinite(prediction)||!Number.isFinite(target)||release!==null&&!Number.isFinite(observation))
+     throw RangeError("Invalid follow-up replay");
+   const flag=release===null?null:Math.abs(observation-prediction)>2*deviation;
+   if(flag)flags++;
+   if(i===0)example={prediction,observation,flag};
+ }
+ return [updated/count,flags,example];
+}
+
 function delayed(model,plan,truth,errors){
  const count=truth[0][0].length;
- return plan.map((rows,j)=>rows.map(({week,release,used,weights,deviation},k)=>{
-   const means=model[j].means;
-   let updated=0,flags=release===null?null:0,example;
-   for(let i=0;i<count;i++){
-     let prediction=means[k];
-     for(const t of used)prediction+=weights[t]*(truth[t][j][i]+errors[t][j][i]-means[t]);
-     const target=truth[k][j][i];
-     updated+=Math.abs(target-prediction);
-     const observation=release===null?null:target+errors[k][j][i];
-     if(!Number.isFinite(prediction)||!Number.isFinite(target)||release!==null&&!Number.isFinite(observation))
-       throw RangeError("Invalid follow-up replay");
-     const flag=release===null?null:Math.abs(observation-prediction)>2*deviation;
-     if(flag)flags++;
-     if(i===0)example={prediction,observation,flag};
-   }
-   return {week,release,used:used.map(i=>rows[i].week),updated:updated/count,flags,example};
- }));
+ return plan.map((rows,j)=>{
+   const scores=rows.map(({release,used,weights,deviation},k)=>
+     score(model[j].means,k,j,used,weights,release,deviation,truth,errors,count));
+   return rows.map(({week,release,used},k)=>{
+     const [updated,flags,example]=scores[k];
+     return {week,release,used:used.map(i=>rows[i].week),updated,flags,example};
+   });
+ });
 }
 module.exports={prepare,replay,schedule,delayed};

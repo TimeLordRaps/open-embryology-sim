@@ -24,7 +24,7 @@ Guidance for AI coding agents and automated contributors working in `open-embryo
 - `offline/` — Standalone single-file clinic bundles built by `offline_bundle.py`.
 - `fixtures/` — Shared JSON fixtures required by `src/` and `tests/`.
 - `docs/` — [grounding_audit.md](docs/grounding_audit.md), [grounding_sources.md](docs/grounding_sources.md), [transparency.md](docs/transparency.md), [scenarios.md](docs/scenarios.md), [benchmarks.md](docs/benchmarks.md).
-- `receipts/` & `verification-receipt.json` — `verifier-standard` 2.0.0 evidence bundles.
+- `receipts/` & `verification-receipt.json` — bounded synthetic numerical evidence from an unreleased `verifier-standard` 2.0.0 candidate (not certification or biological or clinical validation).
 
 ## 3. Running Tests and Checks
 
