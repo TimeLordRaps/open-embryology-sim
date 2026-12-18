@@ -24,9 +24,11 @@ jobs:
           for h in $(seq $(( $(nproc) * 3 ))); do (while :; do :; done) & done
           fails=0
           for round in 1 2 3; do
-            for j in 1 2 3 4; do (rc=0; python -B tests/roster_browser_test.py > out_${round}_$j.txt 2>&1 || rc=$?; echo $rc > rc_${round}_$j) & done
-            wait
+            pids=""
+            for j in 1 2 3 4; do (rc=0; python -B tests/roster_browser_test.py > out_${round}_$j.txt 2>&1 || rc=$?; echo $rc > rc_${round}_$j) & pids="$pids $!"; done
+            wait $pids
             for j in 1 2 3 4; do rc=$(cat rc_${round}_$j); echo "round $round copy $j rc=$rc"; if [ "$rc" != 0 ]; then fails=$((fails+1)); tail -5 out_${round}_$j.txt; fi; done
           done
+          kill $(jobs -p) 2>/dev/null || true
           echo "RESULT fails=$fails of 12"
           for f in out_*.txt; do grep -h -m2 -E "Error|assert" $f || true; done | sort | uniq -c
