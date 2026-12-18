@@ -83,14 +83,48 @@ def local_output(output):
     return name
 
 
+# A reference test that reads a published source either from a local copy given on the
+# command line or, with --fetch, from the publisher. Run without arguments it stops with
+# this message; the runner then reruns it once with --fetch. --offline never starts these
+# (their source URLs match NETWORK_HINT).
+FETCH_PROMPT = re.compile(r"Supply a local [^\n]* or --fetch")
+
+
+def execute(cmd, timeout):
+    try:
+        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout, errors="replace")
+        return proc.returncode, proc.stdout + proc.stderr
+    except subprocess.TimeoutExpired as exc:
+        return None, (exc.stdout or "") + (exc.stderr or "") if isinstance(exc.stdout, str) else ""
+
+
+ERROR_LINE = re.compile(r"^(?:\w+Error|AssertionError)\b")
+CALL_SITE = re.compile(r"^at .*?((?:tests|src)/[^\s:()]+:\d+)")
+
+
+def failure_reason(output):
+    """Name the error, where it was raised and how the output ended.
+
+    Node prints an assertion's message near the top, above its stack, and the
+    last lines alone were often just "Node.js v24 ...", which hid what failed.
+    """
+    lines = [line.strip() for line in output.strip().splitlines() if line.strip()]
+    tail = lines[-3:]
+    first = next((i for i, line in enumerate(lines) if ERROR_LINE.match(line)), None)
+    if first is None:
+        return " | ".join(tail)[:600]
+    head = [line for line in lines[first:first + 4] if not line.startswith("at ")][:3]
+    where = next((m.group(1) for line in lines[first:] if (m := CALL_SITE.match(line))), None)
+    parts = head + ([f"at {where}"] if where else []) + [line for line in tail if line not in head]
+    return " | ".join(parts)[:600]
+
+
 def run(path, timeout):
     cmd = ["node", str(path)] if path.suffix == ".js" else [sys.executable, "-B", str(path)]
     start = time.time()
-    try:
-        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=timeout, errors="replace")
-        code, output = proc.returncode, proc.stdout + proc.stderr
-    except subprocess.TimeoutExpired as exc:
-        code, output = None, (exc.stdout or "") + (exc.stderr or "") if isinstance(exc.stdout, str) else ""
+    code, output = execute(cmd, timeout)
+    if code not in (0, None) and FETCH_PROMPT.search(output):
+        code, output = execute(cmd + ["--fetch"], max(1, timeout - int(time.time() - start)))
     seconds = round(time.time() - start, 1)
     if code == 0:
         return {"test": path.name, "status": "PASS", "seconds": seconds}
@@ -107,8 +141,7 @@ def run(path, timeout):
     absent = local_output(output)
     if absent:
         return {"test": path.name, "status": "SKIP", "reason": f"input file not in the repository: {absent}", "seconds": seconds}
-    tail = [line for line in output.strip().splitlines() if line.strip()][-3:]
-    return {"test": path.name, "status": "FAIL", "reason": " | ".join(tail)[:400], "seconds": seconds}
+    return {"test": path.name, "status": "FAIL", "reason": failure_reason(output), "seconds": seconds}
 
 
 def main():

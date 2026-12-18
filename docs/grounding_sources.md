@@ -85,6 +85,163 @@ remains unknown. Access terms must be rechecked before any use.
   distributions) could ground regional size priors at population level.
 - **Unknown:** Which specific indicators are published as reusable aggregates.
 
+## 5. Kyoto Collection early-embryo morphometry & volumetric series (CS13–23)
+
+Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
+2026-12-16) as candidate references for closing the early-embryo scale gap
+(`G1a` in `docs/grounding_audit.md`, Carnegie stages 13–23):
+
+- **Embryonic and organ/brain volumes (MR microscopy):**
+  - Shiraishi et al. (2015), *NeuroImage*,
+    [doi:10.1016/j.neuroimage.2015.04.044](https://doi.org/10.1016/j.neuroimage.2015.04.044)
+    — whole embryonic and brain tissue volumes (mean ± SD) across CS13–23
+    (**n = 101** embryos total; CS13 total brain tissue `1.15 ± 0.43 mm³` to
+    CS23 `189.10 ± 36.91 mm³`).
+  - Nakashima et al. (2012), *Congenital Anomalies*,
+    [doi:10.1111/j.1741-4520.2011.00345.x](https://doi.org/10.1111/j.1741-4520.2011.00345.x)
+    — whole embryonic and brain-vesicle volumes (mean ± SD) across CS17–23
+    (`106.55 ± 21.08 mm³` at CS17 to `1,357.28 ± 392.20 mm³` at CS23).
+  - Hirose et al. (2012), [PMID:22095951](https://pubmed.ncbi.nlm.nih.gov/22095951/).
+- **CRL and external morphometry:**
+  - Nishimura et al. (1968), *Teratology*,
+    [doi:10.1002/tera.1420010306](https://doi.org/10.1002/tera.1420010306)
+    — 1,213 intact embryos baseline.
+  - Otani et al. (2008), *Congenital Anomalies*,
+    [doi:10.1111/j.1741-4520.2007.00176.x](https://doi.org/10.1111/j.1741-4520.2007.00176.x)
+    — external morphometry across CS14–23 (CRL 6.5–29.3 mm).
+- **Access:** Shiraishi et al. (2015) is **open access under CC BY-NC-ND 4.0**
+  (confirmed by Prof. Shigehito Yamada, 2026-12-17 JST; same `NC-ND`
+  constraint as de Bakker et al. 2016 — do not bundle adapted/modified
+  tables into the Apache-2.0 repo). Access/reuse terms for Nakashima et al.
+  (2012), Hirose et al. (2012), Otani et al. (2008), and Nishimura et al.
+  (1968) remain **not yet verified**.
+- **Unknown:** Per-stage `n` breakdown and full per-stage summary tables.
+
+## 6. UN IGME (child & neonatal mortality estimates with uncertainty intervals)
+
+- **What:** Modelled country/regional neonatal and child mortality estimates
+  with explicit uncertainty intervals, accessible via UNICEF Data
+  (`data.unicef.org`) SDMX REST API.
+- **Access:** **CC BY 3.0 IGO** (verified 2026-12-16 via UNICEF Data terms);
+  freely shareable and adaptable with attribution to UN IGME / UNICEF / WHO /
+  World Bank / UN Population Division and clear indication of any changes.
+- **Usable here:** Best-fit external source for regional/demographic
+  calibration priors with published uncertainty intervals (see
+  `docs/grounding_audit.md`).
+- **Unknown:** Which specific neonatal indicators align cleanest with
+  `ScreeningCell` regional strata without conflating mortality with growth.
+
+## 7. INTERGROWTH-21st ultrasound repeatability (Sarris et al., 2012)
+
+- **What:** Sarris et al., *Ultrasound Obstet Gynecol* 2012;39(3):266–273
+  ([doi:10.1002/uog.10082](https://doi.org/10.1002/uog.10082)) — intra- and
+  interobserver variability for fetal biometry:
+  - **Head Circumference:** 95% limits of agreement ±3.0% (`0.67` Z-score)
+    intraobserver; ±4.9% (`0.99` Z-score) interobserver.
+  - **Femur Length:** 95% limits of agreement ±6.6% (`0.94` Z-score)
+    intraobserver; ±11.1% (`1.43` Z-score) interobserver.
+- **Usable here:** Anchors the currently dimensionless/synthetic reading-noise
+  SDs in `docs/scenarios.md` and `pages/pregnancy.html` to measured scan–rescan
+  variability.
+- **Unknown:** Full-text sample `n` per gestational band and journal reuse
+  terms for copying full subgroup tables.
+
+## 8. First-trimester oxygen tension & placental transport parameters
+
+- **Oxygen tension (`pO2`, Jauniaux / Burton / Rodesch):**
+  - 8–10 weeks gestation: **17.9 ± 6.9 mmHg** (mean ± SD).
+  - 12–13 weeks gestation: **60.7 ± 8.5 mmHg** (mean ± SD).
+- **Transport parameters (Chernyavsky et al. 2010; Pearce et al. 2016; Jensen & Chernyavsky 2019):**
+  - Oxygen diffusivity in plasma/blood $D \sim 1.7 \times 10^{-9}\text{ m}^2/\text{s}$.
+  - Effective materno-fetal interface permeability $w \sim 2.8 \times 10^{-5}\text{ m/s}$.
+  - Dissolved intervillous entrance concentration $c_0 \sim 6.7 \times 10^{-2}\text{ mol/m}^3$;
+    hemoglobin-bound capacity $c_{\max} \approx 7.3\text{–}9.8\text{ mol/m}^3$.
+- **Usable here:** Provides physical-unit order-of-magnitude bounds to
+  parameterize Damköhler-like uptake-to-transport ratios in
+  `src/stage_network.js` as literature-bounded scenario envelopes (`S`),
+  replacing single invented rates (`G11`).
+- **Unknown:** Exact `n` and dispersion on $D$, $w$, and metabolic uptake
+  for weeks 4–8 specifically (pending researcher follow-up).
+
+## 9. WHO Global Health Observatory (GHO) OData API
+
+- **What:** Country- and region-level maternal, neonatal, and perinatal health
+  indicators via the public OData endpoint (`ghoapi.azureedge.net`, no
+  authentication or API key required).
+- **Access:** **CC BY 4.0** (WHO Terms and Conditions for Datasets, verified
+  2026-12-16; third-party-credited indicators excluded from WHO CC BY).
+- **Usable here:** Programmatic source for meta-aggregate regional priors
+  alongside UN IGME (§6).
+- **Unknown:** Indicator-by-indicator availability of `n` and uncertainty
+  bounds for specific perinatal/growth metrics.
+
+## 10. Open-access CS14–23 morphometry candidate (*PLOS ONE*, urinary collecting system)
+
+- **What:** *"Branching morphogenesis of the urinary collecting system in the
+  human embryonic metanephros"* (*PLOS ONE*, open access / PMC) — reports
+  crown-rump length means, SDs, and stage sample sizes (`n ≈ 10–12` per
+  stage) across Carnegie stages 19–23 (plus metanephros/UCS morphometry).
+- **Access:** *PLOS ONE* articles are **CC BY 4.0** (per-article license and
+  exact DOI/PMC ID still to be pinned in-tree before any table transcription).
+- **Usable here:** Can be combined as a **meta-aggregate** with Santos et al.
+  (*eLife* 88584, CS13–18, `src/stage_replicates.py`) and Kyoto Collection
+  summaries (§5) to span CS13–23 with explicit per-stage `n` and SD.
+- **Unknown:** Exact DOI, exact per-stage `n` (including CS14–18), and
+  fixation-shrinkage comparability across collections.
+
+## 11. Maternal haemoglobin cohort context (PMC7788439, `src/maternal.js`)
+
+- **What:** *"International values for haemoglobin distributions in healthy
+  pregnant women"* (*EClinicalMedicine* 2020, PMC7788439; INTERGROWTH-21st
+  Fetal Growth Longitudinal Study).
+- **Cohort & variance:** **n = 3,502** women across 8 sites (Brazil, China,
+  India, Italy, Kenya, Oman, UK, USA); within-site variance accounted for
+  **47%** of total variance vs. **13%** between-site variance.
+- **Remaining gap (`G3`):** `src/maternal.js` still stores 10th/50th/90th
+  centiles without per-week `n` or CIs; per-week sample counts from the full
+  text remain to be checked.
+
+## 12. Rotterdam Periconceptional Cohort ("Predict Study", Erasmus MC)
+
+- **What:** Prospective periconceptional cohort using 3D transvaginal
+  ultrasound + Virtual Reality (V-Scope) longitudinally at ~7, 9, and 11 weeks
+  to measure Embryonic Volume (EV) and CRL and link early trajectories to SGA,
+  preterm birth, and congenital anomalies.
+- **In-tree status:** Published regression mean equations from Rousian et al.
+  (2010, *Human Reproduction*, 5+5 to 12+6 weeks / 40–90 days) are implemented
+  in `src/embryo_volume_prior.py` (`EPISTEMIC_CLASS = "T"`). No cohort data or
+  tables are bundled; `load_authorized_morphometry_json()` lets users load and
+  validate their own locally authorized summary tables.
+- **Access:** Cohort datasets are governed by Erasmus MC; published equations
+  are non-copyrightable facts.
+- **Unknown:** Residual SDs and per-week `n` from Rousian et al. (2010) and
+  subsequent Predict Study curves (needed to upgrade `G12` from `T` to `B`).
+
+## 13. Kyoto Collection 3D anomaly studies (holoprosencephaly & cardiac)
+
+- **What:** Yamada et al. (2004, *Birth Defects Res A*,
+  [doi:10.1002/bdra.20048](https://doi.org/10.1002/bdra.20048),
+  [PMID:17096815](https://pubmed.ncbi.nlm.nih.gov/17096815/)) and Yamada et al.
+  (2007, *Anat Rec*,
+  [doi:10.1002/ar.20427](https://doi.org/10.1002/ar.20427),
+  [PMID:17525942](https://pubmed.ncbi.nlm.nih.gov/17525942/)) — 3D
+  reconstruction of holoprosencephalic and normal/malformed embryonic hearts
+  and great vessels in the Kyoto Collection.
+- **Access:** Publisher/reuse terms **not yet verified**; no tables or 3D
+  models bundled.
+- **Unknown:** Sample counts, quantitative dispersion tables, and reuse terms.
+
+## 14. 3DISCO light-sheet human embryo atlas (Belle, Chédotal et al., 2017)
+
+- **What:** Belle et al., *Cell* 2017;169(1):161–173.e12
+  ([doi:10.1016/j.cell.2017.03.008](https://doi.org/10.1016/j.cell.2017.03.008),
+  [PMID:28340341](https://pubmed.ncbi.nlm.nih.gov/28340341/)) — whole-mount
+  immunostaining, 3DISCO clearing, and light-sheet 3D mapping of first-trimester
+  peripheral nervous, vascular, cardiopulmonary, and urogenital systems.
+- **Access:** Imaging datasets require academic request / MTA via Institut de
+  la Vision; reuse terms for any derivative summary tables **not yet verified**.
+- **Unknown:** Whether open aggregate morphometric tables (`mean, SD, n`) exist.
+
 ## Grounding rules for this project
 
 1. No external dataset is bundled without verified redistribution terms.

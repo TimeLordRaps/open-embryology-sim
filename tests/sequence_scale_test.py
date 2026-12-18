@@ -1,12 +1,14 @@
 """Compare reconstruction metadata with Table S1. No physical conversion is inferred."""
-from hashlib import sha256
 from pathlib import Path
 import json
 import subprocess
 import fitz
+import sys
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT/'src'))
+from uva_chapter import identify  # noqa: E402
 SOURCE = 'https://pure.uva.nl/ws/files/20042030/Chapter_2.2.pdf'
 REVISION = 'a9ee1ab907795bb4f6c8f13b5649b2244fdf516321b8d5e2122fc93d394f8252'
 # Carnegie stage and specimen -> section thickness in micrometres, section count,
@@ -17,8 +19,8 @@ ROWS = {'CS13-836': (15, 247, 15, 247), 'CS15-3512': (10, 653, 10, 651),
 
 
 def check(raw):
-    if sha256(raw).hexdigest() != REVISION:
-        raise ValueError('Unreviewed chapter revision')
+    # Copies downloaded on other days carry another date on the repository's cover.
+    identify(raw, {REVISION})
     grids = []
     for name in ('src/intermediate_grids.js', 'src/sequence_grids.js'):
         text = (ROOT/name).read_text(encoding='utf8')

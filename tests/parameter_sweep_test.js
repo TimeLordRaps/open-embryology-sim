@@ -4,8 +4,19 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { PARAMETERS } = require("../src/parameters");
+const { PARAMETERS, EPISTEMIC_CLASSES, parameter, setParameter } = require("../src/parameters");
 const { sparsePiecePool } = require("../src/stage_network");
+
+for (const [name, entry] of Object.entries(PARAMETERS)) {
+  assert.ok(EPISTEMIC_CLASSES.has(entry.epistemicClass), `${name}: missing/invalid epistemicClass`);
+}
+assert.throws(() => parameter("nonexistentParameter"), /Unknown parameter/);
+const origTol = parameter("balanceTolerance").value;
+assert.equal(setParameter("balanceTolerance", 1e-7).value, 1e-7);
+assert.equal(setParameter("balanceTolerance", origTol).value, origTol);
+for (const badVal of [-1, 1.0, NaN, Infinity]) {
+  assert.throws(() => setParameter("balanceTolerance", badVal), /Parameter out of bounds/);
+}
 
 const source = fs.readFileSync(path.join(__dirname, "..", "src", "stage_network.js"), "utf8");
 
