@@ -1,0 +1,6 @@
+# Pinned issuer environment for verification-receipt.json (see evidence.py).
+# verifier-standard 2.0.0 is not on PyPI yet; this is the 2.0.0 candidate commit
+# on TimeLordRaps/verifier (branch codex/verifier-2-unified-release). The receipt
+# binds a digest of these exact sources plus CPython 3.12, with `cryptography`
+# NOT installed. Changing this pin means re-issuing the receipt.
+verifier-standard @ git+https://github.com/TimeLordRaps/verifier@15ccd7ccf2ac35ab376a6d36568ea0a7e5a89012

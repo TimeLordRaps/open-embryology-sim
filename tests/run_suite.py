@@ -37,6 +37,11 @@ NETWORK_HINT = re.compile(r"urlopen|urllib\.request|requests\.get|https?://[^\s\
 THIRD_PARTY = {"PIL", "bs4", "docx", "fitz", "nibabel", "numba", "numpy", "playwright",
                "requests", "scipy", "skimage", "tifffile", "xlrd", "verifier"}
 
+# Packages named in SIM_REQUIRE_PACKAGES (comma-separated) must be present: a test
+# that cannot import one is a FAIL, not a SKIP. CI sets it to "verifier" so the
+# evidence receipt rebuild can never be silently skipped.
+REQUIRED = {name.strip() for name in os.environ.get("SIM_REQUIRE_PACKAGES", "").split(",") if name.strip()}
+
 SKIP_RULES = [
     ("browser unavailable", re.compile(r"No module named 'playwright'|Executable doesn't exist|BrowserType\.launch|Chromium distribution '[^']+' is not found|Looks like Playwright")),
     ("atlas data not supplied", re.compile(r"--atlas|provide two local Amira|Supply label and grayscale paths|middle_tail\.json|middle_exception_panel\.json")),
@@ -131,6 +136,8 @@ def run(path, timeout):
     if code is None:
         return {"test": path.name, "status": "FAIL", "reason": f"timed out after {timeout}s", "seconds": seconds}
     missing = re.search(r"No module named '([A-Za-z0-9_.]+)", output)
+    if missing and missing.group(1).split(".")[0] in REQUIRED:
+        return {"test": path.name, "status": "FAIL", "reason": f"required Python package not installed: {missing.group(1)}", "seconds": seconds}
     if missing and missing.group(1).split(".")[0] in THIRD_PARTY:
         return {"test": path.name, "status": "SKIP", "reason": f"Python package not installed: {missing.group(1)}", "seconds": seconds}
     for reason, pattern in SKIP_RULES:

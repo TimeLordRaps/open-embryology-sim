@@ -37,6 +37,17 @@ jobs:
           python-version: "3.12"
       - name: Install Python test dependencies
         run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
+      # Required gate: the receipt must match the committed sources, and must
+      # rebuild byte for byte in the pinned issuer environment. Runs before the
+      # long fixture build so a stale receipt fails fast. `cryptography` must
+      # stay uninstalled here: its presence changes the checker digest.
+      - name: Install pinned verifier-standard (evidence extra)
+        run: python -m pip install -r requirements-evidence.txt
+      - name: Evidence receipt (required)
+        run: |
+          python -B evidence.py --check
+          python -B tests/receipt_freshness_test.py
+          python -B tests/evidence_test.py
       - name: Fixture cache key
         id: fixture-key
         run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
@@ -66,6 +77,8 @@ jobs:
       # a few still fetch the pinned atlas stacks through src/ helpers, and
       # sequence_centres_test.py needs more than 5 minutes for that on a runner.
       - name: Offline suite (no browser, no network)
+        env:
+          SIM_REQUIRE_PACKAGES: verifier
         run: python -B tests/run_suite.py --offline --jobs 4 --timeout 900
 
   browser:

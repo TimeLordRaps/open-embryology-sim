@@ -9,7 +9,10 @@ Privacy properties:
 - Record-level values are never written to output.
 - Cells with n < MIN_COUNT (20) are suppressed entirely (counted, not shown).
 - Optional Laplace noise (epsilon) can be added to means; the epsilon and
-  value bounds used are recorded in the manifest.
+  value bounds used are recorded in the manifest. This is NOT a
+  differential-privacy guarantee: inputs are not clamped to the bounds, the
+  seed is recorded, counts are exact, and velocity and size are each noised
+  at the full epsilon.
 - Stdlib only; deterministic given --seed when noise is enabled.
 
 Input CSV columns: region, age_band, velocity, size

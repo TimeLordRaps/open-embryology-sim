@@ -1,6 +1,10 @@
-"""Bounded verification receipt for Open Embryology Sim (verifier-standard 2.0.0).
+"""Bounded synthetic evidence receipt for Open Embryology Sim.
 
-Builds a SIM domain certificate over a retained closed-pool trajectory whose
+Generated with an unreleased verifier-standard 2.0.0 candidate (pinned in
+requirements-evidence.txt). The receipt is bounded synthetic numerical
+evidence, not certification and not biological or clinical validation. It
+wraps the Verifier library's SIM "domain certificate" structure (a schema
+name, not a certification claim) over a retained closed-pool trajectory whose
 declared transition program the checker replays exactly, with conservation
 invariants on every state. Also records digests of the solver sources and the
 bounded numerical test evidence. Epistemic boundary: numerical identities on
@@ -12,13 +16,47 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
-from verifier.domains.certification import build_domain_certificate, domain_policy, domain_request
-from verifier.domains.common import digest
+# verifier-standard 2.x is imported lazily, inside the functions that build a
+# certificate. The freshness check below (stale_receipt_problems) needs only the
+# standard library, so it runs everywhere, including where verifier is absent.
 
 ROOT = Path(__file__).parent
+RECEIPT_PATH = ROOT / "verification-receipt.json"
 SCHEMA = "open-embryology-sim.verification-receipt.v1"
+STATUS = "PASS_BOUNDED"
+EPISTEMIC = {
+    "biological_validation": "NOT_ESTABLISHED",
+    "clinical_validation": "NOT_ESTABLISHED",
+    "physical_validation": "UNKNOWN",
+    "empirical_benchmark_status": "NOT_ESTABLISHED",
+}
+# The certificate binds a digest of the checker implementation, which covers the
+# verifier-standard source bytes, the CPython minor version and whether
+# `cryptography` is installed. Receipts are issued only in this pinned
+# environment (requirements-evidence.txt, CPython 3.12, no cryptography), so CI
+# can rebuild them byte for byte. See docs/transparency.md.
+ISSUER_PYTHON = (3, 12)
+ISSUER_MECHANISM_DIGEST = "sha256:8db8084347c07f48ab1adb8ec387e11936b26bf2237788998a05f08e29b86461"
+SCOPE = (
+    "Bounded numerical identities on synthetic scenarios: the declared closed-pool "
+    "transition replays the retained trajectory exactly and conservation holds on "
+    "every retained state. The recorded test suites, whose sources are digest-bound above, "
+    "compare the solvers with dense matrix-exponential reference calculations on synthetic "
+    "test cases; that is agreement on the tested cases, not an independent proof of solver "
+    "correctness, and this receipt does not upgrade it. Adopted model weights are bound "
+    "in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in "
+    "tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed "
+    "hours, or physiological requirements are measured or claimed."
+)
+FALSIFICATION = (
+    "A replay mismatch, an invariant violation on any retained state, or a digest "
+    "mismatch on any bound source file falsifies this receipt."
+)
+# The receipt must carry exactly these statements; --check fails if the
+# committed receipt still says something else (for example an older claim).
 SOURCE_FILES = [
     "src/stage_network.js",
     "src/specimen3512.js",
@@ -34,6 +72,7 @@ SOURCE_FILES = [
     "tests/parameter_sweep_test.js",
     "tests/calibration_sweep_test.py",
     "tests/regional_calibration_test.py",
+    "tests/calibration_pack_io_test.py",
     "tests/embryo_volume_prior_test.py",
     "tests/transport_bounds_test.py",
     "tests/cross_study_consistency_test.py",
@@ -137,6 +176,8 @@ def conservation_invariants() -> list[dict]:
 
 
 def build_sim_evidence() -> dict:
+    from verifier.domains.common import digest
+
     step, rate_selected, rate_background, steps = 0.01, 2.0, 1.0, 50
     states, entropy, times = generate_trajectory(steps, step, rate_selected, rate_background)
     return {
@@ -155,21 +196,38 @@ def build_sim_evidence() -> dict:
     }
 
 
-def source_digests() -> dict[str, str]:
-    return {name: sha256_digest((ROOT / name).read_bytes()) for name in SOURCE_FILES}
+def source_digests(root: Path = ROOT) -> dict[str, str]:
+    return {name: sha256_digest((root / name).read_bytes()) for name in SOURCE_FILES}
 
 
-def registry_values() -> dict:
+def registry_values(root: Path = ROOT) -> dict:
     """Parse adopted weights from src/parameters.js (single source of truth)."""
     import re
-    text = (ROOT / "src/parameters.js").read_text(encoding="utf-8")
+    text = (root / "src/parameters.js").read_text(encoding="utf-8")
     values = {}
     for name, raw in re.findall(r"(\w+):\s*\{\s*value:\s*([0-9.eE+-]+)", text):
         values[name] = float(raw)
     return values
 
 
+def issuer_environment_problems() -> list[str]:
+    """Why this interpreter cannot reproduce the pinned receipt (empty if it can)."""
+    from verifier.domains.certification import implementation_digest
+
+    problems = []
+    if sys.version_info[:2] != ISSUER_PYTHON:
+        problems.append(f"CPython {sys.version_info[0]}.{sys.version_info[1]} is running; receipts are issued with "
+                        f"{ISSUER_PYTHON[0]}.{ISSUER_PYTHON[1]}")
+    mechanism = implementation_digest()
+    if mechanism != ISSUER_MECHANISM_DIGEST:
+        problems.append(f"verifier mechanism {mechanism} is not the pinned {ISSUER_MECHANISM_DIGEST}; install "
+                        "requirements-evidence.txt and do not install cryptography")
+    return problems
+
+
 def build_receipt() -> dict:
+    from verifier.domains.certification import build_domain_certificate, domain_policy, domain_request
+
     evidence = build_sim_evidence()
     request = domain_request(evidence)
     policy = domain_policy(trust_roots=["local-operator:open-embryology-sim"])
@@ -177,30 +235,13 @@ def build_receipt() -> dict:
     body = {
         "schema": SCHEMA,
         "subject": "open-embryology-sim",
-        "status": "PASS_BOUNDED",
+        "status": STATUS,
         "sim_certificate": certificate,
         "source_digests": source_digests(),
         "parameter_registry": registry_values(),
-        "epistemic": {
-            "biological_validation": "NOT_ESTABLISHED",
-            "clinical_validation": "NOT_ESTABLISHED",
-            "physical_validation": "UNKNOWN",
-            "empirical_benchmark_status": "NOT_ESTABLISHED",
-        },
-        "scope": (
-            "Bounded numerical identities on synthetic scenarios: the declared closed-pool "
-            "transition replays the retained trajectory exactly and conservation holds on "
-            "every retained state. Solver correctness against independent matrix-exponential "
-            "references is established by the recorded test suites, whose sources are digest-bound "
-            "above; this receipt does not upgrade that evidence. Adopted model weights are bound "
-            "in parameter_registry (parsed from src/parameters.js); dose-sweep evidence lives in "
-            "tests/parameter_sweep_test.js and tests/calibration_sweep_test.py. No metabolic rates, elapsed "
-            "hours, or physiological requirements are measured or claimed."
-        ),
-        "falsification": (
-            "A replay mismatch, an invariant violation on any retained state, or a digest "
-            "mismatch on any bound source file falsifies this receipt."
-        ),
+        "epistemic": dict(EPISTEMIC),
+        "scope": SCOPE,
+        "falsification": FALSIFICATION,
     }
     return {**body, "digest_sha256": sha256_digest(canonical_json(body))}
 
@@ -213,7 +254,74 @@ def verify_receipt(receipt: dict) -> bool:
     return digest_value == sha256_digest(canonical_json(body))
 
 
-if __name__ == "__main__":
+def load_receipt(path: Path = RECEIPT_PATH) -> dict:
+    if not path.is_file():
+        raise FileNotFoundError(f"verification receipt missing: {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def stale_receipt_problems(receipt: dict, root: Path = ROOT) -> list[str]:
+    """Every reason the receipt no longer describes the files under ``root``.
+
+    Standard library only. An empty list means the receipt's own digest
+    verifies, it binds exactly SOURCE_FILES, every bound file still has the
+    recorded SHA-256, and the parameter registry still matches
+    src/parameters.js. Any entry falsifies the receipt for this checkout.
+    """
+    problems = []
+    if not verify_receipt(receipt):
+        problems.append("receipt digest_sha256 does not match its own body (edited or truncated)")
+    if receipt.get("schema") != SCHEMA:
+        problems.append(f"schema is {receipt.get('schema')!r}, expected {SCHEMA!r}")
+    if receipt.get("status") != STATUS:
+        problems.append(f"status is {receipt.get('status')!r}, expected {STATUS!r}")
+    if receipt.get("epistemic") != EPISTEMIC:
+        problems.append("epistemic boundary differs from the declared one")
+    if receipt.get("scope") != SCOPE:
+        problems.append("scope statement differs from the one declared in evidence.py")
+    if receipt.get("falsification") != FALSIFICATION:
+        problems.append("falsification statement differs from the one declared in evidence.py")
+    recorded = receipt.get("source_digests")
+    if not isinstance(recorded, dict):
+        return problems + ["receipt has no source_digests"]
+    for name in sorted(set(SOURCE_FILES) - set(recorded)):
+        problems.append(f"tracked source not bound by the receipt: {name}")
+    for name in sorted(set(recorded) - set(SOURCE_FILES)):
+        problems.append(f"receipt binds a file that is no longer tracked: {name}")
+    for name in sorted(set(SOURCE_FILES) & set(recorded)):
+        path = root / name
+        if not path.is_file():
+            problems.append(f"bound source missing: {name}")
+        elif sha256_digest(path.read_bytes()) != recorded[name]:
+            problems.append(f"stale: {name} changed since the receipt was issued")
+    try:
+        registry = registry_values(root)
+    except OSError as exc:
+        problems.append(f"cannot read parameter registry: {exc}")
+    else:
+        if receipt.get("parameter_registry") != registry:
+            problems.append("parameter_registry differs from src/parameters.js")
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv[1:] if argv is None else argv
+    if "--check" in args:
+        try:
+            problems = stale_receipt_problems(load_receipt())
+        except (OSError, ValueError) as exc:
+            problems = [str(exc)]
+        for problem in problems:
+            print("FAIL", problem)
+        if not problems:
+            print("receipt current:", len(SOURCE_FILES), "bound sources match")
+        return 1 if problems else 0
+    env = issuer_environment_problems()
+    if env and "--allow-unpinned" not in args:
+        for problem in env:
+            print("REFUSED", problem)
+        print("A receipt issued here could not be rebuilt by CI. Pass --allow-unpinned only for a local experiment.")
+        return 2
     receipt = build_receipt()
     assert verify_receipt(receipt), "receipt digest self-check failed"
     out = ROOT / "verification-receipt.json"
@@ -222,3 +330,8 @@ if __name__ == "__main__":
     print("receipt written:", out)
     print("receipt digest:", receipt["digest_sha256"])
     print("certificate keys:", sorted(cert.keys()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

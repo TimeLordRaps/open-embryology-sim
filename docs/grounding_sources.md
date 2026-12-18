@@ -1,8 +1,7 @@
 # External grounding sources — verified access terms
 
 Candidate external data and standards that could ground the simulator's
-synthetic scenarios in measured populations. **Nothing below is bundled in
-this repository.** Each entry records what was verified, when, and what
+synthetic scenarios in measured populations. **Raw cohort records and atlas files are not bundled.** Published reference centiles are transcribed in source; this is not a blanket grant of redistribution rights. Each entry records what was verified, when, and what
 remains unknown. Access terms must be rechecked before any use.
 
 ## 1. Harmonised perinatal data resource for sub-Saharan Africa (LSHTM, 2026)
@@ -216,6 +215,8 @@ Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
   are non-copyrightable facts.
 - **Unknown:** Residual SDs and per-week `n` from Rousian et al. (2010) and
   subsequent Predict Study curves (needed to upgrade `G12` from `T` to `B`).
+
+The age-based Rousian regression uses the [2012 corrigendum](https://doi.org/10.1093/humrep/des135).
 
 ## 13. Kyoto Collection 3D anomaly studies (holoprosencephaly & cardiac)
 
