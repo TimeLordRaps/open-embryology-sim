@@ -23,8 +23,9 @@ jobs:
         run: |
           fails=0
           for round in 1 2 3; do
-            for j in 1 2 3 4; do (python -B tests/roster_browser_test.py > out_${round}_$j.txt 2>&1; echo $? > rc_${round}_$j) & done
+            for j in 1 2 3 4; do (rc=0; python -B tests/roster_browser_test.py > out_${round}_$j.txt 2>&1 || rc=$?; echo $rc > rc_${round}_$j) & done
             wait
             for j in 1 2 3 4; do rc=$(cat rc_${round}_$j); echo "round $round copy $j rc=$rc"; if [ "$rc" != 0 ]; then fails=$((fails+1)); tail -5 out_${round}_$j.txt; fi; done
           done
           echo "RESULT fails=$fails of 12"
+          for f in out_*.txt; do grep -h -m2 -E "Error|assert" $f || true; done | sort | uniq -c
