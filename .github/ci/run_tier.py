@@ -16,7 +16,7 @@ Usage (from the repository root):
   python -B .github/ci/run_tier.py --tier quick --json quick.json
   python -B .github/ci/run_tier.py --tier offline --root path/to/sha --jobs 4
 """
-import argparse, json, os, re, subprocess, sys, time
+import argparse, json, os, re, subprocess, sys, time, uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -48,6 +48,9 @@ def select(tier, suite, config):
         return outside, sorted(n for n in network if n not in {p.name for p in every})
     held = {p.name for p in outside}
     return [p for p in every if p.name not in held], []
+
+
+FAIL_LOG_LINES = 200
 
 
 def make_execute(logs):
@@ -134,6 +137,20 @@ def main(argv=None):
     Path(args.json).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
     print(f"\n[{args.tier}] {counts['PASS']} passed, {counts['FAIL']} failed, {counts['SKIP']} skipped of {len(results)}"
           f" at {sha[:12]} in {report['wall_seconds']}s")
+    if logs:
+        # Show each failure's own output in the job log too, not only in the
+        # uploaded logs artifact, so a failure can be read from the run page.
+        for r in results:
+            log = logs / (r["test"] + ".log")
+            if r["status"] == "FAIL" and log.exists():
+                lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
+                tail = lines[-FAIL_LOG_LINES:]
+                token = uuid.uuid4().hex  # test output must not run workflow commands
+                print(f"::group::FAIL {r['test']}: last {len(tail)} of {len(lines)} lines of output")
+                print(f"::stop-commands::{token}")
+                print("\n".join(tail))
+                print(f"::{token}::")
+                print("::endgroup::")
     if not results:
         print(f"[{args.tier}] no tests selected: a tier that runs nothing is a failure")
         return 1
