@@ -20,25 +20,37 @@ function prepare(columns,visits,noise){
  });
 }
 
+// One visit's pass over the paths. Like score() below, it lives in its own
+// function so the row objects are built outside the hot loop: on Node 24 the
+// Maglev compiler, optimising this loop mid-replay, could give every row of a
+// measurement the same later average for both fixed and updated.
+function replayStep(means,predictions,k,j,deviation,gain,truth,errors,count){
+ let fixed=0,updated=0,flags=0,example;
+ for(let i=0;i<count;i++){
+   const target=truth[k][j][i],prediction=predictions[k][i];
+   const observation=target+errors[k][j][i];
+   if(!Number.isFinite(observation))throw RangeError("Invalid simulated observation");
+   // Record both errors before the current reading can affect a forecast.
+   fixed+=Math.abs(target-means[k]);
+   updated+=Math.abs(target-prediction);
+   const residual=observation-prediction,flag=Math.abs(residual)>2*deviation;
+   if(flag)flags++;
+   if(i===0)example={prediction,observation,flag};
+   for(let t=0;t<gain.length;t++)predictions[k+t+1][i]+=gain[t]*residual;
+ }
+ return [fixed/count,updated/count,flags,example];
+}
 function replay(model,truth,errors){
  const count=truth[0][0].length;
  return model.map(({means,steps},j)=>{
    const predictions=means.map(m=>new Float64Array(count).fill(m));
-   return steps.map(({week,deviation,gain},k)=>{
-     let fixed=0,updated=0,flags=0,example;
-     for(let i=0;i<count;i++){
-       const target=truth[k][j][i],prediction=predictions[k][i];
-       const observation=target+errors[k][j][i];
-       if(!Number.isFinite(observation))throw RangeError("Invalid simulated observation");
-       // Record both errors before the current reading can affect a forecast.
-       fixed+=Math.abs(target-means[k]);
-       updated+=Math.abs(target-prediction);
-       const residual=observation-prediction,flag=Math.abs(residual)>2*deviation;
-       if(flag)flags++;
-       if(i===0)example={prediction,observation,flag};
-       for(let t=0;t<gain.length;t++)predictions[k+t+1][i]+=gain[t]*residual;
-     }
-     return {week,fixed:fixed/count,updated:updated/count,flags,example};
+   // Steps run in order: each one's readings update the later predictions.
+   const results=[];
+   for(const [k,{deviation,gain}] of steps.entries())
+     results.push(replayStep(means,predictions,k,j,deviation,gain,truth,errors,count));
+   return steps.map(({week},k)=>{
+     const [fixed,updated,flags,example]=results[k];
+     return {week,fixed,updated,flags,example};
    });
  });
 }
