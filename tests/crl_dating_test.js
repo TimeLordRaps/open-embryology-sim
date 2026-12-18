@@ -141,6 +141,20 @@ assert.ok(Math.abs(later.zIfYounger-shifted(20-later.datingSdDays/7))<1e-12);
 assert.ok(Math.abs(later.zIfOlder-shifted(20+later.datingSdDays/7))<1e-12);
 assert.ok(later.zIfYounger>0.7&&later.zIfYounger<0.85,"zIfYounger "+later.zIfYounger);
 assert.ok(later.zIfOlder<-0.7&&later.zIfOlder>-0.85,"zIfOlder "+later.zIfOlder);
+assert.ok(dated.sdFromCrl>0&&dated.sdDisagreement>=0);
+assert.ok(interval.envelopeLow<=interval.low&&interval.envelopeHigh>=interval.high);
+assert.ok(later.zIfYoungerEnvelope>=later.zIfYounger&&later.zIfOlderEnvelope<=later.zIfOlder);
+for(let c=15;c<=95;c+=5){
+ const g=crl.gaFromCrl(c),iv=crl.datingInterval(c);
+ assert.ok(g.sdDisagreement<0.10*g.sd,"SD disagreement exceeded 10% at CRL "+c);
+ assert.ok(iv.envelopeLow<=iv.low&&iv.envelopeHigh>=iv.high,"Envelope collapsed at CRL "+c);
+}
+for(const metric of ["Head Circumference","Abdominal Circumference","Femur Length"]){
+ const m20=sizeMoments(metric,20).mean,lz=crl.laterSizeZ(metric,scanCrl,elapsed,m20);
+ assert.ok(lz.zIfYoungerEnvelope>=lz.zIfYounger&&lz.zIfOlderEnvelope<=lz.zIfOlder,metric);
+}
+assert.throws(()=>crl.crlAtZ(84,NaN),RangeError);
+assert.throws(()=>crl.datingInterval(45,-1),RangeError);
 assert.throws(()=>crl.laterSizeZ("Head Circumference",scanCrl,-1,150),RangeError);
 assert.throws(()=>crl.laterSizeZ("Head Circumference",scanCrl,0,60),RangeError); // before 14 weeks
 
