@@ -74,7 +74,7 @@ function updateCrl(){
    const {days,low,high,envelopeLow,envelopeHigh}=datingInterval(crl);
    $("ga").textContent=formatGestation(days);
    $("interval").textContent=`95% range ${formatGestation(low)} to ${formatGestation(high)}, about ±${(high-days).toFixed(1)} days.`+
-     (formatGestation(envelopeLow)+formatGestation(envelopeHigh)!==formatGestation(low)+formatGestation(high)?
+     (formatGestation(envelopeLow)!==formatGestation(low)||formatGestation(envelopeHigh)!==formatGestation(high)?
        ` The paper's two SD equations disagree here; with the wider one the range is ${formatGestation(envelopeLow)} to ${formatGestation(envelopeHigh)}, about ±${(envelopeHigh-days).toFixed(1)} days.`:"");
    drawChart({crl,days,low,high});
  }catch(error){

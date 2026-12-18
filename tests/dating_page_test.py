@@ -40,7 +40,11 @@ with sync_playwright() as driver:
         assert f"{want['from']} to {want['to']}" in interval and f"±{want['high'] - want['days']:.1f} days" in interval, interval
         # Where the two published SD equations disagree, the wider range is shown too.
         wide = (want["wideFrom"], want["wideTo"]) != (want["from"], want["to"])
-        assert (f"{want['wideFrom']} to {want['wideTo']}, about ±{want['envelopeHigh'] - want['days']:.1f} days" in interval) == wide, interval
+        # Look for the second sentence itself: where the two ranges match, its range text
+        # is the same as the first sentence's, so the range alone proves nothing.
+        assert ("disagree here" in interval) == wide, interval
+        if wide:
+            assert f"with the wider one the range is {want['wideFrom']} to {want['wideTo']}, about ±{want['envelopeHigh'] - want['days']:.1f} days." in interval, interval
         dot = p.locator("#crlChart circle")
         assert abs(float(dot.get_attribute("cx")) - (60 + (want["days"] - 58) * 520 / 47)) < 1e-6
         assert abs(float(dot.get_attribute("cy")) - (330 - crl * 3)) < 1e-6
