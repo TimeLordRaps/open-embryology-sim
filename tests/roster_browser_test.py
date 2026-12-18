@@ -522,6 +522,8 @@ with sync_playwright() as driver:
     page.get_by_text("Cancel comparison",exact=False).click()
     assert page.inner_text("#sweepOutput")==""
     page.click("#runRosterSweep")
+    # The 30 settings take tens of seconds on a busy runner, like the other long searches here.
+    page.locator("#saveRosterSweep").wait_for(timeout=90000)
     with page.expect_download() as saved:
         page.click("#saveRosterSweep")
     sweep=json.loads(saved.value.path().read_text())
