@@ -1,0 +1,492 @@
+[
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   36.0,
+   44.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    36.0,
+    37.0
+   ],
+   "orahilly1987_point": 36.0,
+   "orahilly2010_range": [
+    42.0,
+    44.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   2.0,
+   3.5
+  ],
+  "stage": 10
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   37.0,
+   44.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    37.0,
+    40.0
+   ],
+   "orahilly1987_point": 38.0,
+   "orahilly2010_range": [
+    42.0,
+    44.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   2.5,
+   4.5
+  ],
+  "stage": 11
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   40.0,
+   45.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    40.0,
+    44.0
+   ],
+   "orahilly1987_point": 40.0,
+   "orahilly2010_range": [
+    43.0,
+    45.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   3.0,
+   5.0
+  ],
+  "stage": 12
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   42.0,
+   47.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    42.0,
+    46.0
+   ],
+   "orahilly1987_point": 42.0,
+   "orahilly2010_range": [
+    44.0,
+    47.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   4.0,
+   6.0
+  ],
+  "stage": 13
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   45.0,
+   49.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    45.0,
+    49.0
+   ],
+   "orahilly1987_point": 46.0,
+   "orahilly2010_range": [
+    47.0,
+    49.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   5.0,
+   7.0
+  ],
+  "stage": 14
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   47.0,
+   52.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    49.0,
+    52.0
+   ],
+   "orahilly1987_point": 47.0,
+   "orahilly2010_range": [
+    49.0,
+    51.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   7.0,
+   9.0
+  ],
+  "stage": 15
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   51.0,
+   56.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    51.0,
+    56.0
+   ],
+   "orahilly1987_point": 51.0,
+   "orahilly2010_range": [
+    51.0,
+    54.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   8.0,
+   11.0
+  ],
+  "stage": 16
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   53.0,
+   58.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    56.0,
+    58.0
+   ],
+   "orahilly1987_point": 55.0,
+   "orahilly2010_range": [
+    53.0,
+    56.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   11.0,
+   14.0
+  ],
+  "stage": 17
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   56.0,
+   62.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    58.0,
+    62.0
+   ],
+   "orahilly1987_point": 58.0,
+   "orahilly2010_range": [
+    56.0,
+    59.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   13.0,
+   17.0
+  ],
+  "stage": 18
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   59.0,
+   65.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    60.829004053672556,
+    2.7392732000000004
+   ],
+   "at_length_min": [
+    59.350795999999995,
+    2.7005784000000004
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    54.05766233599999,
+    66.19797952567255
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    62.0,
+    65.0
+   ],
+   "orahilly1987_point": 61.5,
+   "orahilly2010_range": [
+    59.0,
+    61.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   16.0,
+   18.0
+  ],
+  "stage": 19
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   61.0,
+   67.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    63.664805521228175,
+    2.8166628
+   ],
+   "at_length_min": [
+    60.829004053672556,
+    2.7392732000000004
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    55.46002858167255,
+    69.18546460922818
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    65.0,
+    67.0
+   ],
+   "orahilly1987_point": 64.5,
+   "orahilly2010_range": [
+    61.0,
+    64.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   18.0,
+   22.0
+  ],
+  "stage": 20
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   63.0,
+   68.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    65.03342717865857,
+    2.8553576
+   ],
+   "at_length_min": [
+    63.664805521228175,
+    2.8166628
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    58.14414643322817,
+    70.62992807465857
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    67.0,
+    68.0
+   ],
+   "orahilly1987_point": 66.0,
+   "orahilly2010_range": [
+    63.0,
+    66.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   22.0,
+   24.0
+  ],
+  "stage": 21
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   66.0,
+   70.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    67.69154670737413,
+    2.9327472
+   ],
+   "at_length_min": [
+    64.3527628042452,
+    2.8360102
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    58.794182812245204,
+    73.43973121937412
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    68.0,
+    70.0
+   ],
+   "orahilly1987_point": 68.0,
+   "orahilly2010_range": [
+    66.0,
+    69.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   23.0,
+   28.0
+  ],
+  "stage": 22
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   67.0,
+   74.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    69.62683102620693,
+    2.9907894
+   ],
+   "at_length_min": [
+    67.03595876856113,
+    2.9133998
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    61.32569516056113,
+    75.48877825020693
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "nmhm_range": [
+    70.0,
+    74.0
+   ],
+   "orahilly1987_point": 70.5,
+   "orahilly2010_range": [
+    67.0,
+    72.0
+   ]
+  },
+  "length_measure": "greatest length, fixed specimens",
+  "length_range_mm": [
+   27.0,
+   31.0
+  ],
+  "stage": 23
+ }
+]

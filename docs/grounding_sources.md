@@ -21,6 +21,34 @@ remains unknown. Access terms must be rechecked before any use.
 - **Unknown:** Whether aggregate tables (by country/region) are published
   under reusable terms.
 
+## 1a. Carnegie stage lengths and ages; developmental milestones (added for the handoff record)
+
+- **O'Rahilly R, Muller F. Developmental Stages in Human Embryos.** Carnegie
+  Institution of Washington Publication 637, 1987 ("Copyright © 1987, Carnegie
+  Institution of Washington"; open scan at publicationsonline.carnegiescience.edu,
+  no licence stated). Table 0-1 lengths and ages; per-stage text for milestones.
+  Ages are postovulatory, attributed there to Olivier and Pineau (1962) for
+  stages 11-23.
+- **National Museum of Health and Medicine** (US Department of Defense),
+  "Developmental Stages in Human Embryoes" (medicalmuseum.health.mil). Same
+  lengths and 1987 ages, plus a second age range whose source is not named.
+  As a US federal page it is probably public domain; not confirmed.
+- **O'Rahilly R, Muller F. Cells Tissues Organs 2010;192:73-84**
+  (doi:10.1159/000289817), paywalled ("All rights reserved"). Its revised ages
+  are taken from the Endowment for Human Development's transcription
+  (ehd.org, "All rights reserved") and are **not checked against the original**.
+- **Santos C et al. eLife 2023;12:RP88584** (CC BY), already used for
+  `src/early_crl_bounds.py`: caudal neuropore closure, n = 40.
+- **Hikspoors JPJM et al. Commun Biol 2022** (doi:10.1038/s42003-022-03153-x,
+  CC BY 4.0): atrial, ventricular and outflow tract septation by stage.
+- **Mulder PP et al. Birth Defects Res 2026;118:e70029** (abstract read only):
+  secondary palate fusion timing, n = 26.
+
+Only numbers and short quotations are used, with citations; no table layout,
+figure or text body is copied. Whether a compiled table of these facts may be
+redistributed is not a question a licence on these pages answers; the
+repository treats them as cited facts.
+
 ## 2. INTERGROWTH-21st fetal growth standards (Oxford)
 
 - **What:** International prescriptive fetal-growth standards (head

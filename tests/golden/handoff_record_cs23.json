@@ -1,0 +1,143 @@
+{
+ "carnegie_stage": 23,
+ "contract": "open-x-sims.embryo-handoff",
+ "epistemic": {
+  "biological_validation": "NOT_ESTABLISHED",
+  "clinical_validation": "NOT_ESTABLISHED",
+  "length_dating": "I",
+  "lmp_offset": "I",
+  "printed_ages": "T"
+ },
+ "gestational_age_days_lmp": {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "from_length": {
+   "at_length_max": [
+    69.62683102620693,
+    2.9907894
+   ],
+   "at_length_min": [
+    67.03595876856113,
+    2.9133998
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    61.32569516056113,
+    75.48877825020693
+   ]
+  },
+  "printed": {
+   "nmhm_range": [
+    70.0,
+    74.0
+   ],
+   "orahilly1987_point": 70.5,
+   "orahilly2010_range": [
+    67.0,
+    72.0
+   ]
+  },
+  "printed_envelope": [
+   67.0,
+   74.0
+  ]
+ },
+ "length_mm": {
+  "measure": "greatest length, fixed specimens",
+  "specimen": null,
+  "stage_range": [
+   27.0,
+   31.0
+  ]
+ },
+ "milestones": [
+  {
+   "id": "rostral_neuropore_closed",
+   "label": "Rostral (anterior) neuropore closed",
+   "normal_window_stages": [
+    11,
+    11
+   ],
+   "observed_status": "not_modelled",
+   "reference_status": "expected_complete",
+   "source": "O'Rahilly and Muller 1987, stage 11 (Carnegie Publication 637)",
+   "source_n": "13 sectioned embryos (Streeter's survey); one delayed closure noted at stage 12"
+  },
+  {
+   "id": "caudal_neuropore_closed",
+   "label": "Caudal (posterior) neuropore closed",
+   "normal_window_stages": [
+    12,
+    13
+   ],
+   "observed_status": "not_modelled",
+   "reference_status": "expected_complete",
+   "source": "Santos et al., eLife 2023;12:RP88584 (CC BY); O'Rahilly and Muller 1987, stage 12",
+   "source_n": "n = 40 (stages 10-13); 6 of 12 completely closed at stage 13"
+  },
+  {
+   "id": "foramen_primum_closed",
+   "label": "Primary atrial foramen (foramen primum) closed",
+   "normal_window_stages": [
+    16,
+    17
+   ],
+   "observed_status": "not_modelled",
+   "reference_status": "expected_complete",
+   "source": "O'Rahilly and Muller 1987, stage 16; Hikspoors et al., Commun Biol 2022 (CC BY 4.0)",
+   "source_n": "not stated (Hikspoors: one reconstructed heart per stage)"
+  },
+  {
+   "id": "outflow_tract_septated",
+   "label": "Outflow tract septated (proximal part last)",
+   "normal_window_stages": [
+    18,
+    20
+   ],
+   "observed_status": "not_modelled",
+   "reference_status": "expected_complete",
+   "source": "Hikspoors et al., Commun Biol 2022 (CC BY 4.0), Fig. 9",
+   "source_n": "one reconstructed heart per stage"
+  },
+  {
+   "id": "interventricular_foramen_closed",
+   "label": "Interventricular foramen closed by the membranous septum",
+   "normal_window_stages": [
+    20,
+    20
+   ],
+   "observed_status": "not_modelled",
+   "reference_status": "expected_complete",
+   "source": "Hikspoors et al., Commun Biol 2022 (CC BY 4.0)",
+   "source_n": "one reconstructed heart per stage; variability not reported"
+  },
+  {
+   "id": "secondary_palate_fused",
+   "label": "Secondary palate fused",
+   "normal_window_stages": null,
+   "observed_status": "not_modelled",
+   "reference_status": "after_embryonic_period",
+   "source": "Mulder et al., Birth Defects Res 2026;118:e70029 (abstract read)",
+   "source_n": "26 specimens"
+  },
+  {
+   "id": "eyelids_fused",
+   "label": "Eyelids fused",
+   "normal_window_stages": null,
+   "observed_status": "not_modelled",
+   "reference_status": "after_embryonic_period",
+   "source": "O'Rahilly and Muller 1987, stage 23",
+   "source_n": "not stated"
+  }
+ ],
+ "not_claimed": [
+  "a stage assigned from length",
+  "an age for any individual embryo",
+  "any risk, diagnosis or outcome linked to milestone timing"
+ ],
+ "producer": {
+  "module": "src/handoff_record.py",
+  "repository": "open-embryology-sim",
+  "version": "0.2.1"
+ },
+ "version": "1.0.0"
+}

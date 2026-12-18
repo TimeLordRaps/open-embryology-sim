@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "open-x-sims.embryo-handoff/1.0.0",
+ "title": "Embryo handoff record, version 1.0.0",
+ "description": "Written by open-embryology-sim at its last modelled Carnegie stage and read by later-stage simulators. Units: days since the last menstrual period; millimetres. See docs/handoff.md for the compatibility rule.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["contract", "version", "producer", "carnegie_stage", "gestational_age_days_lmp", "length_mm", "milestones", "epistemic", "not_claimed"],
+ "properties": {
+  "contract": {"const": "open-x-sims.embryo-handoff"},
+  "version": {"type": "string", "pattern": "1\\.0\\.\\d+"},
+  "producer": {"type": "object", "required": ["repository", "version", "module"],
+               "properties": {"repository": {"type": "string"}, "version": {"type": "string"}, "module": {"type": "string"}}},
+  "carnegie_stage": {"type": "integer", "minimum": 10, "maximum": 23},
+  "gestational_age_days_lmp": {
+   "type": "object", "additionalProperties": false,
+   "required": ["printed_envelope", "printed", "from_length", "convention"],
+   "properties": {
+    "printed_envelope": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2},
+    "printed": {"type": "object", "required": ["orahilly1987_point", "orahilly2010_range", "nmhm_range"],
+                "properties": {"orahilly1987_point": {"type": "number"},
+                               "orahilly2010_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                               "nmhm_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}},
+    "from_length": {"type": ["object", "null"],
+                    "properties": {"range_with_1_96_sd": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+                                   "overlaps_printed_envelope": {"type": "boolean"}}},
+    "convention": {"type": "string"}
+   }
+  },
+  "length_mm": {
+   "type": "object", "additionalProperties": false, "required": ["stage_range", "specimen", "measure"],
+   "properties": {
+    "stage_range": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2},
+    "specimen": {"type": ["number", "null"]},
+    "measure": {"type": "string"}
+   }
+  },
+  "milestones": {
+   "type": "array",
+   "items": {
+    "type": "object", "additionalProperties": false,
+    "required": ["id", "label", "normal_window_stages", "reference_status", "observed_status", "source", "source_n"],
+    "properties": {
+     "id": {"type": "string", "pattern": "[a-z_]+"},
+     "label": {"type": "string"},
+     "normal_window_stages": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 1, "maximum": 23}},
+     "reference_status": {"enum": ["expected_not_yet", "within_normal_window", "expected_complete", "after_embryonic_period"]},
+     "observed_status": {"enum": ["on_time", "late", "not_modelled"]},
+     "source": {"type": "string"},
+     "source_n": {"type": "string"}
+    }
+   }
+  },
+  "epistemic": {"type": "object"},
+  "not_claimed": {"type": "array", "items": {"type": "string"}}
+ }
+}

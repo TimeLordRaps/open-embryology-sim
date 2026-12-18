@@ -2,6 +2,12 @@
 
 All notable changes to `open-embryology-sim` are documented in this file.
 
+## [Unreleased]
+
+- Carnegie stage to gestational age (`src/stage_age.py`, `src/data/carnegie_stage_table.json`): O'Rahilly and Muller's printed lengths and ages for stages 10-23 (1987 table, 2010 revised ranges, the US National Museum of Health and Medicine copy), converted to days since the last menstrual period (+14 days, a stated convention), side by side with the INTERGROWTH-21st CRL dating of each stage's length range where it is 15 mm or more (stages 19-23). The two routes overlap at every covered stage. Golden file `tests/golden/stage_age_table.json`.
+- Milestone flags (`src/milestones.py`): neural tube closure, atrial and ventricular septation, outflow tract septation, palate and eyelid fusion, each with the stage window its sources give and statuses `on_time`, `late` or `not_modelled`; no risk claims.
+- Handoff record (`src/handoff_record.py`, `schemas/handoff_record.v1.schema.json`, `docs/handoff.md`): a versioned JSON contract (open-x-sims.embryo-handoff 1.0.0) that later-stage simulators can read. `tests/handoff_record_test.py` pins the schema per version, checks a golden record and runs a stand-in downstream reader. Optional: nothing in this repository depends on a reader.
+
 ## [0.2.1] - 2026-12-17
 
 - Apply the published [Rousian corrigendum](https://doi.org/10.1093/humrep/des135). At day 70 the age-fit estimate is 3.641 cm³, not 1.450 cm³. The nine sampled CRL-fed/age-fit ratios are 0.610–0.991; the old >2× divergence and the claimed CS23 agreement are withdrawn.
