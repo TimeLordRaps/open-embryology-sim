@@ -11,13 +11,14 @@ SCANS = [
     (45, 70, {"Head Circumference": 178, "Femur Length": 32.6}),
     (62.5, 98, {"Abdominal Circumference": 210}),
 ]
-CRLS = [15, 45, 62.5, 95]
+CRLS = [15, 45, 62.5, 95]  # 62.5 mm: the wider SD moves the range by a day
 expected = json.loads(subprocess.check_output(["node", "-e", """
 const d=require('./src/crl_dating'),o=require('./src/dating_offset');
 const [crls,scans]=JSON.parse(process.argv[1]);
 console.log(JSON.stringify({
  crl:crls.map(c=>{const i=d.datingInterval(c);return {...i,ga:d.formatGestation(i.days),
-   from:d.formatGestation(i.low),to:d.formatGestation(i.high)}}),
+   from:d.formatGestation(i.low),to:d.formatGestation(i.high),
+   wideFrom:d.formatGestation(i.envelopeLow),wideTo:d.formatGestation(i.envelopeHigh)}}),
  scans:scans.map(([c,s,m])=>{const r=o.datingOffset(c,s,m);
    return {...r,at:d.formatGestation(r.datedWeeks*7),best:d.formatGestation(r.datedWeeks*7+r.offsetDays)}})}));
 """, json.dumps([CRLS, SCANS])], cwd=root))
@@ -37,6 +38,9 @@ with sync_playwright() as driver:
         assert p.inner_text("#ga") == want["ga"], (crl, p.inner_text("#ga"))
         interval = p.inner_text("#interval")
         assert f"{want['from']} to {want['to']}" in interval and f"±{want['high'] - want['days']:.1f} days" in interval, interval
+        # Where the two published SD equations disagree, the wider range is shown too.
+        wide = (want["wideFrom"], want["wideTo"]) != (want["from"], want["to"])
+        assert (f"{want['wideFrom']} to {want['wideTo']}, about ±{want['envelopeHigh'] - want['days']:.1f} days" in interval) == wide, interval
         dot = p.locator("#crlChart circle")
         assert abs(float(dot.get_attribute("cx")) - (60 + (want["days"] - 58) * 520 / 47)) < 1e-6
         assert abs(float(dot.get_attribute("cy")) - (330 - crl * 3)) < 1e-6
