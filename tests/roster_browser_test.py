@@ -70,24 +70,29 @@ with sync_playwright() as driver:
     # The expanded search takes about a second on a fast runner, so a separate
     # Playwright click can land after it finishes and the panel re-renders.
     # Press Cancel from the first progress update, before the next chunk runs.
-    cancelled=page.evaluate("""() => new Promise(resolve => {
+    page.evaluate("""() => {
       const panel=document.querySelector('#rosterPanel');
-      const watch=new MutationObserver(() => {
-        const status=panel.querySelector('[role=status]');
-        if(status?.textContent.includes('Comparing schedule')){
-          watch.disconnect();
-          const cancel=[...panel.querySelectorAll('button')].find(b=>b.textContent==='Cancel search');
-          cancel.click();
-          resolve(true);
-        }else if(!panel.querySelector('#expandRoster')){
-          watch.disconnect();
-          resolve(false);
-        }
+      window.rosterCancel=new Promise(resolve => {
+        const watch=new MutationObserver(() => {
+          const status=panel.querySelector('[role=status]');
+          if(status?.textContent.includes('Comparing schedule')){
+            watch.disconnect();
+            const cancel=[...panel.querySelectorAll('button')].find(b=>b.textContent==='Cancel search');
+            const usable=!!cancel&&cancel.checkVisibility()&&!cancel.disabled;
+            if(usable)cancel.click();
+            resolve({cancelled:usable,found:!!cancel,usable});
+          }else if(!panel.querySelector('#expandRoster')){
+            watch.disconnect();
+            resolve({cancelled:false,found:false,usable:false});
+          }
+        });
+        watch.observe(panel,{subtree:true,childList:true,characterData:true});
       });
-      watch.observe(panel,{subtree:true,childList:true,characterData:true});
-      panel.querySelector('#expandRoster').click();
-    })""")
-    assert cancelled, "search finished before its first progress update"
+    }""")
+    page.click("#expandRoster")
+    cancel=page.evaluate("() => window.rosterCancel")
+    assert cancel["found"], "search finished before its first progress update"
+    assert cancel["usable"], "Cancel search was hidden or disabled during the search"
     assert page.locator("#expandRoster").inner_text()=="Search 64 direction patterns"
     # Longer than the whole search takes, so a search that kept running would
     # have replaced the panel by now.
