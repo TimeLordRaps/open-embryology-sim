@@ -3,7 +3,7 @@
 | Trigger | Jobs | Typical wall time | Network |
 |---|---|---|---|
 | Every pull request, every push to `main` | **Quick** (receipt, versions, saved packs and v0.2.0 migration, numerical regressions) and **browser smoke**, then **PR gate** | minutes | quick: blocked; smoke: only `127.0.0.1` and `file://` allowed |
-| Nightly (03:17 UTC) on `main` | Quick + smoke + gate, and the **full suite**: fixtures, offline tier, browser and network tier, then **Full suite result** | about an hour cold, less warm | offline tier: blocked |
+| Nightly (03:17 UTC) on `main` | Quick + smoke + gate, and the **full suite**: fixtures, offline tier, browser and network tier, then **Full suite result** | about 50 min warm (measured); about 25 min more cold, for the fixture build | offline tier: blocked |
 | Manual dispatch | Choose `quick`, `full` or `both`; give `sha` (40 hex characters) to test an exact commit such as a release candidate | as above | as above |
 
 **PR gate** is the one check to make required. It fails unless every quick job
