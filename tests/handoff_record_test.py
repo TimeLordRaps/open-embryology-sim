@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import handoff_record as hr  # noqa: E402
 import schema_check  # noqa: E402
 
-SCHEMA_PINS = {"1.0.0": "28d02716ae08642572a6a63644b4f4b7bd589af94a2bb1c004f119c9b50f0de0"}
+SCHEMA_PINS = {"1.0.0": "a842b4766daa7d5863257d4084619c3c25754e31cd5fe85732f5299a80c5ee80"}
 
 schema_bytes = hr.SCHEMA_PATH.read_bytes()
 schema = json.loads(schema_bytes)

@@ -14,8 +14,8 @@ python -B src/handoff_record.py --stage 23 --out handoff_record.json
 | Field | Meaning | Class |
 |---|---|---|
 | `carnegie_stage` | the stage the record describes | |
-| `gestational_age_days_lmp.printed` | O'Rahilly and Muller's ages for the stage (1987 point; 2010 range; the US National Museum of Health and Medicine copy's range), each + 14 days | T (+14: I) |
-| `gestational_age_days_lmp.printed_envelope` | the widest range those three give | T |
+| `gestational_age_days_lmp.printed` | O'Rahilly and Muller's 1987 age for the stage and the range in the US National Museum of Health and Medicine copy, each + 14 days | T (+14: I) |
+| `gestational_age_days_lmp.printed_envelope` | the widest range those two give | T |
 | `gestational_age_days_lmp.from_length` | the stage's length range put through the INTERGROWTH-21st CRL dating equation, ± 1.96 SD; null below 15 mm (stages 10-18) | I |
 | `length_mm` | the stage's printed length range (fixed specimens), and a specimen length if one is supplied | T |
 | `milestones` | neural tube, heart and palate milestones with their normal stage windows and statuses | T windows |
@@ -30,10 +30,20 @@ fertilisation is a convention (O'Rahilly and Muller 2010: "some 2 weeks").
 For stages 19-23 the printed ages and the length-dated ages are independent:
 one comes from staged specimen collections, the other from an ultrasound dating
 equation applied to the stage's length. Their intervals overlap at every one of
-those stages (stage 23: printed 67-74 days, length-dated 61-75 days). That is
+those stages (stage 23: printed 70-74 days, length-dated 61-75 days). That is
 agreement between two imperfect routes, not a validation: the lengths are
 fixed-specimen greatest lengths, not ultrasound crown-rump lengths, and the
 printed tables give no n or SD per stage.
+
+## What is not bundled, and how to get it
+
+O'Rahilly and Muller's 2010 revised ages (Cells Tissues Organs 2010;192:73-84,
+doi:10.1159/000289817, table on p. 75) are not included: the article is
+subscription-only and the one readable copy is a third-party transcription
+marked "All rights reserved". Anyone with access can read them there; they are
+not used by any code here. Quotations in `src/milestones.py` are verbatim only
+from CC BY sources (Santos et al. 2023, Hikspoors et al. 2022); the others are
+paraphrased with a citation.
 
 ## Milestones
 

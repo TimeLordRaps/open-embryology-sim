@@ -35,8 +35,8 @@ remains unknown. Access terms must be rechecked before any use.
   As a US federal page it is probably public domain; not confirmed.
 - **O'Rahilly R, Muller F. Cells Tissues Organs 2010;192:73-84**
   (doi:10.1159/000289817), paywalled ("All rights reserved"). Its revised ages
-  are taken from the Endowment for Human Development's transcription
-  (ehd.org, "All rights reserved") and are **not checked against the original**.
+  are **not bundled**: the only readable copy is the Endowment for Human
+  Development's transcription (ehd.org, "All rights reserved").
 - **Santos C et al. eLife 2023;12:RP88584** (CC BY), already used for
   `src/early_crl_bounds.py`: caudal neuropore closure, n = 40.
 - **Hikspoors JPJM et al. Commun Biol 2022** (doi:10.1038/s42003-022-03153-x,
@@ -44,8 +44,9 @@ remains unknown. Access terms must be rechecked before any use.
 - **Mulder PP et al. Birth Defects Res 2026;118:e70029** (abstract read only):
   secondary palate fusion timing, n = 26.
 
-Only numbers and short quotations are used, with citations; no table layout,
-figure or text body is copied. Whether a compiled table of these facts may be
+Only numbers are used, with citations, and verbatim quotations only from the
+CC BY sources; no table layout, figure or text body is copied. The stage table's
+numbers come from the US federal NMHM page. Whether a compiled table of these facts may be
 redistributed is not a question a licence on these pages answers; the
 repository treats them as cited facts.
 

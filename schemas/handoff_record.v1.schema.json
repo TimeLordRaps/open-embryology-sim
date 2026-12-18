@@ -17,9 +17,8 @@
    "required": ["printed_envelope", "printed", "from_length", "convention"],
    "properties": {
     "printed_envelope": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2},
-    "printed": {"type": "object", "required": ["orahilly1987_point", "orahilly2010_range", "nmhm_range"],
+    "printed": {"type": "object", "required": ["orahilly1987_point", "nmhm_range"],
                 "properties": {"orahilly1987_point": {"type": "number"},
-                               "orahilly2010_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
                                "nmhm_range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}},
     "from_length": {"type": ["object", "null"],
                     "properties": {"range_with_1_96_sd": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},

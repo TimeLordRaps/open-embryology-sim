@@ -3,8 +3,9 @@
 Two independent routes, reported side by side, never merged into one number:
 
 1. **Printed ages.** O'Rahilly and Muller give an age after fertilisation for each
-   stage (1987 point values; 2010 revised ranges; a second range column in the
-   US National Museum of Health and Medicine copy). Gestational age since the
+   stage (1987 point values, and a second range column in the US National
+   Museum of Health and Medicine copy; their 2010 revised ranges are not
+   bundled, see docs/handoff.md). Gestational age since the
    last menstrual period (LMP) is that plus 14 days, the "some 2 weeks" of
    O'Rahilly and Muller 2010. The +14 is a convention (class I): it assumes
    ovulation on day 14 of the cycle, which varies between women.
@@ -68,11 +69,10 @@ def stage_age(stage: int, table: dict | None = None) -> dict:
     off = POSTFERTILISATION_TO_LMP_DAYS
     printed = {
         "orahilly1987_point": r["age_1987_days"] + off,
-        "orahilly2010_range": [r["age_2010_min_days"] + off, r["age_2010_max_days"] + off],
         "nmhm_range": [r["age_nmhm_min_days"] + off, r["age_nmhm_max_days"] + off],
     }
-    lows = [printed["orahilly1987_point"], printed["orahilly2010_range"][0], printed["nmhm_range"][0]]
-    highs = [printed["orahilly1987_point"], printed["orahilly2010_range"][1], printed["nmhm_range"][1]]
+    lows = [printed["orahilly1987_point"], printed["nmhm_range"][0]]
+    highs = [printed["orahilly1987_point"], printed["nmhm_range"][1]]
     envelope = [min(lows), max(highs)]
     dating = None
     lo_mm, hi_mm = r["length_min_mm"], r["length_max_mm"]

@@ -37,14 +37,14 @@ class Milestone:
     label: str
     window: tuple | None          # (first, last) Carnegie stage of normal completion; None if after stage 23
     source: str
-    quote: str
+    quote: str                    # verbatim only from CC BY sources; otherwise a paraphrase, marked
     n: str
 
 
 MILESTONES = (
     Milestone("rostral_neuropore_closed", "Rostral (anterior) neuropore closed", (11, 11),
               "O'Rahilly and Muller 1987, stage 11 (Carnegie Publication 637)",
-              "In the more advanced specimens the neuropore is closing or has just completed its closure.",
+              "Paraphrase: closure of the rostral neuropore completes during stage 11.",
               "13 sectioned embryos (Streeter's survey); one delayed closure noted at stage 12"),
     Milestone("caudal_neuropore_closed", "Caudal (posterior) neuropore closed", (12, 13),
               "Santos et al., eLife 2023;12:RP88584 (CC BY); O'Rahilly and Muller 1987, stage 12",
@@ -52,7 +52,7 @@ MILESTONES = (
               "n = 40 (stages 10-13); 6 of 12 completely closed at stage 13"),
     Milestone("foramen_primum_closed", "Primary atrial foramen (foramen primum) closed", (16, 17),
               "O'Rahilly and Muller 1987, stage 16; Hikspoors et al., Commun Biol 2022 (CC BY 4.0)",
-              "Foramen primum is obliterated at stages 16 and 17",
+              "Paraphrase (O'Rahilly and Muller): the foramen primum closes at stages 16-17; Hikspoors: primary septum and cushions 'have fused in nearly all embryos' at CS17.",
               "not stated (Hikspoors: one reconstructed heart per stage)"),
     Milestone("outflow_tract_septated", "Outflow tract septated (proximal part last)", (18, 20),
               "Hikspoors et al., Commun Biol 2022 (CC BY 4.0), Fig. 9",
@@ -64,11 +64,11 @@ MILESTONES = (
               "one reconstructed heart per stage; variability not reported"),
     Milestone("secondary_palate_fused", "Secondary palate fused", None,
               "Mulder et al., Birth Defects Res 2026;118:e70029 (abstract read)",
-              "Shelf contact is observed at CS23, marking the onset of fusion, which is completed during or after 9 weeks PC.",
+              "Paraphrase: shelves first meet at stage 23; fusion completes at or after 9 weeks after conception.",
               "26 specimens"),
     Milestone("eyelids_fused", "Eyelids fused", None,
               "O'Rahilly and Muller 1987, stage 23",
-              "The eyelids may show some fusion laterally and medially, but the eyes may be largely open.",
+              "Paraphrase: at stage 23 the eyelids have begun to fuse at their corners; the eyes may be largely open.",
               "not stated"),
 )
 BY_ID = {m.id: m for m in MILESTONES}
