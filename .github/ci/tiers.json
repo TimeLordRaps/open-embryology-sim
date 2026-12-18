@@ -157,6 +157,7 @@
   "brain_spatial_test.py",
   "brain_stationary_test.py",
   "brain_time_test.py",
+  "early_crl_bounds_source_test.py",
   "guided_follow_atlas_test.py",
   "kidney_certificate_test.py",
   "kidney_cohort_test.py",
