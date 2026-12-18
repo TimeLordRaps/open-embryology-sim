@@ -51,7 +51,8 @@ for(const [m,size] of [["Head Circumference",172.5],["Abdominal Circumference",1
 }
 
 // 4. Shape the paper reports: in millimetres the SD grows with gestation for every
-// measurement, route and observer; as a share of size it stays constant (percent route).
+// measurement, route and observer; as a share of the median size it stays constant
+// (percent route).
 for(const m of METRICS)for(const o of ["same","different"])for(const r of ["percent","zscore"]){
  let previous=0;
  for(let w=14;w<=40;w++){
@@ -60,12 +61,17 @@ for(const m of METRICS)for(const o of ["same","different"])for(const r of ["perc
    previous=sd;
  }
 }
+const reference=new Function(fs.readFileSync(path.join(__dirname,"../src/reference_data.js"),"utf8")+";return growthReference")();
+for(const m of METRICS)for(const o of ["same","different"]){
+ const share=w=>readingSD(m,w,o,"percent")/reference[m].rows.find(r=>r[0]===w)[2];
+ for(let w=15;w<=40;w++)assert.ok(Math.abs(share(w)-share(14))<1e-12,`${m} ${o} share week ${w}`);
+}
 // Different observers disagree more than one observer with themself, as published.
 for(const m of METRICS)for(let w=14;w<=40;w++)
  for(const r of ["percent","zscore"])assert.ok(readingSD(m,w,"different",r)>readingSD(m,w,"same",r));
 
-// 5. The two routes are independent conversions of the same study, and should land in
-// the same range. They are within a factor of two everywhere from 14 to 40 weeks; the
+// 5. The two routes convert the same limits through different size references, so they
+// are not independent; they should still land in the same range. They are within a factor of two everywhere from 14 to 40 weeks; the
 // largest gap is femur length late in pregnancy, where the percent route is higher.
 let worst={ratio:1};
 for(const m of METRICS)for(const o of ["same","different"])for(let w=14;w<=40;w++){

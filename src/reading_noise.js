@@ -3,25 +3,35 @@
 //
 // Source: Sarris I et al. Intra- and interobserver variability in fetal ultrasound
 // measurements. Ultrasound Obstet Gynecol 2012;39:266-73. doi:10.1002/uog.10082.
-// 175 scans of 140 fetuses at 14-41 weeks; experienced sonographers each took two
-// independent sets of measurements under the INTERGROWTH-21st protocol. Bland-Altman
+// 175 scans of 140 fetuses at 14-41 weeks; for each fetus a pair of observers
+// independently took a duplicate set of seven standard measurements. Bland-Altman
 // 95% limits of agreement for the difference between two readings, given in the
-// abstract both as a percentage of fetal size and as a Z-score. In millimetres the
+// abstract both as a percentage of fetal size and as a Z-score. The abstract does not
+// say what the percentage is of, or which reference its Z-scores used. In millimetres the
 // limits widened with gestation; as a percentage or a Z-score they stayed roughly
 // constant, which is what lets one number per measurement cover 14-41 weeks.
 //
 // Conversion. If two readings of the same fetus each carry an independent error with
 // standard deviation s, their difference has standard deviation s*sqrt(2), and its 95%
 // limits of agreement are +-1.96*sqrt(2)*s. So s = limit / (1.96*sqrt(2)) = limit/2.772.
-// That assumes equal, independent, roughly normal errors for the two readings, which
-// the abstract does not test; it is the standard reading of a Bland-Altman limit.
+// That assumes equal, independent, roughly normal errors for the two readings and no
+// mean difference between them, which the abstract does not report; any steady offset
+// between two observers is folded into the different-observer SD.
+//
+// What this measures: repeatability within one session, with no true size to compare
+// against. Error that both readings of a session share (fetal position, maternal build,
+// machine, a sonographer's steady offset) cannot show up in it. individual_growth.js's
+// readingNoise is the SD of a reading's error against the true size at visits weeks
+// apart, which includes those parts. So these values are a lower bound on that SD:
+// same units, narrower quantity.
 //
 // Two routes to millimetres, which need not agree exactly:
 //  - percent: limit% x the INTERGROWTH-21st median at that week (reference_data.js).
 //    The paper's percentages use each fetus's own size; the median stands in for it.
 //  - zscore: Z-limit x the INTERGROWTH-21st SD at that week (intergrowth_size.js).
-//    The abstract does not name the reference its Z-scores used, so this route is a
-//    cross-check, not a second measurement.
+//    The abstract does not name the reference its Z-scores used, and the study predates
+//    the 2014 standard behind intergrowth_size.js, so this route is a rough cross-check
+//    that mixes two references, not a second measurement.
 const fs=require("node:fs");
 const growthReference=new Function(fs.readFileSync(require.resolve("./reference_data.js"),"utf8")+";return growthReference")();
 const {sizeEquations}=require("./intergrowth_size.js");
