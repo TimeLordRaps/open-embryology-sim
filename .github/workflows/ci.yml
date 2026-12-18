@@ -19,8 +19,9 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - name: Roster browser test, 4 parallel copies x 3 rounds
+      - name: Roster browser test, 4 parallel copies x 3 rounds under CPU load
         run: |
+          for h in $(seq $(( $(nproc) * 3 ))); do (while :; do :; done) & done
           fails=0
           for round in 1 2 3; do
             for j in 1 2 3 4; do (rc=0; python -B tests/roster_browser_test.py > out_${round}_$j.txt 2>&1 || rc=$?; echo $rc > rc_${round}_$j) & done
