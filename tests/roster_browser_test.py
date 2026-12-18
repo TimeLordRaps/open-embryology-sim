@@ -67,9 +67,31 @@ with sync_playwright() as driver:
     assert "Aster 4" in page.inner_text("#budgetCases")
     page.select_option("#budgetPeriod",value="all")
     assert "30 case reviews" in page.inner_text("#budgetResult")
-    page.click("#expandRoster")
-    page.locator("#rosterPanel [role=status]").filter(has_text="Comparing schedule").wait_for()
-    page.get_by_text("Cancel search",exact=True).click()
+    # The expanded search takes about a second on a fast runner, so a separate
+    # Playwright click can land after it finishes and the panel re-renders.
+    # Press Cancel from the first progress update, before the next chunk runs.
+    cancelled=page.evaluate("""() => new Promise(resolve => {
+      const panel=document.querySelector('#rosterPanel');
+      const watch=new MutationObserver(() => {
+        const status=panel.querySelector('[role=status]');
+        if(status?.textContent.includes('Comparing schedule')){
+          watch.disconnect();
+          const cancel=[...panel.querySelectorAll('button')].find(b=>b.textContent==='Cancel search');
+          cancel.click();
+          resolve(true);
+        }else if(!panel.querySelector('#expandRoster')){
+          watch.disconnect();
+          resolve(false);
+        }
+      });
+      watch.observe(panel,{subtree:true,childList:true,characterData:true});
+      panel.querySelector('#expandRoster').click();
+    })""")
+    assert cancelled, "search finished before its first progress update"
+    assert page.locator("#expandRoster").inner_text()=="Search 64 direction patterns"
+    # Longer than the whole search takes, so a search that kept running would
+    # have replaced the panel by now.
+    page.wait_for_timeout(5000)
     assert page.locator("#rosterPlan option").count()==5
     assert page.locator("#saveRoster").inner_text()=="Export five schedules"
     assert page.locator("#rosterPanel [role=status]").count()==0
