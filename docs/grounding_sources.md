@@ -30,25 +30,34 @@ remains unknown. Access terms must be rechecked before any use.
 - **Access:** Standards tables are downloadable from Oxford
   (intergrowth21.ndog.ox.ac.uk). **Redistribution/reuse terms NOT yet
   verified** — must be confirmed before any table is copied into this repo.
-- **In-tree status:** The published mean/SD *equations* (Papageorghiou et
-  al., Lancet 2014, Table 2) are implemented in `src/intergrowth_size.js`
-  and `src/intergrowth_prior.py`, cross-checked against the repo's
-  reference tables (max gap 0.073 mm) and against each other (4e-16).
-  Equations are facts about the standard; the *tables* remain subject to
-  the unverified terms above. The calibration layer can use equation
-  means as its global prior today.
+- **In-tree status (v0.3.0):** No INTERGROWTH-21st table is bundled. The
+  published mean/SD *equations* (Papageorghiou et al., Lancet 2014;384:869-79,
+  Table 2, doi:10.1016/S0140-6736(14)61490-2) are implemented in
+  `src/intergrowth_size.js` and `src/intergrowth_prior.py` (agreeing to 4e-16),
+  and `src/reference_data.js` computes the 10th/50th/90th centile rows from them
+  at load time. Equations are facts about the standard; the Oxford *tables*
+  remain subject to the unverified terms above.
+- **Removed copy:** Releases up to v0.2.1 shipped 243 HC/AC/FL 10th/50th/90th
+  values copied from the Oxford PDFs in `src/reference_data.js` (reuse terms
+  UNKNOWN). They were removed in v0.3.0; the equations reproduce every one of
+  them within 0.0726 mm. The old copy remains in git history and in the v0.1.0
+  to v0.2.1 release assets (offline bundles); whether to purge those is the
+  owner's decision.
+- **Optional local cross-check:** `python -B fetch_sources.py` downloads the
+  three PDFs into memory, refuses any whose SHA-256 differs from its pin in
+  `src/local_data.py` (HC `fa87fdc0…0b84b5`, AC `35f48fdb…a1e932`, FL
+  `5d373c8c…8a69c`), extracts the 10th/50th/90th columns by text order and
+  cell position, refuses any extraction whose canonical-JSON SHA-256 differs
+  from its pin, and writes it to the gitignored `data/` folder.
+  `python -B tests/intergrowth_tables_test.py` then compares the equations
+  with the tables (pass bound 0.1 mm; the removed copy agreed within
+  0.0726 mm). Without `data/` the test is a SKIP, never a PASS
+  (`SIM_REQUIRE_LOCAL_DATA=1` makes it a FAIL). The fetched files must not be
+  committed or redistributed.
 - **Usable here:** The equation means are the global prior for the regional
   calibration layer (velocity/size multipliers relative to an international
   standard, rather than invented curves).
 - **Unknown:** License for redistributing the published tables.
-- **Cross-check (src/intergrowth_size.js):** the mean and SD equations of
-  Papageorghiou et al., Lancet 2014;384:869-79, Table 2
-  (doi:10.1016/S0140-6736(14)61490-2), for all five measurements. The 10th, 50th
-  and 90th centile tables for head circumference, abdominal circumference and
-  femur length already in `src/reference_data.js` agree with these equations
-  within 0.073 mm at all 243 values
-  (`node tests/intergrowth_size_test.js`). This checks the copied numbers; it
-  does not settle the reuse terms above.
 
 - **Cross-check (src/crl_dating.js):** first-trimester dating from
   crown-rump length, from Papageorghiou et al., Ultrasound Obstet Gynecol
@@ -61,7 +70,11 @@ remains unknown. Access terms must be rechecked before any use.
   The fitted centile chart is printed as an image and the Oxford online
   tables could not be read, so neither is checked. A dating error keeps its
   size in days, so `laterSizeZ` shows how one dating SD (about 3 days at
-  45 mm) moves a 20-week head circumference by about 0.8 SD.
+  45 mm) moves a 20-week head circumference by about 0.8 SD. Above about
+  94.22 mm the dating equation (valid to 95 mm) dates past day 105, the end of
+  the size equations' range (`gaFromCrl(95)` is 105.40 days); there the
+  size-equation cross-check SD and the dating envelope are reported as null
+  rather than extrapolated (v0.3.0).
 
 ## 3. PRISMA (Pregnancy Risk, Infant Surveillance, and Measurement Alliance)
 
@@ -150,11 +163,25 @@ Identified via correspondence with Prof. Shigehito Yamada (Kyoto University,
 - **Oxygen tension (`pO2`, Jauniaux / Burton / Rodesch):**
   - 8–10 weeks gestation: **17.9 ± 6.9 mmHg** (mean ± SD).
   - 12–13 weeks gestation: **60.7 ± 8.5 mmHg** (mean ± SD).
+  - **Attribution UNKNOWN (unverified).** `src/transport_bounds.py` records
+    these as "Rodesch et al. (1992) / Jauniaux & Burton". A reviewer recalls
+    the exact values from Jauniaux et al. 2000 (*Am J Pathol*) instead. The
+    paper could not be reached from the review environment, so the recorded
+    attribution is kept and flagged (`attribution_status = "UNKNOWN"`;
+    `docs/grounding_audit.md` G13). To confirm: read the results table of
+    Jauniaux et al., *Am J Pathol* 2000, and of Rodesch et al., *Obstet
+    Gynecol* 1992, and record which reports 17.9 ± 6.9 and 60.7 ± 8.5 mmHg
+    and its n. The ±values are 1 SD of the source sample, not confidence
+    intervals.
 - **Transport parameters (Chernyavsky et al. 2010; Pearce et al. 2016; Jensen & Chernyavsky 2019):**
   - Oxygen diffusivity in plasma/blood $D \sim 1.7 \times 10^{-9}\text{ m}^2/\text{s}$.
   - Effective materno-fetal interface permeability $w \sim 2.8 \times 10^{-5}\text{ m/s}$.
   - Dissolved intervillous entrance concentration $c_0 \sim 6.7 \times 10^{-2}\text{ mol/m}^3$;
     hemoglobin-bound capacity $c_{\max} \approx 7.3\text{–}9.8\text{ mol/m}^3$.
+- **Widths without a source:** only the nominal D and w above are attributed.
+  The low/high values in `src/transport_bounds.py` (D 1.0e-9 to
+  2.5e-9 m²/s; w 1.0e-5 to 6.0e-5 m/s) have no recorded source and are
+  labelled class I (model choice), not literature bounds (`G14`).
 - **Usable here:** Provides physical-unit order-of-magnitude bounds to
   parameterize Damköhler-like uptake-to-transport ratios in
   `src/stage_network.js` as literature-bounded scenario envelopes (`S`),
@@ -242,6 +269,29 @@ The age-based Rousian regression uses the [2012 corrigendum](https://doi.org/10.
 - **Access:** Imaging datasets require academic request / MTA via Institut de
   la Vision; reuse terms for any derivative summary tables **not yet verified**.
 - **Unknown:** Whether open aggregate morphometric tables (`mean, SD, n`) exist.
+
+## 15. Licence register for values bundled in `src/`
+
+What the repository itself redistributes, the licence as the source states it
+*where this repository has recorded that statement*, and whether
+redistribution is cleared. "UNKNOWN" means no licence statement is recorded
+here; it is not a guess that the material is restricted or free. Publishers'
+sites could not be reached from the v0.3.0 review environment, so nothing
+below was newly checked online.
+
+| Bundled in | What is bundled | Source | Licence (as recorded) | Redistribution cleared? |
+|---|---|---|---|---|
+| `src/reference_data.js` | Nothing copied (v0.3.0). 10th/50th/90th HC/AC/FL rows computed from published equations at load time | Papageorghiou et al., *Lancet* 2014;384:869-79, Table 2 (equations) | Equations: facts, not a table. Oxford centile tables: UNKNOWN (§2) | Equations: yes (no table copied). Tables: **no**, kept out (fetch_sources.py, gitignored `data/`) |
+| `src/serial_growth_chart.js` | Nothing copied (v0.3.0). Millimetre equivalents of scores −3 to +3 for HC/AC/FL/BPD/OFD at nine weeks, computed from the same equations at load time (the 315 values copied from the Oxford z-score PDFs up to v0.2.1 are removed) | Papageorghiou et al., *Lancet* 2014;384:869-79, Table 2 (equations) | Equations: facts, not a table. Oxford z-score tables: UNKNOWN (§2) | Equations: yes (no table copied). Tables: **no**; `src/serial_growth_source.py` only compares them online and writes nothing |
+| `src/maternal.js` | 81 values: maternal haemoglobin 10th/50th/90th centiles, g/L, exact weeks 14–40 | Ohuma et al., *EClinicalMedicine* 2020, PMC7788439, Table 3 (§11) | UNKNOWN | **Not confirmed.** Confirm: the licence line on the PMC7788439 article page or the publisher's version (Europe PMC `fullTextXML` `<license>` element), then record it here. Checked against the source by `src/verify_maternal.py` (network) |
+| `src/gestation_flow_data.js`, `src/gestation_flow_comparison.js` | Umbilical venous flow 5th/10th/50th/90th/95th centiles, weeks 19–34 (Tables 2 and 3, total mL/min and mL/kg/min, 2 × 16 rows), and Table 4's matched-week comparison values (Japan, Italy, Norway) | Ozawa et al. 2023, *J Med Ultrason*, doi:10.1007/s10396-023-01315-w, PMC10353956, Tables 2–4. Table 4's Italy and Norway values are themselves cited from other studies | UNKNOWN | **Not confirmed.** Confirm: the `<license>` element of the Europe PMC `fullTextXML` that `src/gestation_flow_source.py` already fetches, and, for Table 4, the terms of the two cited studies |
+| `src/kidney_data.js` (derived from `src/kidney_reference.py`) | Stage-level summaries (means, SDs, counts, derived forecasts) from Tables 1 and 2 | Ishiyama et al. 2018, *PLOS ONE*, doi:10.1371/journal.pone.0203623, PMC6128595 | CC BY 4.0, as recorded in `anatomy_sources.md` (Replicated kidney volume fractions) | Yes under CC BY 4.0 with attribution, if that record is correct. The pinned article XML (`src/kidney_reference.py`) can be re-read to confirm its `<license>` element |
+| `src/brain_*_data.js` (band, bilateral, contact, exchange, octants, rotation, sectors, shape, ventricles), `src/brain_weeks.js` | Derived statistics of fetal brain atlas label maps (voxel counts, histograms, centres, distances, digests); no label maps or images | CHN fetal brain atlas, `github.com/Thea-Eddie-Amy/CHN-fetal-brain-atlas` at commit `6c5d0e34…`, weeks 23–38 (`src/brain_atlas.js`); label names from MIRTK DrawEM (`ALBERT` label list, commit `d2ff4e30…`) | UNKNOWN for both | **Not confirmed.** Confirm: the LICENSE file (or its absence) of each repository at the pinned commits, and any data-use terms in the atlas paper; then record whether derived aggregate statistics may be redistributed |
+| Downloaded at run time by `src/brain_weeks.py` and `src/brain_overlap.py` (not bundled) | Atlas `Atlas_{week}w_{tissue,all}_labels.nii.gz` label maps, read into memory only and never saved | Same CHN atlas repository and commit | UNKNOWN | Not redistributed (read in memory, digest-pinned). Using them still depends on the atlas terms above |
+
+Not in this table: de Bakker et al. (2016) atlas files (CC BY-NC-ND 4.0) are
+never bundled (`AGENTS.md`); the Santos et al. eLife supplement is parsed in memory
+from the pinned file by `src/stage_replicates.py` and is not bundled.
 
 ## Grounding rules for this project
 

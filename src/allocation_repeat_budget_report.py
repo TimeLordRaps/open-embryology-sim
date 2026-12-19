@@ -1,12 +1,12 @@
 from pathlib import Path
 import json
 root=Path(__file__).parent.parent
-attendance=json.loads((root/'allocation_attendance.json').read_text())
+attendance=json.loads((root/'src/allocation_attendance.json').read_text())
 assert len(attendance)==2016
-eligibility=json.loads((root/'allocation_eligibility.json').read_text())
-ledger=json.loads((root/'allocation_repeat_ledger.json').read_text())
+eligibility=json.loads((root/'src/allocation_eligibility.json').read_text())
+ledger=json.loads((root/'src/allocation_repeat_ledger.json').read_text())
 assert len(ledger)==len(eligibility)==len(attendance)
-standby=json.loads((root/'allocation_standby.json').read_text())
+standby=json.loads((root/'src/allocation_standby.json').read_text())
 assert len(standby)==len(ledger)
 for r,l in zip(standby,ledger):
     assert all(r[k]==l[k] for k in ('id','kind','rate','shock','cap','reserve','every'))
@@ -14,7 +14,7 @@ for r,l in zip(standby,ledger):
     for j,x in enumerate(r['totals']):
         assert x['open']==sum(t[j//6][k] for t in l['trials'] for k in ('cancelled','early','capacity'))
         assert x['open']==x['recovered']+x['waiting']+x['late']+x['exhausted']
-queues=json.loads((root/'allocation_queue_priority.json').read_text())
+queues=json.loads((root/'src/allocation_queue_priority.json').read_text())
 assert len(queues)==8064
 pooled={}
 for q in queues:
@@ -30,10 +30,10 @@ for q in queues:
                 group['stats'][policy][i][j]+=c[f]
 assert len(pooled)==2016
 del queues
-contacts=json.loads((root/'allocation_contact_access.json').read_text())
+contacts=json.loads((root/'src/allocation_contact_access.json').read_text())
 assert len(contacts)==2016
 contact_groups={}
-windows=json.loads((root/'allocation_window.json').read_text())
+windows=json.loads((root/'src/allocation_window.json').read_text())
 for r,w in zip(contacts,windows,strict=True):
     assert all(r[k]==w[k] for k in ('id','kind','rate','shock','cap','reserve','every','n'))
     for scenario in ('contact','both'):
@@ -71,27 +71,27 @@ for e,a in zip(eligibility,attendance):
     assert all(e[k]==a[k] for k in ('id','kind','rate','shock','cap','reserve','every'))
     assert all(len(t)==4 and all(len(v)==7 for v in t) for t in e["trials"])
     assert [t[0][:4] for t in e['trials']]==a['trials']
-irregular=json.loads((root/'allocation_irregular.json').read_text())
+irregular=json.loads((root/'src/allocation_irregular.json').read_text())
 assert len(irregular)==4 and all(len(s['rows'])==1296 for s in irregular)
-staggered=json.loads((root/'allocation_staggered.json').read_text())
+staggered=json.loads((root/'src/allocation_staggered.json').read_text())
 assert len(staggered)==2304
-plans=json.loads((root/'allocation_shared_repeats.json').read_text())
+plans=json.loads((root/'src/allocation_shared_repeats.json').read_text())
 assert len(plans)==1152
-data=json.loads((root/'allocation_repeat_budget.json').read_text())
+data=json.loads((root/'src/allocation_repeat_budget.json').read_text())
 assert len(data)==4 and all(len(p['rows'])==864 for p in data)
 rows=[dict(r,pop=p['id']) for p in data for r in p['rows']]
 style=(root/'pages/allocation_growth_mixture.html').read_text(encoding='utf8').split('<style>')[1].split('</style>')[0]
-balance=json.loads((root/'allocation_balance.json').read_text())
+balance=json.loads((root/'src/allocation_balance.json').read_text())
 assert len(balance)==2016
-intervals={tuple(r['key']):r for r in json.loads((root/'allocation_interval.json').read_text())}
+intervals={tuple(r['key']):r for r in json.loads((root/'src/allocation_interval.json').read_text())}
 assert len(intervals)==2016
-calendar_rows={tuple(r['key']):r for r in json.loads((root/'allocation_calendar_draw.json').read_text())}
-protected_rows={tuple(r['key']):r for r in json.loads((root/'allocation_protected_offer.json').read_text())}
-adaptive_rows={tuple(r['key']):r for r in json.loads((root/'allocation_adaptive_offer.json').read_text())}
-third_rows={tuple(r['key']):r for r in json.loads((root/'allocation_third_queue.json').read_text())}
-staff_rows={tuple(r['key']):r for r in json.loads((root/'allocation_staff_minutes.json').read_text())}
-orders={tuple(r['key']):r for r in json.loads((root/'allocation_outreach_order.json').read_text())}
-one_place={tuple(r['key']):r for r in json.loads((root/'allocation_one_place.json').read_text())}
+calendar_rows={tuple(r['key']):r for r in json.loads((root/'src/allocation_calendar_draw.json').read_text())}
+protected_rows={tuple(r['key']):r for r in json.loads((root/'src/allocation_protected_offer.json').read_text())}
+adaptive_rows={tuple(r['key']):r for r in json.loads((root/'src/allocation_adaptive_offer.json').read_text())}
+third_rows={tuple(r['key']):r for r in json.loads((root/'src/allocation_third_queue.json').read_text())}
+staff_rows={tuple(r['key']):r for r in json.loads((root/'src/allocation_staff_minutes.json').read_text())}
+orders={tuple(r['key']):r for r in json.loads((root/'src/allocation_outreach_order.json').read_text())}
+one_place={tuple(r['key']):r for r in json.loads((root/'src/allocation_one_place.json').read_text())}
 assert one_place.keys()==orders.keys()==staff_rows.keys()==third_rows.keys()==adaptive_rows.keys()==protected_rows.keys()==calendar_rows.keys()==intervals.keys()
 for site in balance:
     entry=intervals[tuple(site['key'])]
@@ -530,3 +530,10 @@ function render(){
 document.oninput=render;render();
 </script></html>"""
 (root/'pages/allocation_repeat_budget.html').write_text(html.replace('BALANCEDATA',json.dumps(balance,separators=(',',':'))).replace('STYLE',style).replace('ARRIVALS',json.dumps(irregular,allow_nan=False,separators=(',',':'))).replace('STAGGERED',json.dumps(staggered,allow_nan=False,separators=(',',':'))).replace('CONTACTGROUPS',json.dumps(list(contact_groups.values()),allow_nan=False,separators=(',',':'))).replace('PRIORITYROWS',json.dumps(list(pooled.values()),allow_nan=False,separators=(',',':'))).replace('RETURNDATA',json.dumps(standby,allow_nan=False,separators=(',',':'))).replace('LEDGERROWS',json.dumps(summaries,allow_nan=False,separators=(',',':'))).replace('ELIGIBILITY',json.dumps(eligibility,allow_nan=False,separators=(',',':'))).replace('const attendance=ATTENDANCE;', 'const attendance='+json.dumps(attendance,allow_nan=False,separators=(',',':'))+';').replace('PLANS',json.dumps(plans,allow_nan=False,separators=(',',':'))).replace('DATA',json.dumps(rows,allow_nan=False,separators=(',',':'))),encoding='utf8')
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_repeat_budget.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

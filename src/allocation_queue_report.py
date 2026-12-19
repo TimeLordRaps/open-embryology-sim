@@ -1,9 +1,9 @@
 from pathlib import Path
 import hashlib,json
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_capacity.json").read_text())
+data=json.loads((root/"src/allocation_capacity.json").read_text())
 for name,digest in data["sources"].items():
-    if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
+    if hashlib.sha256((root/"src"/name).read_bytes()).hexdigest()!=digest:
         raise ValueError("Source changed "+name)
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shared scan queue | Open Embryology Sim</title>
@@ -181,7 +181,7 @@ label{display:grid;gap:.25em}output{font-weight:bold}select{max-width:100%}h1{ma
 <p>The selected local schedule supplies today's existing bookings. Its upstream planner may have used future information. Forecast limits are separate from realized wait checks above.</p>
 <p>Added waiting days are summed across unrelated requests relative to the same schedule without learning repeats. The score uses the 120 stress cases and the selected test shift and measurement error. Lower scores are better.</p>
 <p>Reports count through the end of the day after arrival. Later reports consume capacity but cannot change the review. A warning means UNKNOWN. Repeats can add warnings only in previously unflagged cases. Shared shift applies the added shift to both readings.</p>
-<p>Failure means fewer than 820 of 1,024 simulated paths fit all projected measurements. The fixed forecast outcomes come from the <a href="pages/allocation_capacity.html">repeat capacity experiment</a>. The queue models neither patient outcomes nor clinical urgency. All scheduling assumptions are fictional.</p>
+<p>Failure means fewer than 820 of 1,024 simulated paths fit all projected measurements. The fixed forecast outcomes come from the <a href="allocation_capacity.html">repeat capacity experiment</a>. The queue models neither patient outcomes nor clinical urgency. All scheduling assumptions are fictional.</p>
 <script>
 CODE
 const projections=PROJECTIONS;
@@ -540,3 +540,10 @@ html=html.replace("ADAPTIVERESULTS",json.dumps(tables["adaptive"]))
 html=html.replace("CALIBRATION",json.dumps(tables["rows"])).replace("STRESSRESULTS",json.dumps(tables["stress"]))
 html=html.replace("SCORES",json.dumps(bundle["scores"],separators=(",",":")))
 (root/"pages/allocation_queue.html").write_text(html.replace("PROJECTIONS",projections).replace("CODE",code).replace("DATA",json.dumps(data["groups"]).replace("<","\\u003c")),encoding="utf-8")
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_queue.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

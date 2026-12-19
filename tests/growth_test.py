@@ -10,9 +10,13 @@ with sync_playwright() as driver:
     page.goto((Path(__file__).resolve().parent.parent / "pages" / "pregnancy.html").resolve().as_uri())
     assert "Outside" in page.inner_text("#values")
     assert "Unavailable" in page.inner_text("#scans")
-    for index, (code,median) in enumerate([("hc",172.5),("ac",147.7),("fl",31.3)]):
+    # Centiles are computed from the INTERGROWTH-21st equations (no Oxford table is
+    # bundled since v0.3.0); the link cites the equations' paper, not a table PDF.
+    for index, (metric,median) in enumerate([("Head Circumference",172.5),("Abdominal Circumference",147.7),("Femur Length",31.3)]):
         page.select_option("#metric",index=index)
-        assert code+"_table.pdf" in page.get_attribute("#referenceLink","href")
+        assert page.get_attribute("#referenceLink","href")=="https://doi.org/10.1016/S0140-6736(14)61490-2"
+        assert page.inner_text("#referenceLink").startswith(metric) and "Lancet 2014, Table 2" in page.inner_text("#referenceLink")
+        assert "University of Oxford" not in page.inner_text("#growth")
         page.locator("#week").fill("20")
         assert "Median "+str(median)+" ·" in page.inner_text("#values")
         page.locator("#week").fill("40")

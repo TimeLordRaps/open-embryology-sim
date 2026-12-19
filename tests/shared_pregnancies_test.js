@@ -89,18 +89,23 @@ console.log(runs,"shared schedules matched independent queue, release dates and 
 
 const {jointUpdate}=require("../src/joint_update");
 const {measurements}=require("../src/growth");
-const extract=require("node:fs").readFileSync(require.resolve("../src/reference_data.js"),"utf8");
-const reference=JSON.parse(extract.slice(extract.indexOf("{"),extract.lastIndexOf("}")+1));
+// Varied anchors come from the INTERGROWTH-21st equations, recomputed here directly.
+const {sizeCentile}=require("../src/intergrowth_size");
 let historyChecks=0;
 for(const [step,interval,offset,capacity] of [[4,0,0,6],[5,1,2,0],[6,2,-2,50]]){
  const config={...base,step,interval,offset,pairs:8,profiles:"varied",hospital:{...base.hospital,capacity}};
  const report=sharedPregnancies(config);
  assert.equal(new Set(report.people.map(p=>JSON.stringify(p.anchor))).size,16);
- assert.deepEqual(report.sources.map(s=>s.sha256),measurements.map(name=>reference[name].sha256));
+ assert.deepEqual(report.sources.map(s=>s.metric),measurements);
+ for(const s of report.sources){
+   assert.equal(s.source,"https://doi.org/10.1016/S0140-6736(14)61490-2");
+   assert.match(s.citation,/Papageorghiou et al\., Lancet 2014, Table 2/);
+   assert.ok(!("sha256" in s),"no bundled table digest");
+ }
  for(const [i,p] of report.people.entries()){
    assert.equal(p.percentile,[10,50,90][i%3]);
    assert.equal(p.anchor.week,16+i%7);
-   assert.deepEqual(p.anchor.sizes,measurements.map(name=>reference[name].rows[p.anchor.week-14][1+i%3]));
+   assert.deepEqual(p.anchor.sizes,measurements.map(name=>sizeCentile(name,p.anchor.week,[10,50,90][i%3])));
    for(const s of report.schedules){
      const {inputs,weeks,example}=s.results[i].study;
      assert.deepEqual(inputs.anchor,p.anchor);

@@ -48,6 +48,15 @@ jobs:
           python -B evidence.py --check
           python -B tests/receipt_freshness_test.py
           python -B tests/evidence_test.py
+      # Standard library only: the offline pack rebuilds byte for byte from pages/
+      # (offline_bundle.py has no minifier), SHA256SUMS.txt matches, and every
+      # page and bundle shows the notice and has no dead link.
+      - name: Offline teaching pack is current
+        run: |
+          python -B offline_bundle.py --check
+          python -B tests/offline_bundle_current_test.py
+          python -B tests/page_links_exist_test.py
+          python -B tests/disclaimer_visible_test.py
       - name: Fixture cache key
         id: fixture-key
         run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
@@ -73,13 +82,45 @@ jobs:
             src/observation_*.json
             src/middle_*.json
           key: ${{ steps.fixture-key.outputs.key }}
-      # --offline holds back tests whose own file names a browser or a download;
-      # a few still fetch the pinned atlas stacks through src/ helpers, and
-      # sequence_centres_test.py needs more than 5 minutes for that on a runner.
+      # --offline holds back tests whose own file names a browser or a download,
+      # and switches the network off for the rest (tests/_offline_guard): a test
+      # that reaches the network through src/ helpers, such as the pinned atlas
+      # stacks or the Santos supplement, is reported SKIP here and runs in the
+      # nightly browser tier.
       - name: Offline suite (no browser, no network)
         env:
           SIM_REQUIRE_PACKAGES: verifier
         run: python -B tests/run_suite.py --offline --jobs 4 --timeout 900
+
+  zip-install:
+    # The tutorial, followed literally: the repository downloaded as the ZIP that
+    # GitHub serves for this commit, unzipped, the start file for this computer
+    # run as a double-click would (with a stand-in browser that records what it
+    # was asked to open), and every link and notice checked in the unzipped copy.
+    if: ${{ github.event_name != 'schedule' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download this commit as a ZIP, unzip it and use it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/Downloads"
+          gh api "repos/${{ github.repository }}/zipball/${{ github.sha }}" > "$RUNNER_TEMP/Downloads/open-embryology-sim.zip"
+          python -B tools/zip_install_check.py "$RUNNER_TEMP/Downloads/open-embryology-sim.zip" "$RUNNER_TEMP/Downloads"
 
   browser:
     if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'browser' || inputs.tier == 'all')) }}

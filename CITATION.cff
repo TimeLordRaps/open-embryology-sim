@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/TimeLordRaps/open-embryology-sim"
 url: "https://github.com/TimeLordRaps/open-embryology-sim"
 license: Apache-2.0
-version: "0.2.1"
-date-released: "2026-12-17"
+version: "0.3.0"
+# date-released: set on the day v0.3.0 is released (v0.2.1 was 2026-12-17)
 abstract: >-
   A multiscale computational simulation of early human development built on
   pinned Carnegie-stage atlas boundaries, bounded numerical solvers, and

@@ -7,6 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from embryo_volume_prior import (
+    CRL_MM_RANGE,
+    CRL_MM_RANGE_CLASS,
     EPISTEMIC_CLASS,
     ev_cm3_from_crl_mm,
     ev_cm3_from_ga_days,
@@ -14,6 +16,9 @@ from embryo_volume_prior import (
 )
 
 assert EPISTEMIC_CLASS == "T"
+# The 2-70 mm CRL operating range has no recorded source: it is a model choice (I),
+# not Rousian 2010's stated range (docs/grounding_audit.md G12).
+assert CRL_MM_RANGE == (2.0, 70.0) and CRL_MM_RANGE_CLASS == "I"
 
 # Doubling CRL increases EV by 2**2.72 (~6.59x, reported ~6.5-fold in Rousian 2010).
 ev_10 = ev_cm3_from_crl_mm(10.0)

@@ -86,11 +86,9 @@ function verifyWinner(observed,score){
 }
 // Hold the hospital clock, laboratory decisions and seed streams fixed.
 // Change only the growth inputs and rebuild gestational visit calendars.
+// Starting sizes are the INTERGROWTH-21st equation centiles (src/reference_data.js).
 function referenceTable(){
- const source=require("node:fs").readFileSync(require.resolve("./reference_data.js"),"utf8").trim();
- const prefix="const growthReference = ";
- if(!source.startsWith(prefix)||!source.endsWith(";"))throw Error("Unexpected reference table");
- return JSON.parse(source.slice(prefix.length,-1));
+ return require("./reference_data").growthReference;
 }
 function profileReport(report,group){
  const reference=referenceTable();

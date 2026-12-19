@@ -71,7 +71,22 @@ bounds = table(per_stage)
 assert list(bounds) == list(STAGES)
 # Prediction half-width here is t(0.975, 2) * 0.5 * sqrt(4/3) = 2.48 mm around means 4 to 9 mm.
 assert stages_consistent_with(5.0, bounds) == [13, 14, 15, 16]
-assert stages_consistent_with(100.0, bounds) == []
+assert stages_consistent_with(12.0, bounds) == []    # just past the bands: answered, not refused
+assert stages_consistent_with(1000.0, bounds) == []  # no conversion fits either
+# Units: 0.5 (centimetres for 5 mm), 50 and 100 (5 and 10 mm typed ten times too large) fit no
+# band but would fit once converted, so they are refused with a units hint.
+for slip in (0.5, 50.0, 100.0):
+    try:
+        stages_consistent_with(slip, bounds)
+        raise AssertionError(slip)
+    except ValueError as exc:
+        assert "check the units" in str(exc), exc
+for bad in (True, "5", None):
+    try:
+        stages_consistent_with(bad, bounds)
+        raise AssertionError(bad)
+    except ValueError:
+        pass
 
 # 5. Domain guards.
 for bad in ([5.0], [5.0, float("nan")], [5.0, -1.0], [5.0, 0.0], [5.0, 5.0]):

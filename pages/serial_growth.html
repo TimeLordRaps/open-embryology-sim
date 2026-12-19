@@ -25,6 +25,9 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 #weeklyBars button:hover{color:#112630}
 @media(max-width:650px){#weeklyBars{grid-template-columns:repeat(8,minmax(0,1fr))}}
 </style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
 <header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL SCANS · RESEARCH ONLY</small></header>
 <nav><a href="pregnancy.html">← Pregnancy timeline</a><a href="gestation_flow.html">Umbilical flow</a></nav>
 <h1>How much do earlier scans tell us?</h1>
@@ -33,7 +36,7 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 <section>
 <h2>Possible paths after week 28</h2>
 <label>Interval scope<select id="scope"><option value="each">Each visit separately</option><option value="all">All six visits together</option></select></label>
-<label>Vertical scale<select id="scale"><option value="score">Standardized scores</option><option value="size">Oxford chart · millimetres</option></select></label>
+<label>Vertical scale<select id="scale"><option value="score">Standardized scores</option><option value="size">INTERGROWTH-21st equations · millimetres</option></select></label>
 <svg id="paths" viewBox="0 0 590 352" role="img" aria-label="Standardized size by gestational week, with fictional observations and 32 correlated future paths"></svg>
 <p style="text-align:center">Gestational week</p>
 <p>Gold dots show included scans. Green traces the conditional median. Blue lines connect 32 simulated paths. <span id="intervalHelp"></span></p>
@@ -58,7 +61,7 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 <p id="key"></p>
 <p>Only the guide changes with forecast size. Its local scale fits the week 40 reference median to the highlighted region. Scales differ across measurements. The body has arbitrary units and no assigned age.</p>
 <p>Guide placement is illustrative. No scan plane, bone shape, tissue volume or individual anatomy is inferred. Missing endpoints remain unknown.</p>
-<a id="guideSource">Oxford size chart</a> · <a href="anatomy.html">Anatomy studio</a>
+<a id="guideSource">INTERGROWTH-21st size equations</a> · <a href="anatomy.html">Anatomy studio</a>
 </div></section>
 <section id="headLab" hidden>
 <div><small>HYPOTHETICAL HEAD ELLIPSOID</small>
@@ -70,7 +73,7 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 <p id="headValues" aria-live="polite"></p>
 <p id="headRule"></p><p id="headGap"></p>
 <p>Height is unknown. The dimensionless range 0.60–1.40 is an illustrative sensitivity experiment. The volume belongs to this mathematical solid only. These scenarios provide no joint probability, anatomical reconstruction or brain volume estimate.</p>
-<p>Oxford reference medians · <a id="refWidth">Width</a> · <a id="refLength">Length</a> · <a id="refPerimeter">Circumference</a></p></div>
+<p>INTERGROWTH-21st equation medians · <a id="refWidth">Width</a> · <a id="refLength">Length</a> · <a id="refPerimeter">Circumference</a></p></div>
 </section>
 <section id="atlasLab">
 <small>INDEPENDENT HUMAN FETAL BRAIN ATLAS</small>
@@ -335,16 +338,16 @@ svg{font:18px system-ui;fill:#cde5e8}table{font-variant-numeric:tabular-nums}sel
 <h2>Conditional estimates · standardized scores</h2>
 <table><thead><tr><th>Week</th><th>Mean</th><th>Standard deviation</th><th id="intervalLabel">95% model interval</th></tr></thead><tbody id="rows"></tbody></table>
 <div id="physical" hidden>
-<h2>Oxford chart equivalents · millimetres</h2>
+<h2>INTERGROWTH-21st equivalents · millimetres</h2>
 <table><thead><tr><th>Week</th><th>Median</th><th>Lower endpoint</th><th>Upper endpoint</th></tr></thead><tbody id="sizes"></tbody></table>
-<p>Each median and each endpoint of the selected band is mapped separately. The same standardized scores are used on both scales. Values between printed integer scores use linear interpolation. Values outside −3 to +3 remain unknown. Lines between weeks are visual guides.</p>
-<p><a id="chartSource">University of Oxford fetal size chart</a> · © University of Oxford, Papageorghiou and colleagues, 2014. This chart mapping is an approximation. The correlation study fitted its own marginal distributions. Equivalence to that transformation has not been established.</p>
+<p>Each median and each endpoint of the selected band is mapped separately. The same standardized scores are used on both scales. Values between the integer scores computed from the equations use linear interpolation. Values outside −3 to +3 remain unknown. Lines between weeks are visual guides.</p>
+<p>Computed from the INTERGROWTH-21st fitted equations (<a id="chartSource">Papageorghiou et al., Lancet 2014, Table 2</a>) as mean + score × SD. No published centile table is reproduced. This chart mapping is an approximation. The correlation study fitted its own marginal distributions. Equivalence to that transformation has not been established.</p>
 </div>
 <p>These intervals describe future standardized observations under a Gaussian model. They include unshared variation at each visit. Neither band describes continuous growth, a physical growth rate or a clinical target.</p>
 <p>The calculation uses the exponential correlation with an independent variance term from <a href="https://doi.org/10.1177/0962280220905623">Correlation models for monitoring fetal growth, Table 5</a>. The time difference is in weeks. The five measurement types have separate models. No correlations between different measurements are assumed or estimated here.</p>
 <p class="warn">No individual records were used to validate these simulations. Do not enter patient measurements or use the estimates for care decisions.</p>
 </section>
-<script src="../src/anatomy.js"></script><script src="../src/serial_guide.js"></script><script src="../src/serial_growth_chart.js"></script><script src="../src/brain_overlap.js"></script><script src="../src/brain_centres.js"></script><script src="../src/brain_points.js"></script><script src="../src/brain_boundary.js"></script><script src="../src/brain_order.js"></script><script src="../src/brain_constrain.js"></script><script src="../src/brain_connect.js"></script><script src="../src/brain_contact_data.js"></script><script src="../src/brain_endpoint.js"></script><script src="../src/brain_field.js"></script><script src="../src/brain_warp.js"></script><script src="../src/brain_compare.js"></script><script src="../src/brain_joint_time.js"></script><script src="../src/brain_replay.js"></script><script src="../src/brain_spatial.js"></script><script src="../src/brain_time.js"></script><script src="../src/brain_weeks.js"></script><script src="../src/brain_projection.js"></script><script src="../src/brain_trend.js"></script><script src="../src/brain_exchange_data.js"></script><script src="../src/brain_band_data.js"></script><script src="../src/brain_miss.js"></script><script src="../src/brain_sectors_data.js"></script><script src="../src/brain_volume_pair.js"></script><script src="../src/brain_ventricles_data.js"></script><script src="../src/brain_rotation_data.js"></script><script src="../src/brain_shape_data.js"></script><script src="../src/brain_stationary.js"></script><script src="../src/brain_octants_data.js"></script><script src="../src/brain_bilateral_data.js"></script><script src="../src/brain_band.js"></script><script src="../src/brain_scale.js"></script><script src="../src/brain_hindcast.js"></script><script src="../src/brain_atlas.js"></script><script src="../src/brain_reference.js"></script><script src="../src/serial_head.js"></script><script src="../src/serial_growth.js"></script><script src="../src/intergrowth_size.js"></script>
+<script src="../src/anatomy.js"></script><script src="../src/serial_guide.js"></script><script src="../src/intergrowth_size.js"></script><script src="../src/serial_growth_chart.js"></script><script src="../src/brain_overlap.js"></script><script src="../src/brain_centres.js"></script><script src="../src/brain_points.js"></script><script src="../src/brain_boundary.js"></script><script src="../src/brain_order.js"></script><script src="../src/brain_constrain.js"></script><script src="../src/brain_connect.js"></script><script src="../src/brain_contact_data.js"></script><script src="../src/brain_endpoint.js"></script><script src="../src/brain_field.js"></script><script src="../src/brain_warp.js"></script><script src="../src/brain_compare.js"></script><script src="../src/brain_joint_time.js"></script><script src="../src/brain_replay.js"></script><script src="../src/brain_spatial.js"></script><script src="../src/brain_time.js"></script><script src="../src/brain_weeks.js"></script><script src="../src/brain_projection.js"></script><script src="../src/brain_trend.js"></script><script src="../src/brain_exchange_data.js"></script><script src="../src/brain_band_data.js"></script><script src="../src/brain_miss.js"></script><script src="../src/brain_sectors_data.js"></script><script src="../src/brain_volume_pair.js"></script><script src="../src/brain_ventricles_data.js"></script><script src="../src/brain_rotation_data.js"></script><script src="../src/brain_shape_data.js"></script><script src="../src/brain_stationary.js"></script><script src="../src/brain_octants_data.js"></script><script src="../src/brain_bilateral_data.js"></script><script src="../src/brain_band.js"></script><script src="../src/brain_scale.js"></script><script src="../src/brain_hindcast.js"></script><script src="../src/brain_atlas.js"></script><script src="../src/brain_reference.js"></script><script src="../src/serial_head.js"></script><script src="../src/serial_growth.js"></script>
 <script>
 "use strict";
 // Regional calibration panel: shrinkage fit against the INTERGROWTH-21st prior.

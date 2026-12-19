@@ -5,8 +5,11 @@
 // Project. Lancet 2014;384:869-79. doi:10.1016/S0140-6736(14)61490-2. Table 2:
 // "Equations for the estimation of the mean and SD (in mm) of each fetal biometry
 // measurement according to exact gestational age (in weeks)". All logs are natural.
-// Coefficients are copied digit for digit; the published centile tables in
-// reference_data.js are checked against them in tests/intergrowth_size_test.js.
+// Coefficients are copied digit for digit. The repository bundles no centile table:
+// src/reference_data.js computes the 10th/50th/90th centiles from these equations,
+// and the official Oxford tables (reuse terms UNKNOWN) are compared with them only
+// when a user fetches them into the gitignored data/ folder (fetch_sources.py,
+// tests/intergrowth_tables_test.py).
 // These describe a population of healthy, well-nourished pregnancies. They are a
 // reference for synthetic scenarios here, not a clinical tool.
 const L=Math.log;
@@ -46,25 +49,37 @@ function sizeMoments(metric,week){
  return {mean,sd};
 }
 function sizeCentile(metric,week,centile){
- if(!(centile in centileZ))throw RangeError("Centile must be one of "+Object.keys(centileZ).join(", "));
+ // Own keys only: `in` also accepted "toString", "__proto__", "valueOf" and
+ // "constructor", which then produced NaN instead of an error.
+ if((typeof centile!=="number"&&typeof centile!=="string")||!Object.hasOwn(centileZ,centile))throw RangeError("Centile must be one of "+Object.keys(centileZ).join(", "));
  const {mean,sd}=sizeMoments(metric,week);
  return mean+centileZ[centile]*sd;
 }
+// A z-score this far out is far more likely a units slip (centimetres typed as
+// millimetres, or the reverse) than a measurement; refuse it rather than report it.
+const sizeZLimit=6;
 // Measurement in millimetres -> z-score against the standard at that age.
 function sizeZ(metric,week,millimetres){
  if(!Number.isFinite(millimetres)||millimetres<=0)throw RangeError("Measurement must be positive millimetres");
  const {mean,sd}=sizeMoments(metric,week);
- return (millimetres-mean)/sd;
+ const z=(millimetres-mean)/sd;
+ if(Math.abs(z)>sizeZLimit)throw RangeError(`${metric} of ${millimetres} mm at ${week} weeks is ${z.toFixed(1)} SD from the standard (beyond ±${sizeZLimit}); check the units (millimetres, not centimetres) and the gestational age`);
+ return z;
 }
 // Compare a [week, p10, p50, p90] table with the equations. Returns the largest
-// absolute difference in millimetres and where it occurred.
+// absolute difference in millimetres and where it occurred. An empty table, or a
+// cell that is not a finite number, is refused: either used to report a difference
+// of 0 (NaN fails every > test), which read as perfect agreement.
 function compareTable(metric,rows){
+ if(!Array.isArray(rows)||rows.length===0)throw RangeError("Expected a non-empty table of [week, 10th, 50th, 90th] rows");
  let worst={difference:0};
  for(const row of rows){
-   if(row.length!==4)throw RangeError("Expected [week, 10th, 50th, 90th] rows");
+   if(!Array.isArray(row)||row.length!==4)throw RangeError("Expected [week, 10th, 50th, 90th] rows");
+   if(!row.every(v=>typeof v==="number"&&Number.isFinite(v)))throw RangeError("Table row has a missing or non-numeric value: "+JSON.stringify(row));
    const [week,...values]=row;
    [10,50,90].forEach((c,i)=>{
      const expected=sizeCentile(metric,week,c),difference=Math.abs(values[i]-expected);
+     if(!Number.isFinite(difference))throw RangeError("Comparison undefined at week "+week);
      if(difference>worst.difference)worst={difference,week,centile:c,table:values[i],equation:expected};
    });
  }
@@ -79,4 +94,4 @@ function ellipsePerimeter(major,minor){
  return Math.PI*(a+b)*(1+3*h/(10+Math.sqrt(4-3*h)));
 }
 if(typeof module!=="undefined")
- module.exports={sizeEquations,sizeRange,centileZ,sizeMoments,sizeCentile,sizeZ,compareTable,ellipsePerimeter};
+ module.exports={sizeEquations,sizeRange,centileZ,sizeZLimit,sizeMoments,sizeCentile,sizeZ,compareTable,ellipsePerimeter};

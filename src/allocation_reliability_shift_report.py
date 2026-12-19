@@ -1,9 +1,9 @@
 from pathlib import Path
 import json
 root=Path(__file__).parent.parent
-rows=json.loads((root/'allocation_reliability_shift.json').read_text())
-expiry=json.loads((root/'allocation_width_expiry.json').read_text())
-controls=json.loads((root/'allocation_recency_controls.json').read_text())
+rows=json.loads((root/'src/allocation_reliability_shift.json').read_text())
+expiry=json.loads((root/'src/allocation_width_expiry.json').read_text())
+controls=json.loads((root/'src/allocation_recency_controls.json').read_text())
 assert len(rows)==len(expiry)==len(controls)==5184
 for r,c in zip(rows,controls):
     assert all(r[k]==c[k] for k in ('cohort','pattern','direction','every','outage','j','start'))
@@ -14,17 +14,17 @@ for r,w in zip(rows,expiry):
     r['used']=w['used']
     for age in ('origin','released','week'):
         r[age]=w[age]
-timing=json.loads((root/'allocation_switch_timing.json').read_text())
+timing=json.loads((root/'src/allocation_switch_timing.json').read_text())
 assert len(timing)==480
-fresh=json.loads((root/'allocation_retention_trend.json').read_text())['rows']
+fresh=json.loads((root/'src/allocation_retention_trend.json').read_text())['rows']
 assert len(fresh)==2592
-audit=json.loads((root/'allocation_repeat_access_audit.json').read_text())
+audit=json.loads((root/'src/allocation_repeat_access_audit.json').read_text())
 assert [p['id'] for p in audit]==[15,16,17,18]
-reset=json.loads((root/'allocation_recovery_reset.json').read_text())
+reset=json.loads((root/'src/allocation_recovery_reset.json').read_text())
 assert [p['id'] for p in reset]==list(range(7,19))
 reset=[dict(id=p['id'],groups=p['groups']) for p in reset]
 assert all(len(p['groups'])==24 for p in reset)
-replicas=json.loads((root/'allocation_retention_replication.json').read_text())
+replicas=json.loads((root/'src/allocation_retention_replication.json').read_text())
 assert [p['id'] for p in replicas]==list(range(7,15))
 replicas=[dict(id=p['id'],groups=p['groups']) for p in replicas]
 assert all(len(p['groups'])==24 for p in replicas)
@@ -217,3 +217,10 @@ function render(){
 document.oninput=render;render();
 </script></html>"""
 (root/'pages/allocation_reliability_shift.html').write_text(html.replace('STYLE',style).replace('AUDITROWS',json.dumps(audit,allow_nan=False)).replace('RESETSETS',json.dumps(reset,allow_nan=False)).replace('REPLICAS',json.dumps(replicas,allow_nan=False)).replace('FRESHROWS',json.dumps(fresh,allow_nan=False)).replace('TIMINGDATA',json.dumps(timing)).replace('DATA',json.dumps(rows,allow_nan=False,separators=(',',':'))),encoding='utf8')
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_reliability_shift.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

@@ -1,5 +1,5 @@
 {
-  "digest_sha256": "6ef0e69478bf45f31af741375694f2d4f72878888fe4ae6796216b08005f7742",
+  "digest_sha256": "6b62dfb734f21169d0cc37b11287f6b5e203eaa5953f49b5fa73a4d7163511ed",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
     "clinical_validation": "NOT_ESTABLISHED",
@@ -676,24 +676,24 @@
     "specification_digest": "sha256:3490baf93b8aedf536039cd2ddada0851992a5b3d966262a26580bb62a8f94a0"
   },
   "source_digests": {
-    "pages/stage_view.html": "fb1f9a3c0d8b01ca20004513d3e0d15ea66244b85584c1710a54ddb33811dae4",
-    "src/embryo_volume_prior.py": "88a0e462926f066a5ae7ebe26a7dd102908094a24e20ad5055b61073bc60c33c",
+    "pages/stage_view.html": "1a9f058cf18f6d25eb357e9f742cbf3900fa7674b5838777772415204c6a19a9",
+    "src/embryo_volume_prior.py": "b17fd49a18f7d5bec60f24d62ebb0a279031f4cf5b77b1784ced7c3836694dd9",
     "src/parameters.js": "cd21239d944bb92fe29f7ef10073fcda36032d6c5ac9d7a9a86cc3171286a3f2",
     "src/regional_calibration.py": "a74262a44bd38fc5c106f421f5580fda4d5d30006800bafe12916c7ec3674605",
     "src/specimen3512.js": "542e5dcfaf06360161197aeda33eabc5c50329677cc88a4c0276d2168f04f5c7",
     "src/stage_network.js": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5",
-    "src/transport_bounds.py": "ef4fc673b00c34076257cf319e148fc47e2be44da0216d703e5eab67c6399d0b",
+    "src/transport_bounds.py": "9a57e5c9cd36501721dd7682749ffc4cb1b80678259730914d7ba328e19b3fe9",
     "tests/calibration_pack_io_test.py": "0e49891ea7d084b6fd8feb145299a043fe557d6225a90b718d240715a00cb766",
     "tests/calibration_sweep_test.py": "ba63ef1309820f6b9bdf6297672ce5b878fec95108779a386e1bc8fe346b2385",
     "tests/cross_study_consistency_test.py": "f5fb4e08b29d4456bded30d5960635ab4fa8948cf33edb794da579fd89abacd3",
-    "tests/embryo_volume_prior_test.py": "ffea0c7040604438c388e2bc3c4fbfaa06c64e418452e8383d521b348d376fec",
+    "tests/embryo_volume_prior_test.py": "fe7ce3aa3f37f64d0460b85f75c2dcf0a5c04391cadbf3cd9116ba8dfc17aa0b",
     "tests/parameter_sweep_test.js": "05bb2917966987f869a5dcf82f4ed8e87e9ac42377b5a152ef02009892da2ded",
     "tests/regional_calibration_test.py": "b02432fe7539819c9e59c97a07d7f37949ea0f379d63aff51e8d5f136efb584a",
     "tests/specimen3512_test.py": "f9a6addadbc6c3189638c489a4d98b3676b7fe2a1144a2a9691a48082c4039ff",
     "tests/stage_network_test.py": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19",
     "tests/stage_pool_test.js": "b72e40be4374c8943cc4ce32568848ecf1dd9a189429881be5b89090c90704b8",
     "tests/tissue_series_test.py": "6cafc31fd198a9df41d14846050923ca8384ad0fd104ce0633b24b9723f63380",
-    "tests/transport_bounds_test.py": "5cff7ecfe7a32bfd55037bf6e3cd29b504fd629c0eccf7e1ab927922a89e15d6"
+    "tests/transport_bounds_test.py": "6d23a066d034ce7aea317d6c657f49179a6f35fe9e271050232421457b88e3ee"
   },
   "status": "PASS_BOUNDED",
   "subject": "open-embryology-sim"

@@ -25,19 +25,23 @@ function stale(bundle,override={}){
 }
 for(const bundle of ["allocation_snapshot.js","allocation_worker.js"]){
  const sources=Object.keys(load(bundle).sources);
- assert.ok(sources.includes("src/reference_data.js")&&sources.length>10,bundle+" lists its sources");
+ assert.ok(sources.includes("src/reference_data.js")&&sources.includes("src/intergrowth_size.js")&&sources.length>10,bundle+" lists its sources");
  assert.deepEqual(stale(bundle),[],`${bundle} is out of date; rebuild it`);
 }
 // The worker embeds each module's text; it must be the current text, not just a matching digest.
 const worker=load("allocation_worker.js");
 let embedded=0;
 for(const name of Object.keys(worker.sources)){
- if(name==="src/reference_data.js"||name==="src/build_allocation_worker.js")continue;
+ if(name==="src/build_allocation_worker.js")continue;
  const marker=JSON.stringify("./"+path.basename(name,".js"))+":function(module,require){\n"+text(name)+"\n}";
  assert.ok(worker.body.includes(marker),name+" is not embedded as it stands");
  embedded++;
 }
 assert.ok(embedded>=20,"expected the worker to embed its simulation modules");
+// The growth reference is computed from the equations at run time: the worker must
+// embed the equation module and carry no copied centile table or file-system shim.
+assert.ok(worker.body.includes('"./intergrowth_size":function(module,require){'),"worker embeds the INTERGROWTH equations");
+assert.ok(!worker.body.includes("grow_fetal-ct_")&&!worker.body.includes('"node:fs"'),"worker carries no copied INTERGROWTH table");
 // Every module the snapshot was computed from is also in the worker, so both reflect one code state.
 for(const name of Object.keys(load("allocation_snapshot.js").sources)){
  if(name!=="src/build_allocation.js")assert.ok(name in worker.sources,name+" missing from worker");

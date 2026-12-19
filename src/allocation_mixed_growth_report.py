@@ -1,20 +1,20 @@
 from pathlib import Path
 import json
 root=Path(__file__).parent.parent
-rows=json.loads((root/'allocation_mixed_access.json').read_text())
+rows=json.loads((root/'src/allocation_mixed_access.json').read_text())
 assert len(rows)==1080
-repeats=json.loads((root/'allocation_access_repeats.json').read_text())
+repeats=json.loads((root/'src/allocation_access_repeats.json').read_text())
 assert len(repeats)==216
-fresh=json.loads((root/'allocation_access_holdout.json').read_text())['rows']
+fresh=json.loads((root/'src/allocation_access_holdout.json').read_text())['rows']
 assert len(fresh)==216
-cal=json.loads((root/'allocation_mixed_calibration.json').read_text())
+cal=json.loads((root/'src/allocation_mixed_calibration.json').read_text())
 assert len(cal['rows'])==1080
-adaptive=json.loads((root/'allocation_adaptive_width.json').read_text())['rows']
-guard=json.loads((root/'allocation_guarded_width.json').read_text())
+adaptive=json.loads((root/'src/allocation_adaptive_width.json').read_text())['rows']
+guard=json.loads((root/'src/allocation_guarded_width.json').read_text())
 assert len(adaptive)==len(guard['replay'])==len(guard['fresh']['rows'])==2160
 assert adaptive==[{k:v for k,v in r.items() if k not in ('guarded','widened')} for r in guard['replay']]
 style=(root/'pages/allocation_growth_mixture.html').read_text(encoding='utf8').split('<style>')[1].split('</style>')[0]
-switch=json.loads((root/'allocation_repeat_switch.json').read_text())['rows']
+switch=json.loads((root/'src/allocation_repeat_switch.json').read_text())['rows']
 assert len(switch)==2160
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mixed populations | Open Embryology Sim</title><style>STYLE</style>
@@ -129,3 +129,10 @@ function render(){
 document.oninput=render;render();
 </script></html>"""
 (root/'pages/allocation_mixed_growth.html').write_text(html.replace('STYLE',style).replace('FRESH;',json.dumps(fresh)+';').replace('THIRDROWS',json.dumps(guard['replay'],allow_nan=False)).replace('FOURTHROWS',json.dumps(guard['fresh']['rows'],allow_nan=False)).replace('SWITCHROWS',json.dumps(switch,allow_nan=False)).replace('CALROWS',json.dumps(cal['rows'],allow_nan=False)).replace('TRIALS',json.dumps(repeats)).replace('DATA',json.dumps(rows,allow_nan=False)),encoding='utf8')
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_mixed_growth.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

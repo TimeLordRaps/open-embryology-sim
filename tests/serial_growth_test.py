@@ -7,7 +7,10 @@ from playwright.sync_api import sync_playwright
 root=Path(__file__).parent.parent
 parameters={"Head circumference":(1.54,.008,.17),"Abdominal circumference":(1.56,.006,.29),
  "Femur length":(1.45,.0065,.24),"Biparietal diameter":(1.32,.0155,.16),"Occipitofrontal diameter":(1.58,.0075,.29)}
-charts=json.loads((root/"src/serial_growth_chart.js").read_text().partition("=")[2].strip().removesuffix(";"))
+# The chart is computed from the INTERGROWTH-21st equations (no Oxford table is bundled).
+charts=json.loads(subprocess.check_output(["node","-e","console.log(JSON.stringify(require('./src/serial_growth_chart').serialChart))"],cwd=root))
+assert {c["source"] for c in charts.values()}=={"https://doi.org/10.1016/S0140-6736(14)61490-2"}
+assert "University of Oxford" not in (root/"pages/serial_growth.html").read_text(encoding="utf8")
 answers=json.loads(subprocess.check_output(["node","-e", """
 const {serialGrowth,serialPaths,serialParameters}=require('./src/serial_growth');
 const assert=require('node:assert/strict'),out={};

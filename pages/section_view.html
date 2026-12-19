@@ -24,6 +24,9 @@ table td.penalty{color:#ffbd76}
 [hidden]{display:none!important}
 #extraExceptions button{background:#193d4d;color:#ffc987;font:inherit;text-align:left;border:1px solid #538495;border-radius:8px;margin:3px;padding:6px 10px;cursor:pointer;max-width:100%}
 </style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
 <a href="anatomy.html">← Anatomy</a>
 <h1>What slips between sections?</h1>
 <p>Estimate a structure’s volume using only some planes of a labeled human embryo. Change the sampling interval and compare every possible starting offset against the full grid.</p>
@@ -254,7 +257,7 @@ table td.penalty{color:#ffbd76}
 <h4>Complete grid for comparison</h4>
 <div id="pathScale" aria-live="polite"></div>
 <small>All three scenarios use the same complete label window and hypothetical diffusivity of 10 square micrometres per second. Steps run horizontally, vertically and in depth. Percentages measure the initial tracer share present on the far plane. Very small results can be sensitive to solver precision. These scenarios do not establish a biological range.</small>
-<p>Window origins repeat every 22 cells across and 16 in depth from zero. Only windows with the label on both end planes qualify. Candidate tissue identities remain unconfirmed. <a href="anatomy_sources.md">Methods and limitations</a></p>
+<p>Window origins repeat every 22 cells across and 16 in depth from zero. Only windows with the label on both end planes qualify. Candidate tissue identities remain unconfirmed. <a href="../anatomy_sources.md">Methods and limitations</a></p>
 </section>
 <script src="../src/section_errors.js"></script><script src="../src/section_middle.js"></script><script src="../src/section_target.js"></script><script src="../src/section_registration.js"></script><script src="../src/section_sensitivity.js"></script><script src="../src/section_bias.js"></script><script src="../src/atlas_paths.js"></script><script src="../src/shared_paths.js"></script><script src="../src/shared_selection.js"></script><script src="../src/subset_paths.js"></script><script src="../src/subset_view.js"></script><script src="../src/atlas_transport.js"></script><script src="../src/atlas_spacing.js"></script><script src="../src/atlas_joint.js"></script><script src="../src/slice_decode.js"></script><script src="../src/section_scene.js"></script><script src="../src/atlas_crop_hashes.js"></script><script src="../src/atlas_convention.js"></script><script src="../src/atlas_extension.js"></script><script src="../src/atlas_boundary.js"></script><script src="../src/atlas_distance.js"></script><script src="../src/boundary_view.js"></script><script src="../src/volume_convention.js"></script><script src="../src/atlas_identity.js"></script><script src="../src/atlas_scene.js"></script><script src="../src/path_view.js"></script>
 <details><summary>Calculation and source fingerprints</summary>
@@ -264,5 +267,5 @@ table td.penalty{color:#ffbd76}
 <p id="source"></p><p>Specimen 6524 · Amira and image stack fingerprints</p><code id="middleHashes"></code>
 </details>
 <p>Grid axes are file coordinates. Equal index intervals may span different physical distances. These two specimens are different individuals. Label sampling does not model ultrasound, diagnostic sensitivity or true anatomical volume.</p>
-<a href="anatomy_sources.md">Source registry</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/27884980/">de Bakker and colleagues, 2016</a>
+<a href="../anatomy_sources.md">Source registry</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/27884980/">de Bakker and colleagues, 2016</a>
 <script src="../src/section_shared.js"></script><script src="../src/section_view.js"></script></html>

@@ -3,46 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Open Embryology Sim — offline clinic pack</title>
+<title>Open Embryology Sim — offline teaching pack</title>
 <style>
-body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#14202b}
+body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#14202b}
 h1{font-size:1.4rem} table{border-collapse:collapse;width:100%}
 th,td{border:1px solid #b9c6d2;padding:.45rem .6rem;text-align:left}
-th{background:#e8eff5} .note{background:#fff4d6;border:1px solid #d9b64a;padding:.7rem 1rem;border-radius:6px}
-small{color:#4a5a68}
+th{background:#e8eff5} small{color:#4a5a68}
 </style>
 </head>
 <body>
-<h1>Open Embryology Sim — offline clinic pack</h1>
-<p class="note"><strong>Fictional cases only.</strong> Every page in this pack uses synthetic,
-dimensionless scenarios for teaching and planning exercises. Nothing here is a
-diagnosis, a dosing recommendation, or a substitute for clinical judgment,
-local protocols, or specialist referral.</p>
-<p>Each file below is self-contained: copy this folder to a laptop or USB stick,
-open a file in any modern browser, and it runs with no server, no install, and
-no internet connection. The whole pack also downloads as one file:
-<a href="clinic-pack.zip">clinic-pack.zip</a> (1.2 MB, with SHA256SUMS.txt
-for integrity checking). Pages print cleanly on paper (controls are hidden
-when printing).</p>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<h1>Open Embryology Sim — offline teaching pack</h1>
+<p>Every page below is one self-contained file: it runs in any modern browser with
+no server, no install and no internet connection, so this folder can be copied to
+a laptop or USB stick. Pages use synthetic (invented) scenarios for teaching and
+research exercises; nothing here is a diagnosis, a dosing recommendation, or a
+substitute for clinical judgment. Start with the reference values page; the
+<code>TUTORIAL.md</code> file in the full download walks through it. Pages print
+cleanly on paper (controls are hidden when printing). <code>SHA256SUMS.txt</code>
+in this folder lists each file's SHA-256 for integrity checking.</p>
 <table>
 <thead><tr><th>Page</th><th>What it exercises</th><th>Size</th></tr></thead>
 <tbody>
-<tr><td><a href="pregnancy-offline.html">Pregnancy timeline</a></td><td>Visit-by-visit fictional pregnancy trajectories and forecast uncertainty</td><td>987 KB</td></tr>
-<tr><td><a href="allocation-offline.html">Review access</a></td><td>Allocation of scarce review capacity across sites</td><td>714 KB</td></tr>
-<tr><td><a href="serial_growth-offline.html">Serial growth laboratory</a></td><td>Repeated growth measurements and trajectory comparison</td><td>1.2 MB</td></tr>
-<tr><td><a href="anatomy-offline.html">Anatomy studio</a></td><td>Section sampling and label inspection on synthetic sections</td><td>541 KB</td></tr>
-<tr><td><a href="cohort-offline.html">Forecast laboratory</a></td><td>Cohort forecasts under uncertainty</td><td>187 KB</td></tr>
-<tr><td><a href="surge-offline.html">Surge exercise</a></td><td>Capacity surge planning with fictional demand</td><td>498 KB</td></tr>
-<tr><td><a href="capacity-offline.html">Shared capacity</a></td><td>Shared-capacity arithmetic</td><td>22 KB</td></tr>
-<tr><td><a href="index-offline.html">Supply desk</a></td><td>Supply planning exercise</td><td>90 KB</td></tr>
-<tr><td><a href="research-offline.html">Research sandbox</a></td><td>Open-ended scenario exploration</td><td>19 KB</td></tr>
-<tr><td><a href="term_oxygen-offline.html">Oxygen uptake at term</a></td><td>Term oxygen-uptake scenario (synthetic rates)</td><td>10 KB</td></tr>
-<tr><td><a href="gestation_flow-offline.html">Umbilical flow by week</a></td><td>Gestational flow scenario (synthetic rates)</td><td>21 KB</td></tr>
+<tr><td><a href="reference-offline.html">Reference values for a crown-rump length</a></td><td>Dating (INTERGROWTH-21st) with its 95% range, embryonic volume, and Carnegie stage 13-18 lengths with n</td><td>26 KB</td></tr>
+<tr><td><a href="pregnancy-offline.html">Pregnancy timeline</a></td><td>Visit-by-visit fictional pregnancy trajectories and forecast uncertainty</td><td>992 KB</td></tr>
+<tr><td><a href="encounter-offline.html">Result timing</a></td><td>When results arrive for one fictional visit of the pregnancy timeline</td><td>74 KB</td></tr>
+<tr><td><a href="research-offline.html">Research sandbox</a></td><td>Open-ended scenario exploration</td><td>21 KB</td></tr>
+<tr><td><a href="serial_growth-offline.html">Serial growth laboratory</a></td><td>Repeated growth measurements and trajectory comparison</td><td>1254 KB</td></tr>
+<tr><td><a href="term_oxygen-offline.html">Oxygen uptake at term</a></td><td>Term oxygen-uptake scenario (synthetic rates)</td><td>13 KB</td></tr>
+<tr><td><a href="gestation_flow-offline.html">Umbilical flow by week</a></td><td>Gestational flow scenario (synthetic rates)</td><td>23 KB</td></tr>
+<tr><td><a href="stage_view-offline.html">Atlas viewer</a></td><td>Carnegie-stage atlas viewer: opens licensed atlas files you add yourself (none included)</td><td>758 KB</td></tr>
+<tr><td><a href="anatomy-offline.html">Anatomy studio</a></td><td>Section sampling and label inspection on synthetic sections</td><td>543 KB</td></tr>
+<tr><td><a href="section_view-offline.html">Section sampling</a></td><td>What slips between sections, on synthetic sections or a local atlas file (none included)</td><td>868 KB</td></tr>
+<tr><td><a href="label_stack-offline.html">Label sections</a></td><td>Label surfaces from a local atlas file (none included)</td><td>351 KB</td></tr>
+<tr><td><a href="kidney-offline.html">Kidney development</a></td><td>Kidney branching from published summaries</td><td>59 KB</td></tr>
+<tr><td><a href="stage_shares-offline.html">Organ proportions</a></td><td>Share of each tissue across the atlas stages</td><td>28 KB</td></tr>
+<tr><td><a href="index-offline.html">Neonatal supply exercise</a></td><td>Supply planning for fictional neonatal sites (the supply desk)</td><td>93 KB</td></tr>
+<tr><td><a href="surge-offline.html">Surge exercise</a></td><td>Capacity surge planning with fictional demand</td><td>501 KB</td></tr>
+<tr><td><a href="cohort-offline.html">Forecast laboratory</a></td><td>Cohort forecasts under uncertainty</td><td>190 KB</td></tr>
+<tr><td><a href="allocation-offline.html">Review access</a></td><td>Allocation of scarce review capacity across sites</td><td>911 KB</td></tr>
+<tr><td><a href="capacity-offline.html">Shared capacity</a></td><td>Shared-capacity arithmetic</td><td>25 KB</td></tr>
 </tbody>
 </table>
 <p><small>Generated by <code>offline_bundle.py</code> from the open-embryology-sim
 repository (Apache-2.0 code; atlas specimen data is not included and remains
 under its own CC BY-NC-ND 4.0 terms). Numerical results are bounded identities
-on synthetic scenarios; biological and clinical validation are NOT_ESTABLISHED.</small></p>
+on synthetic scenarios; biological and clinical validation are NOT_ESTABLISHED,
+physical validation is UNKNOWN.</small></p>
 </body>
 </html>

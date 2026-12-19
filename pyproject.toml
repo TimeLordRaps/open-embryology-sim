@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "open-embryology-sim"
-version = "0.2.1"
+version = "0.3.0"
 description = "Multiscale computational simulation of human development from atlas specimens, with bounded numerical verification"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -32,7 +32,7 @@ Homepage = "https://github.com/TimeLordRaps/open-embryology-sim"
 "Claim Garden" = "https://claimgarden.com"
 
 [project.scripts]
-open-embryology-sim = "evidence:main"
+open-embryology-sim-evidence = "evidence:main"
 
 [tool.setuptools]
 py-modules = ["evidence"]

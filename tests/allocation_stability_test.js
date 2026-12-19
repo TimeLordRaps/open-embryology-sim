@@ -37,7 +37,7 @@ const {report}=require("../src/cohort_calibration").setup();
 const {profileReport}=require("../src/allocation_staffing");
 const {baselineSamples}=require("../src/allocation_ensemble");
 const {evaluateHoldout}=require("../src/allocation_holdout");
-const reference=JSON.parse(require("node:fs").readFileSync(require.resolve("../src/reference_data.js"),"utf8").trim().split(" = ")[1].slice(0,-1));
+const {growthReference:reference}=require("../src/reference_data");
 function first(group){
  const r=profileReport(report,group);
  r.people.length=r.schedules[0].results.length=1;

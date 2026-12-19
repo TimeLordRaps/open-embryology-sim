@@ -53,31 +53,42 @@ function crlZ(days,millimetres){
 // Gestational age in days, with its SD in days, estimated from a CRL measurement.
 // Also reports sdFromCrl (sdCrl / d(meanCrl)/d(ga)) and sdDisagreement so the
 // ~9% discrepancy between the two published SD equations is not discarded.
+//
+// The dating equations cover CRL 15 to 95 mm, but above about 94.22 mm they date the
+// pregnancy past day 105, the end of the size equations' range (gaFromCrl(95) is
+// 105.40 days). sdFromCrl needs the size equations at that age, so there it is not
+// computed (never extrapolated): sdFromCrl and sdDisagreement are null and
+// sizeEquationsInRange is false. The dated age itself comes from the dating
+// equation inside its own CRL range and is still returned.
 function gaFromCrl(millimetres){
  checkCrl(millimetres);
  const days=crlEquations.meanGa(millimetres);
  const sd=crlEquations.sdGa(millimetres);
+ const sizeEquationsInRange=days>=crlRange.days[0]&&days<=crlRange.days[1];
+ if(!sizeEquationsInRange)return {days,sd,sdFromCrl:null,sdDisagreement:null,sizeEquationsInRange};
  const slope=0.815118+2*0.00535302*days;
  const sdFromCrl=crlEquations.sdCrl(days)/slope;
- return {days,sd,sdFromCrl,sdDisagreement:Math.abs(sd-sdFromCrl)};
+ return {days,sd,sdFromCrl,sdDisagreement:Math.abs(sd-sdFromCrl),sizeEquationsInRange};
 }
 // Range of gestational age that a CRL leaves open, at +/- z SD (default 1.96, 95%).
 // envelopeLow/envelopeHigh widen the interval to the larger of sdGa and sdFromCrl.
+// Where sdFromCrl cannot be computed (CRL above about 94.22 mm, see gaFromCrl) the
+// envelope is null, never a narrower stand-in.
 function datingInterval(millimetres,z=1.96){
  if(!Number.isFinite(z)||!(z>0))throw RangeError("z must be finite and positive");
  const {days,sd,sdFromCrl,sdDisagreement}=gaFromCrl(millimetres);
- const sdMax=Math.max(sd,sdFromCrl);
+ const sdMax=sdFromCrl===null?null:Math.max(sd,sdFromCrl);
  const interval={
    days,
    low:days-z*sd,
    high:days+z*sd,
-   envelopeLow:days-z*sdMax,
-   envelopeHigh:days+z*sdMax,
+   envelopeLow:sdMax===null?null:days-z*sdMax,
+   envelopeHigh:sdMax===null?null:days+z*sdMax,
    sdDisagreement
  };
- if(!Object.values(interval).every(Number.isFinite))
+ if(!Object.values(interval).every(v=>v===null||Number.isFinite(v)))
    throw RangeError("z produces non-finite dating interval bounds");
- if(interval.envelopeLow<0)
+ if(interval.low<0||(interval.envelopeLow!==null&&interval.envelopeLow<0))
    throw RangeError("z produces a negative gestational age");
  return interval;
 }
@@ -96,14 +107,14 @@ function laterSizeZ(metric,crlMillimetres,daysSinceScan,millimetres){
  if(!Number.isFinite(daysSinceScan)||daysSinceScan<0)throw RangeError("Days since the scan must be zero or more");
  const size=typeof require==="function"?require("./intergrowth_size"):globalThis;
  const {days,sd,sdFromCrl}=gaFromCrl(crlMillimetres),at=offset=>(days+daysSinceScan+offset)/7;
- const sdMax=Math.max(sd,sdFromCrl);
+ const sdMax=sdFromCrl===null?null:Math.max(sd,sdFromCrl);
  return {
    weeks:at(0),
    z:size.sizeZ(metric,at(0),millimetres),
    zIfOlder:size.sizeZ(metric,at(sd),millimetres),
    zIfYounger:size.sizeZ(metric,at(-sd),millimetres),
-   zIfOlderEnvelope:size.sizeZ(metric,at(sdMax),millimetres),
-   zIfYoungerEnvelope:size.sizeZ(metric,at(-sdMax),millimetres),
+   zIfOlderEnvelope:sdMax===null?null:size.sizeZ(metric,at(sdMax),millimetres),
+   zIfYoungerEnvelope:sdMax===null?null:size.sizeZ(metric,at(-sdMax),millimetres),
    datingSdDays:sd,
    datingSdFromCrlDays:sdFromCrl};
 }

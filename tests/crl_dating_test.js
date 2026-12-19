@@ -151,11 +151,34 @@ assert.ok(later.zIfOlder<-0.7&&later.zIfOlder>-0.85,"zIfOlder "+later.zIfOlder);
 assert.ok(dated.sdFromCrl>0&&dated.sdDisagreement>=0);
 assert.ok(interval.envelopeLow<=interval.low&&interval.envelopeHigh>=interval.high);
 assert.ok(later.zIfYoungerEnvelope>=later.zIfYounger&&later.zIfOlderEnvelope<=later.zIfOlder);
-for(let c=15;c<=95;c+=5){
+for(let c=15;c<=90;c+=5){
  const g=crl.gaFromCrl(c),iv=crl.datingInterval(c);
+ assert.equal(g.sizeEquationsInRange,true);
  assert.ok(g.sdDisagreement<0.10*g.sd,"SD disagreement exceeded 10% at CRL "+c);
  assert.ok(iv.envelopeLow<=iv.low&&iv.envelopeHigh>=iv.high,"Envelope collapsed at CRL "+c);
 }
+// Above about 94.22 mm the dating equation (valid to 95 mm) dates past day 105, the
+// end of the size equations' range. gaFromCrl(95) is 105.40 days. The size-equation
+// cross-check SD is then not computed (never extrapolated) and the envelope is null.
+const top=crl.gaFromCrl(95);
+assert.ok(Math.abs(top.days-105.3991485937539)<1e-9);
+assert.equal(top.sizeEquationsInRange,false);
+assert.equal(top.sdFromCrl,null);
+assert.equal(top.sdDisagreement,null);
+assert.ok(top.sd>0);
+const topInterval=crl.datingInterval(95);
+assert.equal(topInterval.envelopeLow,null);
+assert.equal(topInterval.envelopeHigh,null);
+assert.ok(topInterval.low<topInterval.days&&topInterval.high>topInterval.days);
+assert.equal(crl.gaFromCrl(94.2).sizeEquationsInRange,true);
+assert.equal(crl.gaFromCrl(94.3).sizeEquationsInRange,false);
+// crlMoments itself still refuses day 105.4: the size equations are never extrapolated.
+assert.throws(()=>crl.crlMoments(top.days),RangeError);
+const late=crl.laterSizeZ("Head Circumference",95,100,sizeMoments("Head Circumference",(top.days+100)/7).mean);
+assert.equal(late.zIfOlderEnvelope,null);
+assert.equal(late.zIfYoungerEnvelope,null);
+assert.equal(late.datingSdFromCrlDays,null);
+assert.ok(Math.abs(late.z)<1e-12);
 for(const metric of ["Head Circumference","Abdominal Circumference","Femur Length"]){
  const m20=sizeMoments(metric,20).mean,lz=crl.laterSizeZ(metric,scanCrl,elapsed,m20);
  assert.ok(lz.zIfYoungerEnvelope>=lz.zIfYounger&&lz.zIfOlderEnvelope<=lz.zIfOlder,metric);

@@ -2,7 +2,7 @@ from pathlib import Path
 from collections import Counter
 import json,math,statistics
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_cohort_replay.json").read_text())
+data=json.loads((root/"src/allocation_cohort_replay.json").read_text())
 manifest=data["manifest"]
 assert len(manifest)==1440
 assert len(set(x[k] for x in manifest for k in ("seed","noise")))==2880
@@ -47,3 +47,10 @@ for factor in (1,2):
     html+='</table>'+details+'</section>'
 html+='''<p>Each shuffle uses 32 orderings. Within-day permutations preserve arrival days. Full permutations move cases across days. Each cohort reuses the same 72 booking patterns weighted by their frequencies in the 432 schedules. The error settings reuse cases. All runs omit systematic scan shifts and use a one-day report lag.</p><p>Separate seeds test reproducibility within one synthetic model family. These results cannot establish clinical performance or represent independent patients.</p></html>'''
 (root/"pages/allocation_cohort_replay.html").write_text(html,encoding="utf8")
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_cohort_replay.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))
