@@ -180,8 +180,8 @@ establish or rule out a continuous path.
 ## 7. The bridge to open-perinatal-sim
 
 The sibling project [open-perinatal-sim](https://github.com/TimeLordRaps/open-perinatal-sim)
-covers later pregnancy (growth charts and scan series). Its **Start from the
-embryo simulation** tab joins the two at a crown-rump length. To use it,
+covers later pregnancy (growth charts and scan series). Its **From the embryo
+sim** tab joins the two at a crown-rump length. To use it,
 download both projects as ZIP files (step 1) and unzip them **side by side** in
 the same place, not one inside the other, for example
 `Downloads/open-embryology-sim-main` and `Downloads/open-perinatal-sim-main`.
