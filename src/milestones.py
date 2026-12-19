@@ -10,13 +10,26 @@ reference_status, for a given stage:
   expected_complete      the stage is after the window
   after_embryonic_period the event completes after stage 23, outside this simulator
 
-observed_status, when a caller supplies the stage at which completion was seen
-(or that it was not complete at the record's stage):
-  on_time                complete at or before the window's last stage
-  late                   complete after the window, or still incomplete after it
-  not_modelled           nothing observed was supplied. This simulator does not
-                         simulate morphogenesis timing, so its own runs always
-                         report not_modelled.
+observed_status, when a caller supplies what was seen. One sighting of a
+completed milestone only says it completed at or before that stage, so being
+seen complete after the window is not evidence of lateness; only being seen
+NOT complete after the window's last stage is.
+  on_time                 seen complete at a stage no later than the window's
+                          last stage (completed by the window's end; an early
+                          completion is not distinguished)
+  not_late_so_far         seen not complete at the record's stage, which is
+                          before or inside the window: normal so far, and says
+                          nothing about whether it will complete in time
+  complete_timing_unknown seen complete only at a stage after the window, with
+                          no sighting of it incomplete after the window: it may
+                          have completed at any earlier stage, so no timing claim
+  late                    seen not complete at a stage after the window's last
+                          stage (at the record's stage, or as an earlier
+                          sighting given with a later completion)
+  not_modelled            nothing observed was supplied, or the milestone
+                          completes after stage 23. This simulator does not
+                          simulate morphogenesis timing, so its own runs always
+                          report not_modelled.
 
 "Late" means outside the window the cited sources describe, from small
 samples (n is given where the source gives it). It is not a diagnosis and
@@ -92,23 +105,55 @@ def reference_status(milestone: Milestone, stage: int) -> str:
     return "expected_complete"
 
 
-def observed_status(milestone: Milestone, stage: int, observed: int | str | None = None) -> str:
-    """observed: the stage at which completion was seen, "not_complete", or None."""
+OBSERVED_STATUSES = ("on_time", "not_late_so_far", "complete_timing_unknown", "late", "not_modelled")
+
+
+def observed_status(milestone: Milestone, stage: int, observed: int | str | None = None,
+                    last_seen_not_complete: int | None = None) -> str:
+    """observed: the stage at which completion was seen, "not_complete" (at `stage`), or None.
+
+    last_seen_not_complete: optionally, the last stage before the completion
+    sighting at which the milestone was seen not complete. Only with an integer
+    `observed`; it is what lets a completion seen after the window count as late.
+    """
     _stage(stage, "stage")
     if observed is None:
+        if last_seen_not_complete is not None:
+            raise ValueError("last_seen_not_complete needs the completion sighting (observed) too")
         return "not_modelled"
     if observed != "not_complete":  # check the value before any shortcut, so a typo is never passed through
         _stage(observed, "observed completion stage")
         if observed > stage:
             raise ValueError("completion cannot be observed after the record's own stage")
+    if last_seen_not_complete is not None:
+        if observed == "not_complete":
+            raise ValueError("last_seen_not_complete goes with a completion stage, not with 'not_complete'")
+        _stage(last_seen_not_complete, "last stage seen not complete")
+        if last_seen_not_complete >= observed:
+            raise ValueError("the last stage seen not complete must be before the stage seen complete")
     if milestone.window is None:
         # Completion is after stage 23; anything seen inside the embryonic period
         # is outside what the sources describe, and nothing is called late.
         return "not_modelled"
     last = milestone.window[1]
     if observed == "not_complete":
-        return "late" if stage > last else "on_time"
-    return "on_time" if observed <= last else "late"
+        return "late" if stage > last else "not_late_so_far"
+    if observed <= last:
+        return "on_time"
+    if last_seen_not_complete is not None and last_seen_not_complete > last:
+        return "late"
+    return "complete_timing_unknown"
+
+
+def _observed_args(value):
+    """A report value: a stage, "not_complete", None, or
+    {"seen_complete_at": stage, "last_seen_not_complete": stage}."""
+    if isinstance(value, dict):
+        extra = set(value) - {"seen_complete_at", "last_seen_not_complete"}
+        if extra or "seen_complete_at" not in value:
+            raise ValueError("an observation dict holds seen_complete_at and optionally last_seen_not_complete")
+        return value["seen_complete_at"], value.get("last_seen_not_complete")
+    return value, None
 
 
 def milestone_report(stage: int, observed: dict | None = None) -> list[dict]:
@@ -121,7 +166,7 @@ def milestone_report(stage: int, observed: dict | None = None) -> list[dict]:
         "label": m.label,
         "normal_window_stages": list(m.window) if m.window else None,
         "reference_status": reference_status(m, stage),
-        "observed_status": observed_status(m, stage, observed.get(m.id)),
+        "observed_status": observed_status(m, stage, *_observed_args(observed.get(m.id))),
         "source": m.source,
         "source_n": m.n,
     } for m in MILESTONES]

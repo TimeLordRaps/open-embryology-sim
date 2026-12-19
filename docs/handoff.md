@@ -16,7 +16,7 @@ python -B src/handoff_record.py --stage 23 --out handoff_record.json
 | `carnegie_stage` | the stage the record describes | |
 | `gestational_age_days_lmp.printed` | O'Rahilly and Muller's 1987 age for the stage and the range in the US National Museum of Health and Medicine copy, each + 14 days | T (+14: I) |
 | `gestational_age_days_lmp.printed_envelope` | the widest range those two give | T |
-| `gestational_age_days_lmp.from_length` | the stage's length range put through the INTERGROWTH-21st CRL dating equation, ± 1.96 SD; null below 15 mm (stages 10-18) | I |
+| `gestational_age_days_lmp.from_length` | the stage's length range put through the INTERGROWTH-21st CRL dating equation, ± 1.96 SD; null exactly when the length range is not wholly inside 15-95 mm (stages 10-18), required otherwise | I |
 | `length_mm` | the stage's printed length range (fixed specimens), and a specimen length if one is supplied | T |
 | `milestones` | neural tube, heart and palate milestones with their normal stage windows and statuses | T windows |
 | `epistemic`, `not_claimed` | what the record does not establish | |
@@ -57,12 +57,55 @@ paraphrased with a citation.
 | Secondary palate fused | after stage 23 (9 weeks after conception or later) | Mulder et al. 2026 (abstract) |
 | Eyelids fused | after stage 23 | O'Rahilly and Muller 1987 |
 
-`reference_status` says where the record's stage sits against each window.
-`observed_status` is `on_time` or `late` only when a caller supplies the stage at
-which completion was seen; this simulator does not simulate morphogenesis, so
-its own records say `not_modelled`. "Late" means outside the window small
-samples describe. It is not a diagnosis, and no source here links these
-timings to risk or outcome, so the record carries no risk.
+`reference_status` says where the record's stage sits against each window:
+`expected_not_yet` (before it), `within_normal_window` (inside it: complete or
+not, both are normal), `expected_complete` (after it) or
+`after_embryonic_period` (the event completes after stage 23, outside this
+simulator).
+
+`observed_status` reports only what a caller says was seen; this simulator does
+not simulate morphogenesis, so its own records always say `not_modelled`. A
+milestone seen complete at some stage completed at or before that stage, at an
+unknown time, so a sighting of completion after the window is not evidence that
+it was late. Only a sighting of the milestone *not* complete after the window's
+last stage is.
+
+| `observed_status` | What was seen | A reader can conclude | A reader cannot conclude |
+|---|---|---|---|
+| `on_time` | complete at a stage no later than the window's last stage | it completed by the end of the normal window | when it completed, or whether it was early |
+| `not_late_so_far` | not complete at the record's stage, which is before or inside the window | it is not late as of that stage | that it will complete in time |
+| `complete_timing_unknown` | complete, but first seen only after the window, with no sighting of it incomplete after the window | it is complete by the record's stage | that it was late, or on time |
+| `late` | not complete at a stage after the window's last stage (the record's stage, or an earlier sighting supplied with the later completion) | it was still incomplete after the end of the window the cited small samples describe | a diagnosis, a cause, or any risk |
+| `not_modelled` | nothing was supplied, or the milestone completes after stage 23 | nothing about timing | anything about timing |
+
+"Late" means outside the window small samples describe. It is not a diagnosis,
+and no source here links these timings to risk or outcome, so the record
+carries no risk. A caller supplies a completion sighting as a stage, a
+not-complete sighting at the record's stage as `"not_complete"`, or both
+sightings as `{"seen_complete_at": s, "last_seen_not_complete": r}` with r < s
+(`milestones.milestone_report`).
+
+## Checking a record
+
+A record is valid when it passes the schema **and**
+`handoff_record.check_record(record)`, which raises `ValueError` for what a JSON
+Schema cannot state:
+
+- every range is in order: `printed_envelope`, `printed.nmhm_range`,
+  `length_mm.stage_range`, `from_length.range_with_1_96_sd` and each
+  `normal_window_stages` have low <= high, and the printed ages lie inside
+  `printed_envelope`;
+- `from_length` is null exactly when the stage's length range is not wholly
+  inside 15-95 mm, the range the dating equation covers (stages 10-18 of the
+  bundled table; stage 18 is 13-17 mm). For stages 19-23 it must be present;
+- milestone ids are unique; a milestone with no window says
+  `after_embryonic_period` and `not_modelled`; `reference_status` matches the
+  stage and window; `late` and `complete_timing_unknown` need the record's
+  stage after the window, and `not_late_so_far` needs it inside or before.
+
+`build_record` runs `check_record` before returning, so the producer never emits
+a record that fails it. Readers should run the schema, then `check_record`; it
+reads only fields contract 1.0 defines, so it applies to any 1.y record.
 
 ## Compatibility rule
 
@@ -76,10 +119,12 @@ is its contract.
   meaning. Readers refuse a MAJOR they do not know.
 
 The schema checks a 1.0.x record exactly: unknown fields are refused
-(`additionalProperties: false`), the version pattern is anchored, and the
-record must carry its disclosures (both validations `NOT_ESTABLISHED`, an
-evidence class from B/T/F/S/I/N for each estimate, at least one `not_claimed`
-entry). A reader given a newer 1.y record (y > 0) checks it against the same
+(`additionalProperties: false`), anchored patterns end in `$(?![\s\S])` so a
+trailing newline is refused by every validator (Python's `re` lets `$` match
+before a final newline), and the record must carry its disclosures (both
+validations `NOT_ESTABLISHED`, an evidence class from B/T/F/S/I/N for each
+estimate, at least one distinct, non-blank `not_claimed` entry, non-blank
+text fields, at least one milestone and no repeated entries). A reader given a newer 1.y record (y > 0) checks it against the same
 schema with every `additionalProperties: false` removed and the version read
 as 1.0.0, so the fields version 1.0 promises are still checked and new
 optional fields are ignored (open-perinatal-sim's `handoff.py` does this).
