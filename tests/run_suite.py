@@ -6,8 +6,10 @@ outside the code under test: no Playwright or no browser, a third-party Python
 package that is not installed, no network access to the pinned atlas sources,
 atlas files that were not supplied (--atlas), an input file that is not in the
 repository at all (usually an output of an earlier run on those atlas files), a data folder that must be
-given on the command line, or a generated scenario fixture that has not been built
-(see tests/generate_fixtures.py).
+given on the command line, a generated scenario fixture that has not been built
+(see tests/generate_fixtures.py), or a third-party table that may not be
+redistributed and was not fetched into data/ (python -B fetch_sources.py;
+SIM_REQUIRE_LOCAL_DATA=1 makes that a FAIL).
 Everything else that exits non-zero is a FAIL.
 
 Usage:
@@ -41,6 +43,10 @@ THIRD_PARTY = {"PIL", "bs4", "docx", "fitz", "nibabel", "numba", "numpy", "playw
 # that cannot import one is a FAIL, not a SKIP. CI sets it to "verifier" so the
 # evidence receipt rebuild can never be silently skipped.
 REQUIRED = {name.strip() for name in os.environ.get("SIM_REQUIRE_PACKAGES", "").split(",") if name.strip()}
+# Third-party tables that may not be redistributed are fetched into the gitignored
+# data/ folder by fetch_sources.py (src/local_data.py). Without them a test raises
+# LocalDataMissing and is a SKIP; SIM_REQUIRE_LOCAL_DATA=1 makes that a FAIL.
+REQUIRE_LOCAL_DATA = os.environ.get("SIM_REQUIRE_LOCAL_DATA") == "1"
 
 SKIP_RULES = [
     ("browser unavailable", re.compile(r"No module named 'playwright'|Executable doesn't exist|BrowserType\.launch|Chromium distribution '[^']+' is not found|Looks like Playwright")),
@@ -140,6 +146,10 @@ def run(path, timeout):
         return {"test": path.name, "status": "FAIL", "reason": f"required Python package not installed: {missing.group(1)}", "seconds": seconds}
     if missing and missing.group(1).split(".")[0] in THIRD_PARTY:
         return {"test": path.name, "status": "SKIP", "reason": f"Python package not installed: {missing.group(1)}", "seconds": seconds}
+    if "LocalDataMissing" in output:
+        if REQUIRE_LOCAL_DATA:
+            return {"test": path.name, "status": "FAIL", "reason": "third-party table required but not in data/ (python -B fetch_sources.py)", "seconds": seconds}
+        return {"test": path.name, "status": "SKIP", "reason": "third-party table not supplied (python -B fetch_sources.py)", "seconds": seconds}
     for reason, pattern in SKIP_RULES:
         if pattern.search(output):
             return {"test": path.name, "status": "SKIP", "reason": reason, "seconds": seconds}

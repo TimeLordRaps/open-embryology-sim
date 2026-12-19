@@ -46,6 +46,29 @@ for bad_call in (lambda: ip.size_moments("Head Circumference", 13.9),
         raise AssertionError("expected ValueError")
     except ValueError:
         pass
+# Booleans are not millimetres, weeks or centiles (True used to be read as 1 mm; JS refuses it).
+for bad_call in (lambda: ip.size_z("Femur Length", 20, True),
+                 lambda: ip.size_z("Femur Length", 20, False),
+                 lambda: ip.size_z("Femur Length", True, 30.0),
+                 lambda: ip.size_moments("Femur Length", "20"),
+                 lambda: ip.size_centile("Femur Length", 20, True),
+                 lambda: ip.size_z("Femur Length", 20, "30"),
+                 lambda: ip.size_z("Femur Length", 20, float("nan"))):
+    try:
+        bad_call()
+        raise AssertionError("expected ValueError")
+    except ValueError:
+        pass
+# Units: more than six SDs from the standard is refused with a units hint, as in JS.
+hc_mean, hc_sd = ip.size_moments("Head Circumference", 20)
+for mm in (hc_mean / 10, hc_mean + 6.01 * hc_sd):
+    try:
+        ip.size_z("Head Circumference", 20, mm)
+        raise AssertionError("expected ValueError")
+    except ValueError as exc:
+        assert "check the units (millimetres, not centimetres)" in str(exc), exc
+assert abs(ip.size_z("Head Circumference", 20, hc_mean + 5.99 * hc_sd) - 5.99) < 1e-9
+assert ip.Z_LIMIT == 6.0
 print("guards OK")
 
 # 3. Calibration wiring: INTERGROWTH means as the global prior.

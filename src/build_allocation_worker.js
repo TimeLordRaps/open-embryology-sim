@@ -16,16 +16,14 @@ function include(id){
 }
 include("./allocation_steps");
 include("./allocation_advance");
-const reference=read("reference_data.js");
+// The growth reference is an ordinary module now (src/reference_data.js computes it
+// from the INTERGROWTH-21st equations), embedded through require like the others.
+include("./reference_data");
 read("build_allocation_worker.js");
 const body=`
 const factories={${modules.join(",\n")}};
 const cache=new Map();
 function require(id){
- if(id==="node:fs")return {readFileSync(name){
-   if(name!=="./reference_data.js")throw Error("Unknown reference");
-   return ${JSON.stringify(reference)};
- }};
  if(cache.has(id))return cache.get(id).exports;
  if(!Object.hasOwn(factories,id))throw Error("Missing module "+id);
  const module={exports:{}};

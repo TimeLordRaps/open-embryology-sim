@@ -2,8 +2,9 @@
 const assert=require("node:assert/strict");
 const {profileReport}=require("../src/allocation_staffing");
 const {measurements}=require("../src/growth");
-const source=require("node:fs").readFileSync(require.resolve("../src/reference_data.js"),"utf8");
-const table=JSON.parse(source.trim().split(" = ")[1].slice(0,-1));
+// Starting sizes are recomputed here from the INTERGROWTH-21st equations, independently
+// of src/reference_data.js (which bundles no published table).
+const {sizeCentile}=require("../src/intergrowth_size");
 const people=Array.from({length:8},(_,i)=>({name:String(i),anchor:{week:16+i%7},start:i}));
 const results=people.map((p,i)=>({study:{inputs:{step:4,seed:i,anchor:p.anchor}}}));
 const report={people,schedules:[{results}]};
@@ -17,7 +18,7 @@ for(const group of ["sizes","earlier","later"]){
    assert.equal(p.percentile,[50,90,10][i%3]);
    assert.equal(p.start,i);
    assert.equal(p.first,week+4);
-   assert.deepEqual(p.anchor,{week,sizes:measurements.map(m=>table[m].rows.find(r=>r[0]===week)[column])});
+   assert.deepEqual(p.anchor,{week,sizes:measurements.map(m=>sizeCentile(m,week,[10,50,90][column-1]))});
    const study=changed.schedules[0].results[i].study;
    assert.deepEqual(study.inputs.anchor,p.anchor);
    assert.equal(study.inputs.seed,i);
@@ -25,7 +26,7 @@ for(const group of ["sizes","earlier","later"]){
  });
 }
 assert.deepEqual(report,snapshot);
-console.log("24 synthetic anchors matched reference rows and visit schedules");
+console.log("24 synthetic anchors matched equation centiles and visit schedules");
 const {baselineSamples}=require("../src/allocation_ensemble");
 const cohort=require("../src/cohort_calibration").setup().report;
 const rotated=profileReport(cohort,"sizes");

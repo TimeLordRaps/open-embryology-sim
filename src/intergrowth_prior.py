@@ -2,14 +2,17 @@
 
 Python port of src/intergrowth_size.js (Papageorghiou et al., Lancet 2014,
 Table 2). Coefficients copied digit for digit; tests/intergrowth_prior_test.py
-verifies agreement with the JS implementation and with the published centile
-tables in src/reference_data.js. These describe healthy, well-nourished
+verifies agreement with the JS implementation, and tests/intergrowth_tables_test.py
+compares the equations with the official Oxford centile tables when a user has
+fetched them into the gitignored data/ folder (python -B fetch_sources.py; the
+tables are not redistributed here). These describe healthy, well-nourished
 pregnancies; they are a reference prior for synthetic scenarios, not a
 clinical tool.
 """
 from __future__ import annotations
 
 import math
+import numbers
 
 _L = math.log
 
@@ -42,9 +45,22 @@ CENTILE_Z = {3: -1.880793608151251, 5: -1.6448536269514722, 10: -1.2815515655446
              50: 0.0, 90: 1.2815515655446004, 95: 1.6448536269514722, 97: 1.880793608151251}
 
 
+# A z-score this far out is far more likely a units slip (centimetres typed as
+# millimetres, or the reverse) than a measurement; refused, as in the JS port.
+Z_LIMIT = 6.0
+
+
+def _number(value, what: str) -> float:
+    # bool is an int subclass: True used to be read as 1 mm (JS refuses it).
+    if isinstance(value, bool) or not isinstance(value, numbers.Real):
+        raise ValueError(f"{what} must be a number, not {type(value).__name__}")
+    return float(value)
+
+
 def size_moments(metric: str, week: float) -> tuple[float, float]:
     if metric not in EQUATIONS:
         raise ValueError(f"Unknown measurement {metric}")
+    week = _number(week, "Gestational age")
     if not (SIZE_RANGE[0] <= week <= SIZE_RANGE[1]):
         raise ValueError("Gestational age outside 14 to 40 exact weeks")
     mean_fn, sd_fn = EQUATIONS[metric]
@@ -55,17 +71,23 @@ def size_moments(metric: str, week: float) -> tuple[float, float]:
 
 
 def size_centile(metric: str, week: float, centile: int) -> float:
-    if centile not in CENTILE_Z:
+    if isinstance(centile, bool) or centile not in CENTILE_Z:
         raise ValueError(f"Centile must be one of {sorted(CENTILE_Z)}")
     mean, sd = size_moments(metric, week)
     return mean + CENTILE_Z[centile] * sd
 
 
 def size_z(metric: str, week: float, millimetres: float) -> float:
+    millimetres = _number(millimetres, "Measurement")
     if not (millimetres > 0) or not math.isfinite(millimetres):
         raise ValueError("Measurement must be positive millimetres")
-    mean, sd = size_moments(metric, week)
-    return (millimetres - mean) / sd
+    mean, sd = size_moments(metric, _number(week, "Gestational age"))
+    z = (millimetres - mean) / sd
+    if abs(z) > Z_LIMIT:
+        raise ValueError(f"{metric} of {millimetres} mm at {week} weeks is {z:.1f} SD from the standard "
+                         f"(beyond ±{Z_LIMIT:g}); check the units (millimetres, not centimetres) "
+                         "and the gestational age")
+    return z
 
 
 def prior_means(week: float) -> dict[str, float]:

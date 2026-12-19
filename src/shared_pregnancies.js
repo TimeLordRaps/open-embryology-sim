@@ -230,16 +230,10 @@ function sharedPregnancies(input){
    {...require("./trajectory"),...require("./growth"),...require("./scanner_cohort"),...require("./joint_update")};
  const {pairs=1,interval=0,profiles="fixtures"}=input;
  if(!["fixtures","varied"].includes(profiles))throw RangeError("Unknown profile set");
- let reference;
- if(profiles==="varied"){
-   if(typeof module==="undefined")reference=growthReference;
-   else{
-     const source=require("node:fs").readFileSync(require.resolve("./reference_data.js"),"utf8").trim();
-     const prefix="const growthReference = ";
-     if(!source.startsWith(prefix)||!source.endsWith(";"))throw Error("Unexpected reference format");
-     reference=JSON.parse(source.slice(prefix.length,-1));
-   }
- }
+ // Varied starting sizes come from the INTERGROWTH-21st equations (src/reference_data.js
+ // computes them; no published table is bundled).
+ const reference=profiles!=="varied"?undefined:
+   (typeof module==="undefined"?growthReference:require("./reference_data").growthReference);
  if(!Number.isInteger(pairs)||pairs<1||pairs>8||![0,1,2].includes(interval))
    throw RangeError("Choose one to eight pairs and zero to two weeks between pairs");
  const {hospital,offset,step,spread,noise,persistence,headAbdomen,headFemur,residual,batch,scannerModel}=input;
@@ -300,7 +294,7 @@ function sharedPregnancies(input){
  const schedules=[schedule(false,false),schedule(false,true),schedule(true,false),schedule(true,true)];
  const availability=blood?jointAvailability(people,schedules,blood,step):null;
  const report={version:"0.224.0",inputs:structuredClone({...settings,hospital,offset,pairs,interval,profiles,...(blood?{blood:blood.settings}:{})}),people,...(blood?{blood}:{}),
-   ...(reference?{sources:lib.measurements.map(metric=>({metric,source:reference[metric].source,sha256:reference[metric].sha256}))}:{}),
+   ...(reference?{sources:lib.measurements.map(metric=>({metric,source:reference[metric].source,citation:reference[metric].citation}))}:{}),
    schedules,...(availability?{availability,capacityGrid:capacityComparison(people,step,blood,availability,capacity,releaseCalendar)}:{}),
    scope:"Fictional pairs use fixture sizes or a deterministic stress grid of reference weeks and marginal percentiles. These combinations do not estimate a joint population distribution. Seeds differ across cases. Example is path zero under matching correlation. Visible readings are restricted to each review. Revisions preserve the original deadline counts. Forecast is the third visit scanner mean and middle 80% range. Outcome is held out. Sizes are in millimetres. Interval is hospital weeks between successive pairs. Reverse order reverses the roster within each week. Offset is Clover minus Aster first follow-up in hospital weeks. Ticket indices i and m select the zero-based case and measurement. Null release means pending at the hospital horizon. Each forecast omits releases after gestational week 40. Timely counts first reports before review and second reports through review. Gap is maximum minus minimum timely reports. Distribution index is timely reports per case, value is number of cases. Each case has 2,000 alternative paths under the same queue schedule. No clinical validation."};
  const priced=input.capacityPrices===undefined?report:withCapacityPrices(report,input.capacityPrices);

@@ -46,3 +46,6 @@ __pycache__/
 /pages/allocation_repeat_budget.html
 /pages/allocation_reliability_shift.html
 /pages/allocation_mixed_growth.html
+
+# Third-party tables fetched by fetch_sources.py (not redistributable; never commit)
+/data/
