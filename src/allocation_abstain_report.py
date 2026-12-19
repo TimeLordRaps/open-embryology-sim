@@ -1,9 +1,9 @@
 from pathlib import Path
 import hashlib,json
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_abstain.json").read_text())
+data=json.loads((root/"src/allocation_abstain.json").read_text())
 for name,digest in data["sources"].items():
-    if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
+    if hashlib.sha256((root/"src"/name).read_bytes()).hexdigest()!=digest:
         raise ValueError("Source changed "+name)
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scan uncertainty | Open Embryology Sim</title>
@@ -30,7 +30,7 @@ input{accent-color:#16655b;vertical-align:middle}
 <h2>Inspect individual cases</h2>
 <label>Added shift <select id="choice"></select></label>
 <section><table><thead><tr><th>Block / batch</th><th>Case</th><th>Signed differences</th><th>Screen</th><th>Paths covered</th><th>Result</th></tr></thead><tbody id="detail"></tbody></table></section>
-<p>Eight templates repeat across two seed blocks. Outcomes use the unshifted additive fit. This retrospective experiment has no clinical validation. <a href="pages/allocation_replication.html">View the previous replication</a></p>
+<p>Eight templates repeat across two seed blocks. Outcomes use the unshifted additive fit. This retrospective experiment has no clinical validation. <a href="allocation_replication.html">View the previous replication</a></p>
 <script>
 const data=PAYLOAD,el=id=>document.getElementById(id);
 function add(id,values){
@@ -62,3 +62,10 @@ el("reset").onclick=()=>{el("cut").value=3;render()};
 render();
 </script></html>"""
 (root/"pages/allocation_abstain.html").write_text(html.replace("PAYLOAD",json.dumps(data).replace("<","\\u003c")),encoding="utf-8")
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_abstain.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

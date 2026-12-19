@@ -80,6 +80,12 @@ assert expected.startswith("Not for clinical use.") and "NOT_ESTABLISHED" in exp
 
 files = sorted((ROOT / "pages").glob("*.html")) + sorted((ROOT / "offline").glob("*.html"))
 assert len(files) > 40, len(files)
+# Every bundle of the offline teaching pack, and its index, must be there to be checked.
+sys.path.insert(0, str(ROOT))
+from offline_bundle import PACK_STEMS  # noqa: E402
+missing = {f"{stem}-offline.html" for stem in PACK_STEMS} | {"index.html"}
+missing -= {p.name for p in (ROOT / "offline").glob("*.html")}
+assert not missing, f"offline bundles missing (python -B offline_bundle.py): {sorted(missing)}"
 problems = []
 for path in files:
     page = Page()

@@ -328,7 +328,7 @@ if(typeof module!=="undefined")module.exports={measurements,scanReading};
 function drawGrowth(){
  const metric=el("metric").selectedIndex;
  const title=measurements[metric];
- const {rows,source}=growthReference[title];
+ const {rows,source,citation}=growthReference[title];
  const current=person(),i=el("visit").selectedIndex;
  const now=current.visits[i][0];
  const known=current.visits.slice(0,i+1).map(([week,index])=>{
@@ -355,13 +355,13 @@ function drawGrowth(){
  known.filter(s=>s.observed!==null).map(s=>'<circle fill="#ffc289" stroke="#102629" cx="'+x(s.week)+'" cy="'+y(s.observed)+'" r="5"/>').join("")+'</svg>';
  el("refChart").innerHTML=chart;
  el("focusLabel").textContent=focus;
- el("values").textContent=selected?"10th percentile "+selected[1].toFixed(1)+" · Median "+selected[2].toFixed(1)+" · 90th percentile "+selected[3].toFixed(1)+" millimetres":"Outside published weeks 14–40. No reference value.";
+ el("values").textContent=selected?"10th percentile "+selected[1].toFixed(1)+" · Median "+selected[2].toFixed(1)+" · 90th percentile "+selected[3].toFixed(1)+" millimetres":"Outside the equations' range of 14–40 weeks. No reference value.";
  el("scans").innerHTML=known.map(({week,observed})=>{
    const row=rows.find(r=>r[0]===week);
    return '<tr><td>'+week+'</td><td>'+(observed??"Missing")+'</td><td>'+(row?row[2].toFixed(1):"Unavailable")+'</td><td>'+(row&&observed!==null?(observed-row[2]).toFixed(1):"—")+'</td></tr>';
  }).join("");
  el("referenceLink").href=source;
- el("referenceLink").textContent="Oxford · "+title+" table";
+ el("referenceLink").textContent=title+" · "+citation;
 }
 function syncGrowth(){
  el("week").value=person().visits[el("visit").selectedIndex][0];
@@ -374,12 +374,12 @@ function mountGrowth(){
  <h2>Fetal growth by week</h2>
  <label>Measurement <select id="metric">${measurements.map(m=>'<option>'+m+'</option>').join("")}</select></label>
  <div id="refChart"></div>
- <p>Blue shows the published median and 10th to 90th percentiles. Gold dots are fictional scans. The dotted line marks the current visit. The reference describes a population and cannot predict this baby’s growth.</p>
+ <p>Blue shows the median and 10th to 90th percentiles computed from the published INTERGROWTH-21st equations. Gold dots are fictional scans. The dotted line marks the current visit. The reference describes a population and cannot predict this baby’s growth.</p>
  <label class="control">Explore reference week <output id="focusLabel"></output><input id="week" type="range" min="12" max="40" step="1"></label>
  <p id="values" aria-live="polite"></p>
  <table><caption>Encounters so far · millimetres</caption><thead><tr><th>Week</th><th>Fictional scan</th><th>Median</th><th>Difference</th></tr></thead><tbody id="scans"></tbody></table>
  <p>Difference equals fictional reading minus reference median. Missing values stay missing.</p>
- <a id="referenceLink" target="_blank" rel="noopener"></a><br><small>INTERGROWTH-21st · © University of Oxford</small>`;
+ <a id="referenceLink" target="_blank" rel="noopener"></a><br><small>Computed from the INTERGROWTH-21st fitted equations (Papageorghiou et al., Lancet 2014, Table 2). No published centile table is reproduced.</small>`;
  document.querySelector("main .stack").prepend(panel);
  mountVelocity(panel);
  mountJointGrowth();

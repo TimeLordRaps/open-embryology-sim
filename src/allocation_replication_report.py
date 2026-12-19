@@ -1,9 +1,9 @@
 from pathlib import Path
 import json, hashlib
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_replication.json").read_text())
+data=json.loads((root/"src/allocation_replication.json").read_text())
 for name,digest in data["sources"].items():
-    if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
+    if hashlib.sha256((root/"src"/name).read_bytes()).hexdigest()!=digest:
         raise ValueError("Changed source "+name)
 cases=data["cases"]
 assert len(cases)==120
@@ -73,3 +73,10 @@ choice.onchange=()=>{
 choice.onchange();
 </script></html>"""
 (root/"pages/allocation_replication.html").write_text(html.replace("DATA",json.dumps(results).replace("<","\\u003c")),encoding="utf-8")
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_replication.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

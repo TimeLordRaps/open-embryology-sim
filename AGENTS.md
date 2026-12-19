@@ -21,8 +21,9 @@ Guidance for AI coding agents and automated contributors working in `open-embryo
 - `src/` — JavaScript and Python simulation, calibration, and reference modules (`parameters.js`, `regional_calibration.py`, `crl_dating.js`, `intergrowth_size.js`, `intergrowth_prior.py`, `stage_network.js`, `stage_replicates.py`, `uva_chapter.py`, etc.).
 - `tests/` — Node (`*_test.js`) and Python (`*_test.py`) test suites, orchestrated by `tests/run_suite.py` and `tests/generate_fixtures.py`.
 - `pages/` — HTML entry points for the anatomy studio and teaching exercises.
-- `offline/` — the offline teaching pack: standalone single-file pages built by `offline_bundle.py`.
-- `fixtures/` — Shared JSON fixtures required by `src/` and `tests/`.
+- `offline/` — the offline teaching pack: standalone single-file pages built by `offline_bundle.py` from `pages/`, listed in `offline/index.html` and `offline/SHA256SUMS.txt`.
+- `tools/` — `notice.html` (the shared not-for-clinical-use notice) and `apply_notice.py`, the tutorial screenshot pipeline (`tutorial_shots.py`), `reference_values.py` and `zip_install_check.py`.
+- Generated scenario fixtures (`src/allocation_*.json`, `src/observation_*.json`) are gitignored outputs of the generators in `src/`; `tests/generate_fixtures.py` builds them. There is no `fixtures/` folder.
 - `docs/` — [grounding_audit.md](docs/grounding_audit.md), [grounding_sources.md](docs/grounding_sources.md), [transparency.md](docs/transparency.md), [scenarios.md](docs/scenarios.md), [benchmarks.md](docs/benchmarks.md).
 - `receipts/` & `verification-receipt.json` — bounded synthetic numerical evidence from an unreleased `verifier-standard` 2.0.0 candidate (not certification or biological or clinical validation).
 
@@ -45,17 +46,26 @@ python -B tests/generate_fixtures.py --jobs 4
 python -B tests/run_suite.py --offline --jobs 4
 ```
 
+`--offline` does not start tests whose own file names a browser (Playwright) or a download, and runs every other test with the network switched off: `tests/_offline_guard` makes any connection to another computer fail at once (Python through `sitecustomize`, Node through `NODE_OPTIONS`, in the test and in every process it starts), and proxy variables are removed. A test stopped that way is reported as `SKIP` ("network blocked by --offline"), never `PASS`. One line is printed per test as it finishes (status, seconds, count so far).
+
 Browser tests default to Microsoft Edge (`SIM_TEST_BROWSER=chrome` or `SIM_TEST_BROWSER=bundled` for Playwright Chromium). Never report a `SKIP` as a `PASS`.
 
-If you modify `pages/` or bundled scripts, rebuild `offline/` and verify:
+The not-for-clinical-use notice lives in one place, `tools/notice.html`. Never edit the copy inside a page: edit `tools/notice.html`, then run `python -B tools/apply_notice.py` (`--check` reports pages that differ). The report generators (`src/*_report.py`) rewrite their page whole and put the notice back themselves; a page regenerated any other way needs `tools/apply_notice.py` again. The report generators read their fixtures from `src/` (build them with `tests/generate_fixtures.py`) and refuse to render when a recorded source digest no longer matches.
+
+If you modify `pages/` or any script a page loads, rebuild `offline/` (every bundle, `offline/index.html` and `offline/SHA256SUMS.txt`; pure Python, byte-for-byte reproducible) and verify:
 
 ```powershell
-python -B offline_bundle.py pages/pregnancy.html pages/allocation.html `
-  pages/serial_growth.html pages/anatomy.html pages/cohort.html pages/surge.html `
-  pages/capacity.html pages/index.html pages/research.html `
-  pages/term_oxygen.html pages/gestation_flow.html
-python -B tests/offline_bundle_test.py
+python -B tools/apply_notice.py
+python -B offline_bundle.py
+python -B tests/offline_bundle_current_test.py
+python -B tests/page_links_exist_test.py
+python -B tests/disclaimer_visible_test.py
+python -B tests/offline_bundle_test.py    # browser
 ```
+
+`python -B offline_bundle.py --check` reports bundles that differ without writing; `--zip PATH` also writes the pack as one ZIP.
+
+The evidence receipt is re-issued last, after every `src/` and `pages/` change, with verifier-standard pinned in `requirements-evidence.txt` (installed without `cryptography`): `python -B evidence.py`, then `python -B evidence.py --check`, `python -B tests/receipt_freshness_test.py` and `python -B tests/evidence_test.py`. `evidence.py` with no arguments rewrites `verification-receipt.json`; the installed console script for it is `open-embryology-sim-evidence`.
 
 ## 4. Key Code Invariants
 

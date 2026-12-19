@@ -1,9 +1,9 @@
 from pathlib import Path
 import hashlib,json
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_capacity.json").read_text())
+data=json.loads((root/"src/allocation_capacity.json").read_text())
 for name,digest in data["sources"].items():
-    if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
+    if hashlib.sha256((root/"src"/name).read_bytes()).hexdigest()!=digest:
         raise ValueError("Source changed "+name)
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repeat capacity | Open Embryology Sim</title>
@@ -31,7 +31,7 @@ input{accent-color:#16655b;vertical-align:middle}
 <label>Batch <select id="batch"></select></label>
 <p>The screen returns UNKNOWN when the magnitude of the middle signed difference exceeds three millimetres. The first comparison uses the earlier forecast. A repeat can add a warning by comparison with the original second scan. Ties in priority follow case order.</p>
 <section><table><thead><tr><th>Case</th><th>Initial difference</th><th>Slot order</th><th>Separate</th><th>Shared</th><th>Coverage target</th></tr></thead><tbody id="detail"></tbody></table></section>
-<p>A failure means fewer than 820 of 1,024 simulated paths fit at every future visit. Warnings leave forecasts unchanged. The slot count excludes staffing, delays, prices and competing demand. The experiment has no clinical validation. <a href="pages/allocation_repeat.html">Repeat comparison</a></p>
+<p>A failure means fewer than 820 of 1,024 simulated paths fit at every future visit. Warnings leave forecasts unchanged. The slot count excludes staffing, delays, prices and competing demand. The experiment has no clinical validation. <a href="allocation_repeat.html">Repeat comparison</a></p>
 <script>
 const data=PAYLOAD,el=id=>document.getElementById(id);
 function row(id,values){
@@ -66,3 +66,10 @@ for(const id of ["budget","policy","shift","batch"])el(id).oninput=render;
 render();
 </script></html>"""
 (root/"pages/allocation_capacity.html").write_text(html.replace("PAYLOAD",json.dumps(data).replace("<","\\u003c")),encoding="utf-8")
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_capacity.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

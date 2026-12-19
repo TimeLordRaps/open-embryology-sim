@@ -32,7 +32,7 @@ Homepage = "https://github.com/TimeLordRaps/open-embryology-sim"
 "Claim Garden" = "https://claimgarden.com"
 
 [project.scripts]
-open-embryology-sim = "evidence:main"
+open-embryology-sim-evidence = "evidence:main"
 
 [tool.setuptools]
 py-modules = ["evidence"]

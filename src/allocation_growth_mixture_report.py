@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
 root=Path(__file__).parent.parent
-rows=json.loads((root/'allocation_growth_mixture.json').read_text())
+rows=json.loads((root/'src/allocation_growth_mixture.json').read_text())
 assert len(rows)==360
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learning growth patterns | Open Embryology Sim</title>
@@ -67,3 +67,10 @@ document.oninput=render;render();
 for i in range(5):
     assert len({r['checkpoints'][i]['used'] for r in rows})==1
 (root/'pages/allocation_growth_mixture.html').write_text(html.replace('DATA',json.dumps(rows,allow_nan=False)),encoding='utf8')
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_growth_mixture.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))

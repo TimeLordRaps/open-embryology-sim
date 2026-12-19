@@ -1,9 +1,9 @@
 from pathlib import Path
 import hashlib,json
 root=Path(__file__).parent.parent
-data=json.loads((root/"allocation_repeat.json").read_text())
+data=json.loads((root/"src/allocation_repeat.json").read_text())
 for name,digest in data["sources"].items():
-    if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
+    if hashlib.sha256((root/"src"/name).read_bytes()).hexdigest()!=digest:
         raise ValueError("Source changed "+name)
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Repeat scan experiment | Open Embryology Sim</title>
@@ -29,7 +29,7 @@ input{accent-color:#16655b;vertical-align:middle}
 <label>Shift in millimetres <select id="shift"></select></label>
 <p>The same rule applies to each comparison. Take the middle signed difference across head circumference, abdominal circumference and femur length. Flag UNKNOWN if its magnitude exceeds three millimetres. The table shows that magnitude in millimetres. Unflagged cases can still fail.</p>
 <section><table><thead><tr><th>Block / batch</th><th>Case</th><th>Earlier forecast</th><th>Separate</th><th>Shared</th><th>Paths covered</th></tr></thead><tbody id="detail"></tbody></table></section>
-<p>The two blocks reuse eight templates. The repeat is a paired synthetic measurement, with no simulated resource cost. Results use the original unshifted additive outcome model and provide no clinical validation. <a href="pages/allocation_abstain.html">Previous screening experiment</a></p>
+<p>The two blocks reuse eight templates. The repeat is a paired synthetic measurement, with no simulated resource cost. Results use the original unshifted additive outcome model and provide no clinical validation. <a href="allocation_abstain.html">Previous screening experiment</a></p>
 <script>
 const data=PAYLOAD,el=id=>document.getElementById(id),methods=["prior","repeat","common"];
 function row(id,values){
@@ -53,3 +53,10 @@ el("shift").onchange=render;
 render();
 </script></html>"""
 (root/"pages/allocation_repeat.html").write_text(html.replace("PAYLOAD",json.dumps(data).replace("<","\\u003c")),encoding="utf-8")
+# Report pages are written whole, so put the shared not-for-clinical-use notice
+# (tools/notice.html) back on, as python -B tools/apply_notice.py does.
+import sys as _sys
+_sys.path.insert(0,str(root/"tools"))
+from apply_notice import with_notice as _with_notice
+_page=root/"pages/allocation_repeat.html"
+_page.write_bytes(_with_notice(_page.read_bytes().decode("utf-8")).encode("utf-8"))
