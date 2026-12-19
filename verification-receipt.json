@@ -1,5 +1,5 @@
 {
-  "digest_sha256": "eaa58c0f8d96ff669f781a5ae0b53c113a4485611680b0b21b5bac441aba2304",
+  "digest_sha256": "6b62dfb734f21169d0cc37b11287f6b5e203eaa5953f49b5fa73a4d7163511ed",
   "epistemic": {
     "biological_validation": "NOT_ESTABLISHED",
     "clinical_validation": "NOT_ESTABLISHED",
@@ -676,7 +676,7 @@
     "specification_digest": "sha256:3490baf93b8aedf536039cd2ddada0851992a5b3d966262a26580bb62a8f94a0"
   },
   "source_digests": {
-    "pages/stage_view.html": "fb1f9a3c0d8b01ca20004513d3e0d15ea66244b85584c1710a54ddb33811dae4",
+    "pages/stage_view.html": "1a9f058cf18f6d25eb357e9f742cbf3900fa7674b5838777772415204c6a19a9",
     "src/embryo_volume_prior.py": "b17fd49a18f7d5bec60f24d62ebb0a279031f4cf5b77b1784ced7c3836694dd9",
     "src/parameters.js": "cd21239d944bb92fe29f7ef10073fcda36032d6c5ac9d7a9a86cc3171286a3f2",
     "src/regional_calibration.py": "a74262a44bd38fc5c106f421f5580fda4d5d30006800bafe12916c7ec3674605",
