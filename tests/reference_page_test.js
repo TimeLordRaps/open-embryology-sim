@@ -29,8 +29,17 @@ for(const mm of [15,22.5,30,45,66,95]){
  assert.equal(r.dating.days,i.days);assert.equal(r.dating.low,i.low);assert.equal(r.dating.high,i.high);
  assert.equal(r.dating.weeks,dating.formatGestation(i.days));
  assert.ok(r.dating.low<r.dating.days&&r.dating.days<r.dating.high);
- assert.ok(r.dating.envelopeLow<=r.dating.low&&r.dating.envelopeHigh>=r.dating.high);
+ if(r.dating.envelopeLow===null){
+  // Past 105 days (above about 94.22 mm) the size-equation SD is not computed:
+  // no wider range, and the page says UNKNOWN rather than printing 0.0 days.
+  assert.ok(mm>94.22&&r.dating.days>105,mm);
+  assert.equal(r.dating.envelopeHigh,null);assert.equal(r.dating.sdDisagreement,null);
+  const html=renderReference(String(mm),computeReference(String(mm),dating,stand));
+  assert.match(html,/UNKNOWN: this length dates past 105 days/);
+  assert.doesNotMatch(html,/0\.0 to 0\.0 days|NaN/);
+ }else assert.ok(r.dating.envelopeLow<=r.dating.low&&r.dating.envelopeHigh>=r.dating.high);
 }
+assert.notEqual(referenceValues(94,dating,stand).dating.envelopeLow,null);
 for(const mm of [1,14.99,95.01,200]){
  const r=referenceValues(mm,dating,stand);
  assert.equal(r.dating.ok,false);assert.match(r.dating.reason,/15 to 95 mm.*does not extrapolate/);

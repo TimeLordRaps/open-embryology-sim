@@ -283,12 +283,15 @@ function renderReference(typed,result){
  parts.push('<h2>Crown-rump length '+esc(r.mm)+' mm</h2>');
  parts.push('<section id="dating"><h3>Gestational age (INTERGROWTH-21st)</h3>');
  if(d.ok){
+  // Above about 94.22 mm the second SD is null (src/crl_dating.js); never print it as 0.
+  const envelope=d.envelopeLow!==null&&d.envelopeHigh!==null&&d.sdDisagreement!==null;
   parts.push('<table class="values"><tbody>'+
    '<tr><th scope="row">Estimated age</th><td><b>'+esc(d.weeks)+'</b> weeks+days ('+num(d.days,1)+' days since the last menstrual period)</td></tr>'+
    '<tr><th scope="row">95% range for the age at this length</th><td>'+esc(d.lowWeeks)+' to '+esc(d.highWeeks)+' weeks+days ('+num(d.low,1)+' to '+num(d.high,1)+' days)</td></tr>'+
-   '<tr><th scope="row">Wider range, using the larger of the two published SDs</th><td>'+num(d.envelopeLow,1)+' to '+num(d.envelopeHigh,1)+' days (the SDs differ by '+num(d.sdDisagreement,2)+' days here)</td></tr>'+
+   '<tr><th scope="row">Wider range, using the larger of the two published SDs</th><td>'+(envelope?num(d.envelopeLow,1)+' to '+num(d.envelopeHigh,1)+' days (the SDs differ by '+num(d.sdDisagreement,2)+' days here)':
+    'UNKNOWN: this length dates past 105 days, beyond the crown-rump length size equations, so their SD is not computed and no wider range is given')+'</td></tr>'+
    '</tbody></table>'+
-   '<p class="explain">From the INTERGROWTH-21st crown-rump length equations (Papageorghiou et al. 2014). The 95% range is where the age of a pregnancy with this length falls in the healthy, well-dated reference population (the published SD of age at this length, times 1.96). It is a reference range, not a confidence interval for one pregnancy. Class B (weak): the two published SD equations disagree slightly, so the wider range is shown too.</p>');
+   '<p class="explain">From the INTERGROWTH-21st crown-rump length equations (Papageorghiou et al. 2014). The 95% range is where the age of a pregnancy with this length falls in the healthy, well-dated reference population (the published SD of age at this length, times 1.96). It is a reference range, not a confidence interval for one pregnancy. Class B (weak): the two published SD equations disagree slightly, so the wider range is shown '+(envelope?'too':'wherever both can be computed (up to about 94.2 mm)')+'.</p>');
  }else parts.push(refused(d.reason));
  parts.push('</section><section id="volume"><h3>Embryonic volume (Rousian et al. 2010)</h3>');
  const vl=r.volumeFromLength,va=r.volumeFromAge;
