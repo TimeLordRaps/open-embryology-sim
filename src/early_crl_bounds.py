@@ -107,9 +107,31 @@ def stages_consistent_with(length_mm, bounds):
     method: neighbouring stages overlap, and it says nothing about stages
     19 to 23.
     """
+    if isinstance(length_mm, bool) or not isinstance(length_mm, (int, float)):
+        raise ValueError("Length must be a number of millimetres")
     if not (isfinite(length_mm) and length_mm > 0):
         raise ValueError("Length must be finite and positive")
-    return [stage for stage, b in bounds.items() if b["prediction"][0] <= length_mm <= b["prediction"][1]]
+    def inside(x):
+        return [stage for stage, b in bounds.items() if b["prediction"][0] <= x <= b["prediction"][1]]
+
+    found = inside(length_mm)
+    # Units check. A length more than three times beyond every covered band (above
+    # 3x the highest upper limit, or below a third of the lowest positive lower limit)
+    # that would fall inside a band once converted (cm -> mm, or a value typed ten
+    # times too large) is far more likely a units slip than an embryo. Refuse it with
+    # that hint rather than silently answering "no stage". A length just outside the
+    # bands is still answered with [].
+    if not found and bounds:
+        lows = [b["prediction"][0] for b in bounds.values()]
+        high = max(b["prediction"][1] for b in bounds.values())
+        low = min(lows)
+        if low > 0 and length_mm < low / 3 and inside(length_mm * 10):
+            raise ValueError(f"No covered stage allows {length_mm} mm, but {length_mm * 10:g} mm would fit; "
+                             "check the units (millimetres, not centimetres)")
+        if length_mm > 3 * high and inside(length_mm / 10):
+            raise ValueError(f"No covered stage allows {length_mm} mm, but {length_mm / 10:g} mm would fit; "
+                             "check the units (crown-rump length in millimetres)")
+    return found
 
 
 def load_table(level=0.95):

@@ -18,6 +18,17 @@ assert EPISTEMIC_CLASS == "S"
 for env in (O2_DIFFUSIVITY_PLASMA, INTERFACE_PERMEABILITY, PO2_FIRST_TRIMESTER_EARLY, PO2_FIRST_TRIMESTER_TRANSITION):
     assert env.low < env.nominal < env.high
 
+# Epistemic labels (docs/grounding_audit.md G13, G14). The diffusivity and permeability
+# widths have no recorded source, so they are model choices (I), never literature
+# bounds; the pO2 attribution is unverified, so it stays UNKNOWN until checked.
+assert O2_DIFFUSIVITY_PLASMA.width_class == "I" and INTERFACE_PERMEABILITY.width_class == "I"
+for env in (PO2_FIRST_TRIMESTER_EARLY, PO2_FIRST_TRIMESTER_TRANSITION):
+    assert env.width_class == "T" and "unverified" in env.source
+    assert "not a confidence interval" in env.width_note
+for env in (O2_DIFFUSIVITY_PLASMA, INTERFACE_PERMEABILITY, PO2_FIRST_TRIMESTER_EARLY, PO2_FIRST_TRIMESTER_TRANSITION):
+    assert env.attribution_status == "UNKNOWN"
+    assert env.width_class in {"B", "T", "F", "S", "I", "N"}
+
 # Physical scaling: doubling area-to-volume doubles exchange rate and halves Da.
 k1 = exchange_rate_per_s(1000.0)
 k2 = exchange_rate_per_s(2000.0)

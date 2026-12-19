@@ -19,7 +19,12 @@ from pathlib import Path
 
 EPISTEMIC_CLASS = "T"
 GA_DAYS_RANGE = (40.0, 90.0)  # 5+5 to 12+6 weeks
-CRL_MM_RANGE = (2.0, 70.0)    # conservative first-trimester operating bounds
+# Operating bounds for ev_cm3_from_crl_mm. Class I (model choice): no source for
+# 2 and 70 mm is recorded in this repository, and the CRL span of the embryos in
+# Rousian et al. (2010) is UNKNOWN here (not yet extracted), so this is not the
+# study's stated range of validity. See docs/grounding_audit.md G12.
+CRL_MM_RANGE = (2.0, 70.0)
+CRL_MM_RANGE_CLASS = "I"
 
 
 def ev_cm3_from_crl_mm(crl_mm: float) -> float:
