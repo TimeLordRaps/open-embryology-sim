@@ -5753,6 +5753,8 @@ Open [Pregnancy timeline](pregnancy.html). Change the measurement or move the re
 
 *Changed in 0.3.0.* Releases up to 0.2.1 bundled 243 values copied from the University of Oxford centile tables (PDFs on intergrowth21.com, "© University of Oxford") in `src/reference_data.js`. Their redistribution terms were never confirmed, so that copy was removed; `src/reference_data.js` now computes the same rows from the equations, which reproduce every one of the 243 published values within 0.073 mm. The old copy remains in git history and in earlier release assets.
 
+The serial growth laboratory's millimetre scale (`src/serial_growth_chart.js`) had the same history: up to 0.2.1 it held 315 values copied from the Oxford z-score PDFs for scores −3 to +3 at nine weeks. Since 0.3.0 it computes mean + score × SD from the same equations when the page loads; the copied values agreed within 0.07 mm. `python -B src/serial_growth_source.py` (network and PyMuPDF) compares the PDFs with the equations and writes nothing.
+
 To compare the equations with the official tables yourself, run `python -B fetch_sources.py` (network and PyMuPDF). It downloads the three PDFs, refuses any whose SHA-256 differs from the pin in `src/local_data.py`, extracts the 10th, 50th and 90th columns using text order and physical cell positions, refuses any extraction whose digest differs from its pin, and writes them to the gitignored `data/` folder. Then run `python -B tests/intergrowth_tables_test.py`; without `data/` it is reported as SKIP, never PASS. Do not commit or redistribute the fetched tables. The background stress loop only covers the unitless model.
 
 ## Pregnancy timeline and research sandbox · 0.2.0

@@ -1,6 +1,16 @@
-"""Verify Oxford chart values at the nine weeks used by the serial laboratory."""
+"""Compare the serial laboratory's chart with the INTERGROWTH-21st z-score PDFs.
+
+src/serial_growth_chart.js computes millimetre equivalents of scores -3 to +3 at
+the nine weeks the serial laboratory uses from the published equations
+(Papageorghiou et al., Lancet 2014, Table 2). Up to 0.2.1 it held 315 values
+copied from the University of Oxford z-score PDFs, whose reuse terms are UNKNOWN
+(docs/grounding_sources.md section 2). This optional, network-only check
+downloads those PDFs, reads the same cells by column position, and reports the
+largest difference from the equations. It prints; it writes nothing, and no PDF
+value is stored in the repository. Needs PyMuPDF (fitz) and internet access.
+"""
 from pathlib import Path
-import hashlib,json,sys
+import hashlib,sys
 from urllib.request import urlopen
 import fitz
 
@@ -28,19 +38,21 @@ def chart(code,title):
         rows[str(week)]=values
     return dict(source=url,digest=hashlib.sha256(data).hexdigest(),rows=rows)
 
-charts={}
-for metric,code,title in [
- ("Head circumference","hc","Head Circumference"),
- ("Abdominal circumference","ac","Abdominal Circumference"),
- ("Femur length","fl","Femur Length"),
- ("Biparietal diameter","bpd","Bi-Parietal Diameter"),
- ("Occipitofrontal diameter","ofd","Occipito-Frontal Diameter")]:
-    charts[metric]=chart(code,title)
-target=Path(__file__).with_name("serial_growth_chart.js")
-content="const serialChart="+json.dumps(charts,separators=(",",":"))+";\n"
-if "--initialize" in sys.argv:
-    with target.open("x",encoding="utf8") as out:
-        out.write(content)
-if target.read_text(encoding="utf8")!=content:
-    raise ValueError("Source or chart changed")
-print("PASS five source digests and 315 chart values checked against column positions")
+sys.path.insert(0,str(Path(__file__).parent))
+import intergrowth_prior as ip
+TOLERANCE=0.1  # the PDFs print one decimal; the paper rounds coefficients
+worst=0.0
+for code,title,equation in [
+ ("hc","Head Circumference","Head Circumference"),
+ ("ac","Abdominal Circumference","Abdominal Circumference"),
+ ("fl","Femur Length","Femur Length"),
+ ("bpd","Bi-Parietal Diameter","Biparietal Diameter"),
+ ("ofd","Occipito-Frontal Diameter","Occipitofrontal Diameter")]:
+    table=chart(code,title)
+    for week,values in table["rows"].items():
+        mean,sd=ip.size_moments(equation,float(week))
+        for score,value in zip(range(-3,4),values):
+            worst=max(worst,abs(mean+score*sd-value))
+if worst>=TOLERANCE:
+    raise ValueError(f"PDF differs from the equations by {worst:.4f} mm")
+print(f"PASS 315 z-score PDF values within {worst:.4f} mm of the equations (nothing written)")

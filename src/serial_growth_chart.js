@@ -1,1 +1,27 @@
-const serialChart={"Head circumference":{"source":"https://intergrowth21.com/sites/default/files/2023-01/grow_fetal-zs_hc_table.pdf","digest":"89a1d58147cff96760a6197dff66e065e4e96c5640d59f5def118fb073989a41","rows":{"18":[127.2,134.1,141.0,147.9,154.8,161.7,168.6],"23":[183.5,191.6,199.7,207.8,215.9,224.1,232.2],"28":[233.5,242.5,251.4,260.4,269.3,278.2,287.2],"30":[250.6,259.9,269.1,278.4,287.6,296.9,306.1],"32":[265.5,275.1,284.7,294.4,304.0,313.6,323.2],"34":[277.8,287.9,298.0,308.1,318.2,328.3,338.4],"36":[287.1,297.9,308.6,319.4,330.2,340.9,351.7],"38":[293.0,304.7,316.4,328.1,339.7,351.4,363.1],"40":[295.2,308.1,321.0,333.9,346.9,359.8,372.7]}},"Abdominal circumference":{"source":"https://intergrowth21.com/sites/default/files/2023-01/grow_fetal-zs_ac_table.pdf","digest":"480a13e97f139833c121e6e35e8eade060665f32e6bb9f5c79c048a99c7c949d","rows":{"18":[105.9,112.4,119.0,125.6,132.2,138.8,145.3],"23":[153.3,162.3,171.4,180.4,189.5,198.5,207.5],"28":[199.4,210.7,222.0,233.3,244.6,255.9,267.2],"30":[216.8,229.1,241.5,253.8,266.2,278.5,290.9],"32":[233.2,246.8,260.3,273.9,287.5,301.1,314.7],"34":[248.3,263.4,278.5,293.6,308.7,323.9,339.0],"36":[261.8,278.8,295.8,312.8,329.9,346.9,363.9],"38":[273.3,292.7,312.2,331.6,351.0,370.4,389.9],"40":[282.6,305.0,327.4,349.8,372.2,394.6,417.1]}},"Femur length":{"source":"https://intergrowth21.com/sites/default/files/2023-01/grow_fetal-zs_fl_table.pdf","digest":"9956981f3cc0057b72e550a92b84bcb99741b707c71a10edaabd523801cfa88e","rows":{"18":[20.4,22.1,23.8,25.5,27.2,28.9,30.6],"23":[33.7,35.6,37.5,39.4,41.3,43.1,45.0],"28":[44.9,47.0,49.2,51.3,53.4,55.5,57.7],"30":[48.8,51.0,53.3,55.5,57.8,60.0,62.2],"32":[52.3,54.7,57.1,59.5,61.8,64.2,66.6],"34":[55.5,58.0,60.5,63.1,65.6,68.1,70.7],"36":[58.2,61.0,63.7,66.4,69.1,71.8,74.6],"38":[60.6,63.5,66.5,69.4,72.4,75.3,78.3],"40":[62.5,65.7,68.9,72.1,75.4,78.6,81.8]}},"Biparietal diameter":{"source":"https://intergrowth21.com/sites/default/files/2023-01/grow_fetal-zs_bpd_table.pdf","digest":"343391b88048d279ef7644354580443a35bfc5eed35ebb926c334c8a581f3708","rows":{"18":[35.6,37.7,39.9,42.0,44.1,46.2,48.3],"23":[50.5,53.1,55.6,58.2,60.8,63.3,65.9],"28":[64.6,67.6,70.5,73.5,76.4,79.4,82.3],"30":[69.7,72.8,75.8,78.9,82.0,85.1,88.1],"32":[74.2,77.4,80.6,83.8,86.9,90.1,93.3],"34":[77.9,81.3,84.6,87.9,91.2,94.5,97.9],"36":[80.8,84.3,87.8,91.2,94.7,98.1,101.6],"38":[82.6,86.3,89.9,93.6,97.2,100.9,104.6],"40":[83.1,87.1,91.0,94.9,98.8,102.7,106.7]}},"Occipitofrontal diameter":{"source":"https://intergrowth21.com/sites/default/files/2023-01/grow_fetal-zs_ofd_table.pdf","digest":"760986f6d0699787ea7885e5095160eae6d0972cf8c64f347ec0d62def977d3a","rows":{"18":[44.3,46.8,49.3,51.9,54.4,56.9,59.4],"23":[63.9,67.1,70.2,73.3,76.4,79.6,82.7],"28":[80.8,84.5,88.1,91.8,95.5,99.1,102.8],"30":[86.4,90.3,94.1,98.0,101.9,105.8,109.7],"32":[91.0,95.2,99.3,103.5,107.6,111.7,115.9],"34":[94.6,99.1,103.6,108.0,112.5,117.0,121.4],"36":[97.0,101.9,106.8,111.6,116.5,121.4,126.3],"38":[97.9,103.4,108.8,114.2,119.7,125.1,130.6],"40":[97.2,103.4,109.6,115.8,122.0,128.2,134.4]}}};
+"use strict";
+// Millimetre equivalents of standardized scores -3 to +3 at the nine weeks the serial
+// laboratory uses, computed at load time from the INTERGROWTH-21st fetal size equations
+// (Papageorghiou et al., Lancet 2014;384:869-79, Table 2; src/intergrowth_size.js):
+// size = mean + score * SD. No published centile or z-score table is reproduced.
+// Releases up to 0.2.1 bundled 315 values copied from the University of Oxford z-score
+// PDFs here (reuse terms UNKNOWN); those copies agreed with these equations within
+// 0.07 mm (src/serial_growth_source.py re-checks that against the PDFs, network only).
+// In a page, load src/intergrowth_size.js before this file.
+const serialChart=(()=>{
+ const moments=typeof module!=="undefined"?require("./intergrowth_size").sizeMoments:sizeMoments;
+ const source="https://doi.org/10.1016/S0140-6736(14)61490-2";
+ const metrics={"Head circumference":"Head Circumference","Abdominal circumference":"Abdominal Circumference",
+   "Femur length":"Femur Length","Biparietal diameter":"Biparietal Diameter",
+   "Occipitofrontal diameter":"Occipitofrontal Diameter"};
+ const chart={};
+ for(const [name,equation] of Object.entries(metrics)){
+   const rows={};
+   for(const week of [18,23,28,30,32,34,36,38,40]){
+     const {mean,sd}=moments(equation,week);
+     rows[week]=[-3,-2,-1,0,1,2,3].map(score=>mean+score*sd);
+   }
+   chart[name]={source,equation,rows};
+ }
+ return chart;
+})();
+if(typeof module!=="undefined")module.exports={serialChart};

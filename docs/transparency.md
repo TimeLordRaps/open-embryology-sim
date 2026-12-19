@@ -100,7 +100,8 @@ bound into the receipt above. Anyone can rerun these checks:
   status and how to confirm it is in the licence register,
   `docs/grounding_sources.md` §15. No record-level dataset is bundled.
 - **INTERGROWTH-21st:** only the published equations are used; v0.3.0 removed
-  the copied Oxford centile tables (terms unverified). They can be fetched
+  the copied Oxford centile and z-score tables (terms unverified; `src/reference_data.js`
+  and `src/serial_growth_chart.js` now compute them from the equations). They can be fetched
   locally into a gitignored folder for comparison (`python -B fetch_sources.py`)
   and are never committed. The removed copy remains in git history and in
   earlier release assets.
