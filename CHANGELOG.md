@@ -2,6 +2,31 @@
 
 All notable changes to `open-embryology-sim` are documented in this file.
 
+## [0.3.0] - Unreleased
+
+Not yet released or tagged. At release, replace `Unreleased` with the date and set the same `date-released` in `CITATION.cff`.
+
+### Removed
+- **Copied INTERGROWTH-21st centile tables.** `src/reference_data.js` no longer bundles the 243 head circumference, abdominal circumference and femur length 10th/50th/90th centile values copied from the University of Oxford PDF tables, whose reuse terms are UNKNOWN. It computes the same rows at load time from the published equations (Papageorghiou et al., *Lancet* 2014, Table 2), which reproduce all 243 values within 0.0726 mm. Varied starting profiles and the pregnancy-page chart therefore use unrounded equation values; differences from the printed tables are below 0.073 mm. The old copy remains in git history and in the v0.1.0 to v0.2.1 release assets. `src/verify_reference.py` is replaced by the step below.
+
+### Added
+- **Optional table cross-check** (`fetch_sources.py`, `src/local_data.py`, `tests/intergrowth_tables_test.py`), following open-perinatal-sim: downloads the Oxford PDFs, checks their pinned SHA-256s, extracts the three centile columns, checks the extracted table's pinned digest and writes it to the gitignored `data/` folder. The test compares the equations with the tables and is a SKIP, never a PASS, when they are absent (`SIM_REQUIRE_LOCAL_DATA=1` makes it a FAIL in `tests/run_suite.py`).
+- **Licence register** (`docs/grounding_sources.md` §15) for every value bundled in `src/`: maternal haemoglobin centiles (Ohuma 2020, Table 3), umbilical venous flow centiles (Ozawa 2023, Tables 2–4), Ishiyama 2018 kidney summaries, derived fetal brain atlas statistics, and the atlas maps that `brain_weeks.py` reads at run time. Licences not recorded in the repository are marked UNKNOWN with how to confirm them.
+- Class **N** (numerical solver or precision gate) in the epistemic key of `docs/grounding_audit.md` and the README, matching `AGENTS.md` and `src/parameters.js`. Audit rows G13 to G16 cover `src/transport_bounds.py` and `src/early_crl_bounds.py`; G1a is marked partly closed (stages 13–18) and G6a addressed for crown-rump length.
+
+### Fixed
+- `sizeCentile` accepted inherited property names (`"toString"`, `"__proto__"`, `"valueOf"`, `"constructor"`) as centiles and returned NaN; it now accepts own keys only. `compareTable` reported a difference of 0 for an empty table or NaN cells; both are now refused. Python `size_z` read `True` as 1 mm; booleans are refused, as in JavaScript.
+- `sizeZ` / `size_z` refuse a z-score beyond ±6 with a message suggesting a units check (millimetres, not centimetres). `early_crl_bounds.stages_consistent_with` refuses a length far outside every stage band that would fit once converted, with the same hint.
+- `gaFromCrl(95)` dates to 105.40 days, past the CRL size equations' 105-day range. Above about 94.22 mm the size-equation cross-check SD, the SD disagreement and the dating envelope are now `null` instead of extrapolated (`sizeEquationsInRange: false`).
+- `docs/transparency.md`: no longer says "none bundled", "all rates are synthetic and dimensionless" (teaching pages show published means in mL/kg/min) or that every "clinic page" carries the disclaimer; the not-for-clinical-use banner is checked by `tests/disclaimer_visible_test.py`. "Clinic pack" is renamed "offline teaching pack" in the docs.
+
+### Changed
+- `src/transport_bounds.py`: the pO2 attribution (Rodesch 1992 / Jauniaux & Burton) is marked unverified (`attribution_status = "UNKNOWN"`); a reviewer recalls the values from Jauniaux et al. 2000, which could not be checked. The diffusivity and permeability low/high widths have no recorded source and are labelled class I; the pO2 widths are mean ± 1 SD (class T), not confidence intervals.
+- `src/embryo_volume_prior.py`: the 2–70 mm CRL operating range is labelled class I (no recorded source).
+- `src/allocation_worker.js` and `src/allocation_snapshot.js` were rebuilt; the worker embeds the equation module instead of the table text.
+- The evidence receipt is re-issued with verifier-standard pinned at `35a470129428b3622831b969dbdb9c276b762b19` (`requirements-evidence.txt`).
+- Version 0.3.0 in `pyproject.toml` and `CITATION.cff` (release date to be set at release).
+
 ## [0.2.1] - 2026-12-17
 
 - Apply the published [Rousian corrigendum](https://doi.org/10.1093/humrep/des135). At day 70 the age-fit estimate is 3.641 cm³, not 1.450 cm³. The nine sampled CRL-fed/age-fit ratios are 0.610–0.991; the old >2× divergence and the claimed CS23 agreement are withdrawn.

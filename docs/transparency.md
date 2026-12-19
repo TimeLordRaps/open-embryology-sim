@@ -57,10 +57,11 @@ Issued under [verifier-standard](https://github.com/TimeLordRaps/verifier)
 for the integration trial and disclosed as such).
 
 From v0.2.1 the receipt is issued only from a pinned environment:
-verifier-standard at commit `15ccd7ccf2ac35ab376a6d36568ea0a7e5a89012` of
-TimeLordRaps/verifier (`requirements-evidence.txt`; that commit is the head of
-an unmerged pull request, not a published release), CPython 3.12, and
-`cryptography` not installed. The receipt's mechanism digest depends on all
+verifier-standard at a pinned commit of TimeLordRaps/verifier
+(`requirements-evidence.txt`; for v0.3.0 commit
+`35a470129428b3622831b969dbdb9c276b762b19`, replacing v0.2.1's `15ccd7cc…`;
+both are commits of an unmerged pull request, not a published release),
+CPython 3.12, and `cryptography` not installed. The receipt's mechanism digest depends on all
 three, so `evidence.py` refuses to write a receipt elsewhere. Every pull
 request runs `python evidence.py --check`, which fails if any bound source or
 the receipt itself is stale or missing. The v0.2.0 receipt's mechanism digest
@@ -69,7 +70,7 @@ issuing environment remains unknown.
 
 | Evidence | Digest / result |
 |---|---|
-| Bounded synthetic evidence receipt (`verification-receipt.json`) | `6ef0e69478bf45f31af741375694f2d4f72878888fe4ae6796216b08005f7742` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
+| Bounded synthetic evidence receipt (`verification-receipt.json`) | `eaa58c0f8d96ff669f781a5ae0b53c113a4485611680b0b21b5bac441aba2304` — replay PASS, invariants PASS, channels/refinement/shards UNKNOWN (evidence absent, not failures) |
 | Generic-run receipt: stage pool tests | `e1563dfe8424c3976c082575a879151854d173e596e9acc1cd285d3add8ef370` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: stage network tests | `db7f65d8548203efffe8c9463eb69080bdeaabdba3cf68faebee6e84301f0416` — validate OK, reproduce CONTENT_IDENTICAL |
 | Generic-run receipt: tissue series tests | `0ded02009b5c2e6011fc6e3f289dc6d0289f18cfc3314f47dfbf7183644947fa` — validate OK, reproduce CONTENT_IDENTICAL |
