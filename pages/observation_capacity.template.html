@@ -3,6 +3,9 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#10232c;color:#eef6f4;max-width:1120px;padding:4vw;font:16px/1.55 system-ui}h1{font:clamp(34px,5vw,60px) Georgia;margin:12px 0}small,b,a,strong{color:#80e7d2}p{color:#c2d5d9}section{background:#19343e;padding:22px;margin:16px 0;border-radius:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}select,button{background:#10232c;color:inherit;padding:9px;border:1px solid #577782;border-radius:8px;font:inherit;width:100%}button{cursor:pointer}button:hover{border-color:#80e7d2}input{accent-color:#80e7d2}label{display:block}strong{display:block;font-size:32px}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid #37535e}#proof{color:#ffbc87}#options{display:grid;gap:10px}#options button{text-align:left} @media(max-width:600px){section{padding:14px}}
 </style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
 <small>OPEN EMBRYOLOGY SIM · SYNTHETIC REPORT LOGISTICS</small>
 <h1>Capacity planner</h1>
 <p>Can every report enter processing and reach the detector within 24 steps of request? Compare 32 resource combinations across 144 schedules. Each schedule has 211 reports.</p>

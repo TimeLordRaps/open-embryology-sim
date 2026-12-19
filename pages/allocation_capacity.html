@@ -12,6 +12,9 @@ th:first-child,td:first-child{text-align:left}tr:hover{background:#edf6f3}
 select,button{font:inherit;padding:.4rem}button{background:#164d4e;color:white;border:none;border-radius:5px}
 input{accent-color:#16655b;vertical-align:middle}
 </style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
 <small>OPEN EMBRYOLOGY SIM · SYNTHETIC LOGISTICS</small>
 <h1>What does a repeat scan buy?</h1>
 <p>Ten batches of eight simulated cases share a fixed allowance per batch. One slot buys a repeat of all three measurements. Unused slots expire. Cases already flagged by the earlier forecast keep their warning and use no repeat.</p>

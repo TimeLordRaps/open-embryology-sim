@@ -13,6 +13,9 @@ nav{display:flex;flex-wrap:wrap;gap:1rem}#chart{min-width:480px}
 .track:after{content:"";position:absolute;top:-3px;bottom:-3px;left:80%;border-left:2px dashed #743c19}
 .bar{background:#118179;height:100%;border-radius:4px}.line:first-child .bar{background:#344f6d}
 </style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
 <a href="allocation_cohort_replay.html">← Sampling across cohorts</a>
 <h1>When growth changes after a scan</h1>
 <p>All scenarios share the same first three simulated visits. After visit three, the growth rule changes for one interval while the forecast stays fixed. Each case contributes three measurements at the next visit. Synthetic research only.</p>

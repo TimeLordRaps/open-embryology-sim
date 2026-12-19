@@ -1,0 +1,82 @@
+name: Tutorial screenshots
+
+# The pictures in TUTORIAL.md are taken from the offline teaching pack in a real
+# browser, never drawn by hand (tools/tutorial_shots.py).
+# On a pull request this re-takes them and fails if any visible text or any
+# answer behind a picture differs from docs/tutorial/shots.json; it writes nothing.
+# On a push to a tutorial/** branch, or when run by hand, it first fills in what
+# needs the network or a browser, then commits it to that branch:
+#   1. src/early_crl_bands.js, the Carnegie stage 13-18 table, if it is not
+#      generated yet (needs scipy, python-docx and the pinned Santos supplement);
+#   2. the offline teaching pack (offline_bundle.py), so it carries that table;
+#   3. the pictures and docs/tutorial/shots.json.
+
+on:
+  pull_request:
+  push:
+    branches: ["tutorial/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Playwright and the reference page's Python
+        run: |
+          python -m pip install "playwright==1.66.1" scipy python-docx
+          python -m playwright install --with-deps chromium
+      - name: The reference table, the offline pack and the pictures match the code
+        run: |
+          python -B tools/reference_values.py check
+          python -B offline_bundle.py --check
+          python -B tools/tutorial_shots.py check
+          python -B tools/tutorial_shots.py capture --verify
+
+  capture:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install Playwright and the reference page's Python
+        run: |
+          python -m pip install "playwright==1.66.1" scipy python-docx
+          python -m playwright install --with-deps chromium
+      - name: Generate the stage 13-18 table if needed, rebuild the pack, take the pictures
+        run: |
+          python -B tools/reference_values.py check || python -B tools/reference_values.py write
+          python -B tools/reference_values.py check
+          python -B offline_bundle.py
+          python -B tools/tutorial_shots.py capture
+          python -B tools/tutorial_shots.py check
+          python -B tests/tutorial_shots_test.py
+      - name: Commit them to this branch
+        run: |
+          git add src/early_crl_bands.js offline docs/tutorial
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Generate the stage 13-18 table, rebuild the offline pack and re-take tutorial screenshots"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

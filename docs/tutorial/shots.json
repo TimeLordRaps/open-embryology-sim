@@ -1,0 +1,86 @@
+{
+ "schema": "open-embryology-sim.tutorial-shots.v1",
+ "taken": false,
+ "shots": [
+  {
+   "name": "01-pack-index",
+   "file": "img/01-pack-index.png",
+   "caption": "The offline teaching pack's start page, which the start file opens in your browser.",
+   "page": "offline/index.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  },
+  {
+   "name": "02-reference-form",
+   "file": "img/02-reference-form.png",
+   "caption": "The reference values page before a length is entered.",
+   "page": "offline/reference-offline.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  },
+  {
+   "name": "03-reference-result",
+   "file": "img/03-reference-result.png",
+   "caption": "Reference values for a crown-rump length of 30 mm.",
+   "page": "offline/reference-offline.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  },
+  {
+   "name": "04-pregnancy-timeline",
+   "file": "img/04-pregnancy-timeline.png",
+   "caption": "The pregnancy timeline exercise (fictional cases).",
+   "page": "offline/pregnancy-offline.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  },
+  {
+   "name": "05-serial-growth",
+   "file": "img/05-serial-growth.png",
+   "caption": "The serial growth laboratory (fictional cases).",
+   "page": "offline/serial_growth-offline.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  },
+  {
+   "name": "06-term-oxygen",
+   "file": "img/06-term-oxygen.png",
+   "caption": "Oxygen uptake at term (synthetic rates).",
+   "page": "offline/term_oxygen-offline.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  },
+  {
+   "name": "07-atlas-viewer",
+   "file": "img/07-atlas-viewer.png",
+   "caption": "The atlas viewer with no atlas file loaded (none is included).",
+   "page": "offline/stage_view-offline.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  },
+  {
+   "name": "08-anatomy-synthetic-replay",
+   "file": "img/08-anatomy-synthetic-replay.png",
+   "caption": "The anatomy studio's synthetic section replay (invented shapes).",
+   "page": "offline/anatomy-offline.html",
+   "page_sha256": null,
+   "png_sha256": null,
+   "visible_text": null,
+   "answers": []
+  }
+ ]
+}

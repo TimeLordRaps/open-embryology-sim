@@ -12,6 +12,11 @@ import re
 root = Path(__file__).resolve().parent.parent
 pages = root / 'pages'
 names = {p.name for p in pages.glob('*.html') if not p.name.startswith('.') and '.template.' not in p.name}
+# Large report pages that .gitignore keeps out of the download are not part of the site,
+# even when a local run has written one.
+ignored = {line.strip()[len('/pages/'):] for line in (root / '.gitignore').read_text(encoding='utf8').splitlines()
+           if line.strip().startswith('/pages/') and line.strip().endswith('.html')}
+names -= ignored
 written = {name for script in [*root.glob('src/*.py'), *root.glob('src/*.js')]
            for line in script.read_text(encoding='utf8').splitlines()
            if 'write_text' in line or 'writeFileSync' in line
