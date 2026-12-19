@@ -1,6 +1,6 @@
 # Grounding audit: confidence bounds, sample size, and demographic conditioning
 
-Baseline audit: after merge 41d68bb. Updated for the v0.2.1 corrections.
+Baseline audit: after merge 41d68bb. Updated for the v0.2.1 corrections and for v0.3.0.
 
 ## The standard proposed
 
@@ -28,25 +28,34 @@ of measurement that the source does not have.
 - **F** — interval exists but its width is a floor or assumption, not sampling.
 - **S** — scenario range across assumptions. Explicitly NOT an interval.
 - **I** — invented. No external source at all.
+- **N** — numerical solver or precision gate (tolerances, term limits, iteration
+  caps). Grounded by convergence or residual sweeps, not by an external source.
+  Used by `src/parameters.js` (`epistemicClass`) and `AGENTS.md`.
+
+None of T, F, S, I or N is an empirical confidence interval.
 
 ## Inventory of grounded or grounding-adjacent positions
 
 | ID | Position | Current | Class | What must improve |
 |---|---|---|---|---|
 | G1 | `src/intergrowth_prior.py` / `src/intergrowth_size.js` — INTERGROWTH-21st size means/SDs, 14–40 wk | SD equations, z-scores, `CENTILE_Z` | **B** | Nothing on the bound. But see G1a. |
-| G1a | Same, applied to Carnegie 13–23 specimens | `SIZE_RANGE = (14.0, 40.0)` vs Carnegie 13–23 | **BLOCKED** | Ranges do not overlap. This prior cannot set the scale of any specimen in the repo. Needs a source covering early embryonic weeks. |
-| G2 | `src/crl_dating.js` — crown-rump length dating, 58–105 d, 15–95 mm | Four equations, two SD equations | **B (weak)** | The two SD equations agree within 9%, which is itself a dispersion disagreement. Quoting a bound while the SDs differ by 9% needs that spread carried explicitly. |
-| G3 | `src/maternal.js` — maternal haemoglobin, weeks 14–40 | 10th/50th/90th percentiles, PMC7788439 Table 3 | **T** | Cohort is n=3,502 across 8 sites (`docs/grounding_sources.md` §11), but `src/maternal.js` holds centiles without per-week n or CI. Needs per-week n and CI extracted. |
-| G4 | `src/reference_data.js` — INTERGROWTH centile tables (HC, AC, FL) | 10/50/90 rows per week, digest-pinned | **T** | Same as G3: centiles without n. Reuse terms also unverified (`docs/grounding_sources.md` §2). |
+| G1a | Same, applied to Carnegie 13–23 specimens | `SIZE_RANGE = (14.0, 40.0)` vs Carnegie 13–23 | **Partly closed** (CS13–18 via G16, **B**); CS19–23 **BLOCKED** | INTERGROWTH still cannot set the scale of any specimen (ranges do not overlap, and the code refuses to extrapolate). `src/early_crl_bounds.py` bounds crown-rump length for stages 13–18 from Santos et al.; stages 19–23 still need an early-embryo source with values and dispersion. |
+| G2 | `src/crl_dating.js` — crown-rump length dating, 58–105 d, 15–95 mm | Four equations, two SD equations | **B (weak)** | The two SD equations agree within 9%, which is itself a dispersion disagreement. Quoting a bound while the SDs differ by 9% needs that spread carried explicitly. Above about 94.22 mm the dated age passes day 105, so the size-equation cross-check SD and the envelope are null there (never extrapolated). |
+| G3 | `src/maternal.js` — maternal haemoglobin, weeks 14–40 | 10th/50th/90th percentiles, PMC7788439 Table 3 | **T** | Cohort is n=3,502 across 8 sites (`docs/grounding_sources.md` §11), but `src/maternal.js` holds centiles without per-week n or CI. Needs per-week n and CI extracted. Licence of the bundled values UNKNOWN (`docs/grounding_sources.md` §15). |
+| G4 | `src/reference_data.js` — INTERGROWTH HC/AC/FL 10th/50th/90th rows | Computed at load time from the G1 equations (v0.3.0); no Oxford table bundled | **B** (as G1) | The copied Oxford table (class T, reuse terms unverified) was removed; it can be fetched into gitignored `data/` and compared with the equations (`fetch_sources.py`, `tests/intergrowth_tables_test.py`, SKIP when absent). The old copy remains in git history and earlier release assets. |
 | G5 | Table S1 physical scale, via `src/uva_chapter.py` + `tests/atlas_scale_reference_test.py` | Size mm, thickness µm, sections, spacing µm for 836/6524/9226 | **T** | One reconstruction per stage. n=1. No dispersion exists to derive. The 16.55 vs 15 µm gap on 836 is a source conflict, not noise. |
 | G6 | `src/stage_replicates.py` — Santos et al. eLife 88584 supp 2 | Per-stage mean **and sample SD**, `COUNTS={13:7,14:5,15:7,16:8,17:4,18:6}` | **B** | This is the best-positioned existing source: real SDs with real n. But n=4–8. LLN does not save it; see G6a. |
-| G6a | Same | SDs from n=4–8 | **F** | An SD estimated from 4 observations has very large sampling error. Any interval built on it must state the n and widen for it, or be labelled as a spread of a tiny sample. |
+| G6a | Same | SDs from n=4–8 | **B** for crown-rump length (via G16); **F** for other uses | An SD estimated from 4 observations has very large sampling error. For crown-rump length, `src/early_crl_bounds.py` now states n and widens for it (t-based mean CI, chi-square SD CI, prediction band for one embryo). Any other interval built on these SDs must do the same or stay labelled as the spread of a tiny sample. |
 | G7 | `src/regional_calibration.py` `_shrunk_estimate` | `±1.96 * post_sd`, `post_sd = local_sd / sqrt(n + 50)` | **F** | Three defects, see below. |
 | G8 | `src/regional_calibration.py` variance floor | `var = max(var, (0.05*global)**2)` | **F** | The comment is honest ("floor the spread … so intervals stay honest"). But a 5% floor is an assumption, and any interval at the floor is not a confidence statement. Must be labelled as a floor in the UI, never as a CI. |
 | G9 | `src/atlas_joint.py` three-scenario spread | "neither a continuous spacing bound nor a confidence interval" | **S** | Correctly disclaimed. Keep as scenario range. Do not upgrade to an interval. |
 | G10 | `src/parameters.js` — `priorStrength: 50`, `minCellCount: 20` | Justified in prose, dose-swept | **I** | Chosen constants, not measured. Fine as model choices; must never be presented as empirical. |
 | G11 | Exchange/uptake rates (e.g. loss 0.10/s, range 0.05–0.15) | Invented | **I** | No physiological calibration. Correctly labelled. |
-| G12 | `src/embryo_volume_prior.py` — Rousian et al. (2010) first-trimester EV equations (40–90 d) | Transcribed regression mean equations (`EPISTEMIC_CLASS = "T"`); local authorized loader | **T** | Needs residual SD and per-week `n` extracted before emitting intervals (`B`). |
+| G12 | `src/embryo_volume_prior.py` — Rousian et al. (2010) first-trimester EV equations (40–90 d) | Transcribed regression mean equations (`EPISTEMIC_CLASS = "T"`); local authorized loader | **T** | Needs residual SD and per-week `n` extracted before emitting intervals (`B`). The CRL operating range `CRL_MM_RANGE = (2.0, 70.0)` has no recorded source (`CRL_MM_RANGE_CLASS = "I"`); the CRL span of Rousian's embryos is UNKNOWN here. |
+| G13 | `src/transport_bounds.py` — intervillous pO2, 8–10 and 12–13 weeks | 17.9 ± 6.9 and 60.7 ± 8.5 mmHg, mean ± 1 SD | **T**; attribution **UNKNOWN** | Recorded as Rodesch et al. (1992) / Jauniaux & Burton. A reviewer recalls these exact values from Jauniaux et al. 2000 (*Am J Pathol*); the paper could not be reached, so the attribution is flagged unverified (`attribution_status = "UNKNOWN"`), not changed. Needs the source table and its n (`docs/grounding_sources.md` §8). |
+| G14 | `src/transport_bounds.py` — low/high widths for O2 diffusivity (1.0e-9–2.5e-9 m²/s) and interface permeability (1.0e-5–6.0e-5 m/s) | Nominals attributed to Chernyavsky et al. (2010) / Pearce et al. (2016); widths unattributed | **I** (`width_class = "I"`) | No source is recorded for either width. Needs published ranges with their basis, or stays a stated model choice. |
+| G15 | `src/transport_bounds.py` — Damköhler number and dimensionless residence time envelopes | Scenario envelopes built from G13 and G14 (`EPISTEMIC_CLASS = "S"`) | **S** | A scenario range across assumptions, not an interval. Inherits G13's unverified attribution and G14's unsourced widths. |
+| G16 | `src/early_crl_bounds.py` — crown-rump length, Carnegie stages 13–18 (Santos et al., eLife 88584, supp. 2) | Per-stage n, t-based 95% CI for the mean, chi-square 95% CI for the SD, 95% prediction band (`EPISTEMIC_CLASS = "B"`) | **B** | Partly closes G1a and addresses G6a for this measurement. Fixed specimens, one collection, normality assumed with n as low as 2; stages 19–23 uncovered. |
 
 ## Detailed findings
 
@@ -99,6 +108,10 @@ which is correct behaviour.
 Consequence: **the repo's one genuinely bound-bearing size source cannot ground
 its own specimens.** Any physical-scale grounding must come from an early-embryo
 source, and that source must publish both values and dispersion.
+
+*Update (v0.2.1/v0.3.0):* `src/early_crl_bounds.py` (G16) now bounds crown-rump
+length for Carnegie stages 13–18 from Santos et al. (per-stage n, small-sample
+intervals), which partly closes this gap. Stages 19–23 remain uncovered.
 
 ### G2 — carry the SD disagreement, not just the mean
 
@@ -195,7 +208,7 @@ its terms permit reuse.
 2. **Fix G7/G8 interval honesty.** Carry within-cell dispersion and effective n;
    label floored intervals as floors.
 3. **Propagate G2's 9% SD disagreement** into the dating interval.
-4. **Close G1a** with an early-embryo source, only once its terms are verified.
+4. **Close the rest of G1a** (stages 19–23) with an early-embryo source, only once its terms are verified. Stages 13–18 are covered by G16.
 5. **Add demographic strata** to `ScreeningCell` only when a real bound-bearing
    aggregate source is adopted. Do not extend the schema ahead of evidence —
    an unused `region` field with no data behind it is the same over-claim in a

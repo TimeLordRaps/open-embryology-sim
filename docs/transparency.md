@@ -20,19 +20,28 @@ Carnegie-stage atlas specimens (stages 13–23), with:
 
 - an interactive anatomy viewer over segmented atlas grids;
 - closed-pool and joint-pool exchange/uptake solvers on tissue contact graphs;
-- fictional-case clinic exercises (pregnancy timeline, serial growth, surge
-  and capacity planning, supply desk) distributed as single-file offline pages;
+- fictional-case teaching exercises (pregnancy timeline, serial growth, surge
+  and capacity planning, supply desk) distributed as single-file pages in the
+  offline teaching pack (`offline/`);
 - a regional calibration layer that fits region-specific growth multipliers
   from aggregate screening summaries with shrinkage toward a global prior.
 
 ## What this is not
 
 - **Not a medical device.** No diagnosis, dosing, treatment, or administration
-  decisions. Every clinic page carries this disclaimer.
+  decisions. Every page in `pages/` and every page of the offline teaching pack
+  in `offline/` shows a not-for-clinical-use banner; `tests/disclaimer_visible_test.py`
+  checks that the banner is present and visible on each of them.
 - **Not clinically validated.** Biological validation: NOT_ESTABLISHED.
   Clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN.
-- **Not fitted to patient data.** All rates are synthetic and dimensionless.
-  No patient-level data of any kind is collected, stored, or transmitted.
+- **Not fitted to patient data.** The simulation's exchange and uptake rates
+  are synthetic and dimensionless. Some teaching pages also display published
+  population summaries in physical units for comparison: the term-oxygen page
+  shows published mean umbilical flow and oxygen uptake (mL/kg/min,
+  mmol/kg/min), and the gestation-flow page shows published umbilical venous
+  flow centiles (mL/min and mL/kg/min). These are summary statistics from the
+  cited studies, not fitted to any patient. No patient-level data of any kind
+  is collected, stored, or transmitted.
 - **Not a substitute** for local protocols, specialist referral, or clinical
   judgment.
 
@@ -81,10 +90,23 @@ bound into the receipt above. Anyone can rerun these checks:
 - **Atlas specimens:** de Bakker et al. (2016) Carnegie reconstructions,
   CC BY-NC-ND 4.0. **No atlas files are included in this repository.**
   Users supply their own authorized copies locally. See `anatomy_sources.md`.
-- **External grounding candidates** (none bundled): see
+- **Published summary values bundled in `src/`:** a small number of
+  published aggregate values are bundled: maternal haemoglobin centiles
+  (Ohuma et al. 2020), umbilical venous flow centiles (Ozawa et al. 2023),
+  kidney collecting-system summaries (Ishiyama et al. 2018, CC BY 4.0 as
+  recorded), and derived statistics of a public fetal brain atlas (no maps).
+  Several of these have licence terms that are still UNKNOWN; each one's
+  status and how to confirm it is in the licence register,
+  `docs/grounding_sources.md` §15. No record-level dataset is bundled.
+- **INTERGROWTH-21st:** only the published equations are used; v0.3.0 removed
+  the copied Oxford centile tables (terms unverified). They can be fetched
+  locally into a gitignored folder for comparison (`python -B fetch_sources.py`)
+  and are never committed. The removed copy remains in git history and in
+  earlier release assets.
+- **External grounding candidates** (not bundled): see
   `docs/grounding_sources.md` for verified access terms — LSHTM SSA
-  harmonised pipeline (MIT code; records governed), INTERGROWTH-21st
-  standards (terms unverified), PRISMA (governed), DHS (registered access).
+  harmonised pipeline (MIT code; records governed), PRISMA (governed), DHS
+  (registered access).
 - **Screening intake (regional calibration):** aggregate summaries only,
   minimum-count suppression (cells with n < 20 are never fitted), no
   patient-level records by design. Aggregation is designed to be

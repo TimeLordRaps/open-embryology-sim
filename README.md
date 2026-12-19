@@ -12,11 +12,13 @@ it is not a certification and not biological or clinical validation.
 > **Intended home: in-browser on [claimgarden.com](https://claimgarden.com).**
 > The ClaimGarden listing is in preparation. This repository and the
 > [latest release](https://github.com/TimeLordRaps/open-embryology-sim/releases/latest)
-> (including the 1.2 MB offline clinic pack) are made freely available ahead
+> (including the 1.2 MB offline teaching pack) are made freely available ahead
 > of that listing, in case some good comes from it sooner. Everything runs
 > locally in your browser — no account, server, or install required.
 
-> **Honest boundary.** All rates are synthetic and dimensionless. Results are
+> **Honest boundary.** Simulation rates are synthetic and dimensionless; the
+> few published reference values shown on teaching pages (for example umbilical
+> flow in mL/kg/min) are population summaries from cited studies. Results are
 > numerical identities on scenarios, not measured metabolism. Biological and
 > clinical validation are **NOT_ESTABLISHED**; physical validation is
 > **UNKNOWN**. Nothing here supports diagnosis, dosing, treatment, or
@@ -148,7 +150,7 @@ workflow.
 
 - [STAGE_3512.md](STAGE_3512.md) — atlas viewer methods, numerical results, limitations.
 - [anatomy_sources.md](anatomy_sources.md) — anatomy source registry and licensing.
-- [docs/grounding_audit.md](docs/grounding_audit.md) — epistemic classification (`B/T/F/S/I`) and open grounding gaps.
+- [docs/grounding_audit.md](docs/grounding_audit.md) — epistemic classification (`B/T/F/S/I/N`) and open grounding gaps.
 - [docs/grounding_sources.md](docs/grounding_sources.md) — candidate external sources and verified access terms.
 - [docs/transparency.md](docs/transparency.md) — public disclosure, verification receipts, and known limitations.
 - [docs/scenarios.md](docs/scenarios.md) — archived versioned scenario notes.
