@@ -1,0 +1,315 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "open-x-sims.embryo-handoff/1.0.0",
+ "title": "Embryo handoff record, version 1.0.0",
+ "description": "Written by open-embryology-sim at its last modelled Carnegie stage and read by later-stage simulators. Units: days since the last menstrual period; millimetres. See docs/handoff.md for the compatibility rule. Orderings, statuses that need a window and when from_length may be null are checked by handoff_record.check_record, which readers apply after this schema.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "contract",
+  "version",
+  "producer",
+  "carnegie_stage",
+  "gestational_age_days_lmp",
+  "length_mm",
+  "milestones",
+  "epistemic",
+  "not_claimed"
+ ],
+ "properties": {
+  "contract": {
+   "const": "open-x-sims.embryo-handoff"
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^1\\.0\\.(0|[1-9][0-9]*)$(?![\\s\\S])"
+  },
+  "producer": {
+   "type": "object",
+   "required": [
+    "repository",
+    "version",
+    "module"
+   ],
+   "properties": {
+    "repository": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "[!-~]"
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "[!-~]"
+    },
+    "module": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "[!-~]"
+    }
+   },
+   "additionalProperties": false
+  },
+  "carnegie_stage": {
+   "type": "integer",
+   "minimum": 10,
+   "maximum": 23
+  },
+  "gestational_age_days_lmp": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "printed_envelope",
+    "printed",
+    "from_length",
+    "convention"
+   ],
+   "properties": {
+    "printed_envelope": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "printed": {
+     "type": "object",
+     "required": [
+      "orahilly1987_point",
+      "nmhm_range"
+     ],
+     "properties": {
+      "orahilly1987_point": {
+       "type": "number",
+       "minimum": 0
+      },
+      "nmhm_range": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     },
+     "additionalProperties": false
+    },
+    "from_length": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "at_length_min": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[days since LMP, SD in days] at that end of the stage's length range"
+      },
+      "at_length_max": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 2,
+       "maxItems": 2,
+       "description": "[days since LMP, SD in days] at that end of the stage's length range"
+      },
+      "range_with_1_96_sd": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "overlaps_printed_envelope": {
+       "type": "boolean"
+      }
+     },
+     "additionalProperties": false,
+     "required": [
+      "at_length_min",
+      "at_length_max",
+      "range_with_1_96_sd",
+      "overlaps_printed_envelope"
+     ]
+    },
+    "convention": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "[!-~]"
+    }
+   }
+  },
+  "length_mm": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "stage_range",
+    "specimen",
+    "measure"
+   ],
+   "properties": {
+    "stage_range": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "specimen": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "exclusiveMinimum": 0
+    },
+    "measure": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "[!-~]"
+    }
+   }
+  },
+  "milestones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "label",
+     "normal_window_stages",
+     "reference_status",
+     "observed_status",
+     "source",
+     "source_n"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z_]+$(?![\\s\\S])",
+      "minLength": 1
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "[!-~]"
+     },
+     "normal_window_stages": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 23
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "reference_status": {
+      "enum": [
+       "expected_not_yet",
+       "within_normal_window",
+       "expected_complete",
+       "after_embryonic_period"
+      ]
+     },
+     "observed_status": {
+      "enum": [
+       "on_time",
+       "not_late_so_far",
+       "complete_timing_unknown",
+       "late",
+       "not_modelled"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "[!-~]"
+     },
+     "source_n": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "[!-~]"
+     }
+    }
+   },
+   "minItems": 1,
+   "uniqueItems": true
+  },
+  "epistemic": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "printed_ages",
+    "lmp_offset",
+    "length_dating",
+    "biological_validation",
+    "clinical_validation"
+   ],
+   "properties": {
+    "printed_ages": {
+     "enum": [
+      "B",
+      "T",
+      "F",
+      "S",
+      "I",
+      "N"
+     ]
+    },
+    "lmp_offset": {
+     "enum": [
+      "B",
+      "T",
+      "F",
+      "S",
+      "I",
+      "N"
+     ]
+    },
+    "length_dating": {
+     "enum": [
+      "B",
+      "T",
+      "F",
+      "S",
+      "I",
+      "N"
+     ]
+    },
+    "biological_validation": {
+     "const": "NOT_ESTABLISHED"
+    },
+    "clinical_validation": {
+     "const": "NOT_ESTABLISHED"
+    }
+   }
+  },
+  "not_claimed": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "[!-~]"
+   },
+   "minItems": 1,
+   "uniqueItems": true
+  }
+ }
+}
