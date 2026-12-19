@@ -38,6 +38,9 @@ figure{margin:0;flex:2 1 480px;position:relative;background:radial-gradient(#244
 #pathCanvas,#demoPathCanvas{cursor:default;touch-action:auto;border-radius:10px;height:auto}
 #pathScene output,#demoPathScene output{display:block;font-variant-numeric:tabular-nums}
 </style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
 <nav><strong>Open Embryology Sim</strong><a href="section_view.html">Section sampling</a><a href="label_stack.html">Label sections</a><a href="pregnancy.html">Pregnancy timeline</a><a href="research.html">Sandbox</a><a href="kidney.html">Kidney replay</a></nav>
 <div id="mode"><button id="illustrate" aria-pressed="true">Illustration</button>
 <button id="reconstruct" aria-pressed="false">Local reconstruction</button>
@@ -57,7 +60,7 @@ figure{margin:0;flex:2 1 480px;position:relative;background:radial-gradient(#244
 <p>At the cut plane the selected region takes priority over overlapping shapes.</p>
 <button id="reset">Reset view</button></aside></main>
 <footer><label>Shape progression · synthetic <output id="phase"></output><input id="time" type="range" value="65"></label><button id="play">Play</button></footer>
-<p>Source · <a href="anatomy.js">Procedural geometry</a>. The slider changes curvature, scale and limb extension. Biological timing and physiological requirements remain unknown.</p>
+<p>Source · <a href="../src/anatomy.js">Procedural geometry</a>. The slider changes curvature, scale and limb extension. Biological timing and physiological requirements remain unknown.</p>
 <div id="gapDemo">
 <h2>Two possible interiors</h2>
 <p>Both synthetic stacks have identical end faces. Reveal the interior to see when a continuous path can be established or ruled out. These invented shapes are independent of the embryo illustration.</p>
@@ -114,7 +117,7 @@ figure{margin:0;flex:2 1 480px;position:relative;background:radial-gradient(#244
 <button id="middleSave" type="button">Save measurement record</button>
 </div></div></details>
 <input type="file" id="file" aria-label="Local packed stack or Amira label volume" accept=".oes,.am">
-<p id="status" role="status">See <a href="anatomy_sources.md">stack preparation</a>.</p>
+<p id="status" role="status">See <a href="../anatomy_sources.md">stack preparation</a>.</p>
 <div id="viewer" hidden>
 <label>Label number <select id="label"></select></label><output id="count"></output><p id="cursorScore"></p>
 <details id="sectionTrial">

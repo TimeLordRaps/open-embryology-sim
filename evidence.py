@@ -304,8 +304,30 @@ def stale_receipt_problems(receipt: dict, root: Path = ROOT) -> list[str]:
     return problems
 
 
+USAGE = """usage: python -B evidence.py [--check | --allow-unpinned | --help]
+
+Writes or checks verification-receipt.json: bounded synthetic numerical evidence,
+not certification and not biological or clinical validation.
+
+  --check           check that the committed receipt still matches the sources
+                    (standard library only; works without verifier-standard)
+  (no option)       write a new receipt; needs verifier-standard 2.x, which is not on
+                    PyPI yet (pip install -r requirements-evidence.txt), CPython 3.12
+                    and no `cryptography`, so that CI can rebuild it byte for byte
+  --allow-unpinned  write one outside that environment, for a local experiment only
+  --help            show this message
+"""
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
+    if "--help" in args or "-h" in args:
+        print(USAGE, end="")
+        return 0
+    unknown = [a for a in args if a not in ("--check", "--allow-unpinned")]
+    if unknown:
+        print(f"unknown option: {' '.join(unknown)}\n{USAGE}", end="", file=sys.stderr)
+        return 2
     if "--check" in args:
         try:
             problems = stale_receipt_problems(load_receipt())
@@ -316,7 +338,13 @@ def main(argv: list[str] | None = None) -> int:
         if not problems:
             print("receipt current:", len(SOURCE_FILES), "bound sources match")
         return 1 if problems else 0
-    env = issuer_environment_problems()
+    try:
+        env = issuer_environment_problems()
+    except ImportError:
+        print("Writing a receipt needs verifier-standard 2.x, which is not installed (it is not on PyPI yet):\n"
+              "  pip install -r requirements-evidence.txt\n"
+              "To check the committed receipt without it, run: python -B evidence.py --check", file=sys.stderr)
+        return 2
     if env and "--allow-unpinned" not in args:
         for problem in env:
             print("REFUSED", problem)

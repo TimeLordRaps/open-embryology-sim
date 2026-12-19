@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>Reference values for a crown-rump length · Open Embryology Sim</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:clamp(14px,3vw,36px);font:16px/1.55 system-ui,sans-serif;color:#14202b;background:#f7f9fb}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;border-bottom:1px solid #c9d4de;padding-bottom:10px;margin-bottom:6px}a{color:#0b5c8a}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:18px 0 8px}h2{font-size:24px;margin:22px 0 6px}h3{font-size:19px;margin:0 0 8px}
+form{display:flex;flex-wrap:wrap;align-items:end;gap:12px;background:#fff;border:1px solid #c9d4de;border-radius:10px;padding:16px;margin:14px 0}
+label{display:grid;gap:4px;font-weight:600}input{font:inherit;padding:8px 10px;width:12em;border:1px solid #7d8f9f;border-radius:6px}
+button{font:inherit;padding:9px 16px;border:0;border-radius:6px;background:#0b5c8a;color:#fff;cursor:pointer}
+section{background:#fff;border:1px solid #c9d4de;border-radius:10px;padding:16px;margin:14px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #dde5ec;padding:7px 8px;text-align:left;vertical-align:top}
+thead th{background:#eef3f7}th[scope=row]{width:38%;font-weight:600}tr.holds td{background:#e6f4ea}
+.explain{color:#3b4a57;font-size:15px;margin:10px 0 0}.refused{color:#7a3b00;background:#fff4e5;border-left:4px solid #c26a00;padding:8px 12px;margin:6px 0}
+.hint{color:#3b4a57}footer{color:#3b4a57;font-size:14px;margin-top:24px;border-top:1px solid #c9d4de;padding-top:10px}
+</style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<nav><a href="index.html">Neonatal supply exercise</a><a href="pregnancy.html">Pregnancy timeline</a><a href="stage_view.html">Atlas viewer</a><a href="anatomy.html">Anatomy studio</a></nav>
+<h1>Reference values for a crown-rump length</h1>
+<p>Type an embryo's crown-rump length in millimetres. The page shows, from published sources already in this repository: the gestational age it implies (INTERGROWTH-21st) with its 95% range, two estimates of embryonic volume, and the crown-rump length of fixed embryos at Carnegie stages 13 to 18 with the number of embryos behind each. Values outside a source's range are refused in words, never extrapolated. Everything runs in this browser; nothing is sent anywhere.</p>
+<form id="reference-form" autocomplete="off">
+<label for="crl">Crown-rump length (mm)<input id="crl" name="crl" type="text" inputmode="decimal" placeholder="for example 30"></label>
+<button id="show" type="submit">Show reference values</button>
+</form>
+<div id="reference-out" aria-live="polite"><p class="hint">No length entered yet. The dating equation covers 15 to 95 mm; the volume equations cover narrower ranges, stated with each result.</p></div>
+<footer>
+<p>How to read the ranges: a <b>reference range</b> (centile range) describes the spread of a population; a <b>confidence interval</b> (CI) says where a true mean or SD lies given the sample; a <b>range for one more embryo</b> (prediction band) says where one new value would fall. Classes follow <a href="../docs/grounding_audit.md">the grounding audit</a>: B has a published spread and n, T is a transcribed value with no spread, and S, F and I are never shown as confidence intervals.</p>
+<p>Sources: Papageorghiou et al., Ultrasound Obstet Gynecol 2014;44:641-8 (<code>src/crl_dating.js</code>); Rousian et al., Hum Reprod 2010, age equation as corrected in 2012 (<code>src/embryo_volume_prior.py</code>); Santos et al., eLife 88584, supplementary file 2 (<code>src/early_crl_bounds.py</code>, <a href="../docs/early_crl_bounds.md">method</a>). See <a href="../TUTORIAL.md">the tutorial</a> for a worked example.</p>
+</footer>
+<script src="../src/crl_dating.js"></script>
+<script src="../src/early_crl_bands.js"></script>
+<script src="../src/embryo_reference.js"></script>
+<script src="../src/reference_view.js"></script>
