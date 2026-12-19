@@ -87,3 +87,18 @@ const outside=renderReference("100",computeReference("100",dating,stand));
 assert.match(outside,/No date is given/);assert.match(outside,/No volume from length/);
 assert.match(renderReference("30",computeReference("30",dating,stand)),/no interval is given/);
 console.log("PASS reference page: dating equals crl_dating.js in 15-95 mm and is refused outside, volumes in range only, n shown, every value escaped");
+
+// A range for one more embryo that reaches below 0 mm (CS14 has n = 3) is shown as
+// "below 0" with a note, never as a negative length.
+{
+ const neg={...stand,stages:stand.stages.map((s,i)=>i===1?{...s,prediction:[-2.62,19.34]}:s)};
+ const html=renderReference("30",computeReference("30",dating,neg));
+ assert.ok(!/>-2\.62/.test(html) && !/-2\.62 to/.test(html),"no negative length printed");
+ assert.ok(/below 0\* to 19\.34/.test(html),"shown as below 0*");
+ assert.ok(/A lower end below 0 mm is not a possible length/.test(html),"with its note");
+ if(earlyCrlBands){
+  const real=renderReference("30",computeReference("30",dating,earlyCrlBands));
+  assert.ok(!/<td>-\d/.test(real) && !/>-\d+\.\d+ to/.test(real),"the generated table prints no negative length");
+ }
+}
+console.log("PASS reference page: a range below 0 mm is shown as below 0");

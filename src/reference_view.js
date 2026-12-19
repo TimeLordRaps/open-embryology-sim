@@ -39,9 +39,9 @@ function renderReference(typed,result){
   parts.push('<table class="bands"><thead><tr><th scope="col">Stage</th><th scope="col">Embryos measured (n)</th><th scope="col">Mean (mm)</th>'+
    '<th scope="col">95% range for one more embryo (mm)</th><th scope="col">95% CI for the mean (mm)</th><th scope="col">95% CI for the SD (mm)</th><th scope="col">Holds '+esc(r.mm)+' mm?</th></tr></thead><tbody>');
   for(const row of s.rows)parts.push('<tr'+(row.containsLength?' class="holds"':'')+'><td>CS'+esc(row.stage)+'</td><td>'+esc(row.n)+' of '+esc(row.embryos)+'</td><td>'+num(row.mean,2)+
-   '</td><td>'+num(row.prediction[0],2)+' to '+num(row.prediction[1],2)+'</td><td>'+num(row.meanCi[0],2)+' to '+num(row.meanCi[1],2)+
+   '</td><td>'+(row.prediction[0]<0?'below 0* ':num(row.prediction[0],2)+' ')+'to '+num(row.prediction[1],2)+'</td><td>'+num(row.meanCi[0],2)+' to '+num(row.meanCi[1],2)+
    '</td><td>'+num(row.sdCi[0],2)+' to '+num(row.sdCi[1],2)+'</td><td>'+(row.containsLength?'yes':'no')+'</td></tr>');
-  parts.push('</tbody></table><p class="explain">Santos et al. (eLife 88584): 2 to 8 embryos per stage, so every interval is wide on purpose (t and chi-square intervals for small n; with n = 4 the range for one more embryo is about 1.8 times as wide as mean ± 1.96 SD). These are <b>fixed specimens</b>: fixation shrinks tissue, so they are not ultrasound lengths. "Holds" lists the stages whose range for one more embryo contains the length; it is <b>not a staging method</b>. Stages '+
+  parts.push('</tbody></table><p class="explain">Santos et al. (eLife 88584): 2 to 8 embryos per stage, so every interval is wide on purpose (t and chi-square intervals for small n; with n = 4 the range for one more embryo is about 1.8 times as wide as mean ± 1.96 SD). * A lower end below 0 mm is not a possible length: with so few embryos the range is wider than the data can support, so it is shown as "below 0", not as a number. These are <b>fixed specimens</b>: fixation shrinks tissue, so they are not ultrasound lengths. "Holds" lists the stages whose range for one more embryo contains the length; it is <b>not a staging method</b>. Stages '+
    esc(s.uncovered[0])+' to '+esc(s.uncovered[s.uncovered.length-1])+' have no length source here: UNKNOWN.</p>');
  }
  parts.push('</section>');
