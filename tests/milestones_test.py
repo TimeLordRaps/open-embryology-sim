@@ -33,3 +33,17 @@ for x in m.MILESTONES:
     if x.window:
         assert 1 <= x.window[0] <= x.window[1] <= 23
 print(f"PASS milestones_test: {len(m.MILESTONES)} milestones, statuses and guards")
+
+# Review 2026-12-19: a value for a milestone completed after stage 23 is still checked.
+import milestones as _m  # noqa: E402
+late = next(m for m in _m.MILESTONES if m.window is None)
+for bad_value in ("garbage", 99, 0, True):
+    try:
+        _m.observed_status(late, 23, bad_value)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(f"observed {bad_value!r} accepted for {late.id}")
+assert _m.observed_status(late, 23, "not_complete") == "not_modelled"
+assert _m.observed_status(late, 23, 20) == "not_modelled"
+print("PASS milestones_test: observed values are checked for milestones after the embryonic period")

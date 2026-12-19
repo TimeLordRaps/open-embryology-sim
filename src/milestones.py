@@ -97,6 +97,10 @@ def observed_status(milestone: Milestone, stage: int, observed: int | str | None
     _stage(stage, "stage")
     if observed is None:
         return "not_modelled"
+    if observed != "not_complete":  # check the value before any shortcut, so a typo is never passed through
+        _stage(observed, "observed completion stage")
+        if observed > stage:
+            raise ValueError("completion cannot be observed after the record's own stage")
     if milestone.window is None:
         # Completion is after stage 23; anything seen inside the embryonic period
         # is outside what the sources describe, and nothing is called late.
@@ -104,9 +108,6 @@ def observed_status(milestone: Milestone, stage: int, observed: int | str | None
     last = milestone.window[1]
     if observed == "not_complete":
         return "late" if stage > last else "on_time"
-    _stage(observed, "observed completion stage")
-    if observed > stage:
-        raise ValueError("completion cannot be observed after the record's own stage")
     return "on_time" if observed <= last else "late"
 
 

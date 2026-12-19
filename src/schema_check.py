@@ -2,7 +2,9 @@
 
 Supports: type (incl. lists of types), required, properties,
 additionalProperties (bool), items, enum, const, minimum, maximum, minItems,
-maxItems, pattern. Returns a list of problems; empty means valid.
+maxItems, pattern (searched, as JSON Schema specifies, with ASCII classes). Any
+other keyword raises SchemaError rather than being ignored. Returns a list of
+problems; empty means valid.
 """
 from __future__ import annotations
 
@@ -20,7 +22,21 @@ _TYPES = {
 }
 
 
+KEYWORDS = {"type", "required", "properties", "additionalProperties", "items", "enum", "const", "minimum",
+            "maximum", "minItems", "maxItems", "pattern"}
+ANNOTATIONS = {"$schema", "$id", "$comment", "title", "description", "examples", "default"}
+
+
+class SchemaError(ValueError):
+    """The schema uses something this checker does not implement (never silently ignored)."""
+
+
 def check(value, schema: dict, where: str = "$") -> list[str]:
+    unknown = set(schema) - KEYWORDS - ANNOTATIONS
+    if unknown:
+        raise SchemaError(f"schema at {where} uses keywords this checker does not implement: {sorted(unknown)}")
+    if "additionalProperties" in schema and not isinstance(schema["additionalProperties"], bool):
+        raise SchemaError(f"schema at {where}: only boolean additionalProperties is implemented")
     out: list[str] = []
     t = schema.get("type")
     if t is not None:
@@ -36,7 +52,8 @@ def check(value, schema: dict, where: str = "$") -> list[str]:
             out.append(f"{where}: {value} < {schema['minimum']}")
         if "maximum" in schema and value > schema["maximum"]:
             out.append(f"{where}: {value} > {schema['maximum']}")
-    if isinstance(value, str) and "pattern" in schema and not re.fullmatch(schema["pattern"], value):
+    # JSON Schema patterns match anywhere unless anchored (re.search); ASCII so \d is 0-9 only.
+    if isinstance(value, str) and "pattern" in schema and not re.search(schema["pattern"], value, re.ASCII):
         out.append(f"{where}: {value!r} does not match {schema['pattern']}")
     if isinstance(value, list):
         if "minItems" in schema and len(value) < schema["minItems"]:

@@ -12,7 +12,7 @@ Two independent routes, reported side by side, never merged into one number:
 2. **Length dating.** The stage's printed length range is put through the
    INTERGROWTH-21st crown-rump-length dating equation (Papageorghiou et al.
    2014; the same equation as src/crl_dating.js), which open-perinatal-sim also
-   uses. This is only defined for 15-95 mm, so only stages 18-23 are covered.
+   uses. This is only defined for 15-95 mm, so only stages 19-23 are covered.
    Class I as a mapping: the stage lengths are greatest lengths of fixed
    specimens (shrunk by fixation, measured by caliper), not ultrasound CRLs of
    living embryos, so this route says what age a living embryo of that length

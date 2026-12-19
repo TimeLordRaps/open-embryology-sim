@@ -19,7 +19,9 @@ sys.path.insert(0, str(ROOT / "src"))
 import handoff_record as hr  # noqa: E402
 import schema_check  # noqa: E402
 
-SCHEMA_PINS = {"1.0.0": "a842b4766daa7d5863257d4084619c3c25754e31cd5fe85732f5299a80c5ee80"}
+# 1.0.0 was amended once before any release (2026-12-19 review: anchored patterns,
+# required disclosures, closed nested objects). No 1.0.0 record had been published.
+SCHEMA_PINS = {"1.0.0": "5c4e5a56b70cdc1b701a7b3dcc5b48cb92d4c4b3a4f2bffbd2694f6d260e58f2"}
 
 schema_bytes = hr.SCHEMA_PATH.read_bytes()
 schema = json.loads(schema_bytes)
@@ -78,5 +80,71 @@ else:
 for broken in (dict(record, carnegie_stage=24), dict(record, contract="other"),
                {k: v for k, v in record.items() if k != "milestones"}):
     assert schema_check.check(broken, schema), "schema accepted a broken record"
+# Review 2026-12-19: anchored patterns, required disclosures, closed nested objects.
+def bad(rec):
+    return bool(schema_check.check(rec, schema))
+
+
+def edit(path, value):
+    rec = json.loads(json.dumps(record))
+    node = rec
+    for k in path[:-1]:
+        node = node[k]
+    node[path[-1]] = value
+    return rec
+
+
+for v in ("21.0.7-rc", "1.0.7-rc", "x1.0.0", "1.0.01", "1.0.\u0663", "1.1.0"):
+    assert bad(edit(["version"], v)), f"version {v!r} accepted"
+assert not bad(edit(["version"], "1.0.12"))
+assert bad(edit(["milestones", 0, "id"], "Not An Id!")) and bad(edit(["milestones", 0, "id"], "x y"))
+assert bad(edit(["epistemic"], {})), "empty epistemic accepted"
+assert bad(edit(["epistemic", "clinical_validation"], "ESTABLISHED"))
+assert bad(edit(["epistemic", "biological_validation"], "ESTABLISHED"))
+assert bad(edit(["epistemic", "printed_ages"], "Q")), "unknown evidence class accepted"
+assert bad(edit(["not_claimed"], [])), "empty not_claimed accepted"
+assert bad(edit(["gestational_age_days_lmp", "from_length"], {})), "empty from_length accepted"
+assert bad(edit(["milestones", 0, "normal_window_stages"], [5])), "one-stage window accepted"
+assert bad(edit(["producer", "extra"], 1))
+try:
+    schema_check.check({}, {"type": "object", "minProperties": 1})
+except schema_check.SchemaError:
+    pass
+else:
+    raise AssertionError("an unimplemented keyword was silently ignored")
+try:
+    import jsonschema
+except ImportError:
+    jsonschema = None
+if jsonschema is not None:  # the standard validator agrees with ours on every case above
+    v = jsonschema.Draft202012Validator(schema)
+    for rec in (record, edit(["version"], "21.0.7-rc"), edit(["milestones", 0, "id"], "Not An Id!"),
+                edit(["epistemic"], {}), edit(["not_claimed"], [])):
+        assert v.is_valid(rec) == (not bad(rec)), "jsonschema and schema_check disagree"
+
+
+def open_schema(s):
+    """How a 1.x reader checks a newer 1.y record: the 1.0 schema without additionalProperties: false."""
+    s = json.loads(json.dumps(s))
+
+    def walk(node):
+        if isinstance(node, dict):
+            node.pop("additionalProperties", None)
+            for x in node.values():
+                walk(x)
+        elif isinstance(node, list):
+            for x in node:
+                walk(x)
+    walk(s)
+    return s
+
+
+newer = dict(record, version="1.1.0", new_optional_field=1)
+newer["milestones"] = [dict(newer["milestones"][0], new_flag=True)] + newer["milestones"][1:]
+assert bad(newer), "a 1.1.0 record must not pass the 1.0 schema as-is"
+assert not schema_check.check(dict(newer, version="1.0.0"), open_schema(schema)), "1.y record not readable"
+assert schema_check.check(dict(newer, version="1.0.0", epistemic={}), open_schema(schema)), \
+    "the open schema still enforces the 1.0 fields"
+
 print(f"PASS handoff_record_test: contract {hr.CONTRACT} {hr.VERSION}, schema pinned, golden record, "
       "stand-in reader over stages 10-23")

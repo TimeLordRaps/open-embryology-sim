@@ -75,6 +75,15 @@ is its contract.
 - MAJOR: a field is removed, renamed, made required, or changes unit or
   meaning. Readers refuse a MAJOR they do not know.
 
+The schema checks a 1.0.x record exactly: unknown fields are refused
+(`additionalProperties: false`), the version pattern is anchored, and the
+record must carry its disclosures (both validations `NOT_ESTABLISHED`, an
+evidence class from B/T/F/S/I/N for each estimate, at least one `not_claimed`
+entry). A reader given a newer 1.y record (y > 0) checks it against the same
+schema with every `additionalProperties: false` removed and the version read
+as 1.0.0, so the fields version 1.0 promises are still checked and new
+optional fields are ignored (open-perinatal-sim's `handoff.py` does this).
+
 `tests/handoff_record_test.py` enforces this: the schema's SHA-256 is pinned per
 version, so changing the schema without a bump fails; the stage 23 record must
 equal `tests/golden/handoff_record_cs23.json`; and a stand-in downstream reader,
