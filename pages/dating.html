@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Early pregnancy dating · open-embryology-sim</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+label{display:block;margin:0 0 14px}label input{display:block;margin-top:4px;width:130px}
+#crlChart{width:100%;font:15px system-ui;fill:#cde5e8}
+#crlChart .band{fill:#2f6a63;opacity:.55}#crlChart .mean{fill:none;stroke:#93e4c2;stroke-width:2}
+#crlChart .axis{stroke:#527476}#crlChart .range{stroke:#ffd78b;stroke-width:3}#crlChart circle{fill:#ffd78b}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 16px}
+table{font-variant-numeric:tabular-nums}
+</style>
+<body>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL SCANS · RESEARCH ONLY</small></header>
+<nav><a href="pregnancy.html">← Pregnancy timeline</a><a href="serial_growth.html">Serial growth laboratory</a></nav>
+<h1>Early pregnancy dating</h1>
+<p>An early crown-rump length (CRL) scan sets the gestational age that later scans are read against. These calculations use the INTERGROWTH-21st CRL standard (Papageorghiou et al. 2014) and the INTERGROWTH-21st fetal size standards. All values on this page are invented examples.</p>
+<main>
+<section>
+<h2>Age from crown-rump length</h2>
+<label>Crown-rump length, millimetres<input id="crl" type="number" min="15" max="95" step="0.1" value="45"></label>
+<p>Gestational age <strong id="ga"></strong></p>
+<p id="interval"></p>
+<p id="crlError" class="warn" aria-live="polite"></p>
+<svg id="crlChart" viewBox="0 0 600 370" role="img" aria-label="Crown-rump length by gestational age, with the 95% range of the standard and the dated scan"></svg>
+<p>The shaded band holds 95% of crown-rump lengths at each age in the standard. The gold bar is the 95% range of ages for the length entered.</p>
+</section>
+<section>
+<h2>A later scan: dating or growth?</h2>
+<p>A dating error moves every later measurement by the same number of days. A difference in growth need not. This finds the shift, within the CRL's dating uncertainty, that best fits the later scan. Leave a measurement blank to leave it out.</p>
+<div class="inputs">
+<label>Days since the CRL scan<input id="since" type="number" min="0" step="1" value="70"></label>
+<label>Head circumference, mm<input id="hc" type="number" min="0" step="0.1" value="178"></label>
+<label>Abdominal circumference, mm<input id="ac" type="number" min="0" step="0.1" value="148"></label>
+<label>Femur length, mm<input id="fl" type="number" min="0" step="0.1" value="32.6"></label>
+</div>
+<p id="offset" aria-live="polite"></p>
+<p id="offsetError" class="warn" aria-live="polite"></p>
+<table id="scores"><thead><tr><th>Measurement</th><th>z at the CRL date</th><th>z at the best-fitting date</th></tr></thead><tbody></tbody></table>
+<p>The standards publish no correlation between head, abdomen and femur sizes, so each z-score is treated as independent. Real measurements are positively correlated, so this overstates how much a scan says about a common shift. It describes the numbers entered and is not a clinical tool.</p>
+</section>
+</main>
+<script src="../src/crl_dating.js"></script><script src="../src/intergrowth_size.js"></script><script src="../src/dating_offset.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const X=days=>60+(days-crlRange.days[0])*520/(crlRange.days[1]-crlRange.days[0]);
+const Y=mm=>330-mm*3;
+const svg=(tag,attrs,text)=>{
+ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ if(text!==undefined)e.textContent=text;
+ return e;
+};
+function drawChart(dated){
+ const chart=$("crlChart");chart.replaceChildren();
+ const ages=[];for(let d=crlRange.days[0];d<=crlRange.days[1];d++)ages.push(d);
+ const upper=ages.map(d=>X(d)+","+Y(crlAtZ(d,1.96))),lower=ages.map(d=>X(d)+","+Y(crlAtZ(d,-1.96))).reverse();
+ chart.append(svg("polygon",{class:"band",points:upper.concat(lower).join(" ")}));
+ chart.append(svg("polyline",{class:"mean",points:ages.map(d=>X(d)+","+Y(crlMoments(d).mean)).join(" ")}));
+ chart.append(svg("line",{class:"axis",x1:60,y1:330,x2:580,y2:330}),svg("line",{class:"axis",x1:60,y1:30,x2:60,y2:330}));
+ for(let w=9;w<=15;w++)chart.append(svg("text",{x:X(7*w),y:352,"text-anchor":"middle"},w+"w"));
+ for(let mm=0;mm<=100;mm+=20)chart.append(svg("text",{x:52,y:Y(mm)+5,"text-anchor":"end"},mm));
+ chart.append(svg("text",{x:320,y:368,"text-anchor":"middle"},"Gestational age, weeks"),svg("text",{x:66,y:24},"CRL, mm"));
+ if(dated){
+   chart.append(svg("line",{class:"range",x1:X(Math.max(dated.low,crlRange.days[0])),x2:X(Math.min(dated.high,crlRange.days[1])),y1:Y(dated.crl),y2:Y(dated.crl)}));
+   chart.append(svg("circle",{r:6,cx:X(dated.days),cy:Y(dated.crl)}));
+ }
+}
+function updateCrl(){
+ const crl=Number($("crl").value);
+ $("crlError").textContent="";
+ try{
+   const {days,low,high,envelopeLow,envelopeHigh}=datingInterval(crl);
+   $("ga").textContent=formatGestation(days);
+   $("interval").textContent=`95% range ${formatGestation(low)} to ${formatGestation(high)}, about ±${(high-days).toFixed(1)} days.`+
+     (formatGestation(envelopeLow)!==formatGestation(low)||formatGestation(envelopeHigh)!==formatGestation(high)?
+       ` The paper's two SD equations disagree here; with the wider one the range is ${formatGestation(envelopeLow)} to ${formatGestation(envelopeHigh)}, about ±${(envelopeHigh-days).toFixed(1)} days.`:"");
+   drawChart({crl,days,low,high});
+ }catch(error){
+   $("ga").textContent="";$("interval").textContent="";
+   $("crlError").textContent=`Enter a crown-rump length from ${crlRange.millimetres[0]} to ${crlRange.millimetres[1]} mm, the range the standard covers.`;
+   drawChart(null);
+ }
+ updateOffset();
+}
+const fields={hc:"Head Circumference",ac:"Abdominal Circumference",fl:"Femur Length"};
+const labels={"Head Circumference":"Head circumference","Abdominal Circumference":"Abdominal circumference","Femur Length":"Femur length"};
+function updateOffset(){
+ const body=$("scores").tBodies[0];body.replaceChildren();
+ $("offset").textContent="";$("offsetError").textContent="";
+ const measurements={};
+ for(const [id,metric] of Object.entries(fields))if($(id).value.trim()!=="")measurements[metric]=Number($(id).value);
+ if(!Object.keys(measurements).length){$("offsetError").textContent="Enter at least one later measurement.";return;}
+ let result;
+ try{result=datingOffset(Number($("crl").value),Number($("since").value),measurements);}
+ catch(error){$("offsetError").textContent=error.message+".";return;}
+ const direction=result.offsetDays<0?"younger":"older",dated=result.datedWeeks*7;
+ $("offset").textContent=`By the CRL date this scan is at ${formatGestation(dated)}. `+
+   `The best fit makes it ${Math.abs(result.offsetDays).toFixed(1)} days ${direction}, at ${formatGestation(dated+result.offsetDays)} `+
+   `(${Math.abs(result.offsetInSds).toFixed(2)} dating standard deviations). `+
+   `That shift removes ${Math.round(100*result.explainedByDating)}% of the scan's squared distance from the standard.`;
+ for(const metric of Object.keys(measurements)){
+   const row=document.createElement("tr");
+   for(const text of [labels[metric],result.z[metric].atCrlDate.toFixed(2),result.z[metric].atBestDate.toFixed(2)]){
+     const cell=document.createElement("td");cell.textContent=text;row.append(cell);
+   }
+   body.append(row);
+ }
+}
+$("crl").addEventListener("input",updateCrl);
+for(const id of ["since","hc","ac","fl"])$(id).addEventListener("input",updateOffset);
+updateCrl();
+</script>
+<footer><p class="purpose">Fictional cases with synthetic values, for teaching and planning exercises only. Not a diagnosis or a dating recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer></body></html>
