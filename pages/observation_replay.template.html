@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observation replay · Open Embryology Sim</title>
+<style>
+body{background:#f3f6f4;color:#163a39;font:16px/1.5 system-ui;margin:auto;padding:4vw;max-width:1080px}
+h1{font:normal clamp(34px,5vw,62px)/1.05 Georgia;margin:18px 0}small,a{color:#006c66}section{background:white;border:1px solid #ceddd9;border-radius:16px;padding:20px;margin:18px 0}
+nav,article{display:flex;flex-wrap:wrap;gap:16px}label,article>div{flex:1 1 200px;min-width:0}select,input{display:block;width:100%;font:inherit;accent-color:#00766c;padding:8px 0}article>div{background:#edf5f2;border-radius:12px;padding:15px}
+strong{font-size:24px;display:block}h2{font-size:19px;margin-top:0}svg{width:100%;display:block}p{max-width:82ch}footer{font-size:14px}
+</style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<small>OPEN EMBRYOLOGY SIM &nbsp; / &nbsp; SYNTHETIC RESEARCH ONLY</small>
+<h1>When does a report change the projection?</h1>
+<p>Each request represents a separate fictional pregnancy. A scan is assumed collected at week 24 on day 42. An attended third offer releases that report after the selected delay. A separate fictional scan at week 30 on day 84 has its own release delay. Each projection starts with the week 18 anchor and incorporates available reports in measurement order.</p>
+<section><nav><label>Review day <output id="today"></output><input type="range" min="42" max="120" value="120" id="day"></label>
+<label>Week 24 report delay<select id="lag"><option value="0">Same day</option><option value="3">3 days</option><option value="14">14 days</option></select></label>
+<label>Week 30 report<select id="second"><option value="off">Unavailable</option><option selected value="0">Same day</option><option value="3">3 days later</option><option value="14">14 days later</option></select></label>
+<label>Week 36 projection<select id="metric"><option>Head circumference</option><option>Abdominal circumference</option><option>Femur length</option></select></label></nav>
+<p id="total"></p><label>Retrospective case library · site / trial / cohort / planned day<select id="person"></select></label></section>
+<section><h2>Maternal blood reports</h2>
+<p>Independent fictional blood counts at week 24 (day 42) and week 32 (day 98). Both use the review day above. Supply changes report timing only. Blood values have no modeled effect on growth.</p>
+<nav><label>Hour of review<select id="hour"></select></label>
+<label>Opening packs per laboratory<select id="opening"><option>0</option><option selected>2</option><option>20</option></select></label>
+<label>Depot packs per trial<select id="depot"><option>0</option><option selected>8</option><option>40</option></select></label>
+<label>Dispatch after collection<select id="dispatch"><option value="0">Immediately</option><option selected value="24">24 hours</option><option value="72">72 hours</option></select></label></nav>
+<nav><label>Week 32 supply override<select id="secondSupply"><option value="same">Repeat opening and depot stock</option><option value="empty">No packs</option><option value="full">20 local packs per laboratory</option></select></label><label>Fictional measurements<select id="bloodMode"><option value="case">Vary by case</option><option value="shared">Shared Clover example</option></select></label>
+<label>Maximum error per reading<select id="bloodError"><option value="0">0 grams per litre</option><option value="1">1 gram per litre</option><option value="3" selected>3 grams per litre</option><option value="5">5 grams per litre</option></select></label></nav>
+<article id="bloodCards"></article>
+<p id="bloodChange" aria-live="polite"></p>
+<p>Change is week 32 minus week 24. The range uses the most extreme errors allowed for each reading. This is a hypothetical sensitivity check with no probability assigned.</p>
+<p id="bloodTotal"></p>
+<details><summary>How the fictional laboratory queue works</summary><p>Each collection starts fresh stock for each trial. Three fictional laboratories each start one job per hour, using one pack per job. Depot stock goes to queued jobs in planned start order. The selected cases form a retrospective workload. Case variation adds a shared offset of up to 9 grams per litre and a separate offset of up to 4 per collection to the invented Clover example. These offsets have no clinical calibration. The review hour controls blood releases and elapsed time.</p></details></section>
+<section><h2>Where are reports missing?</h2>
+<p>Selected case · each line shows status and hours from collection to release, or elapsed hours so far. Upcoming collections are excluded. Ultrasound events use the start of their recorded day.</p>
+<article id="gapCards"></article>
+<h3>Across the case library</h3>
+<p>Each case counts once per queue. A gap means at least one report due by the review time is missing. Mean wait sums hours across reports per case, including completed waits. Overlapping waits count separately.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:10px"><thead><tr><th>Queue</th><th>All due reports available</th><th>Ultrasound gap only</th><th>Blood gap only</th><th>Both gaps</th><th>Mean wait in hours</th></tr></thead><tbody id="gapRows"></tbody></table></div></section>
+<section><h2>Ultrasound measurement reliability</h2>
+<nav><label>Error standard deviation per reading<select id="scanNoise"><option value="1">1 millimetre</option><option selected value="3">3 millimetres</option><option value="6">6 millimetres</option></select></label>
+<label>Share of error variance shared across visits<select id="scanBias"><option value="0">0%</option><option value="0.5">50%</option><option value="0.9">90%</option></select></label></nav>
+<p>These hypothetical settings apply to each measurement at weeks 24 and 30. Shared error is a persistent offset for the same measurement across visits. Week 18 starting uncertainty stays fixed. Changing the settings reinterprets the same fictional readings.</p></section>
+<section><h2 id="title"></h2><p id="history"></p><article id="cards"></article>
+<p>Dots show projected means. Lines show the model’s central 80% intervals in millimetres on a shared scale for this case. These intervals have no clinical validation.</p></section>
+<section><h2>Does the 80% interval cover the simulated outcome?</h2>
+<p>Test the assumptions above against 2,000 separate synthetic growth paths. These controls change only the synthetic test paths and readings. The selected case supplies the available scan weeks. Its measurements stay unchanged.</p>
+<nav><label>Generated error standard deviation<select id="actualNoise"><option value="1">1 millimetre</option><option selected value="3">3 millimetres</option><option value="6">6 millimetres</option></select></label>
+<label>Persistence through week 30<select id="actualGrowth"><option value="-0.5">−0.5</option><option value="0">0</option><option selected value="0.5">0.5</option><option value="0.9">0.9</option></select></label>
+<label>Persistence after week 30<select id="lateGrowth"><option value="same">Keep preceding value</option><option value="-0.5">−0.5</option><option value="0">0</option><option value="0.5">0.5</option><option value="0.9">0.9</option></select></label>
+<label>Generated shared variance<select id="actualBias"><option value="0">0%</option><option value="0.5">50%</option><option value="0.9">90%</option></select></label></nav>
+<p>Persistence is the unitless correlation between growth-rate deviations in successive six-week intervals. Negative values favor reversals. The case projection assumes 0.5 throughout. Changing persistence after week 30 affects the final six weeks only. The earlier readings stay identical.</p>
+<p id="calTitle"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Queue</th><th>Weeks used</th><th>Covered</th><th>Coverage</th><th>Both matched</th><th>Only error settings matched</th><th>Original mean absolute error in millimetres</th><th>Coverage without change</th><th>Change in percentage points</th></tr></thead><tbody id="calRows"></tbody></table></div>
+<p>Coverage counts simulated week 36 values inside the projected interval. Both matched uses the generator’s persistence and measurement errors. Matching only measurement errors keeps persistence at 0.5. The fully matched benchmark is given the change in advance. It cannot demonstrate detection from prior readings. Coverage without change holds initial persistence fixed through week 36 and reuses the same random draws. Coverage cannot establish clinical accuracy.</p></section>
+<section><h2>Four possible futures after week 30</h2>
+<p>Each forecast assigns 25% to each persistence value (−0.5, 0, 0.5 and 0.9). These are illustrative weights. Both forecasts assume 0.5 through week 30. Only the test outcomes use the generated persistence settings above.</p>
+<p id="mixTitle"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Queue</th><th>Selected case · mixture mean</th><th>Mixture 80% interval</th><th>Fixed coverage</th><th>Mixture coverage</th><th>Fixed width</th><th>Mean mixture width</th></tr></thead><tbody id="mixRows"></tbody></table></div>
+<p>Means, bounds and widths are in millimetres. Coverage and mean width use the same 2,000 synthetic paths as above. The interval spans the 10th to 90th percentiles of the combined distribution. The missing-scan comparison below retains the fixed forecast.</p></section>
+<section><h2>How much do the weights matter?</h2>
+<p>Fixed uses 0.5 only. Equal assigns 25% to each future. Reversal gives 70% to −0.5 and persistence gives 70% to 0.9. Each remaining future gets 10% in those two scenarios.</p>
+<nav><label>Selected case queue<select id="weightMode"><option value="same">Keep place</option><option value="rotate">Move to back</option><option value="once">Yield once</option></select></label>
+<label>Test outcome after week 30<select id="weightEnd"><option value="0">−0.5</option><option value="1">0</option><option value="2" selected>0.5</option><option value="3">0.9</option></select></label></nav>
+<p id="weightTitle"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Weights</th><th>Case mean</th><th>Case 80% interval</th><th>Test coverage</th><th>Range across batches</th><th>Mean width</th><th>Mean interval score</th></tr></thead><tbody id="weightRows"></tbody></table></div>
+<p>Case values follow the ultrasound settings above. The test uses the same scan weeks with five fresh batches of 2,000 paths each, initial persistence 0.5 and independent 3-millimetre errors for both generator and forecast. Only the test outcome selector changes the final growth pattern here.</p>
+<p>All distances are in millimetres. The interval score adds ten times the distance outside the interval to its width. Lower is better. The batch range shows observed coverage variation across five simulations.</p></section>
+<section><h2>What can earlier scans tell us?</h2>
+<p>This separate experiment starts with equal weights for three constant persistence patterns. It updates their weights using all released ultrasound measurements. Week 24 alone cannot distinguish these patterns. The four future-only patterns above share identical earlier histories and cannot be learned from them.</p>
+<p id="adaptTitle"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Queue</th><th>−0.8</th><th>0</th><th>0.8</th><th>Equal interval</th><th>Adaptive interval</th><th>25% flip</th><th>50% flip</th></tr></thead><tbody id="adaptCases"></tbody></table></div>
+<p>Each adaptive pattern can branch after week 30. The two extra columns assign 25% or 50% of its weight to a sign flip and keep the remainder on continuation. These hypothetical chances are fixed before any outcome is scored. Both branches use the same earlier measurements.</p>
+<label>Test persistence through week 30<select id="adaptStart"><option value="-0.8">−0.8</option><option value="0">0</option><option selected value="0.8">0.8</option></select></label>
+<p id="adaptPattern"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Weights</th><th>Mean width</th><th>Continues · coverage</th><th>Continues · score</th><th>Sign flips · coverage</th><th>Sign flips · score</th></tr></thead><tbody id="adaptScores"></tbody></table></div>
+<p>Five batches of 2,000 paths each use independent 3-millimetre errors. Each forecast is scored twice with identical earlier readings. The sign flip occurs after week 30. Zero stays zero. Widths, bounds and interval scores are in millimetres. Lower scores are better. These are synthetic comparisons.</p></section>
+<section><h2>What if growth changes only partway?</h2>
+<p>Five fresh batches of 2,000 paths test persistence values outside the three forecast candidates. Earlier readings are identical across the three final outcomes. The baseline forecast assumes independent 3-millimetre errors. The shared fraction adds a persistent offset for each measurement and reduces independent error to keep total variance fixed. The controls below affect this test only.</p>
+<nav><label>Initial persistence<select id="stressStart"><option value="0.6">0.6</option><option value="-0.6">−0.6</option></select></label>
+<label>Generated variance shared across visits<select id="stressShare"><option value="0">0%</option><option value="1">50%</option><option value="2">90%</option></select></label>
+<label>Generated error standard deviation<select id="stressNoise"><option value="0">3 millimetres</option><option value="1">6 millimetres</option></select></label></nav>
+<p id="stressTitle"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Weights</th><th>Mean width</th><th>Continues</th><th>Weakens</th><th>Partial reversal</th><th>Worst mean score</th></tr></thead><tbody id="stressRows"></tbody></table></div>
+<p>Each outcome shows coverage and mean interval score. The last column takes the highest mean score across the three outcomes. Widths and scores are in millimetres. Lower scores are better.</p></section>
+<section><h2>Which error assumption matters?</h2>
+<p>Compare the same simulated readings and outcomes from the partial-change test. Matching a setting gives the forecast the generator’s value in advance. These are sensitivity checks. They do not estimate the error from scans.</p>
+<label>Forecast weights<select id="correctionRule"><option value="equal">Equal</option><option value="adaptive">Adaptive</option><option value="quarter" selected>25% flip</option><option value="half">50% flip</option></select></label>
+<p id="correctionTitle"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Forecast</th><th>Error standard deviation</th><th>Shared variance</th><th>Mean width</th><th>Continues</th><th>Weakens</th><th>Partial reversal</th><th>Worst mean score</th></tr></thead><tbody id="correctionRows"></tbody></table></div>
+<p>Each outcome shows coverage and mean interval score. Widths, scores and error standard deviations are in millimetres. Identical settings repeat the same result.</p></section>
+<section><h2>Can repeat readings reveal measurement error?</h2>
+<p>Optional synthetic audit across the case library. Two independent fictional readers measure the same scan. Each reader’s error can persist across visits for that case. The estimator sees only differences from released reports. These extra readings do not consume simulated capacity or update the forecasts.</p>
+<label>Repeat readings<select id="repeatMode"><option value="off">None · original data</option><option value="on">Two readers per released scan</option></select></label>
+<p id="repeatTitle"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Queue</th><th>Week 24 count</th><th>Estimated deviation</th><th>Week 30 count</th><th>Estimated deviation</th><th>Both weeks</th><th>Shared fraction</th></tr></thead><tbody id="repeatRows"></tbody></table></div>
+<p>Standard deviations are in millimetres. Each estimate uses half the variance of reader differences before taking the square root. Shared variance requires at least two cases observed twice and nonzero variation. Negative estimates indicate sampling variation or incompatible assumptions. An error common to both readers is invisible here.</p></section>
+<section><h2 id="impactTitle"></h2>
+<p>How much narrower would the central 80% projection interval be if a missing report were available now? All widths and reductions are in millimetres. Only collections due by the review day count.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Queue</th><th>Current width</th><th>Week 24 alone</th><th>Week 30 alone</th><th>All missing</th><th>Mean reduction across cases</th></tr></thead><tbody id="impactRows"></tbody></table></div>
+<p>The first four numbers describe the selected case. The last column averages the combined reduction across all 211 cases, including zeros. The reports share information, so adding the two individual reductions can overstate the combined effect. This model uses measurement timing and assumed error to determine width. Narrower intervals do not establish greater accuracy.</p></section>
+<section><h2>Projection history through the review day</h2>
+<p>Each row shows the week 36 estimate at the start of replay or after a report release. Changes and interval widths are in millimetres. Reports arriving together produce one update.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;white-space:nowrap;border-spacing:14px 8px"><thead><tr><th>Queue</th><th>Day</th><th>Weeks used</th><th>Mean</th><th>Change</th><th>Width</th></tr></thead><tbody id="changes"></tbody></table></div></section>
+<footer>Selected retrospectively for two ordinary misses with the second on or after day 42. The case list uses the whole replay. Projections use only reports available by the review day. No return by day 120 leaves later status unknown. The week 18 and 24 measurements vary the Clover example. Week 30 uses a separate invented example with the same case offset. The second scan does not consume scheduling capacity. No actual records or diagnostic advice.<p>Four synthetic sites · 12 trials each · independent arrivals · 20% individual disruption · two daily slots with reserved work · ten-day blocks · one additional weekly slot · 20 staff minutes per day · date-based attendance.</p><p>Scheduling comparison: this page is large, so it is not in the download. Create it by building the scenario files first (<code>python -B tests/generate_fixtures.py</code>, which takes a while) and then running <code>python -B src/allocation_repeat_budget_report.py</code>, which writes <code>pages/allocation_repeat_budget.html</code>.</p></footer>
+<script>
+const cases=__CASES__,by=id=>document.getElementById(id),names={same:"Keep place",rotate:"Move to back",once:"Yield once"};
+__BLOOD__
+const profiles=__PROFILES__;
+const calibration=__CALIBRATION__;
+const mixture=__MIXTURE__;
+const stressStudy=__STRESS__;
+const corrections=__CORRECTIONS__;
+const adaptiveStudy=__ADAPTIVE__;
+function renderAdaptive(profile,index,stateAt,d,i){
+ const states=profile.weighted[index].adaptive;
+ by("adaptTitle").textContent=by("metric").value+" · week 36 central 80% intervals in millimetres";
+ by("adaptCases").replaceChildren();
+ for(const mode of modes){
+   const v=states[stateAt(mode,d)];
+   const range=a=>a[i].low.toFixed(2)+" – "+a[i].high.toFixed(2);
+   const row=by("adaptCases").insertRow();
+   for(const value of [names[mode],...v.weights.map(x=>(100*x).toFixed(1)+"%"),range(v.equal),range(v.adaptive),range(v.quarter),range(v.half)])row.insertCell().textContent=value;
+ }
+ const mode=by("weightMode").value,state=stateAt(mode,d);
+ by("adaptPattern").textContent="Test uses the queue selected above · "+names[mode]+" · weeks "+({prior:"18",updated:"18, 24",laterOnly:"18, 30",both:"18, 24, 30"})[state];
+ const batches=adaptiveStudy.results[by("adaptStart").value][state];
+ by("adaptScores").replaceChildren();
+ const start=by("stressStart").value;
+ const stress=stressStudy[2*Number(by("stressShare").value)+Number(by("stressNoise").value)].results[start][state];
+ by("stressRows").replaceChildren();
+ const noise=[3,6][+by("stressNoise").value],share=[0,.5,.9][+by("stressShare").value];
+ const rule=by("correctionRule").value;
+ const audit=by("repeatMode").value==="on";
+ const gaps=audit?replicateGaps(cases,i,noise,share):[];
+ by("repeatTitle").textContent=by("metric").value+" · "+(audit?"Generator for comparison only · "+noise+" millimetres, "+100*share+"% shared":"Single readings cannot identify repeatability in this audit.");
+ by("repeatRows").replaceChildren();
+ for(const policy of modes){
+   const observed=gaps.map((pair,j)=>{
+     const first=ready(cases[j],policy,d,+by("lag").value);
+     const second=by("second").value;
+     return [first?pair[0]:null,second!=="off"&&d>=84+Number(second)?pair[1]:null];
+   });
+   const a=estimateGaps(observed),row=by("repeatRows").insertRow();
+   const fmt=v=>v===null?"Unknown":v.toFixed(2);
+   for(const v of [names[policy],a.counts[0],fmt(a.deviations[0]),a.counts[1],fmt(a.deviations[1]),a.paired,a.fraction===null?"Unknown":(100*a.fraction).toFixed(1)+"%"])row.insertCell().textContent=v;
+ }
+ by("correctionTitle").textContent=by("metric").value+" · "+names[mode]+" · initial persistence "+start;
+ by("correctionRows").replaceChildren();
+ for(const [label,n,q] of [["Baseline",3,0],["Match magnitude",noise,0],["Match shared variance",3,share],["Match both",noise,share]]){
+   const sample=n===3&&q===0?stress:corrections[noise+"/"+share][n+"/"+q].results[start][state];
+   const mean=k=>sample.reduce((sum,b)=>sum+b[i][rule][k],0)/sample.length;
+   const row=by("correctionRows").insertRow();
+   for(const v of [label,n,100*q+"%",mean(0).toFixed(2),...[1,3,5].map(k=>(mean(k)/20).toFixed(2)+"% · "+mean(k+1).toFixed(2)),Math.max(mean(2),mean(4),mean(6)).toFixed(2)])row.insertCell().textContent=v;
+ }
+ by("stressTitle").textContent=by("metric").value+" · "+names[mode]+" · final persistence "+start+", "+(+start/3).toFixed(1)+", "+(-start/3).toFixed(1);
+ for(const name of ["equal","adaptive","quarter","half"]){
+   const row=by("adaptScores").insertRow();
+   row.insertCell().textContent=({equal:"Equal",adaptive:"Adaptive",quarter:"25% flip",half:"50% flip"})[name];
+   const testRow=by("stressRows").insertRow();
+   const avg=k=>stress.reduce((n,b)=>n+b[i][name][k],0)/stress.length;
+   for(const text of [row.cells[0].textContent,avg(0).toFixed(2),...[1,3,5].map(k=>(avg(k)/20).toFixed(2)+"% · "+avg(k+1).toFixed(2)),Math.max(avg(2),avg(4),avg(6)).toFixed(2)])testRow.insertCell().textContent=text;
+   for(let k=0;k<5;k++){
+     const mean=batches.reduce((n,b)=>n+b[i][name][k],0)/batches.length;
+     row.insertCell().textContent=k%2?(mean/20).toFixed(2)+"%":mean.toFixed(2);
+   }
+ }
+}
+const weightStudy=__BENCHMARK__;
+function renderWeights(profile,index,state,metric){
+ const k=+by("weightEnd").value;
+ const label={prior:"18",updated:"18 and 24",laterOnly:"18 and 30",both:"18, 24 and 30"};
+ by("weightTitle").textContent=by("metric").value+" · weeks "+label[state];
+ by("weightRows").replaceChildren();
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ const pct=x=>(100*x).toFixed(2)+"%";
+ for(const name of Object.keys(weightStudy.weights)){
+   const estimates=name==="Fixed"?profile.states[index]:name==="Equal"?profile.mixtures[index]:profile.weighted[index][name];
+   const v=estimates[state][metric];
+   const rows=weightStudy.batches.map(b=>b[state][metric][name]);
+   const coverage=rows.map(r=>r.hits[k]/weightStudy.count);
+   const row=by("weightRows").insertRow();
+   for(const value of [name,v.mean.toFixed(2),v.low.toFixed(2)+" – "+v.high.toFixed(2),pct(mean(coverage)),pct(Math.min(...coverage))+" – "+pct(Math.max(...coverage)),mean(rows.map(r=>r.width)).toFixed(2),mean(rows.map(r=>r.score[k])).toFixed(2)])row.insertCell().textContent=value;
+ }
+}
+function renderCalibration(stateAt,day,metric){
+ const generated=by("actualNoise").value+"/"+by("actualBias").value;
+ const assumed=by("scanNoise").value+"/"+by("scanBias").value;
+ const growth=by("actualGrowth").value;
+ const finalGrowth=by("lateGrowth").value==="same"?growth:by("lateGrowth").value;
+ const steady=(growth==="0.5"?calibration.tables:calibration.alternatives[growth])[generated];
+ const table=finalGrowth===growth?steady:calibration.changes[growth+"/"+finalGrowth][generated];
+ const percent=n=>(100*n/calibration.count).toFixed(2)+"%";
+ by("calTitle").textContent=by("metric").value+" · generated persistence "+growth+" → "+finalGrowth+" · "+(generated===assumed?"Matching error settings":"Different error settings");
+ by("calRows").replaceChildren();
+ by("mixRows").replaceChildren();
+ by("mixTitle").textContent=by("metric").value+" at week 36";
+ const predictions=profiles[assumed].mixtures[caseOffset(cases[+by("person").value])];
+ for(const mode of modes){
+   const key=stateAt(mode,day);
+   const s=table[assumed][key][metric],matched=table.matched[key][metric];
+   const forecast=predictions[key][metric];
+   const scored=mixture.tables[growth][generated][assumed][key][metric];
+   const mixRow=by("mixRows").insertRow();
+   const covered=scored.hits[mixture.ends.indexOf(Number(finalGrowth))];
+   for(const v of [names[mode],forecast.mean.toFixed(2),forecast.low.toFixed(2)+" – "+forecast.high.toFixed(2),percent(s.inside),percent(covered),s.width.toFixed(2),scored.width.toFixed(2)])mixRow.insertCell().textContent=v;
+   const unchanged=steady[assumed][key][metric].inside;
+   const row=by("calRows").insertRow();
+   const weeks={prior:"18",updated:"18, 24",laterOnly:"18, 30",both:"18, 24, 30"};
+   for(const v of [names[mode],weeks[key],s.inside+" / "+calibration.count,percent(s.inside),percent(matched.inside),percent(table[generated][key][metric].inside),s.absoluteError.toFixed(2),percent(unchanged),(100*(s.inside-unchanged)/calibration.count).toFixed(2)])row.insertCell().textContent=v;
+ }
+}
+function renderImpact(day,lag,release,metric,widths){
+ const table=by("impactRows");
+ table.replaceChildren();
+ by("impactTitle").textContent="Missing scans and week 36 "+by("metric").value.toLowerCase();
+ for(const m of modes){
+   const impacts=cases.map(c=>scanImpact(widths,metric,day,ready(c,m,day,lag),day>=release));
+   const item=impacts[+by("person").value];
+   const mean=impacts.reduce((s,v)=>s+v.combined,0)/impacts.length;
+   const row=table.insertRow();
+   for(const value of [names[m],item.width.toFixed(2),item.first===null?"Available":item.first.toFixed(2),
+     day<84?"Not due":item.second===null?"Available":item.second.toFixed(2),
+     item.combined.toFixed(2),mean.toFixed(2)])row.insertCell().textContent=value;
+ }
+}
+const bloodFixture=readMaternal;
+for(let h=0;h<24;h++)by("hour").add(new Option(String(h).padStart(2,"0")+":00",h));
+function renderBlood(day){
+ const hour=+by("hour").value,caseIndex=+by("person").value;
+ const settings=["opening","depot","dispatch"].map(k=>+by(k).value);
+ const totals=[],waves=[];
+ by("bloodCards").replaceChildren();
+ for(const week of [24,32]){
+   const override=week===32?by("secondSupply").value:"same";
+   const wave=bloodWave(cases,week,...(override==="same"?settings:[override==="full"?20:0,0,settings[2]]));
+   const results=wave.map((entry,i)=>bloodAt(entry,day,hour,(_,w)=>caseReading(cases[i],w,by("bloodMode").value)));
+   waves.push(results);
+   const r=results[caseIndex],card=document.createElement("div");
+   const stamp=(week-18)*7*24+r.release;
+   const released=r.observed!==null;
+   const detail=released?"Released day "+Math.floor(stamp/24)+" at "+String(stamp%24).padStart(2,"0")+":00 · "+r.source:r.status;
+   const label=r.status==="Not collected"?"Not collected":r.status==="No pack"?"No pack":"Awaiting result";
+   card.innerHTML="<b>Week "+week+" · "+r.site+"</b><p>"+detail+"</p><strong>"+(released?r.observed+" grams per litre":label)+"</strong>";
+   by("bloodCards").append(card);
+   totals.push("Week "+week+" · "+results.filter(x=>x.observed!==null).length+" available, "+results.filter(x=>x.status==="No pack").length+" without packs");
+ }
+ const changes=cases.map((_,i)=>pairedChange(waves[0][i].observed,waves[1][i].observed,+by("bloodError").value));
+ const change=changes[caseIndex];
+ by("bloodChange").textContent=change?"Change "+change.difference+" grams per litre · possible range "+change.low+" to "+change.high+" grams per litre":"Change unavailable until both reports are released.";
+ totals.push(changes.filter(Boolean).length+" paired reports");
+ by("bloodTotal").textContent="Maternal hemoglobin across "+cases.length+" cases · "+totals.join(" / ");
+ return waves;
+}
+function renderGaps(waves,day,lag,second){
+ by("gapCards").replaceChildren();
+ by("gapRows").replaceChildren();
+ for(const mode of modes){
+   const counts=[0,0,0,0];
+   let hours=0;
+   cases.forEach((c,i)=>{
+     const result=observationGaps(c,mode,day,+by("hour").value,lag,second,[waves[0][i],waves[1][i]]);
+     counts[Number(result.scanGap)+2*Number(result.bloodGap)]++;
+     hours+=result.wait;
+     if(i!==+by("person").value)return;
+     const card=document.createElement("div");
+     const heading=document.createElement("b");
+     heading.textContent=names[mode];
+     card.append(heading);
+     for(const r of result.reports){
+       const line=document.createElement("p");
+       line.textContent=r.label+" · "+r.status+(r.due?" · "+r.wait+" hours":"");
+       card.append(line);
+     }
+     by("gapCards").append(card);
+   });
+   const row=by("gapRows").insertRow();
+   for(const value of [names[mode],...counts,(hours/cases.length).toFixed(1)])row.insertCell().textContent=value;
+ }
+}
+const modes=Object.keys(names);
+const ready=(c,m,d,l)=>!!c.offers[m]?.accepted&&c.offers[m].day+l<=d;
+cases.forEach((c,i)=>by("person").add(new Option([c.site,c.trial,c.cohort,c.planned].join(" / "),i)));
+by("person").selectedIndex=Math.max(0,cases.findIndex(c=>ready(c,"same",120,0)!==ready(c,"once",120,0)));
+function render(){
+ const d=+by("day").value,l=+by("lag").value,c=cases[+by("person").value],i=by("metric").selectedIndex;
+ const waves=renderBlood(d);
+ by("today").value=d+" · week "+(18+Math.floor(d/7))+" + "+d%7+" days";
+ by("total").textContent="Week 24 reports available across "+cases.length+" cases · "+modes.map(m=>names[m]+" "+cases.filter(x=>ready(x,m,d,l)).length).join(" / ");
+ by("title").textContent=by("metric").value+" at week 36";
+ by("history").textContent="Ordinary misses observed by day "+d+" · "+(c.misses.filter(x=>x<=d).join(", ")||"none");
+ const second=by("second").value;
+ renderGaps(waves,d,l,second);
+ const release=second==="off"?Infinity:84+Number(second);
+ const profile=profiles[by("scanNoise").value+"/"+by("scanBias").value];
+ const projections=profile.states[caseOffset(c)];
+ renderImpact(d,l,release,i,profile.widths);
+ const stateAt=(m,t)=>t>=release?(ready(c,m,t,l)?"both":"laterOnly"):(ready(c,m,t,l)?"updated":"prior");
+ renderCalibration(stateAt,d,i);
+ renderAdaptive(profile,caseOffset(c),stateAt,d,i);
+ renderWeights(profile,caseOffset(c),stateAt(by("weightMode").value,d),i);
+ const values=modes.map(m=>projections[stateAt(m,d)][i]);
+ const secondText=second==="off"?"Unavailable":d<84?"Not collected yet":d<release?"Pending":"Released on day "+release;
+ const low=Math.min(...values.map(v=>v.low)),high=Math.max(...values.map(v=>v.high)),x=v=>10+180*(v-low)/(high-low);
+ by("cards").innerHTML=modes.map((m,j)=>{
+  const o=c.offers[m],v=values[j],known=ready(c,m,d,l);
+  const state=!o||o.day>d?"No third offer yet":!o.accepted?"Missed on day "+o.day:known?"Released on day "+(o.day+l):"Attended · report pending";
+  return '<div><b>'+names[m]+'</b><p>Week 24 · '+state+'<br>Week 30 · '+secondText+'</p><strong>'+v.mean.toFixed(1)+' millimetres</strong><svg aria-hidden="true" viewBox="0 0 200 32"><path stroke="#97bbb5" stroke-width="5" d="M'+x(v.low)+' 16 H'+x(v.high)+'"/><circle fill="#006b64" cx="'+x(v.mean)+'" cy="16" r="7"/></svg>'+v.low.toFixed(1)+' – '+v.high.toFixed(1)+' millimetres</div>';
+ }).join("");
+ by("changes").replaceChildren();
+ for(const m of modes){
+   const dates=[42];
+   if(ready(c,m,d,l))dates.push(c.offers[m].day+l);
+   if(release<=d)dates.push(release);
+   let previous;
+   for(const t of [...new Set(dates)].sort((a,b)=>a-b)){
+     const key=stateAt(m,t),v=projections[key][i],tr=by("changes").insertRow();
+     const change=previous===undefined?"—":(v.mean-previous).toFixed(2);
+     for(const value of [names[m],t,{prior:"18",updated:"18, 24",laterOnly:"18, 30",both:"18, 24, 30"}[key],v.mean.toFixed(2),change,(v.high-v.low).toFixed(2)])tr.insertCell().textContent=value;
+     previous=v.mean;
+   }
+ }
+}
+document.oninput=render;render();
+</script></html>

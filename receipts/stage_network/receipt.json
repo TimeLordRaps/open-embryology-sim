@@ -1,0 +1,226 @@
+{
+  "assessment_context": {
+    "prior_commitment": "",
+    "refutation_surface": {
+      "admissible_refutations": [
+        "A canonically intact receipt from a declared platform records a different declared result projection under the same non-platform binding."
+      ],
+      "excluded_claims": [
+        "BIOLOGICAL_VALIDATION",
+        "CLINICAL_VALIDATION",
+        "UNIVERSAL_CROSS_PLATFORM_COMPATIBILITY"
+      ],
+      "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
+      "parent_process_observation": {
+        "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
+        "inner_digest": "sha256:084f1a58b476537dde0f378d2703bd9a5a45e0d5c721d3317a53d8a668b34870",
+        "launch": {
+          "argv": [
+            "python",
+            "-B",
+            "vstd_capture.py",
+            "stage_network_stdout.txt",
+            "--",
+            "python",
+            "-B",
+            "tests/stage_network_test.py"
+          ],
+          "capture_output": true,
+          "declared_cwd": ".",
+          "declared_cwd_portability": "PORTABLE_RELATIVE",
+          "launch_attempted": "YES",
+          "launch_identity": "05103e3936ebee98f9eadb1d5d048c49a11a6add1fbb51d5a5fcd4199de8e3da",
+          "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
+          "shell": false,
+          "stderr_retention_limit_bytes": 65536,
+          "stdout_retention_limit_bytes": 65536,
+          "timeout_seconds": 300
+        },
+        "result": {
+          "exception_phase": null,
+          "exception_type": null,
+          "outcome": "SUCCESS",
+          "owned_tree_cleanup": "CONFIRMED",
+          "process_started": "YES",
+          "returncode": 0,
+          "stderr": {
+            "availability": "OBSERVED",
+            "byte_count": 0,
+            "completeness": "COMPLETE",
+            "retained_base64": "",
+            "retention_limit_bytes": 65536,
+            "retention_truncated": false,
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "availability": "OBSERVED",
+            "byte_count": 487,
+            "completeness": "COMPLETE",
+            "retained_base64": "UEFTUyA0MyBjYXNlcywgbWF4aW11bSBhYnNvbHV0ZSBjb25jZW50cmF0aW9uIGRpZmZlcmVuY2UgOC41NDg3MTcyODk2MTM3MDVlLTE1DQpQQVNTIDE2OCB1cHRha2UgY2FzZXMsIG1heGltdW0gYWJzb2x1dGUgZGlmZmVyZW5jZSA5LjQ3NTA1OTYyNTc4NTMyZS0xNQ0KUEFTUyA2MSBzcGFyc2UgbmV0d29ya3MsIG1heGltdW0gYWJzb2x1dGUgZGlmZmVyZW5jZSAxLjI4OTUyNDA0MzEwMjExOTNlLTEzDQpQQVNTIDYwIGpvaW50IG5ldHdvcmtzLCBtYXhpbXVtIGFic29sdXRlIGRpZmZlcmVuY2UgNi41MDg2ODI0ODE4NjQ5OGUtMTUNClBBU1MgMTgwIGpvaW50LXNpbmdsZS1yYXRlIGVxdWl2YWxlbmNlIGNhc2VzLCBtYXhpbXVtIGFic29sdXRlIGRpZmZlcmVuY2UgNS44ODQxODIwMzA1MTMzM2UtMTUNClBBU1MgMzAwIHVuaWZvcm0tcmF0ZSBkZWNheSBjYXNlcywgbWF4aW11bSBhYnNvbHV0ZSBkaWZmZXJlbmNlIDEuMDEwMzAyOTUyNDA4ODkyNWUtMTQNCg==",
+            "retention_limit_bytes": 65536,
+            "retention_truncated": false,
+            "sha256": "sha256:c08538b487d1fa20e54a8826d790e56254bd928b24535fe625ffeb4296ac0c47"
+          },
+          "streams_complete": "YES"
+        },
+        "schema_version": "verifier-parent-process-observation-2",
+        "unobserved": [
+          "inherited-environment",
+          "inherited-stdin",
+          "pid-and-process-tree",
+          "descendants",
+          "network",
+          "undeclared-filesystem",
+          "external-effects"
+        ]
+      },
+      "platform_comparability": {
+        "compatible_platforms": [
+          "Windows"
+        ],
+        "environment_binding": {
+          "binding_version": "verifier-platform-comparison-environment-1",
+          "platform_machine": "AMD64",
+          "python_implementation": "CPython"
+        },
+        "mechanism_id": "verifier-generic-embryology-stage-network-1",
+        "result_surfaces": [
+          "execution",
+          "declared_outputs",
+          "stdio"
+        ]
+      }
+    },
+    "resource_bounds": {
+      "certificate_size_bound": 0,
+      "memory_bound": 0,
+      "verification_cost_bound": 0
+    },
+    "verifier": {
+      "certificate_format": "VSTD1-GENERIC-RUN",
+      "dependencies": [
+        "python-stdlib"
+      ],
+      "deterministic": true,
+      "format_fragment": "CAPTURE,VALIDATE,REPRODUCE",
+      "implementation_hash": "sha256:88501f0424bbfb8c535fe6a6c3e5f929b0210b3665e564d39656705cec12c52b",
+      "parser_hash": "sha256:a22723546e86076a4a853e9d742e01bb84a7a7afecd0bde98ad4c8722368878b",
+      "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
+    }
+  },
+  "canonical_digest": "d62b7a837abe383392586eb8a0371107fc8fc7133a7b2ca16ee9694ae70d4683",
+  "claim_limitations": [
+    "Synthetic graphs only; atlas specimens are exercised by the browser suite, not by this manifest.",
+    "Agreement is against scipy expm as an independent implementation, not against measured data.",
+    "Floating-point stdout is deterministic for the fixed seed on this platform; cross-platform byte identity is not claimed."
+  ],
+  "claim_scope": "Bounded numerical verification on synthetic small graphs with a fixed RNG seed (59). This establishes solver agreement with an independent dense reference on those graphs only; it does not establish biological accuracy, measured metabolism, or correctness on atlas-scale graphs beyond the separately recorded browser checks.",
+  "claim_statement": "The recorded command ran stage_network_test.py, which compares the JavaScript sparsePiecePool solver against scipy expm references on 43 passive, 168 uptake, 61 sparse, 60 joint, 180 joint-single-rate equivalence, and 300 uniform-rate decay cases, and printed PASS lines with maximum absolute differences at or below 1.3e-13. An explicit rerun can compare the captured stdout bytes.",
+  "claim_title": "Sparse and joint pool solvers match independent matrix-exponential references on small networks",
+  "claims": {
+    "all_declared_artifacts_present": true,
+    "evaluator_claims": [],
+    "execution_completed": true,
+    "external_evaluation": null,
+    "output_digests_recorded": true
+  },
+  "execution": {
+    "command": [
+      "python",
+      "-B",
+      "vstd_capture.py",
+      "stage_network_stdout.txt",
+      "--",
+      "python",
+      "-B",
+      "tests/stage_network_test.py"
+    ],
+    "cwd": ".",
+    "determinism_declared": "UNKNOWN",
+    "elapsed_ms": 7387.099800002034,
+    "ended_at_utc": "2026-12-16T06:43:10.279896+00:00",
+    "exit_code": 0,
+    "outcome": "COMPLETED",
+    "platform_system": "Windows",
+    "python_version": "3.12.8",
+    "seed_declared": "59",
+    "started_at_utc": "2026-12-16T06:43:02.893003+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_snippet": "",
+    "stdout_sha256": "c08538b487d1fa20e54a8826d790e56254bd928b24535fe625ffeb4296ac0c47",
+    "stdout_snippet": "PASS 43 cases, maximum absolute concentration difference 8.548717289613705e-15\r\nPASS 168 uptake cases, maximum absolute difference 9.47505962578532e-15\r\nPASS 61 sparse networks, maximum absolute difference 1.2895240431021193e-13\r\nPASS 60 joint networks, maximum absolute difference 6.50868248186498e-15\r\nPASS 180 joint-single-rate equivalence cases, maximum absolute difference 5.88418203051333e-15\r\nPASS 300 uniform-rate decay cases, maximum absolute difference 1.0103029524088925e-14\r\n"
+  },
+  "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any PASS line absent, or any maximum absolute difference above the stated bounds, falsifies the recorded claim.",
+  "inputs": [
+    {
+      "byte_size": 9376,
+      "path": "tests/stage_network_test.py",
+      "present": true,
+      "role": "entrypoint_source",
+      "sha256": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19"
+    },
+    {
+      "byte_size": 37877,
+      "path": "src/stage_network.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5"
+    },
+    {
+      "byte_size": 821,
+      "path": "vstd_capture.py",
+      "present": true,
+      "role": "entrypoint_source",
+      "sha256": "d117049185041af73160956f349d944f9ad49a64f1aae7c92d1badab33fb23b5"
+    }
+  ],
+  "outputs": [
+    {
+      "byte_size": 481,
+      "path": "stage_network_stdout.txt",
+      "present": true,
+      "role": "primary_output",
+      "sha256": "03d4031992b8f39af5b11328636dc95c6acd2fd923c1f8c9b09e667ff9428401"
+    }
+  ],
+  "provenance_linkage": [],
+  "receipt_id": "EMBRYO-NET-000001",
+  "receipt_kind": "generic_computational_run",
+  "reproducibility": {
+    "declared_ceiling": "CONTENT_IDENTICAL",
+    "highest_demonstrated_level": null,
+    "reproduction_command": "vstd reproduce <receipt-dir>",
+    "supported_levels": [
+      "CONTENT_IDENTICAL"
+    ]
+  },
+  "schema_version": "VSTD-1",
+  "source_state": {
+    "captured_at_utc": "2026-12-16T06:43:10.362389+00:00",
+    "command_executed": "python -B vstd_capture.py stage_network_stdout.txt -- python -B tests/stage_network_test.py",
+    "git": {
+      "branch": "UNKNOWN",
+      "commit_sha": "NOT_A_GIT_REPO",
+      "dirty_files": [],
+      "is_dirty": false,
+      "remote_origin": "",
+      "untracked_files": []
+    },
+    "local_repository_path": ".",
+    "portable_repository_id": "local/open-embryology-sim",
+    "runtime": {
+      "hostname_masked": "node-a17aea80229b",
+      "platform_machine": "AMD64",
+      "platform_release": "11",
+      "platform_system": "Windows",
+      "python_implementation": "CPython",
+      "python_version": "3.12.8"
+    },
+    "source_file_hashes": {
+      "open-embryology-sim/src/stage_network.js": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5",
+      "open-embryology-sim/tests/stage_network_test.py": "1c132775f1f842b8c211a6efd93948dfc47cb2697c2fef6c5108746cb8f4ad19",
+      "open-embryology-sim/vstd_capture.py": "d117049185041af73160956f349d944f9ad49a64f1aae7c92d1badab33fb23b5"
+    },
+    "target_name": "open-embryology-sim-stage-network-test"
+  }
+}

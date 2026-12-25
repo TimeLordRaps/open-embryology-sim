@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neonatal supply exercise • open-embryology-sim</title>
+<link rel="stylesheet" href="../shared.css">
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<header><b>◉ &nbsp; open-embryology-sim</b><small>EXERCISE ONLY &nbsp; / &nbsp; 0.1.0</small></header>
+<p><a href="anatomy.html">Anatomy studio</a> &nbsp; <a href="#readiness">Weekly newborn supply</a> &nbsp; <a href="surge.html#supply">Diagnostic supply replay</a> &nbsp; <a href="pregnancy.html">Pregnancy timeline</a> &nbsp; <a href="research.html">Research sandbox</a> &nbsp; <a href="reference.html">Reference values for a crown-rump length</a></p><h1>Neonatal supply desk</h1>
+<p>Practice an outbreak response with fictional sites and one sealed supply item. No patient data, treatment decisions or live dispatch.</p>
+<nav id="modes"></nav>
+<section class="row"><label>Additional packs at Harbor &nbsp; <input id="extra" type="number" min="0" max="999" value="0"></label>
+<label>North road delay (hours) &nbsp; <input id="delay" type="number" min="0" max="999" value="0"></label>
+<button id="save">Export exercise</button></section>
+<div role="alert" id="error"></div>
+<div id="result" aria-live="polite"></div>
+<p>All routes leave now. Maximize on-time packs, then minimize summed transit hours across packs. No clinical priority or fairness rule. A site can receive nothing. Each change replaces the entire hypothetical plan.</p>
+<details><summary>Inspect or edit synthetic inputs</summary>
+<p>Applying the editor replaces the exercise and resets both controls. Use fictional labels only. All times are whole hours from now. Preserve Harbor and North road for the controls.</p>
+<textarea id="editor" aria-label="Exercise input"></textarea><button id="apply">Apply exercise</button></details>
+<script src="../src/planner.js"></script>
+<script>
+const get=id=>document.getElementById(id);
+const initial={
+ item:"Supply pack A",
+ lots:[{name:"A1",depot:"North",stock:40,expires:6,released:true},{name:"A2",depot:"North",stock:30,expires:24,released:true},{name:"B1",depot:"West",stock:45,expires:12,released:true}],
+ sites:[{name:"Harbor",need:40,deadline:6},{name:"Orchard",need:30,deadline:8},{name:"Summit",need:25,deadline:5}],
+ routes:[["North road","North","Harbor",45,2],["Ridge","North","Summit",30,4],["Canal","North","Orchard",20,7],["Coast","West","Harbor",25,5],["Valley","West","Orchard",40,3]].map(([name,depot,site,capacity,hours])=>({name,depot,site,capacity,hours,cleared:true}))
+};
+let base,record,dirty=false;
+function table(head,rows){return '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function refresh(edit=false){
+ get("save").disabled=true;get("result").replaceChildren();record=null;
+ try{
+  if(edit){
+   const candidate=JSON.parse(get("editor").value);
+   plan(candidate);
+   if(!candidate.sites.some(s=>s.name==="Harbor")||!candidate.routes.some(r=>r.name==="North road")) throw Error("Keep Harbor and North road");
+   dirty=false;base=candidate;get("extra").value=get("delay").value=0;
+  }
+  if(dirty) throw Error('Apply the edited exercise or reset before planning.');
+  const input=structuredClone(base);
+  for(const id of ["extra","delay"]) if(!get(id).value || !get(id).validity.valid) throw Error("Use whole numbers from 0 to 999");
+  input.sites.find(s=>s.name==="Harbor").need+=Number(get("extra").value);
+  input.routes.find(r=>r.name==="North road").hours+=Number(get("delay").value);
+  const out=plan(input);
+  get("result").innerHTML='<main><section><small>'+out.item+' · PACKS</small><div class="row"><strong>'+out.filled+' planned</strong><strong class="warn">'+out.short+' short</strong></div><hr>'+
+   out.demand.map(d=>'<div class="row"><b>'+d.name+' · due by '+d.deadline+' hours</b><span>'+d.filled+' / '+d.need+' &nbsp; <span class="warn">'+d.short+' short</span></span></div><progress max="'+(d.need||1)+'" value="'+d.filled+'"></progress>').join('')+
+   '</section><section><h2>Proposed movements</h2>'+table(["Lot","Route","Site","Hours","Packs"],out.allocations.map(a=>[a.lot,a.route,a.site,a.hours,a.packs]))+
+   '<p>'+out.packHours+' total pack-hours in transit</p></section></main><section><h2>Stock after allocation</h2>'+table(["Lot","Depot","Expires in hours","Released","Initial","Remaining"],out.inventory.map(l=>[l.name,l.depot,l.expires,l.released?"Yes":"No",l.stock,l.remaining]))+'</section>';
+  record={input,out};get("save").disabled=false;get("error").textContent="";
+ }catch(e){get("error").textContent="No plan displayed. "+e.message}
+}
+function loadScenario(index){
+ dirty=false;base=structuredClone(initial);
+ if(index===3)base.lots[0].released=false;
+ get("editor").value=JSON.stringify(base,null,2);
+ get("extra").value=index===1?35:0;get("delay").value=index===2?5:0;
+ refresh();
+}
+["Reset baseline","Demand surge","Road delay","Lot on hold"].forEach((name,i)=>{
+ const b=document.createElement("button");b.textContent=name;b.onclick=()=>loadScenario(i);get("modes").append(b);
+});
+get("extra").oninput=get("delay").oninput=()=>refresh();
+get("editor").oninput=()=>{dirty=true;refresh()}; get("apply").onclick=()=>refresh(true);
+get("save").onclick=()=>{
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+ a.download="synthetic-exercise.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+loadScenario(0);
+</script><section id="readiness"></section><script src="../src/readiness.js"></script></html>
+
+
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>

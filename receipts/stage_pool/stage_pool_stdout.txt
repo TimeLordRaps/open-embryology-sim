@@ -1,0 +1,32 @@
+Pool checks passed. Forward Euler absolute errors [
+  0.007093129250081154,
+  0.0035217652915209285,
+  0.0017547594812561962,
+  0.0008758583809795328
+]
+Replenishment checks passed
+Finite reserve, crossing and conservation checks passed
+Contact midpoint maximum errors [
+  0.000005520947128634379,
+  0.0000013747993402590808,
+  3.4302157586596493e-7,
+  8.567070347575978e-8,
+  2.1407094763503665e-8,
+  5.350451359742436e-9,
+  1.3374488183615085e-9
+]
+Disconnected uptake {
+  count: 2,
+  steps: 256,
+  change: 7.052688618669478e-7,
+  remaining: 0.23400026384050227,
+  concentration: 0.1550794062685704,
+  selected: 0.4931632146938287,
+  residual: 0,
+  local: [ 0.1846955908165069, 0.13533528323661273 ],
+  delta: [ 6.721927073849443e-7, 1.1102230246251565e-16 ],
+  baseline: { steps: 256, eligible: 2 }
+} exact concentration 0.15507931664260421
+Local map ownership, anchors, volume coverage and unresolved pieces passed
+Small compartment and false agreement checks passed
+Simultaneous exchange checks passed

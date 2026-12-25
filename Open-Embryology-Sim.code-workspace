@@ -1,0 +1,167 @@
+{
+  "folders": [
+    {
+      "name": "Open Embryology Sim",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "search.exclude": {
+      "**/.before_*/**": true,
+      "**/snapshots/**": true,
+      "**/scratch/**": true,
+      "**/generated/**": true
+    },
+    "files.exclude": {
+      ".before_*": true,
+      "snapshots": true,
+      "scratch": true,
+      "generated": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Pool solver",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "tests/stage_pool_test.js"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Independent transport reference",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/stage_network_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Offline tissue viewer",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/tissue_series_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Joint solver equivalence",
+        "type": "process",
+        "command": "node",
+        "args": [
+          "tests/joint_equivalence_test.js"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Offline joint controls",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/joint_controls_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Offline connected slider",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/joint_connected_slider_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Six-stage matrix (downloads atlas)",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/specimen3512_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": {
+            "ONLY_POOL_MATRIX": "1"
+          }
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Fast tier (CI gate)",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/run_suite.py",
+          "--offline",
+          "--jobs",
+          "4",
+          "--timeout",
+          "300"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Browser tier",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/run_suite.py",
+          "--jobs",
+          "4",
+          "--timeout",
+          "600"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Evidence receipt",
+        "type": "process",
+        "command": "python",
+        "args": [
+          "-B",
+          "tests/evidence_test.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

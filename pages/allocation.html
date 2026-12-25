@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review access · open-embryology-sim</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+section{margin:16px 0}#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+#choices button{text-align:left;padding:15px}#choices strong{display:block;font:32px Georgia}
+#choices button:disabled{opacity:.55;cursor:default;background:transparent;color:inherit}
+#limit{accent-color:#93e4c2;width:100%;padding:0} #exact{width:105px;color:#93e4c2;font-size:22px}
+#changes{color:#ffdb9d}#cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}
+article{padding:16px;background:#102629;border-radius:9px}article h3{margin:0 0 4px}
+article p{font-size:14px;margin-bottom:10px}.gain{color:#93e4c2}.loss{color:#ffcf90}
+article div{border-top:1px solid #355054;padding:7px 0;font-size:14px}
+article span{float:right}#status{margin-top:16px}nav a{color:#93e4c2}
+</style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<header><b>◉ &nbsp; open-embryology-sim</b><small>SYNTHETIC · LOCAL SIMULATION</small></header>
+<nav><a href="pregnancy.html">Pregnancy timeline</a><a href="capacity.html">Shared capacity</a><a href="allocation_growth_mixture.html">Growth forecast experiments</a><a href="observation_replay.html">When reports change the projection</a><a href="observation_shift.html">Beyond the last scan</a></nav>
+<h1>Access by review</h1>
+<section>
+<h2>Weekly capacity and reporting delays</h2>
+<p>Staffing is represented by processing slots per week. Each scan slot costs two fictional credits. Each laboratory and standby slot costs one. Same-week laboratory release adds one credit before reporting delays.</p>
+<form id="delays" class="row">
+<label>Scan slots <input id="scan" type="number" min="4" max="10" required value="6"></label>
+<label>Laboratory slots <input id="laboratory" type="number" min="1" max="6" required value="2"></label>
+<label>Standby slots <input id="backup" type="number" min="0" max="3" required value="0"></label>
+<label>Budget (credits) <input id="credits" type="number" min="1" max="30" required value="16"></label>
+<label>Extra scan requests <input id="extra" type="number" min="0" max="50" required value="17"></label>
+<label>Scan surge week <input id="surge" type="number" min="0" max="7" required value="0"></label>
+<label>Laboratory pause (weeks) <input id="duration" type="number" min="0" max="4" required value="2"></label>
+<label>Laboratory pause start week <input id="pause" type="number" min="-4" max="7" required value="0"></label>
+<label>Blood (weeks) <input id="labLag" type="number" required min="0" max="6" value="4"></label>
+<label>Scan (weeks) <input id="scanLag" type="number" required min="0" max="6" value="2"></label>
+<label>After protecting access <select id="priority"><option value="readings">Initial readings first</option><option value="followup">Timely follow-ups first</option><option value="cost">Lowest cost first</option><option value="fair">Highest minimum timely share</option><option value="longitudinal">Lowest worst-case forecast error (slower)</option></select></label>
+<label><input type="checkbox" id="sharedSearch"> Plan before disruptions · Recalculate pairs of transfers sharing a pregnancy (slower)</label>
+<strong id="quote" aria-live="polite"></strong><button id="run">Recalculate</button><button id="optimize">Search budget</button><button id="timing">Search all start weeks</button><button id="advance">Plan before disruptions</button><button type="button" id="cancel" disabled>Cancel</button>
+<button type="button" id="reset">Restore snapshot</button>
+</form>
+<p>Search budget varies all three slot counts using the entered workload, budget, delays and current widening limit. Recalculate tests just the draft slots. Search all start weeks keeps each staffing plan fixed across 96 combinations of surge and pause timing. Exchanges may vary. The priority selector applies only when you run Plan before disruptions. This search fixes both staffing and queue order across all timings. It fixes initial readings and ignores the widening limit. These searches can take several minutes.</p>
+<p id="progress" role="status"></p>
+<strong id="applied"></strong>
+<p id="weakest" hidden></p>
+<section id="matched" hidden>
+<h2>What if timing were known?</h2>
+<p>Same staffing, same queue orders, no exchanges. The weekly policy uses blood results released by the start of each decision and keeps prior scan commitments. Timing known gives a theoretical upper bound with perfect information about both start weeks.</p>
+<div style="overflow:auto"><table><thead><tr><th>Order selection</th><th>Minimum with both</th><th>Always served</th><th>Minimum readings</th><th>Total cases across timings</th></tr></thead><tbody id="pairRows"></tbody></table></div>
+<p id="differences"></p>
+<details id="weekly"><summary>Inspect weekly scan decisions</summary>
+<p>Prioritize cases with a blood result and no processed scan reading, then other cases without a processed scan reading. Ties prefer the fixed order when still possible. Scan results arrive after the selected reporting delay.</p>
+<label>Start weeks <select id="pair" style="max-width:100%"></select></label>
+<p id="weeklyStatus"></p>
+<h3>Weekly policy · individual forecast</h3>
+<div class="row"><label>Pregnancy <select id="pathCase"></select></label>
+<label>Hospital week <select id="pathWeek"></select></label></div>
+<p id="pathStatus" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Measurement</th><th>Visit one</th><th>Visit two</th><th>Predicted mean</th><th>Model interval</th></tr></thead><tbody id="pathRows"></tbody></table></div>
+<p>All sizes in millimetres. A dash means no report yet. Forecasts start at visit two and use the most recent released scans. These intervals describe one synthetic example before the separate widening experiment.</p>
+<div id="futures" hidden>
+<details id="latePanel"><summary>Late reports and follow-up forecasts</summary>
+<h4>Which reports changed forecast error?</h4>
+<p id="rollingNote"></p>
+<div style="overflow:auto"><table><thead><tr><th>Gestational week</th><th>Review only</th><th>Add late reports</th><th>Add follow-ups</th><th>Add both</th><th>Follow-up weeks used</th><th>Both with original queue</th><th>Change from original</th></tr></thead><tbody id="rollingRows"></tbody></table></div>
+<h4>Original reports only</h4>
+<p id="lateNote"></p>
+<p>This replay starts at the initial review. Each projection adds original reports released strictly before that visit. It excludes new scans to isolate the effect of late reporting. The growth paths and staffing scores remain separate.</p>
+<div style="overflow:auto"><table><thead><tr><th>Gestational week</th><th>Hospital week</th><th>Reports available</th><th>Review forecast</th><th>Revised forecast</th><th>Revised interval</th></tr></thead><tbody id="lateRows"></tbody></table></div>
+<div style="overflow:auto"><table><thead><tr><th>Original visit</th><th>Measurement</th><th>Hospital release week</th><th>First eligible gestational week</th></tr></thead><tbody id="arrivalRows"></tbody></table></div>
+</details>
+<h3>Possible growth paths</h3>
+<label>Measurement <select id="futureMetric"><option>Head circumference</option><option>Abdominal circumference</option><option>Femur length</option></select></label>
+<label>Interval scope <select id="bandMode" style="max-width:100%">
+<option value="perVisit">Each visit separately</option>
+<option value="pathBand">All visits for one measurement</option>
+<option value="jointBand">All visits and measurements</option>
+<option value="robustBand">All visits and measurements · six assumptions</option>
+<option value="pairBand">All visits and measurements · include paired changes</option>
+<option value="gridBand">All visits and measurements · 18 fixed settings</option>
+</select></label>
+<label>Future growth assumption <select id="growthStress" style="max-width:100%">
+<option value="baseline">Original model</option>
+<option value="independent">No rate persistence</option>
+<option value="persistent">Rate persistence of 0.9</option>
+<option value="variable">50% more rate spread</option>
+<option value="slower">Mean rate down half a standard deviation</option>
+<option value="faster">Mean rate up half a standard deviation</option>
+<optgroup label="Two changes">
+<option value="independentVariable">No persistence + wider spread</option>
+<option value="independentSlower">No persistence + slower growth</option>
+<option value="independentFaster">No persistence + faster growth</option>
+<option value="persistentVariable">High persistence + wider spread</option>
+<option value="persistentSlower">High persistence + slower growth</option>
+<option value="persistentFaster">High persistence + faster growth</option>
+<option value="variableSlower">Wider spread + slower growth</option>
+<option value="variableFaster">Wider spread + faster growth</option>
+</optgroup>
+<optgroup label="Three changes · included in 18-setting fit only">
+<option value="combined">High persistence + wider spread + slower growth</option>
+<option value="persistentVariableFaster">High persistence + wider spread + faster growth</option>
+<option value="independentVariableSlower">No persistence + wider spread + slower growth</option>
+<option value="independentVariableFaster">No persistence + wider spread + faster growth</option>
+</optgroup>
+<optgroup label="Changes after the first forecast visit · never fitted">
+<option value="lateChange">Original → high persistence, wider spread, slower</option>
+<option value="returnToBaseline">High persistence, wider spread, slower → original</option>
+<option value="reverseShift">Slower → faster · high persistence, wider spread</option>
+<option value="risingPersistence">No → high persistence · wider spread, slower</option>
+</optgroup>
+</select></label>
+<p id="switchInfo" hidden></p>
+<p id="widthCost" hidden></p>
+<p id="stressDelta"></p>
+<p id="bandCheck" aria-live="polite"></p>
+<div id="futureChart"></div>
+<p id="futureScope"></p>
+<div style="overflow:auto"><table><thead><tr><th>Gestational week</th><th id="lowerBand">10th percentile</th><th>Median</th><th id="upperBand">90th percentile</th><th>First exits across all measurements</th></tr></thead><tbody id="futureRows"></tbody></table></div>
+<details id="sequence"><summary>Replay new observations at future visits</summary>
+<label>Follow-up reporting <select id="releaseMode" style="max-width:100%">
+<option value="immediate">Immediate</option>
+<option value="delayed">Applied scan delay</option>
+<option value="queued">Continuing hospital queue</option>
+<option value="guarded">Balance within error limit</option>
+<option value="missing">First report missing</option>
+<option value="reordered">First report after second</option>
+</select></label>
+<div id="guardPanel" hidden>
+<label>Maximum increase in mean absolute error (millimetres) <input id="errorLimit" type="number" min="0" step="any" value="0" required></label>
+<label>Additional limit for late reports plus follow-ups (millimetres, blank to omit) <input type="number" id="rollingLimit" min="0" step="any"></label>
+<label>Additional limit applies to <select id="rollingScope"><option value="baseline">Original growth model only</option><option value="all">All 22 growth assumptions</option></select></label>
+<p id="rollingGuard"></p>
+<label><input id="includeTransfers" type="checkbox"> Include other single transfers submitted in the same week</label>
+<label><input id="combineTransfers" type="checkbox"> Also combine transfers involving separate pregnancies</label>
+<p id="transferCount"></p>
+<p>Retrospective simulation only. Try full balancing first. If it exceeds the limit, compare feasible subsets of the logged swaps, including skipped positions, plus any enabled single transfers. Prefer higher timely shares starting with the lowest, then lower maximum error increase. Enforce the limit for every tested pregnancy, revision, measurement, visit and growth assumption across all timing pairs. If none qualifies, keep the original queue. Staffing and rankings stay fixed.</p>
+<p id="guardResult" aria-live="polite"></p>
+<details><summary>Compare partial schedules</summary>
+<p>Positions start at one in each queue’s balancing log. A shorter queue ignores positions beyond its last swap. Values are rounded for display.</p>
+<div style="overflow:auto"><table><thead><tr><th>Swap positions or transfer</th><th>Lowest timely share</th><th>Largest error increase (millimetres)</th><th>Late reports plus follow-ups increase (millimetres)</th><th>Decision</th></tr></thead><tbody id="subsetRows"></tbody></table></div></details></div>
+<p id="updateNote"></p>
+<div id="queuePanel" hidden>
+<p id="carryNote"></p>
+<h4>How does balancing change forecast error?</h4>
+<p id="pairedNote"></p>
+<div style="overflow:auto"><table><thead><tr><th>Gestational week</th><th>Original queue</th><th>Balanced queue</th><th>Change in millimetres</th></tr></thead><tbody id="pairedRows"></tbody></table></div>
+<h4>Selected queue</h4>
+<div style="overflow:auto"><table><thead><tr><th>Gestational week</th><th>Submitted in hospital week</th><th>Processed in hospital week</th><th>Queue wait (weeks)</th><th>Reporting delay (weeks)</th></tr></thead><tbody id="queueRows"></tbody></table></div>
+</div>
+<p>Each row scores the prediction before that visit’s reading arrives. Errors are mean absolute differences from the simulated size in millimetres. A flag marks a noisy reading more than two predicted standard deviations from the updated forecast. Flags can occur under unchanged conditions.</p>
+<div style="overflow:auto"><table><thead><tr><th>Gestational week</th><th>Original error</th><th>Updated error</th><th>Flagged readings</th><th>Example prediction → eventual reading</th><th>Release week</th><th>Earlier visit weeks used</th></tr></thead><tbody id="updateRows"></tbody></table></div>
+<p>Forecasts use only earlier reports released strictly before the visit week. Flags and example readings are retrospective and may arrive after the last visit. Missing reports cannot trigger flags. Only the continuing hospital queue includes new congestion. Its release dates can extend beyond the final visit. Measurement errors are independent. It updates each measurement separately. The original chart and intervals above stay fixed.</p>
+</details>
+</div>
+<h3>Queue history</h3>
+<div style="overflow:auto"><table><thead><tr><th>Week</th><th>Blood results available</th><th>Scan readings processed</th><th>Orders still possible</th></tr></thead><tbody id="weekRows"></tbody></table></div>
+</details>
+</section>
+<details id="ranked" hidden><summary id="rankTitle"></summary>
+<p id="rule"></p><p id="staffingNote" hidden></p>
+<section id="validationPanel" hidden>
+<h3>Do the gains repeat with new simulated readings?</h3>
+<p id="validationNote"></p>
+<div style="overflow:auto"><table><thead><tr><th>Batch</th><th>Previous worst mean</th><th>Joint worst mean</th><th>Change in worst mean</th><th>Change in overall mean</th></tr></thead><tbody id="validationRows"></tbody></table></div>
+<p>Errors are in millimetres. Negative changes favour the joint search. Both plans keep their staffing and order. The same eight case profiles, blood results and disruption timings are reused. Fresh draws vary the original scans, future growth and measurement noise.</p>
+<h3>How do different starting profiles affect the comparison?</h3>
+<p>These fictional groups use batch 2 seeds and fixed hospital decisions. The last three rotate starting sizes through the 50th, 90th and 10th reference percentiles. Earlier and later starts also change how many visits fit before week 40. Compare plans within each row. These groups have no population weights.</p>
+<div style="overflow:auto"><table><thead><tr><th>Starting profiles</th><th>Projected visits</th><th>Previous worst mean</th><th>Joint worst mean</th><th>Change in overall mean</th></tr></thead><tbody id="profileRows"></tbody></table></div>
+<label>Inspect group <select id="profileGroup"></select></label>
+<div style="overflow:auto"><table><thead><tr><th>Case</th><th>Starting week</th><th>Reference percentile</th><th>Visits</th><th>Previous mean</th><th>Joint mean</th></tr></thead><tbody id="profileCases"></tbody></table></div>
+<h3>Does a different reading change the forecast?</h3>
+<p>All six readings are visible here. Compare a different starting size with a change to just one reading at the second scan. The first experiment moves the whole simulated trajectory. The second keeps the original outcomes fixed. Neither changes staffing.</p>
+<label>Case <select id="probeCase"></select></label>
+<label>Experiment <select id="probeChange"></select></label>
+<p id="probeNote"></p>
+<div style="overflow:auto"><table><thead><tr><th>Week</th><th>Measurement</th><th>Original forecast</th><th>New forecast</th><th>Change in mean outcome</th><th>Change in mean absolute error</th></tr></thead><tbody id="probeRows"></tbody></table></div>
+<p>All values are in millimetres. Negative error changes mean smaller errors against these synthetic outcomes. This checks the model’s response to inputs and cannot establish clinical accuracy.</p>
+<h3>What if size affects subsequent growth?</h3>
+<p>For the case selected above, compare three forecasts against one set of synthetic outcomes. At each step, add the previous size’s difference from its reference median multiplied by the fractional increase in the median and the selected weight. Zero keeps the original model. These hypothetical weights have no clinical calibration.</p>
+<label>Starting profile <select id="sizeProfile"><option>Original</option><option>Rotated size</option></select></label>
+<label>Outcome weight <select id="sizeWorld"><option>Zero</option><option>Half</option><option>Full</option></select></label>
+<p>Each cell shows forecast / mean absolute error in millimetres. This comparison starts at the unmodified second scan and ignores the reading experiment above.</p>
+<div style="overflow:auto"><table><thead><tr><th>Week</th><th>Measurement</th><th>Zero</th><th>Half</th><th>Full</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+<h3>What if the growth assumption is unknown?</h3>
+<p>Each cell shows worst mean absolute error / largest gap behind the best single forecast for the same outcomes, in millimetres. Lower is better. Both numbers search all three outcome weights independently of the outcome selector above. Each case counts equally. Shared uses one outcome weight across cases. Mixed allows each case its own weight.</p>
+<div style="overflow:auto"><table><thead><tr><th>Scope</th><th>Zero</th><th>Half</th><th>Full</th></tr></thead><tbody id="robustRows"></tbody></table></div>
+<p>These extremes cover only the simulated assumptions. They give no probability of a particular outcome.</p>
+<h3>Does half weight hold up on fresh draws?</h3>
+<p>Five new batches alternate earlier and later starting weeks. Half weight was fixed before this comparison. Shift all three second-scan readings together while keeping simulated outcomes unchanged. These invented shifts test sensitivity and have no assigned likelihood.</p>
+<label>Second scan shift <select id="holdShift"><option>None</option><option>−3 millimetres</option><option>+3 millimetres</option></select></label>
+<p>Each cell shows worst error / largest gap in millimetres across mixed assumptions. The last column counts cases where half weight ties or beats both alternatives on worst error.</p>
+<div style="overflow:auto"><table><thead><tr><th>Batch</th><th>Start</th><th>Zero</th><th>Half (fixed)</th><th>Full</th><th>Cases</th></tr></thead><tbody id="holdRows"></tbody></table></div>
+<h3>Which individual rankings survive all nine checks?</h3>
+<p>For each scan shift we compare the lowest worst-case error using all 1,024 paths and each half of 512 paths separately. Each cell lists the leading weight for all paths / first half / second half. A tie or a change in leader gives UNKNOWN. The smallest gap to second place is in millimetres.</p>
+<label>Inspect batch <select id="stabilityBatch"></select></label>
+<p id="stabilitySummary"></p>
+<div style="overflow:auto"><table><thead><tr><th>Case</th><th>Unshifted</th><th>−3 millimetres</th><th>+3 millimetres</th><th>Minimum gap</th><th>Ranking</th></tr></thead><tbody id="stabilityRows"></tbody></table></div>
+<p>Shift means the full-sample leader changed across scan shifts. Path split means a leader changed within a shift. Stability describes these simulations only. The checks overlap and give no clinical confidence level.</p>
+<h3>Does a shared scan adjustment help?</h3>
+<p>On fresh draws, subtract half the average difference between the three second-scan readings and their pre-scan forecasts from each reading. This experimental rule can also remove genuine simulated growth. Both methods use the same outcomes.</p>
+<p id="offsetSummary"></p>
+<div style="overflow:auto"><table><thead><tr><th>Added shift in millimetres</th><th>Original error</th><th>Adjusted error</th><th>Cases improved</th></tr></thead><tbody id="offsetRows"></tbody></table></div>
+<p>Errors in millimetres average each case’s worst mean absolute error across growth assumptions for the fixed half-weight forecast. No adjustment is applied outside this experiment.</p>
+<h3>Does agreement across measurements help?</h3>
+<p>On a separate batch series, the adaptive rule changes a scan only if all three readings exceed their predictions or all three fall below them. It removes half the smallest shared deviation. The fixed rule removes half the average deviation.</p>
+<p id="adaptiveSummary"></p>
+<div style="overflow:auto"><table><thead><tr><th>Added shift</th><th>Original</th><th>Fixed</th><th>Adaptive</th><th>Adjusted cases</th><th>Improved</th><th>Worsened</th></tr></thead><tbody id="adaptiveRows"></tbody></table></div>
+<p>Shifts and errors are in millimetres. Counts compare adaptive and original errors for the half-weight forecast. Unchanged cases count toward neither improved nor worsened. Shared differences can also reflect simulated growth.</p>
+<h3>How much does a wider range buy?</h3>
+<p>On fresh additive paths, compare the original central 80% range with the span of all three methods’ ranges. Coverage counts simulated sizes inside the bounds. The minimum is the lowest case-average coverage. Width and score are in millimetres. Lower scores reward narrower ranges and penalize misses by ten times their distance outside the range.</p>
+<div style="overflow:auto"><table><thead><tr><th>Shift in millimetres</th><th>Range</th><th>Coverage</th><th>Minimum</th><th>Width</th><th>Score</th></tr></thead><tbody id="rangeRows"></tbody></table></div>
+<p>Every case has equal weight. The combined span has no guaranteed coverage. Outcomes use the original unshifted fit, which favors that method when no shift is added.</p>
+<h3>Does the entire projected path fit?</h3>
+<p>A path counts only when all three sizes at every projected visit fall inside their ranges. For each case, 1,024 paths fitted to the visible scans set a common expansion factor targeting 80% whole-path coverage. A separate 1,024 paths from the unshifted fit test it. A shift can invalidate that target.</p>
+<label>Added shift in millimetres <select id="pathShift"><option>0</option><option>−3</option><option>+3</option></select></label>
+<p id="pathSummary"></p>
+<div style="overflow:auto;max-height:24rem"><table><thead><tr><th>Batch</th><th>Case</th><th>Visits</th><th>Original</th><th>Combined</th><th>Expanded</th><th>Width factor</th><th>Mean expanded width in millimetres</th></tr></thead><tbody id="trajectoryRows"></tbody></table></div>
+<p>UNKNOWN means there were insufficient valid paired paths or bounds. These synthetic checks cover only the projected visits under additive growth.</p>
+<h3>What if the scan shift is unknown?</h3>
+<p>On fresh draws, fit the same combined range using three possible corrections to the visible second scan. Keep the largest expansion required across zero and both three-millimetre corrections. The added shift is used only to group results. The intermediate shifts test values outside the calibration grid.</p>
+<div style="overflow:auto"><table><thead><tr><th>Added shift</th><th>Standard coverage</th><th>Shift-aware coverage</th><th>Standard width</th><th>Shift-aware width</th><th>Cases reaching 80%</th></tr></thead><tbody id="shiftRangeRows"></tbody></table></div>
+<p>Widths and shifts are in millimetres. Coverage requires every measurement at every projected visit. Cases count equally. The final column uses the shift-aware range.</p>
+<h3>Can the lower and upper bounds expand differently?</h3>
+<p>Compare the symmetric range with the narrowest tested split that still covers at least 820 of 1,024 calibration paths for each possible correction. The evaluation paths stay separate. Recovered and lost count cases crossing the 80% whole-path target in either direction.</p>
+<label>Evaluation series <select id="tailSeries"><option>Fresh cases</option><option>Previous cases</option></select></label>
+<div style="overflow:auto"><table><thead><tr><th>Added shift</th><th>Symmetric coverage</th><th>Split coverage</th><th>Symmetric width</th><th>Split width</th><th>Recovered</th><th>Lost</th><th>At target after split</th></tr></thead><tbody id="tailRows"></tbody></table></div>
+<p>Shifts and mean widths are in millimetres. Selecting the split using calibration paths can reduce coverage on new paths. No clinical target is implied.</p>
+<h3>Does a calibration buffer protect individual cases?</h3>
+<p>On fresh simulated cases, require at least 872 of 1,024 whole paths under each scan correction before minimizing width. This experimental 85% calibration target leaves a margin above the 80% evaluation target. The comparison uses the same paths for all methods.</p>
+<label>Compare buffer with <select id="bufferMethod"><option value="robust">Symmetric range</option><option value="asymmetric">Previous split range</option></select></label>
+<div style="overflow:auto"><table><thead><tr><th>Added shift</th><th>Previous coverage</th><th>Buffered coverage</th><th>Previous width</th><th>Buffered width</th><th>Recovered</th><th>Lost</th><th>At target with buffer</th><th>Lowest case coverage</th></tr></thead><tbody id="bufferRows"></tbody></table></div>
+<p>Width and shift are in millimetres. Recovered and lost count individual cases crossing 80% coverage. No guarantee applies outside these synthetic paths.</p>
+</section>
+<div id="policies" hidden>
+<h3>What changes after protecting access?</h3>
+<p>Each row protects the same minimum joint access and number always served. Individual cases can change. The selected row drives forecasts. Highest minimum timely share swaps follow-up slots within a submission week. Some cases can lose timely readings. The last column shows one case and surge week at the lowest share.</p>
+<div style="overflow:auto"><table><thead><tr><th>Priority</th><th>Credits spent</th><th>Initial readings (minimum)</th><th>Timely follow-ups (minimum)</th><th>Always served</th><th>Fixed order</th><th>Lowest timely share</th></tr></thead><tbody id="policyRows"></tbody></table></div>
+<h3>Who receives reports before the next visit?</h3>
+<label>Surge start in hospital weeks <select id="caseSurge"></select></label>
+<p>Each cell counts timely follow-up reports out of eligible readings. Parentheses show the change from the selected plan for the same pregnancy and surge week. The final visit has no later deadline.</p>
+<div style="overflow:auto"><table><thead><tr id="caseHead"></tr></thead><tbody id="caseAccess"></tbody></table></div>
+<h3>All affordable plans</h3></div>
+<div style="overflow:auto"><table><thead><tr><th>Scan</th><th>Laboratory</th><th>Standby</th><th>Cost</th><th>Both</th><th id="comparison">Widening</th><th>Readings</th><th>Blood</th><th id="timely" hidden>Minimum before next visit</th><th id="action">Draft</th><th id="orderCount" hidden>Orders scored</th><th id="staffWorst" hidden>Worst mean error (millimetres)</th><th id="staffMean" hidden>Overall mean error (millimetres)</th></tr></thead><tbody id="rankBody"></tbody></table></div>
+</details>
+</section>
+<p>Eight fictional pregnancies share a scan queue. Explore how exchanging queue slots changes who has both a blood result and at least one scan reading by review. For simulation only.</p>
+<section>
+<div id="exchangeControls"><div class="row"><label for="limit">Maximum individual forecast interval widening</label><label><input type="number" id="exact" min="0" max="20" step="0.01" value="15.5" required aria-label="Exact widening limit in percent"> %</label></div>
+<input type="range" min="0" max="20" step="0.01" value="15.5" id="limit">
+<p>Set 0 to 20 percent with the slider or enter a value and press Enter. Changing the limit selects the highest access within the limit. Choose any available card to compare. Limits use unrounded values.</p>
+<div id="choices"></div></div>
+<div aria-live="polite"><p id="status"></p><div id="changes"></div></div>
+</section>
+<section><div class="row"><h2>Individual forecasts</h2><button id="save" disabled>Export comparison</button></div>
+<p id="widthNote">Interval widths in millimetres before → after. A wider interval indicates less precision. The blood result only affects the access count.</p>
+<div id="cases"></div></section>
+<details><summary>Experiment and limits</summary>
+<p id="note"></p>
+<p>Weeks use the hospital clock. Laboratory work begins four weeks before the scan queue opens at week zero. Review is at week seven. Set extra requests or pause duration to zero to remove that interruption. Standby slots replace unavailable laboratory slots during the pause. Each exchange restores one reading for a case with a blood result and no scan readings. A donor retains at least one reading. These comparisons do not establish diagnostic accuracy or clinical benefit.</p>
+</details>
+<script src="../src/allocation_snapshot.js"></script>
+<script src="../src/allocation_worker.js"></script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+let current=allocationSnapshot,baseline,results,job;
+const fields=["scan","laboratory","backup","credits"];
+const workloadFields=["extra","duration","surge","pause"];
+const controls=[...workloadFields,"sharedSearch","priority","run","optimize","timing","advance","labLag","scanLag",...fields];
+function reservations(){return Object.fromEntries(fields.map(k=>[k,el(k).valueAsNumber]))}
+function quote(){
+ const {scan,laboratory,backup,credits}=reservations();
+ const total=scan*2+laboratory+backup+1;
+ el("quote").textContent=fields.some(k=>!el(k).validity.valid)?"Check capacity and budget values":
+   backup>laboratory?"Standby exceeds laboratory capacity":
+   "Draft · "+total+" / "+credits+" credits"+(total>credits?" · Over budget":"");
+}
+el("delays").oninput=quote;
+quote();
+function stop(){
+ if(job){job.terminate();job=null;}
+ for(const id of controls)el(id).disabled=false;
+ el("cancel").disabled=true;
+}
+function display(data){
+ current=data;
+ ({baseline,results}=data);
+ const {labLag,scanLag}=data.selection;
+ const p=data.plan;
+ const w=data.workload;
+ const available=baseline.filter(c=>c.blood).length;
+ el("applied").textContent=(data===allocationSnapshot?"Saved snapshot":"Recalculated locally")+" · Blood +"+labLag+" weeks · Scan +"+scanLag+" weeks · "+baseline.reduce((n,c)=>n+count(c),0)+" scan readings · "+available+" blood results · "+p.scan+" scan / "+p.laboratory+" laboratory / "+p.backup+" standby slots · "+p.total+" of "+(p.credits??16)+" credits · "+w.extra+" extra requests in week "+w.surge+" · Laboratory pause of "+w.duration+" weeks from week "+w.pause;
+ el("progress").textContent="";
+ const search=data.budgetSearch;
+ const advance=!!search?.advance;
+ el("exchangeControls").hidden=advance;
+ el("matched").hidden=!advance;
+ el("pairRows").replaceChildren();
+ if(advance){
+   const top=search.ranking[0],known=top.informed;
+   const observed=search.observed;
+   el("pair").replaceChildren(...observed.outcomes.map((o,i)=>new Option("Surge "+o.surge+" · Pause "+o.pause,i)));
+   el("pathCase").replaceChildren(...baseline.map((b,i)=>new Option(b.name,i)));
+   el("pathWeek").replaceChildren(...observed.outcomes[0].weeks.map(w=>new Option(w.week,w.week)));
+   el("pathWeek").selectedIndex=observed.outcomes[0].weeks.length-1;
+   function drawFutures(f){
+     const guarded=el("releaseMode").value==="guarded";
+     el("guardPanel").hidden=!guarded;
+     const limit=el("errorLimit").valueAsNumber;
+     const audit=observed.errorAudit,w=audit.witness;
+     const schedules=observed.rollingSchedules;
+     const field=el("rollingLimit"),cap=field.valueAsNumber;
+     const enabled=field.value!==""||field.validity.badInput;
+     const valid=Number.isFinite(limit)&&limit>=0&&(!enabled||Number.isFinite(cap)&&cap>=0);
+     const passes=a=>!enabled||a.maximum<=cap;
+     const allGrowth=el("rollingScope").value==="all";
+     const fullRolling=allGrowth?schedules.stressAudit:schedules.fullAudit;
+     const rollingAudit=c=>allGrowth?c.rollingStressAudit:c.rollingAudit;
+     const balance=valid&&audit.maximum<=limit&&passes(fullRolling);
+     const candidates=[...observed.prefixes,...observed.subsets,...observed.transfers,...observed.shared,...observed.combinations];
+     const expanded=el("includeTransfers").checked;
+     el("combineTransfers").disabled=!expanded;
+     const combine=expanded&&el("combineTransfers").checked;
+     el("transferCount").textContent=observed.transfers.length+" additional single transfers improve sorted timely shares across all timings. The arrow points to the case receiving the earlier slot."+(combine?" Tested "+observed.matchingsEvaluated+" combinations after comparing each pair on access and all three error measures. The table retains trade-offs between limits.":"");
+     if(observed.sharedEnabled)el("transferCount").textContent+=" Recalculated "+observed.sharedEvaluated+" pairs sharing a pregnancy. Enable single transfers to include their best joint schedules.";
+     const describe=t=>"Week "+t.week+" · "+baseline[t.from].name+" ("+el("futureMetric").options[t.fromMetric].text+") → "+baseline[t.to].name+" ("+el("futureMetric").options[t.toMetric].text+")";
+     const ordered=observed.partialOrder.map(i=>candidates[i]).filter(c=>c.combined?combine:expanded||!(c.transfer||c.shared));
+     const partial=guarded&&valid&&!balance?ordered.find(p=>p.audit.maximum<=limit&&passes(rollingAudit(p))):null;
+     const positions=p=>p.positions||Array.from({length:p.cap},(_,i)=>i+1);
+     observed.replayDecision=partial?{limitMillimetres:limit,balance:"partial",...(partial.shared?{queueSource:"shared",shared:partial.shared}:partial.combined?{queueSource:"combinations",combined:partial.combined}:partial.transfer?{queueSource:"transfers",transfer:partial.transfer}:partial.positions?{queueSource:"subsets",positions:partial.positions}:{queueSource:"prefixes",cap:partial.cap})}:guarded?{limitMillimetres:valid?limit:null,balance,queueSource:balance===(search.priority==="fair")?"queues":"alternateQueues"}:null;
+     if(guarded){
+       if(enabled)observed.replayDecision.rollingLimitMillimetres=valid?cap:null;
+       if(allGrowth)observed.replayDecision.rollingScope="all";
+       const witness=fullRolling.witness;
+       const setting=Array.from(el("growthStress").options).find(o=>o.value===witness.assumption);
+       const rollingWorst=partial?rollingAudit(partial).maximum:balance?fullRolling.maximum:0;
+       el("rollingGuard").textContent="Largest increase with late reports and follow-ups in millimetres under "+(allGrowth?"all 22 assumptions":"the original model")+". Full balancing: "+fullRolling.maximum.toFixed(4)+". Selected schedule: "+rollingWorst.toFixed(4)+". Full balancing reached its maximum for "+baseline[witness.person].name+" · "+el("futureMetric").options[witness.metric].text+" · week "+witness.week+" · "+setting.text+". The search checks both longitudinal error measures before discarding alternative transfers. Staffing stays fixed.";
+       if(expanded)observed.replayDecision.includeTransfers=true;
+       if(combine)observed.replayDecision.combineTransfers=true;
+       el("subsetRows").replaceChildren();
+       for(const p of ordered){
+         const tr=el("subsetRows").insertRow();
+         for(const v of [(p.combined||p.shared)?(p.combined||p.shared).map(describe).join(" / "):p.transfer?describe(p.transfer):positions(p).join(", "),(100*p.shares[0]).toFixed(1)+"%",p.audit.maximum.toFixed(3),rollingAudit(p).maximum.toFixed(4),
+           p===partial?"Selected":!valid?"Invalid limit":p.audit.maximum<=limit&&passes(rollingAudit(p))?"Within limit":"Over limit"])
+           tr.insertCell().textContent=v;
+       }
+       const assumption=Array.from(el("growthStress").options).find(o=>o.value===w.assumption);
+       el("guardResult").textContent=(partial?"Partial balancing accepted. "+((partial.combined||partial.shared)?(partial.combined||partial.shared).map(describe).join(" / "):partial.transfer?describe(partial.transfer):"Swap positions: "+positions(partial).join(", "))+". Largest accepted increase: "+partial.audit.maximum+" millimetres. ":balance?"Balanced queue accepted. ":valid?"Original queue retained. ":"Enter a nonnegative limit. Original queue retained. ")+
+         "Full balancing increase across "+audit.comparisons+" comparisons: "+audit.maximum+" millimetres. "+w.name+" · "+el("futureMetric").options[w.metric].text+
+         " · gestational week "+w.visit+" · hospital review week "+w.review+" · surge "+w.surge+" · pause "+w.pause+" · "+(assumption?.text||w.assumption)+".";
+     }
+     el("futures").hidden=!f;
+     el("futureChart").replaceChildren();
+     el("futureRows").replaceChildren();
+     if(!f)return;
+     const j=el("futureMetric").selectedIndex;
+     const timing=observed.outcomes[el("pair").selectedIndex],person=el("pathCase").selectedIndex;
+     const late=observed.latePaths[timing.latePaths[person]];
+     const indices=partial?partial.rollingIndices:guarded&&observed.replayDecision.queueSource==="alternateQueues"?schedules.alternate:schedules.selected;
+     const rolling=schedules.runs[indices[timing.queueKey][person]];
+     const originalRun=schedules.runs[schedules.original[timing.queueKey][person]];
+     el("lateNote").textContent=baseline[person].name+" · "+el("futureMetric").options[j].text+" in millimetres · fixed review at hospital week "+late.due+".";
+     const growth=el("growthStress").value;
+     el("rollingNote").textContent=baseline[person].name+" · "+el("futureMetric").options[j].text+" · Mean absolute error in millimetres across "+late.rolling.count+" matched synthetic paths. Growth assumption: "+el("growthStress").selectedOptions[0].text+". Use Future growth assumption below to change the display independently of the limit. The model generates retrospective outcomes conditional on all six original readings. Predictions use only reports available before each visit. "+(guarded?"Using the error-limited schedule.":"Using the staffing winner’s queue.")+" Positive changes indicate higher error than the original queue.";
+     el("rollingRows").replaceChildren();
+     for(const [k,v] of rolling.scenarios[growth].entries()){
+       const tr=el("rollingRows").insertRow(),m=v.metrics[j];
+       const originalError=originalRun.scenarios[growth][k].metrics[j].both;
+       for(const x of [v.week,...[m.frozen,m.lateOnly,m.followOnly,m.both].map(x=>x.toFixed(4)),m.used.join(", ")||"None",originalError.toFixed(4),(m.both-originalError).toFixed(4)])
+         tr.insertCell().textContent=x;
+     }
+     el("lateRows").replaceChildren();
+     el("arrivalRows").replaceChildren();
+     for(const v of late.visits){
+       const tr=el("lateRows").insertRow(),m=v.updated[j];
+       for(const x of [v.week,v.hospital,v.used.length+"/6",v.frozen[j].mean.toFixed(2),m.mean.toFixed(2),m.low.toFixed(2)+" – "+m.high.toFixed(2)])
+         tr.insertCell().textContent=x;
+     }
+     late.initial.forEach((week,i)=>{
+       const tr=el("arrivalRows").insertRow();
+       for(const x of [1+Math.floor(i/3),el("futureMetric").options[i%3].text,week,late.visits.find(v=>v.used.includes(i))?.week??"Beyond horizon"])
+         tr.insertCell().textContent=x;
+     });
+     const mode=el("bandMode").value;
+     const t=f.bands.interactions;
+     const fitted=[...f.bands.stresses,...t.pairs];
+     const fixed=[...fitted,...t.excluded],grid=f.bands.grid;
+     const checks=[...fixed,...grid.switches];
+     const stress=checks.find(s=>s.id===el("growthStress").value),check=stress.coverage;
+     el("switchInfo").hidden=!stress.after;
+     if(stress.after)el("switchInfo").textContent="Conditions change after gestational week "+stress.switchAfterWeek+". The simulation carries each path’s size and growth rate forward. This transition is excluded from every fit.";
+     el("updateRows").replaceChildren();
+     el("updateNote").textContent=f.count+" synthetic paths · "+el("futureMetric").selectedOptions[0].textContent+" · Reading noise standard deviation "+f.sequential.noise+" millimetres. "+(stress.after?"The change begins after week "+stress.switchAfterWeek+". Only later readings can reflect it.":"");
+     const currentOutcome=observed.outcomes[el("pair").selectedIndex];
+     const reporting=partial?observed.paths[currentOutcome.paths[el("pathCase").selectedIndex]].prefixSources[partial.sourceIndex]:guarded?(balance===(search.priority==="fair")?"queued":"paired"):el("releaseMode").value;
+     const immediate=stress.updates[j],lag=f.sequential.scanLag;
+     el("queuePanel").hidden=!guarded&&reporting!=="queued";
+     el("queueRows").replaceChildren();
+     if(guarded||reporting==="queued"){
+       const outcome=observed.outcomes[el("pair").selectedIndex];
+       const selected=observed.queues[outcome.queueKey];
+       const queue=partial?partial.queues[outcome.queueKey]:reporting==="paired"?observed.alternateQueues[outcome.queueKey]:selected;
+       el("carryNote").textContent=queue.carry+" jobs pending after hospital week "+queue.due+". Capacity stays at "+queue.capacity+" readings per week with "+queue.ledger[queue.due+1].background+" other requests each week. "+(partial?"Partial balancing applied "+queue.swaps.length+" swaps.":queue.balance?"Balancing is active.":"Same-week follow-ups take one reading per case before the next measurement.");
+       el("pairedNote").textContent=(partial?"This comparison shows full balancing. The selected queue and updated errors below use partial balancing. ":"")+baseline[el("pathCase").selectedIndex].name+" · "+el("futureMetric").selectedOptions[0].textContent+" · Mean absolute error in millimetres on the same "+f.count+" synthetic paths, with identical staffing and observation noise. Positive changes mean higher error. Only follow-up slots change.";
+       el("pairedRows").replaceChildren();
+       for(const [k,row] of stress.followups.queued[j].entries()){
+         const paired=stress.followups.paired[j][k];
+         const [original,balanced]=selected.balance?[paired.updated,row.updated]:[row.updated,paired.updated];
+         const delta=balanced-original,tr=el("pairedRows").insertRow();
+         for(const v of [row.week,original.toFixed(3),balanced.toFixed(3),(delta>0?"+":"")+delta.toFixed(3)])
+           tr.insertCell().textContent=v;
+       }
+       for(const row of queue.cases[el("pathCase").selectedIndex]){
+         const job=row[j],tr=el("queueRows").insertRow();
+         for(const value of [job.gestation,job.submitted,job.processed,job.processed-job.submitted,job.release-job.processed])
+           tr.insertCell().textContent=value;
+       }
+     }
+     el("updateNote").textContent+=reporting==="immediate"?" Immediate reporting.":" Applied delay: "+lag+" weeks."+
+       (reporting==="missing"?" First report never released.":reporting==="reordered"?" First report held until one week after the second.":"");
+     for(const [k,row] of (reporting==="immediate"?immediate:stress.followups[reporting][j]).entries()){
+       const tr=el("updateRows").insertRow(),e=row.example;
+       const used=reporting==="immediate"?immediate.slice(0,k).map(v=>v.week):row.used;
+       const flags=row.flags===null?"Unavailable":row.flags+" ("+(100*row.flags/f.count).toFixed(1)+"%)";
+       const reading=e.observation===null?"Missing":e.observation.toFixed(2)+(e.flag?" · flagged":"");
+       for(const value of [row.week,immediate[k].fixed.toFixed(2),row.updated.toFixed(2),flags,e.prediction.toFixed(2)+" → "+reading,reporting==="immediate"?row.week:row.release??"Missing",used.join(", ")||"None"])tr.insertCell().textContent=value;
+     }
+     const delta=100*(check[mode].all-f.bands.coverage[mode].all)/check.count;
+     el("stressDelta").textContent="Change in whole-path coverage across all three measurements versus the original model: "+(delta>0?"+":"")+delta.toFixed(1)+" percentage points. Forecast bounds stay fixed.";
+     const robust=f.bands.robust;
+     el("widthCost").hidden=mode!=="robustBand"&&mode!=="pairBand"&&mode!=="gridBand";
+     const lowest=Math.min(...f.bands.stresses.map(s=>s.coverage.robustBand.all));
+     el("widthCost").textContent="Intervals are "+((robust.widthRatio-1)*100).toFixed(1)+"% wider than the original all-measurement band. Lowest whole-path coverage across the six fitted assumptions on separate draws: "+(100*lowest/check.count).toFixed(1)+"%. For this setting: "+(100*check.jointBand.all/check.count).toFixed(1)+"% → "+(100*check.robustBand.all/check.count).toFixed(1)+"%.";
+     if(mode==="pairBand"){
+       const worst=rows=>(100*Math.min(...rows.map(s=>s.coverage.pairBand.all))/check.count).toFixed(1)+"%";
+       el("widthCost").textContent="Adding paired changes widens the six-assumption band by "+((t.widthRatio-1)*100).toFixed(1)+"%. Lowest whole-path coverage on separate draws: "+worst(fitted)+" across 14 fitted settings and "+worst(t.excluded)+" across four excluded settings. Selected setting: "+(100*check.robustBand.all/check.count).toFixed(1)+"% → "+(100*check.pairBand.all/check.count).toFixed(1)+"%.";
+     }
+     if(mode==="gridBand"){
+       const worst=rows=>(100*Math.min(...rows.map(s=>s.coverage.gridBand.all))/check.count).toFixed(1)+"%";
+       el("widthCost").textContent="Width increase over the paired-change band: "+((grid.widthRatio-1)*100).toFixed(1)+"%. Lowest whole-path coverage on separate draws: "+worst(fixed)+" across 18 fixed settings and "+worst(grid.switches)+" across four excluded transitions. Selected setting: "+(100*check.pairBand.all/check.count).toFixed(1)+"% → "+(100*check.gridBand.all/check.count).toFixed(1)+"%.";
+     }
+     const series=f.visits.map(v=>{
+       const m=v.metrics[j];
+       if(mode==="perVisit")return m;
+       return {...m,p10:m[mode][0],p90:m[mode][1]};
+     });
+     el("lowerBand").textContent=mode==="perVisit"?"10th percentile":"Lower bound";
+     el("upperBand").textContent=mode==="perVisit"?"90th percentile":"Upper bound";
+     const rate=n=>n+" of "+check.count+" ("+(100*n/check.count).toFixed(1)+"%)";
+     el("bandCheck").textContent="Separate synthetic check · Inside every visit for this measurement: "+rate(check[mode].byMetric[j])+". Inside every visit for all three measurements: "+rate(check[mode].all)+".";
+
+     const all=[...series.flatMap(m=>m.gridBand),...checks.flatMap(s=>s.paths.flatMap(p=>p.map(row=>row[j])))];
+     const lo=Math.floor(Math.min(...all)),hi=Math.ceil(Math.max(...all));
+     const x=k=>50+k*420/Math.max(1,series.length-1);
+     const y=v=>203-174*(v-lo)/Math.max(1,hi-lo);
+     const points=values=>values.map((v,k)=>x(k)+","+y(v)).join(" ");
+     const upper=points(series.map(m=>m.p90)),lower=points(series.map(m=>m.p10)).split(" ").reverse().join(" ");
+     let svg='<svg viewBox="0 0 510 246" style="width:100%;max-width:780px" role="img" aria-label="Synthetic growth paths by gestational week, sizes in millimetres"><g fill="#c5dada" font-size="15">';
+     for(let k=0;k<=3;k++){
+       const v=lo+(hi-lo)*k/3;
+       svg+='<text x="40" text-anchor="end" y="'+(y(v)+5)+'">'+v.toFixed(0)+'</text><path stroke="#496365" d="M50 '+y(v)+'H470"/>';
+     }
+     svg+='<polygon points="'+upper+' '+lower+'" fill="#75dbbd" opacity=".22"/>';
+     for(const path of stress.paths)svg+='<polyline fill="none" stroke="#a3e3db" opacity=".5" points="'+points(path.map(row=>row[j]))+'"/>';
+     svg+='<polyline fill="none" stroke="#ffd693" stroke-width="3" points="'+points(series.map(m=>m.median))+'"/>';
+     for(const [k,m] of series.entries()){
+       const week=f.visits[k].week;
+       svg+='<circle fill="#ffd693" cx="'+x(k)+'" cy="'+y(m.median)+'" r="4"/><text text-anchor="middle" x="'+x(k)+'" y="230">'+week+'</text>';
+       const tr=el("futureRows").insertRow();
+       for(const value of [week,sizeOf(m.p10),sizeOf(m.median),sizeOf(m.p90),check.firstExit[mode][k]])tr.insertCell().textContent=value;
+     }
+     function sizeOf(x){return x.toFixed(2)}
+     el("futureChart").innerHTML=svg+"</g></svg>";
+     el("futureScope").textContent=f.count.toLocaleString("en-US")+" synthetic paths in millimetres by gestational week. Gold and shading show the original median and fitted bounds targeting 80% for the selected scope. Thin lines show 12 paired check paths under the chosen assumption. Each missed path counts once at its earliest exit. Lines connect scheduled visits only. High persistence means 0.9. Wider spread adds 50%. Slower or faster growth shifts the mean rate by half a reference standard deviation.";
+   }
+   el("combineTransfers").onchange=el("includeTransfers").onchange=showPath;
+   el("rollingScope").onchange=el("rollingLimit").oninput=el("errorLimit").oninput=showPath;
+   el("releaseMode").onchange=el("growthStress").onchange=el("bandMode").onchange=el("futureMetric").onchange=showPath;
+   function showPath(){
+     const o=observed.outcomes[el("pair").selectedIndex];
+     const i=el("pathCase").selectedIndex,week=el("pathWeek").selectedIndex;
+     const path=observed.paths[o.paths[i]];
+     const revision=path.revisions.findLast(r=>r.week<=week);
+     drawFutures(revision?.futures);
+     const values=path.revisions.at(-1).readings.map((v,j)=>path.releases[j]!==null&&path.releases[j]<=week?v:null);
+     const processed=o.weeks.slice(0,week+1).flatMap(w=>w.tickets).filter(t=>Math.floor(t/6)===i).length;
+     const visible=values.filter(Number.isFinite).length;
+     el("pathStatus").textContent=path.name+" · "+visible+" released · "+(processed-visible)+" pending · Blood "+(o.weeks[week].blood[i]?"available":"unavailable")+
+       (revision?" · Updated in hospital week "+revision.week+" for gestational week "+path.target:" · Forecast available from hospital week "+path.revisions[0].week);
+     el("pathRows").replaceChildren();
+     const size=x=>Number.isFinite(x)?x.toFixed(2):"—";
+     baseline[i].metrics.forEach(({metric},j)=>{
+       const f=revision?.forecast[j],tr=el("pathRows").insertRow();
+       for(const v of [metric,size(values[j]),size(values[3+j]),size(f?.mean),f?size(f.low)+" – "+size(f.high):"—"])tr.insertCell().textContent=v;
+     });
+   }
+   el("pathCase").onchange=el("pathWeek").onchange=showPath;
+   el("pair").onchange=()=>{
+     showPath();
+     const i=el("pair").selectedIndex;
+     const o=observed.outcomes[i];
+     el("weeklyStatus").textContent="Both results by review · Fixed "+top.outcomes[i].both+" · Weekly "+o.both+" · Timing known "+known.outcomes[i].both+". Gained versus fixed: "+(o.gained.join(", ")||"none")+". Lost: "+(o.lost.join(", ")||"none")+".";
+     el("weekRows").replaceChildren();
+     for(const w of o.weeks){
+       const tr=el("weekRows").insertRow();
+       const blood=baseline.filter((_,j)=>w.blood[j]).map(c=>c.name);
+       const scan=w.tickets.map(t=>baseline[Math.floor(t/6)].name+" · "+reading(t%6));
+       for(const v of [w.week,blood.join(", ")||"None",scan.join(", ")||"None",w.remaining])tr.insertCell().textContent=v;
+     }
+   };
+   el("pair").selectedIndex=observed.outcomes.findIndex(o=>o.surge===w.surge&&o.pause===w.pause);
+   el("pair").onchange();
+   for(const [label,row] of [["Fixed",top],["Weekly",observed],["Timing known",known]]){
+     const tr=el("pairRows").insertRow();
+     for(const v of [label,row.both,row.always.length,row.readings,row.totalAccess])tr.insertCell().textContent=v;
+   }
+   el("differences").textContent="Compared with fixed scheduling, weekly decisions increased access in "+observed.improved+" pairs and reduced it in "+observed.reduced+". Across "+known.outcomes.length+" timing pairs, knowing timing increased access in "+known.improved+", reduced it in "+known.reduced+" and left the count unchanged in "+(known.outcomes.length-known.improved-known.reduced)+". In "+known.displaced+" pairs, at least one previously covered case lost access. Timings have no probability weights.";
+ }
+ el("widthNote").textContent=advance?"Interval widths in millimetres for the fixed order. Blood affects access only.":"Interval widths in millimetres before → after. A wider interval indicates less precision. Blood affects access only.";
+ el("comparison").textContent=advance?"Always served":"Widening";
+ el("policies").hidden=!advance;
+ el("policyRows").replaceChildren();
+ if(advance){
+   el("sharedSearch").checked=search.observed.sharedEnabled;
+   el("priority").value=search.priority;
+   const active=search.alternatives.find(a=>a.priority===search.priority);
+   const surge=el("caseSurge"),head=el("caseHead");
+   surge.replaceChildren(...active.caseStarts.map(s=>new Option("Week "+s.surge,s.surge)));
+   head.replaceChildren();
+   for(const text of ["Pregnancy",...search.alternatives.map(a=>
+     el("priority").querySelector('[value="'+a.priority+'"]').textContent+(a===active?" (selected)":""))]){
+     const th=document.createElement("th");
+     th.textContent=text;
+     head.append(th);
+   }
+   surge.onchange=()=>{
+     const cases=a=>a.caseStarts.find(s=>s.surge===Number(surge.value)).cases;
+     const body=el("caseAccess");
+     body.replaceChildren();
+     for(const base of cases(active)){
+       const tr=body.insertRow();
+       tr.insertCell().textContent=base.name;
+       for(const alt of search.alternatives){
+         const item=cases(alt).find(c=>c.name===base.name);
+         const delta=item.timely-base.timely;
+         tr.insertCell().textContent=item.timely+"/"+item.reports.length+
+           (alt===active?"":" ("+(delta>0?"+":"")+delta+")");
+       }
+     }
+   };
+   surge.onchange();
+   for(const alt of search.alternatives){
+     const tr=el("policyRows").insertRow();
+     const label=el("priority").querySelector('[value="'+alt.priority+'"]').textContent;
+     for(const v of [label+(alt.priority===search.priority?" (selected)":""),alt.plan.total,alt.readings,
+         alt.timely+"/"+alt.eligible,alt.always.join(", ")||"None",alt.order,alt.floor.timely+"/"+alt.floor.eligible+" · "+alt.floor.name+" · week "+alt.floor.surge])tr.insertCell().textContent=v;
+   }
+ }
+ const longitudinal=advance&&search.priority==="longitudinal";
+ for(const id of ["validationPanel","staffingNote","orderCount","staffWorst","staffMean"])el(id).hidden=!longitudinal;
+ if(longitudinal){
+   const score=search.ranking[0].longitudinal,w=score.witness;
+   const setting=Array.from(el("growthStress").options).find(o=>o.value===w.assumption);
+   const prior=search.orderComparison;
+   const validation=prior.validation;
+   el("validationNote").textContent="Batch 1 selected both plans. Across four additional batches, the worst mean error fell in "+validation.improved+", rose in "+validation.worsened+" and stayed equal in "+(4-validation.improved-validation.worsened)+".";
+   el("validationRows").replaceChildren();
+   for(const {batch,before,after} of [{batch:1,before:prior.score,after:score},...validation.batches]){
+     const tr=el("validationRows").insertRow();
+     const change=n=>(n>0?"+":"")+n.toFixed(4);
+     for(const x of [batch===1?"1 · selection":batch,before.maximum.toFixed(4),after.maximum.toFixed(4),
+         change(after.maximum-before.maximum),change(after.average-before.average)])
+       tr.insertCell().textContent=x;
+   }
+   const labels={original:"Original",sizes:"Changed sizes",earlier:"Weeks 16–19",later:"Weeks 20–23"};
+   el("profileRows").replaceChildren();
+   const selector=el("profileGroup");
+   selector.replaceChildren(...validation.groups.map(g=>new Option(labels[g.group],g.group)));
+   for(const g of validation.groups){
+     const tr=el("profileRows").insertRow();
+     for(const x of [labels[g.group],g.profiles.reduce((n,p)=>n+p.visits,0),g.before.maximum.toFixed(4),g.after.maximum.toFixed(4),g.averageChange.toFixed(4)])
+       tr.insertCell().textContent=x;
+   }
+   selector.onchange=()=>{
+     const g=validation.groups[selector.selectedIndex];
+     el("profileCases").replaceChildren();
+     g.profiles.forEach((p,i)=>{
+       const tr=el("profileCases").insertRow();
+       for(const x of [p.name,p.anchor.week,p.percentile,p.visits,g.before.cases[i].average.toFixed(4),g.after.cases[i].average.toFixed(4)])
+         tr.insertCell().textContent=x;
+     });
+   };
+   const probe=validation.sensitivity,personChoice=el("probeCase"),experiment=el("probeChange");
+   personChoice.replaceChildren(...probe.cases.map((c,i)=>new Option(c.name,i)));
+   experiment.replaceChildren(new Option("Rotate starting size",-1),
+     ...probe.cases[0].visits[0].metrics[0].variants.map((v,i)=>new Option(v.measurement+" "+(v.offset>0?"+":"")+v.offset+" millimetres",i)));
+   personChoice.onchange=experiment.onchange=()=>{
+     const c=probe.cases[Number(personChoice.value)],index=Number(experiment.value);
+     el("probeNote").textContent=probe.count+" baseline paths per case. "+(index<0?"Outcomes regenerated with matched seeds.":"Only the week "+c.readingWeek+" reading changes. Outcomes stay fixed.");
+     const body=el("probeRows");
+     body.replaceChildren();
+     for(const visit of c.visits)for(const m of visit.metrics){
+       const v=index<0?{forecast:m.rotatedForecast,error:m.rotatedError}:m.variants[index];
+       const row=body.insertRow();
+       for(const x of [visit.week,m.measurement,...[m.forecast,v.forecast,index<0?m.rotatedOutcome-m.outcome:0,v.error-m.error].map(x=>Math.abs(x)<.00005?"0.0000":x.toFixed(4))])
+         row.insertCell().textContent=x;
+     }
+   };
+   el("holdShift").onchange=()=>{
+     const body=el("holdRows");
+     body.replaceChildren();
+     for(const trial of probe.holdout.trials){
+       const {mixed,individual}=trial.scores[el("holdShift").selectedIndex];
+       const wins=individual.filter(r=>r.every(x=>x.worst.value>=r[1].worst.value)).length;
+       const row=body.insertRow();
+       for(const value of [trial.batch,trial.profile,...mixed.map(s=>s.worst.value.toFixed(3)+" / "+s.regret.value.toFixed(3)),wins+" / "+individual.length])
+         row.insertCell().textContent=value;
+     }
+   };
+   const offsetStudy=probe.holdout.offsetStudy;
+   el("offsetSummary").textContent="Of "+offsetStudy.total+" cases, "+offsetStudy.original+" had stable rankings before adjustment and "+offsetStudy.candidate+" after.";
+   el("offsetRows").replaceChildren();
+   for(const s of offsetStudy.scores){
+     const row=el("offsetRows").insertRow();
+     for(const value of [s.offset,s.original.toFixed(4),s.candidate.toFixed(4),s.improved+" / "+offsetStudy.total])row.insertCell().textContent=value;
+   }
+   const adaptiveStudy=probe.holdout.adaptiveStudy;
+   el("adaptiveSummary").textContent="Stable rankings among "+adaptiveStudy.total+" cases · original "+adaptiveStudy.original+" · fixed "+adaptiveStudy.candidate+" · adaptive "+adaptiveStudy.adaptive;
+   el("adaptiveRows").replaceChildren();
+   for(const s of adaptiveStudy.scores){
+     const row=el("adaptiveRows").insertRow();
+     for(const value of [s.offset,s.original.toFixed(4),s.candidate.toFixed(4),s.adaptive.toFixed(4),s.changed,s.better,s.worse])row.insertCell().textContent=value;
+   }
+   el("rangeRows").replaceChildren();
+   for(const s of probe.holdout.rangeStudy.scores){
+     for(const [label,r] of [["Original",s.original],["Combined",s.combined]]){
+       const row=el("rangeRows").insertRow();
+       for(const x of [s.offset,label,(100*r.coverage).toFixed(2)+"%",(100*r.minimum).toFixed(2)+"%",r.width.toFixed(3),r.score.toFixed(3)])
+         row.insertCell().textContent=x;
+     }
+   }
+   el("pathShift").onchange=()=>{
+     const body=el("trajectoryRows"),valid=[];
+     body.replaceChildren();
+     const percent=x=>(100*x).toFixed(2)+"%";
+     for(const trial of probe.holdout.rangeStudy.trials)for(const r of trial.records){
+       const scan=r.scans[el("pathShift").selectedIndex],s=scan.trajectory;
+       const row=body.insertRow();
+       const cells=[trial.batch,r.name,scan.rows.length/3];
+       if(s.status==="EVALUATED"){
+         valid.push(s);
+         cells.push(...["original","combined","expanded"].map(k=>percent(s[k]/s.m)),s.multiplier.toFixed(3),s.width.toFixed(3));
+       }else cells.push("UNKNOWN",s.reason,"—","—","—");
+       for(const x of cells)row.insertCell().textContent=x;
+     }
+     const mean=k=>percent(valid.reduce((sum,s)=>sum+s[k]/s.m,0)/valid.length);
+     el("pathSummary").textContent=valid.length?valid.length+" cases evaluated · original "+mean("original")+" · combined "+mean("combined")+" · expanded "+mean("expanded")+" · "+valid.filter(s=>s.expanded/s.m>=.8).length+" reached 80% after expansion.":"UNKNOWN";
+   };
+   el("pathShift").onchange();
+   const shiftStudy=probe.holdout.shiftStudy;
+   el("shiftRangeRows").replaceChildren();
+   const participants=shiftStudy.trials.flatMap(t=>t.records);
+   for(const [k,scan] of participants[0].scans.entries()){
+     const paths=participants.map(r=>r.scans[k].trajectory);
+     const row=el("shiftRangeRows").insertRow();
+     const mean=f=>paths.reduce((sum,p)=>sum+f(p),0)/paths.length;
+     const cells=paths.every(p=>p.status==="EVALUATED"&&p.robust)?
+       [scan.offset,mean(p=>100*p.expanded/p.m).toFixed(2)+"%",mean(p=>100*p.robust.hits/p.m).toFixed(2)+"%",
+        mean(p=>p.width).toFixed(3),mean(p=>p.robust.width).toFixed(3),paths.filter(p=>p.robust.hits/p.m>=.8).length+" / "+paths.length]:
+       [scan.offset,"UNKNOWN","UNKNOWN","—","—","—"];
+     for(const value of cells)row.insertCell().textContent=value;
+   }
+   el("tailSeries").onchange=()=>{
+     const series=el("tailSeries").selectedIndex?shiftStudy:probe.holdout.asymmetricStudy;
+     const records=series.trials.flatMap(t=>t.records);
+     el("tailRows").replaceChildren();
+     for(const [k,scan] of records[0].scans.entries()){
+       const paths=records.map(r=>r.scans[k].trajectory);
+       const row=el("tailRows").insertRow();
+       const mean=f=>paths.reduce((sum,p)=>sum+f(p),0)/paths.length;
+       const pass=(p,key)=>p[key].hits>=.8*p.m;
+       const cells=paths.every(p=>p.status==="EVALUATED"&&p.asymmetric)?
+         [scan.offset,...["robust","asymmetric"].map(key=>mean(p=>100*p[key].hits/p.m).toFixed(2)+"%"),
+          ...["robust","asymmetric"].map(key=>mean(p=>p[key].width).toFixed(3)),
+          paths.filter(p=>!pass(p,"robust")&&pass(p,"asymmetric")).length,
+          paths.filter(p=>pass(p,"robust")&&!pass(p,"asymmetric")).length,
+          paths.filter(p=>pass(p,"asymmetric")).length+" / "+paths.length]:
+         [scan.offset,"UNKNOWN","UNKNOWN","—","—","—","—","—"];
+       for(const cell of cells)row.insertCell().textContent=cell;
+     }
+   };
+   el("tailSeries").onchange();
+   el("bufferMethod").onchange=()=>{
+     const key=el("bufferMethod").value;
+     const records=probe.holdout.bufferStudy.trials.flatMap(t=>t.records);
+     el("bufferRows").replaceChildren();
+     for(const [k,scan] of records[0].scans.entries()){
+       const paths=records.map(r=>r.scans[k].trajectory);
+       const row=el("bufferRows").insertRow();
+       const mean=f=>paths.reduce((sum,p)=>sum+f(p),0)/paths.length;
+       const pass=(p,method)=>p[method].hits>=.8*p.m;
+       const cells=paths.every(p=>p.status==="EVALUATED"&&p.buffered.status==="EVALUATED")?
+         [scan.offset,...[key,"buffered"].map(method=>mean(p=>100*p[method].hits/p.m).toFixed(2)+"%"),
+          ...[key,"buffered"].map(method=>mean(p=>p[method].width).toFixed(3)),
+          paths.filter(p=>!pass(p,key)&&pass(p,"buffered")).length,
+          paths.filter(p=>pass(p,key)&&!pass(p,"buffered")).length,
+          paths.filter(p=>pass(p,"buffered")).length+" / "+paths.length,
+          Math.min(...paths.map(p=>100*p.buffered.hits/p.m)).toFixed(2)+"%"]:
+         [scan.offset,"UNKNOWN","UNKNOWN","—","—","—","—","—","—"];
+       for(const cell of cells)row.insertCell().textContent=cell;
+     }
+   };
+   el("bufferMethod").onchange();
+   const batchChoice=el("stabilityBatch");
+   batchChoice.replaceChildren(...probe.holdout.trials.map(t=>new Option(t.batch+" · "+t.profile,t.batch)));
+   batchChoice.onchange=()=>{
+     const records=probe.holdout.trials[batchChoice.selectedIndex].records;
+     const body=el("stabilityRows"),weights=["Zero","Half","Full"];
+     body.replaceChildren();
+     const unknown=records.filter(r=>r.stability.status==="UNKNOWN").length;
+     el("stabilitySummary").textContent=unknown+" of "+records.length+" rankings are UNKNOWN.";
+     for(const r of records){
+       const s=r.stability,row=body.insertRow();
+       const cells=s.checks.map(group=>group.map(x=>weights[x.winner]??"Tie").join(" / "));
+       const result=s.status==="UNKNOWN"?"UNKNOWN · "+s.reasons.join(", "):"STABLE · "+weights[s.winner];
+       for(const value of [r.name,...cells,s.margin.toPrecision(4),result])row.insertCell().textContent=value;
+     }
+   };
+   batchChoice.onchange();
+   el("holdShift").onchange();
+   const renderSize=()=>{
+     const risk=probe.robustness[el("sizeProfile").selectedIndex],table=el("robustRows");
+     table.replaceChildren();
+     for(const [label,scores] of [[personChoice.selectedOptions[0].textContent,risk.individual[personChoice.selectedIndex]],["Shared",risk.shared],["Mixed",risk.mixed]]){
+       const row=table.insertRow();
+       row.insertCell().textContent=label;
+       for(const s of scores)row.insertCell().textContent=s.worst.value.toFixed(3)+" / "+s.regret.value.toFixed(3);
+     }
+     const model=probe.cases[personChoice.selectedIndex].sizeModels[el("sizeProfile").selectedIndex];
+     const world=el("sizeWorld").selectedIndex,body=el("sizeRows");
+     body.replaceChildren();
+     for(const v of model.visits)for(const m of v.metrics){
+       const row=body.insertRow();
+       for(const x of [v.week,m.measurement,...m.forecasts.map((f,i)=>f.toFixed(3)+" / "+m.errors[world][i].toFixed(3))])
+         row.insertCell().textContent=x;
+     }
+   };
+   el("sizeProfile").onchange=el("sizeWorld").onchange=renderSize;
+   personChoice.onchange=()=>{experiment.onchange();renderSize();};
+   personChoice.onchange();
+   selector.onchange();
+   el("staffingNote").textContent="Scored "+prior.evaluated+" of "+prior.considered+" staffing and order combinations. Each plan keeps all orders tied on its two fixed access guarantees. The weekly policy uses that order to break ties before redistribution. Choosing orders by initial readings alone gave a worst mean of "+prior.score.maximum.toFixed(4)+" millimetres ("+prior.order+"). Average absolute error over three measurements and all projected visits for each pregnancy, then compare all 96 timing pairs and 22 growth assumptions equally. The selected plan’s worst mean was "+score.maximum.toFixed(4)+" millimetres for "+w.name+" · "+setting.text+" · surge "+w.surge+" · pause "+w.pause+".";
+ }
+ el("timely").hidden=!advance;
+ el("action").textContent=advance?"Fixed order":"Draft";
+ el("ranked").hidden=!search;
+ el("weakest").hidden=!search?.allStarts;
+ if(search?.allStarts){
+   const top=search.ranking[0];
+   el("weakest").textContent=advance?
+     "Fixed order · "+top.order+" · Across "+top.outcomes.length+" start pairs at least "+top.both+" of 8 had both results. Always served: "+(top.always.join(", ")||"none")+". Forecasts below show one lowest-access timing.":
+     "Across "+top.outcomes.length+" start pairs at the search limit of "+search.capPercent+"%, at least "+top.both+" of 8 had both results. Cases with both in every pair: "+(top.always.join(", ")||"none")+". Details below show the lowest-access example above. Changing the slider affects that example only.";
+ }
+ el("rankBody").replaceChildren();
+ if(search){
+   el("rankTitle").textContent=advance?search.ranking.length+" plans × "+search.orders+" fixed orders · "+search.credits+" credits":search.ranking.length+" affordable plans at "+search.capPercent+"% widening · "+search.credits+" credits";
+   el("rule").textContent=search.rule+(advance?" Each row shows the best fixed order for that staffing plan.":" Changing the slider filters the displayed plan only. Search again to rerank.");
+   for(const row of search.ranking){
+     const tr=el("rankBody").insertRow();
+     for(const value of [row.plan.scan,row.plan.laboratory,row.plan.backup,row.plan.total,row.both,advance?row.always.length:pct(row.worst),row.readings,row.blood])
+       tr.insertCell().textContent=value;
+     if(advance){tr.insertCell().textContent=row.followup.minimum+"/"+row.followup.eligible;tr.insertCell().textContent=row.order;
+       if(longitudinal)tr.insertCell().textContent=row.orderSearch.evaluated+"/"+row.orderSearch.considered;
+       if(longitudinal)for(const n of [row.longitudinal.maximum,row.longitudinal.average])tr.insertCell().textContent=n.toFixed(4);
+       continue;}
+     const button=document.createElement("button");
+     button.textContent="Load";
+     button.onclick=()=>{
+       if(job)return;
+       for(const k of fields)el(k).value=row.plan[k];
+       for(const k of workloadFields)el(k).value=row.witness?.[k]??w[k];
+       el("labLag").value=labLag;
+       el("scanLag").value=scanLag;
+       el("limit").value=search.capPercent;
+       quote();render();
+       el("progress").textContent="Plan loaded into draft. Recalculate to apply.";
+       el("run").focus();
+     };
+     tr.insertCell().append(button);
+   }
+ }
+ render();
+}
+el("reset").onclick=()=>{stop();HTMLFormElement.prototype.reset.call(el("delays"));quote();display(allocationSnapshot)};
+el("cancel").onclick=()=>{stop();el("progress").textContent="Cancelled. Previous results remain displayed."};
+el("delays").onsubmit=e=>{
+ e.preventDefault();
+ if(job)return;
+ const workload=Object.fromEntries(workloadFields.map(k=>[k,el(k).valueAsNumber]));
+ if(e.submitter===el("advance")){workload.priority=el("priority").value;workload.shared=el("sharedSearch").checked;}
+ const params={advance:e.submitter===el("advance"),workload,allStarts:e.submitter===el("timing"),optimize:e.submitter===el("optimize")||e.submitter===el("timing"),capPercent:el("limit").valueAsNumber,resources:reservations(),labLag:el("labLag").valueAsNumber,scanLag:el("scanLag").valueAsNumber};
+ const fail=message=>{stop();el("progress").textContent="Recalculation failed. Previous results remain displayed. "+message};
+ let url;
+ try{
+   url=URL.createObjectURL(new Blob([allocationWorker.body],{type:"text/javascript"}));
+   const worker=job=new Worker(url);
+   worker.onmessage=({data})=>{
+     if(job!==worker)return;
+     if(data.error)return fail(data.error);
+     if(data.progress){
+       el("progress").textContent="Comparing plan "+(data.progress.index+1)+" of "+data.progress.total+". Previous results remain displayed.";
+       return;
+     }
+     if(data.result.budgetSearch){
+       for(const k of fields)el(k).value=data.result.plan[k];
+       for(const k of workloadFields)el(k).value=data.result.workload[k];
+       if(!data.result.budgetSearch.advance)el("limit").value=data.result.budgetSearch.capPercent;
+       quote();
+     }
+     stop();
+     display({...data.result,sources:allocationWorker.sources});
+   };
+   worker.onerror=e=>{if(job===worker)fail(e.message)};
+   for(const id of controls)el(id).disabled=true;
+   el("cancel").disabled=false;
+   el("progress").textContent="Searching schedules locally. Previous results remain displayed until the search finishes.";
+   worker.postMessage(params);
+ }catch(error){fail(error.message)}
+ finally{if(url)URL.revokeObjectURL(url)}
+};
+const pct=x=>(100*x).toFixed(3)+"%";
+const count=c=>c.weeks.filter(w=>w!==null).length;
+const reading=i=>baseline[0].metrics[i%3].metric.toLowerCase()+" (visit "+(1+Math.floor(i/3))+")";
+function render(selected){
+ el("note").textContent=current.budgetSearch?.advance?current.scope:results.reduce((n,r)=>n+r.tested,0).toLocaleString("en-US")+" schedules tested. "+current.scope;
+ const cap=el("limit").valueAsNumber;
+ const r=selected??results.filter(v=>v.worst*100<=cap).at(-1);
+ el("exact").value=cap.toFixed(2);
+ el("choices").replaceChildren(...results.map(v=>{
+   const b=document.createElement("button");
+   b.disabled=v.worst*100>cap;
+   b.className=v===r?"active":"";
+   b.setAttribute("aria-pressed",String(v===r));
+   b.innerHTML="<strong>"+v.both+" of 8</strong>"+pct(v.worst)+" wider<br>"+v.moves.length+" exchange"+(v.moves.length===1?"":"s");
+   b.onclick=()=>{render(v);el("choices").querySelector(".active").focus()};
+   return b;
+ }));
+ el("status").textContent=r.both+" of 8 have both results. Lowest synthetic coverage across settings and measurements was "+pct(Math.min(...r.cases.flatMap(c=>c.metrics.map(m=>m.minimum))))+".";
+ el("changes").replaceChildren(...r.moves.map(m=>{
+   const line=document.createElement("div");
+   line.textContent=baseline[m.donor].name+" gives up "+reading(m.other)+" → "+baseline[m.person].name+" gains "+reading(m.index);
+   return line;
+ }));
+ el("cases").replaceChildren(...r.cases.map((c,i)=>{
+   const a=document.createElement("article"),b=baseline[i];
+   if(current.budgetSearch?.advance){
+     a.innerHTML="<h3>"+c.name+"</h3><p>Scan readings "+count(c)+" · Blood "+(b.blood?"available":"missing")+"</p>"+
+       c.metrics.map(m=>"<div>"+m.metric+"<br>"+m.width.toFixed(2)+"</div>").join("");
+     return a;
+   }
+   a.innerHTML="<h3>"+c.name+"</h3><p>Scan readings "+count(b)+" → "+count(c)+" · Blood "+(b.blood?"available":"missing")+"</p>"+
+    c.metrics.map((m,j)=>'<div>'+m.metric+'<br>'+b.metrics[j].width.toFixed(2)+' → '+m.width.toFixed(2)+'<span class="'+(m.change>0?"loss":"gain")+'">'+(m.change>0?"+":"")+pct(m.change)+'</span></div>').join("");
+   return a;
+ }));
+ el("save").disabled=false;
+ el("save").onclick=()=>{
+   const link=document.createElement("a");
+   link.href=URL.createObjectURL(new Blob([JSON.stringify({...current,capPercent:current.budgetSearch?.advance?null:cap,selectedBoth:r.both},null,2)],{type:"application/json"}));
+   link.download="synthetic-access-"+r.both+".json";
+   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+ };
+}
+el("exact").onchange=()=>{
+ if(!el("exact").checkValidity()){el("exact").value=el("limit").value;return;}
+ el("limit").value=el("exact").value;
+ render();
+};
+el("limit").oninput=()=>render();
+display(allocationSnapshot);
+</script></html>
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>

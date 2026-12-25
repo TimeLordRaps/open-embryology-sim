@@ -1,0 +1,248 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Full browser tier nightly (slow; keeps push/PR feedback fast).
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: "Which tier to run"
+        type: choice
+        options: [fast, browser, derived, all]
+        default: fast
+
+permissions:
+  contents: read
+
+# The de Bakker et al. (2016) atlas files are CC BY-NC-ND 4.0, so no job here downloads them:
+# they are read only on your own computer (docs/obtaining_data.md). SIM_NO_ATLAS=1 makes
+# tests/run_suite.py and build_local_data.py refuse the atlas site (tests/_offline_guard), so a
+# test that needs an atlas file is a SKIP and an atlas-derived file is KEPT OFF; each Linux job
+# also points the site's names at nowhere ("Keep the de Bakker atlas off this runner").
+env:
+  SIM_NO_ATLAS: "1"
+
+jobs:
+  fast:
+    if: ${{ github.event_name != 'schedule' && (github.event_name != 'workflow_dispatch' || inputs.tier == 'fast' || inputs.tier == 'all') }}
+    runs-on: ubuntu-latest
+    # About 60 generators, many of which read others' output, take roughly
+    # 40 minutes to build from nothing even in parallel, and the offline suite
+    # about 17 more. The fixture cache below lets later runs skip the build, so
+    # only the first run after a generator change needs this long.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the de Bakker atlas off this runner
+        # Both address families: "getent hosts" asks for IPv6 first, and an IPv4-only line would
+        # leave the site's real IPv6 address in reach. Every address the name resolves to must be
+        # 0.0.0.0 or ::. The tests and build_local_data.py also refuse it (SIM_NO_ATLAS=1).
+        run: |
+          printf '0.0.0.0 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl\n:: 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl\n' | sudo tee -a /etc/hosts
+          for name in 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl; do
+            found=$(getent ahosts "$name" | awk '{print $1}' | sort -u | tr '\n' ' ')
+            echo "$name: $found"
+            for address in $found; do [ "$address" = 0.0.0.0 ] || [ "$address" = :: ] || exit 1; done
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx
+      # Required gate: the receipt must match the committed sources, and must
+      # rebuild byte for byte in the pinned issuer environment. Runs before the
+      # long fixture build so a stale receipt fails fast. `cryptography` must
+      # stay uninstalled here: its presence changes the checker digest.
+      - name: Install pinned verifier-standard (evidence extra)
+        run: python -m pip install -r requirements-evidence.txt
+      - name: Evidence receipt (required)
+        run: |
+          python -B evidence.py --check
+          python -B tests/receipt_freshness_test.py
+          python -B tests/evidence_test.py
+      # Standard library only: the offline pack rebuilds byte for byte from pages/
+      # (offline_bundle.py has no minifier), SHA256SUMS.txt matches, and every
+      # page and bundle shows the notice and has no dead link.
+      - name: Offline teaching pack is current
+        run: |
+          python -B offline_bundle.py --check
+          python -B tests/offline_bundle_current_test.py
+          python -B tests/page_links_exist_test.py
+          python -B tests/disclaimer_visible_test.py
+      - name: Fixture cache key
+        id: fixture-key
+        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
+      - name: Restore scenario fixtures
+        id: fixture-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/allocation_*.json
+            src/observation_*.json
+            src/middle_*.json
+          key: ${{ steps.fixture-key.outputs.key }}
+      - name: Generate scenario fixtures
+        run: python -B -u tests/generate_fixtures.py --jobs 4
+      # Saved right after generation, so a failing test does not throw the
+      # fixtures away.
+      - name: Save scenario fixtures
+        if: steps.fixture-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            src/allocation_*.json
+            src/observation_*.json
+            src/middle_*.json
+          key: ${{ steps.fixture-key.outputs.key }}
+      # --offline holds back tests whose own file names a browser or a download,
+      # and switches the network off for the rest (tests/_offline_guard): a test
+      # that reaches the network through src/ helpers, such as the pinned atlas
+      # stacks or the Santos supplement, is reported SKIP here and runs in the
+      # nightly browser tier.
+      - name: Offline suite (no browser, no network)
+        env:
+          SIM_REQUIRE_PACKAGES: verifier
+        run: python -B tests/run_suite.py --offline --jobs 4 --timeout 900
+
+  zip-install:
+    # The tutorial, followed literally: the repository downloaded as the ZIP that
+    # GitHub serves for this commit, unzipped, the start file for this computer
+    # run as a double-click would (with a stand-in browser that records what it
+    # was asked to open), and every link and notice checked in the unzipped copy.
+    if: ${{ github.event_name != 'schedule' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download this commit as a ZIP, unzip it and use it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/Downloads"
+          gh api "repos/${{ github.repository }}/zipball/${{ github.sha }}" > "$RUNNER_TEMP/Downloads/open-embryology-sim.zip"
+          python -B tools/zip_install_check.py "$RUNNER_TEMP/Downloads/open-embryology-sim.zip" "$RUNNER_TEMP/Downloads"
+      - name: The same ZIP unzipped a second time, into "open-embryology-sim-main (1)"
+        # A second download is saved as "... (1)"; a bracket in the folder name
+        # must not break any of the three start files.
+        run: |
+          python -B tools/zip_install_check.py "$RUNNER_TEMP/Downloads/open-embryology-sim.zip" "$RUNNER_TEMP/Downloads (1)" --folder "open-embryology-sim-main (1)"
+
+  browser:
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'browser' || inputs.tier == 'all')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the de Bakker atlas off this runner
+        # Both address families: "getent hosts" asks for IPv6 first, and an IPv4-only line would
+        # leave the site's real IPv6 address in reach. Every address the name resolves to must be
+        # 0.0.0.0 or ::. The tests and build_local_data.py also refuse it (SIM_NO_ATLAS=1).
+        run: |
+          printf '0.0.0.0 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl\n:: 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl\n' | sudo tee -a /etc/hosts
+          for name in 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl; do
+            found=$(getent ahosts "$name" | awk '{print $1}' | sort -u | tr '\n' ' ')
+            echo "$name: $found"
+            for address in $found; do [ "$address" = 0.0.0.0 ] || [ "$address" = :: ] || exit 1; done
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba requests playwright
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Fixture cache key
+        id: fixture-key
+        run: echo "key=fixtures-$(python -B tests/generate_fixtures.py --cache-key)" >> "$GITHUB_OUTPUT"
+      - name: Restore scenario fixtures
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            src/allocation_*.json
+            src/observation_*.json
+            src/middle_*.json
+          key: ${{ steps.fixture-key.outputs.key }}
+      - name: Generate scenario fixtures
+        run: python -B -u tests/generate_fixtures.py --jobs 4
+      - name: Full suite (browser tier included)
+        run: python -B tests/run_suite.py --jobs 4 --timeout 600
+
+  derived:
+    # Builds, on the runner, the values this repository does not redistribute (licence not cleared;
+    # docs/obtaining_data.md) and checks each against its pinned SHA-256. Nothing built is uploaded
+    # or kept: the runner is discarded. Typed-in (transcribe) and manual files are not built here,
+    # and neither is any file that reads the de Bakker atlas (--no-atlas; reported as KEPT OFF):
+    # those are built and checked only on your own computer.
+    # The log is public, so it shows no value: --quiet keeps each script's own messages in
+    # data/logs/ (discarded with the runner) and prints only where a failed script stopped and the
+    # kind of error. A file that differs from its pin is reported by name only.
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.tier == 'derived' || inputs.tier == 'all')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the de Bakker atlas off this runner
+        # Both address families: "getent hosts" asks for IPv6 first, and an IPv4-only line would
+        # leave the site's real IPv6 address in reach. Every address the name resolves to must be
+        # 0.0.0.0 or ::. The tests and build_local_data.py also refuse it (SIM_NO_ATLAS=1).
+        run: |
+          printf '0.0.0.0 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl\n:: 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl\n' | sudo tee -a /etc/hosts
+          for name in 3dembryo.nl 3datlas.3dembryo.nl www.3dembryo.nl; do
+            found=$(getent ahosts "$name" | awk '{print $1}' | sort -u | tr '\n' ' ')
+            echo "$name: $found"
+            for address in $found; do [ "$address" = 0.0.0.0 ] || [ "$address" = :: ] || exit 1; done
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install numpy scipy tifffile pillow nibabel scikit-image python-docx pymupdf xlrd numba requests
+      - name: Platform (floating-point results can depend on it)
+        run: |
+          python -B - <<'PY'
+          import platform, numpy, scipy
+          cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "?")
+          print("CPU", cpu, "| Python", platform.python_version(), "| numpy", numpy.__version__, "| scipy", scipy.__version__)
+          numpy.show_config()
+          PY
+      - name: Build the values kept out of the repository (nothing from the atlas)
+        run: python -B build_local_data.py --no-atlas --quiet || true
+      - name: Every downloadable file matches its pin
+        run: |
+          python -B - <<'PY'
+          import build_local_data as b
+          rows = [(n, kind, b.status(n)) for n, kind, _group, _how in b.PLAN]
+          for n, kind, state in rows:
+              print(f"{'KEPT OFF' if b.kept_off(n) else state.upper():9} {n} ({kind})")
+          bad = [n for n, kind, state in rows
+                 if kind not in ("transcribe", "manual") and not b.kept_off(n) and state != "ok"]
+          off = sum(b.kept_off(n) for n, _kind, _state in rows)
+          print(f"{len(rows) - len(bad)} of {len(rows)} as pinned or not built here by design ({off} read the atlas "
+                f"and are kept off this runner); not as pinned: {bad}")
+          raise SystemExit(1 if bad else 0)
+          PY

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared diagnostic capacity · open-embryology-sim</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+input{width:74px}input[type=checkbox]{width:auto} fieldset{border:1px solid #527476;border-radius:8px;margin:10px 0;padding:12px;min-width:0}
+fieldset label{display:inline-block;margin:4px} .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin:14px 0}
+article{background:#0d2023;padding:14px;border-radius:8px}legend{color:#9debc8}#result{overflow-wrap:anywhere}
+</style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<header><b>◉ &nbsp; open-embryology-sim</b><small>FICTIONAL NETWORK · 0.8.0</small></header>
+<nav><a href="surge.html">Surge exercise</a><a href="pregnancy.html">Pregnancy timeline</a><a href="research.html">Research sandbox</a><a href="index.html">Supply desk</a></nav>
+<h1>Shared diagnostic capacity</h1>
+<p>See what happens when several fictional encounters request the same services. This exercise makes no clinical priority decisions. No patient data or real bookings.</p>
+<nav><button id="reset">Simultaneous arrivals</button><button id="stagger">Stagger arrivals</button><button id="loss">Ridge outage</button><button id="export">Export comparison</button></nav>
+<section>
+<div class="row"><label>Encounters <select id="count"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>Outage <select id="outage"><option value="">None</option><option>Ridge</option><option>Valley</option><option>Harbor</option></select></label>
+<label>Extra referral delay in hours <input type="number" min="0" max="168" value="0" id="delay"></label></div>
+<fieldset id="lanes"><legend>Starts per hour for each service</legend></fieldset>
+</section>
+<main style="grid-template-columns:minmax(0,1fr)"><section id="result" aria-live="polite"></section>
+<section><h2>Encounter requests</h2><p>Arrival is measured in hours from exercise start. Each window runs from arrival. Budgets use fictional cost units.</p><div id="cases"></div></section></main>
+<details><summary>Queue rules and limitations</summary>
+<p>One separate queue per service at each site. A job joins after any referral delay. Earlier eligible jobs start first, with ties settled by encounter number. Each start occupies one lane for one hour. Results can take longer. Every service must be assigned within the encounter budget, using at most one partner.</p>
+<p>Joint search minimizes the longest delay beyond any deadline, then total cost, then summed elapsed hours. It does not minimize the number late. Even the best schedule may miss a deadline. No clinical severity, shared staffing across services, transport constraints or real facility capacities are represented.</p></details>
+<script src="../src/trajectory.js"></script><script src="../src/access_plan.js"></script><script src="../src/capacity.js"></script><script src="../src/capacity_view.js"></script></html>
+
+
+<footer><p class="purpose">Fictional cases with synthetic, dimensionless rates, for teaching and planning exercises only. Not a diagnosis, dosing, or treatment recommendation. Biological and clinical validation: NOT_ESTABLISHED.</p></footer>

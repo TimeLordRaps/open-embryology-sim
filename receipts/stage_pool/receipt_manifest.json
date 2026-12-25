@@ -1,0 +1,9 @@
+{
+  "canonical_digest": "4b500a78066219bb3fa3db551274a81d8ed5b012c7ca4d89cc01a54e91fc09e4",
+  "files": {
+    "receipt.json": "04000c90cf1364661164c105799d0238f3eb4d97ddcb98c207b665004a2a7ec4"
+  },
+  "receipt_id": "EMBRYO-POOL-000001",
+  "receipt_kind": "generic_computational_run",
+  "schema_version": "VSTD-1"
+}

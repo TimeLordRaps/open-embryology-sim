@@ -1,0 +1,6 @@
+PASS 43 cases, maximum absolute concentration difference 8.548717289613705e-15
+PASS 168 uptake cases, maximum absolute difference 9.47505962578532e-15
+PASS 61 sparse networks, maximum absolute difference 1.2895240431021193e-13
+PASS 60 joint networks, maximum absolute difference 6.50868248186498e-15
+PASS 180 joint-single-rate equivalence cases, maximum absolute difference 5.88418203051333e-15
+PASS 300 uniform-rate decay cases, maximum absolute difference 1.0103029524088925e-14
