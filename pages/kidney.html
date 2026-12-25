@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self'">
+<title>Kidney development · Open Embryology Sim</title>
+<style>
+body{background:#08151e;color:#d9e9f2;max-width:800px;margin:auto;padding:clamp(16px,5vw,55px);font:16px/1.55 system-ui}
+a,small{color:#81e4da}h1{font-size:clamp(28px,5vw,46px);line-height:1.1}section{margin:22px 0;background:#102533;padding:clamp(14px,4vw,32px);border-radius:16px}
+button,select{background:#81e4da;color:#08151e;border:none;border-radius:8px;font:bold 16px system-ui;padding:12px;cursor:pointer}
+select{margin-left:10px}button:disabled{opacity:.6;cursor:default}
+.bar{height:12px;background:#253e4c;border-radius:4px;overflow:hidden;margin:6px 0 17px}
+.bar div{height:100%;background:#81e4da}#actual .bar div{background:#ffc783}strong{float:right;font-variant-numeric:tabular-nums}
+footer{color:#a4bdcc;font-size:14px}
+#mix{width:100%;margin:18px 0;accent-color:#ffc783}
+#organs{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+#organs span{background:#81e4da;height:26px;border-radius:5px}
+#organs .expanded{background:#ffc783}
+#mixResult{display:block;margin:12px 0;font-size:1.12rem}
+table{width:100%;text-align:center;margin-bottom:18px}td,th{padding:6px;border-bottom:1px solid #365364}
+summary{cursor:pointer;color:#81e4da}details{margin:14px 0}
+#treePanel{background:#071722;border:1px solid #295160;border-radius:14px;padding:14px;margin-bottom:24px}
+#treeView{display:block;width:100%;height:clamp(248px,42vw,350px);touch-action:none;cursor:grab}
+#treeView:focus-visible{outline:2px solid #ffce91}
+#treePanel header,#treeTools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#treePanel h2{font-size:18px;margin:0}
+#treePanel p{font-size:14px;margin:8px 0;color:#bad2de}
+#treeTools button{font-size:14px;padding:8px 12px;background:#153442;color:#a6f5e7;border:1px solid #376170}
+#treeReadout{font-variant-numeric:tabular-nums;color:#ffd497}
+#polarPair{max-width:100%;margin:6px 0;display:block}
+#forkView{width:100%;height:220px;display:block;background:#06141e;border-radius:10px}
+#forkStep{width:100%;accent-color:#81e4da}
+#forkState{display:block;font-variant-numeric:tabular-nums}
+</style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<a href="anatomy.html">← Anatomy studio</a>
+<h1>Kidney development</h1>
+<small>RETROSPECTIVE REPLAY · RESEARCH ONLY</small>
+<p>What share of developing kidney volume did the measured urinary collecting system occupy? Compare forecasts made from earlier stage summaries. Each stage represents different embryos.</p>
+<section>
+<label>Carnegie stage<select id="stage"></select></label>
+<p id="prior"></p>
+<div id="treePanel">
+<header><h2>Collecting tree</h2><small>ILLUSTRATIVE GEOMETRY</small></header>
+<p id="treeReadout" aria-live="polite"></p>
+<canvas id="treeView" tabindex="0" aria-label="Synthetic three-dimensional branching tree. Drag or use arrow keys to rotate. Home resets the view." aria-describedby="treeReadout depthStats treeLimit"></canvas>
+<div id="treeTools"><button id="layout" type="button">Change layout</button><button id="homeView" type="button">Reset view</button></div>
+<div id="cohortPanel" hidden>
+<label>Stage 21 reconstruction <select id="cohortMode"><option value="">Single tree</option><option value="pooled">Pool all tips</option><option value="kidneys">Median across kidneys</option><option value="ternary">Three-child forks</option></select></label>
+<div id="cohortDetail" hidden>
+<p>Ten synthetic kidneys. The two binary fits minimize mean depth with constructed counts and branching limits. Counts average 74.1 tips with sample standard deviation 15.2. Maximum depths average 8.8 generations with sample standard deviation 0.4. Pairing and individual measurements are unknown.</p>
+<label>Synthetic kidney <select id="cohortMember"></select></label>
+<div id="ternaryNote" hidden><p>In the original hypothetical model, · amber marks forks with three children at generation two. The ten trees contain 13 such forks. Pooled tip depths match the published mean and spread after rounding. Neither these forks nor this weighting are established for the specimens. The binary spread bound does not apply to these three-way junctions.</p>
+<label>Interpret each junction
+<select id="resolveFork"><option value="">Three children</option><option value="least">Two forks · least depth added</option><option value="most">Two forks · most depth added</option></select></label>
+<p>Pink marks an added junction. Two children pass through it and gain one generation. Tip positions stay fixed. The two choices bound the pooled mean for this construction.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5827606/">Lindström and colleagues</a> discuss both possibilities for the initial division in humans. Applying this ambiguity at generation two is hypothetical. Connector lengths are illustrative.</p></div>
+<p id="cohortReport" aria-live="polite"></p>
+<h3>Where does tip variation come from?</h3>
+<p id="tipStats"></p>
+<div style="background:#b599ed;height:12px;border-radius:6px;overflow:hidden"><div id="tipWithin" style="background:#81e4da;height:100%"></div></div>
+<p id="tipShares"></p>
+<details id="boundPanel"><summary>Could different tip counts explain the spread?</summary>
+<p>This check covers all ten-kidney cohorts matching the rounded tip-count and maximum-depth means and spreads. It assumes full binary trees, root depth zero and equal weight per kidney or per tip. The study’s weighting remains unknown.</p>
+<label>Weight each <select id="boundUnit"><option value="kidney">Kidney equally</option><option value="tip">Tip equally</option></select></label>
+<label>Upper limit on mean depth in generations
+<input id="boundMean" type="range" min="635" max="675" value="635" step="1"></label>
+<label>Standard deviation <select id="boundDivisor"><option value="9">Sample</option><option value="10">Population</option></select></label>
+<p id="boundResult" aria-live="polite"></p>
+<p>The reported mean of 6.3 allows up to 6.35 with rounding. Larger limits are hypothetical. This calculation leaves the trees and forecasts unchanged.</p>
+<button id="boundReset" type="button">Restore reported limits</button>
+</details>
+</div></div>
+<div id="singleControls">
+<p><label><input id="fitDepth" type="checkbox" checked> Fit published generation summaries</label></p>
+<p><label><input id="regionalFit" type="checkbox"> Also fit polar and interpolar medians</label></p>
+<p><label><input id="balanceFit" type="checkbox" disabled> Use balanced subtrees as the starting point</label></p>
+<p><label><input id="jointFit" type="checkbox" disabled> Fit successive trees together after reveal</label><br>
+Uses all stages 18–23, including later observations. Minimizes fork removals with fixed sibling order. Excluded from forecasts.</p>
+<p id="flexiblePanel" hidden><label><input id="flexibleFit" type="checkbox" disabled> Allow less balanced subtrees to preserve more branches</label><br>
+Across five transitions with fixed sibling order, this reduces simulated fork losses from 15 to 9. Stage 20 gains one tip of size difference and stage 22 gains six. Individual ancestry is unknown.</p>
+<div id="sweepPanel" hidden>
+<label>Stage 22 · median depth between the poles (branch generations)
+<select id="sweep"><option value="5">5 · published target</option><option>5.5</option><option>6</option><option>6.5</option><option>7</option></select></label>
+<p>Values above 5 are hypothetical. Stage 21 stays fixed at a modeled interpolar median of 6 generations. The published value is 5. Stage 22 keeps its tip count, total depth, maximum depth and polar median. Compare fork removals with sibling order fixed. These alternatives apply only to this transition.</p>
+</div>
+</div>
+<p id="fitReport" aria-live="polite"></p>
+<p id="depthStats" aria-live="polite"></p>
+<details id="regionPanel"><summary>Compare regional branch depths</summary>
+<p>Four subtrees start at generation two. Numbers 1–4 follow the vertical order of their tip centroids before rotation. The default assigns the two outermost tip centroids along the model’s vertical axis to the poles. This is a hypothesis. Try all six assignments without changing the tree.</p>
+<label>Polar subtrees<select id="polarPair"></select></label>
+<p id="regionResult" aria-live="polite"></p>
+<h3>How much does weighting matter?</h3>
+<p>Depth in branch generations. Each tip gets one vote in the fit. The alternative gives each subtree half the weight within its region. Neither establishes how the study weighted specimens. Subtrees have no confirmed upper or lower identity.</p>
+<div id="lobeComparison" aria-live="polite"></div>
+<p><a href="https://doi.org/10.1371/journal.pone.0203623.t003">Ishiyama and colleagues, Table 3</a> gives ranges across study observations. A model range covers the tips of one synthetic tree. These ranges have different sampling bases. The optional regional fit uses the outermost assignment. Other assignments test the same tree without refitting. Changing stage or layout resets the assignment.</p>
+</details>
+<details id="forkPanel" hidden>
+<summary>Can the earlier tree grow into this one?</summary>
+<p id="forkSummary" aria-live="polite"></p>
+<label><input id="forkOrder" type="checkbox"> Preserve child order at every fork</label>
+<p>Teal branches persist. Coral branches disappear before violet branches are added. Amber dots mark tips. Depth counts forks from the root.</p>
+<canvas id="forkView" aria-label="Branching diagram for one shortest sequence of tree edits"></canvas>
+<label for="forkStep">Step through the edits</label>
+<input id="forkStep" type="range" min="0" value="0" step="1">
+<output id="forkState" for="forkStep"></output>
+<p>One edit splits a tip or merges two sibling tips. By default the comparison can swap children, even across modeled regions. It ignores position and physical length. The sequence connects synthetic trees from different specimens. It does not show observed development or elapsed time.</p>
+</details>
+<p id="treeLimit">Amber dots show the published mean tip count rounded to a whole number. Generation counts forks from the root. The fit uses rounded group summaries, so it cannot recover an individual tree. Positions, widths and connections are synthetic and have no physical scale.</p>
+<small>Drag or use arrow keys to rotate · Home resets view</small>
+</div>
+<div id="bars"></div>
+<small>Scale from 0 to 10% of kidney volume</small>
+<p><button id="reveal">Reveal observed mean</button></p>
+<div id="actual" aria-live="polite"></div>
+<div id="transition" hidden>
+<h2>What changed at stage 23?</h2>
+<p id="groups"></p>
+<p>Change the mix of kidneys with an expanded renal pelvis while holding both group means fixed. The blocks count kidneys, with amber marking expansion. Their order is illustrative.</p>
+<label for="mix">Expanded kidneys out of ten</label>
+<input type="range" id="mix" min="0" max="10" step="1">
+<div id="organs" aria-hidden="true"></div>
+<output id="mixResult" for="mix"></output>
+<p id="pairBounds" aria-live="polite"></p>
+<details><summary>Which pairings are possible?</summary>
+<p>Assume two recorded kidneys per embryo. Each row counts embryos by the number of expanded kidneys. The aggregate alone does not tell us which row occurred or how likely it is.</p>
+<table><thead><tr><th>Neither</th><th>One</th><th>Both</th></tr></thead><tbody id="pairRows"></tbody></table></details>
+<button type="button" id="resetMix">Restore published mix</button>
+<p id="decomposition"></p>
+<details><summary>How independent is the timing evidence?</summary>
+<p>Seven distinct Kyoto specimen identifiers from <a href="https://doi.org/10.1371/journal.pone.0203623">the original study’s video captions</a> also appear at matching stages in <a href="https://doi.org/10.1371/journal.pone.0301778">Saizonou and colleagues’ Table 1</a>, including two at stage 23. This is a lower bound on overlap.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5827606/">Lindström and colleagues</a> describe remodeling at stage 23 in a separately sourced cohort. Their account supports the timing qualitatively. It does not verify the four-of-ten proportion or the first moment of expansion.</p></details>
+<small>This uses stage 23 outcomes. It cannot establish what caused the change or when an individual kidney will expand. The forecast scores stay fixed.</small>
+</div>
+</section>
+<section>
+<h2>How much did branching help?</h2>
+<p>Compare root mean square errors in percentage points, weighting each target stage equally. Lower is better.</p>
+<label><input type="checkbox" id="last" checked> Include stage 23</label>
+<div id="scores"></div>
+<p>The two trends use the same earlier transitions. One uses stage number and the other uses the logarithm of the previous stage’s mean branch tip count. Both fit the log odds of the next stage’s volume fraction.</p>
+</section>
+<footer>Paired kidneys share an embryo. These aggregate results cannot predict an individual outcome. Absolute volume is excluded. The replay uses previously examined data and stores the observed values locally.<p>Adapted from <a href="https://doi.org/10.1371/journal.pone.0203623">Ishiyama and colleagues, 2018, Tables 1–3</a> under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. <a href="../anatomy_sources.md">Methods and limits</a></p></footer>
+<script src="../src/kidney_resolution.js"></script><script src="../src/kidney_ternary.js"></script><script src="../src/kidney_cohort.js"></script><script src="../src/kidney_regions.js"></script><script src="../src/kidney_data.js"></script><script src="../src/kidney_plans.js"></script><script src="../src/kidney_balanced.js"></script><script src="../src/kidney_joint.js"></script><script src="../src/kidney_flexible.js"></script><script src="../src/kidney_sweep.js"></script><script src="../src/kidney_forks.js"></script><script src="../src/kidney_tree.js"></script><script src="../src/kidney_replay.js"></script></html>

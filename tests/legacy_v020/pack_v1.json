@@ -1,0 +1,21 @@
+{
+ "digest": "b814f86409f2c171864647bca70df8f0bb0a9bb086e58ffe848233d3efe825d4",
+ "holdout_error": 0.017624999999999953,
+ "n_effective": 2000,
+ "n_screenings": 2000,
+ "previous_digest": null,
+ "region": "north",
+ "size_interval": [
+  0.9002745664791769,
+  0.9046034823013107
+ ],
+ "size_interval_kind": "floored_assumption",
+ "size_multiplier": 0.9024390243902438,
+ "velocity_interval": [
+  1.1385672494060062,
+  1.14289616522814
+ ],
+ "velocity_interval_kind": "floored_assumption",
+ "velocity_multiplier": 1.140731707317073,
+ "version": 1
+}

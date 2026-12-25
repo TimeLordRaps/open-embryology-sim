@@ -1,0 +1,380 @@
+[
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   36.0,
+   36.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 36.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   1.8,
+   1.8
+  ],
+  "stage": 10
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   38.0,
+   38.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 38.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   2.5,
+   3.0
+  ],
+  "stage": 11
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   42.0,
+   42.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 42.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   4.0,
+   4.0
+  ],
+  "stage": 12
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   46.0,
+   46.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 46.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   5.0,
+   5.0
+  ],
+  "stage": 13
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   48.0,
+   48.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 48.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   6.0,
+   6.0
+  ],
+  "stage": 14
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   48.0,
+   48.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 48.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   8.0,
+   8.0
+  ],
+  "stage": 15
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   52.0,
+   52.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 52.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   10.0,
+   10.0
+  ],
+  "stage": 16
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   54.0,
+   54.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 54.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   11.0,
+   11.0
+  ],
+  "stage": 17
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   56.0,
+   56.0
+  ],
+  "ga_days_lmp_from_length": null,
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 56.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   13.0,
+   13.0
+  ],
+  "stage": 18
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   58.0,
+   58.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    59.350795999999995,
+    2.7005784000000004
+   ],
+   "at_length_min": [
+    59.350795999999995,
+    2.7005784000000004
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    54.05766233599999,
+    64.643929664
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 58.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   16.0,
+   16.0
+  ],
+  "stage": 19
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   60.0,
+   60.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    61.551829167585275,
+    2.7586206
+   ],
+   "at_length_min": [
+    61.551829167585275,
+    2.7586206
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    56.144932791585276,
+    66.95872554358527
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 60.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   19.0,
+   19.0
+  ],
+  "stage": 20
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   62.0,
+   62.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    62.96905204862374,
+    2.7973154
+   ],
+   "at_length_min": [
+    62.96905204862374,
+    2.7973154
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    57.48631386462374,
+    68.45179023262374
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 62.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   21.0,
+   21.0
+  ],
+  "stage": 21
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   64.0,
+   64.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    64.3527628042452,
+    2.8360102
+   ],
+   "at_length_min": [
+    64.3527628042452,
+    2.8360102
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    58.794182812245204,
+    69.91134279624521
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 64.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   23.0,
+   23.0
+  ],
+  "stage": 22
+ },
+ {
+  "convention": "days since the last menstrual period = days after fertilisation + 14 (class I)",
+  "epistemic": {
+   "length_dating": "I",
+   "lmp_offset": "I",
+   "printed_ages": "T"
+  },
+  "ga_days_lmp_envelope": [
+   66.0,
+   66.0
+  ],
+  "ga_days_lmp_from_length": {
+   "at_length_max": [
+    68.98671586552987,
+    2.971442
+   ],
+   "at_length_min": [
+    68.98671586552987,
+    2.971442
+   ],
+   "overlaps_printed_envelope": true,
+   "range_with_1_96_sd": [
+    63.16268954552987,
+    74.81074218552988
+   ]
+  },
+  "ga_days_lmp_printed": {
+   "yamada2012_point": 66.0
+  },
+  "length_measure": "crown-rump length as printed, collection specimens",
+  "length_range_mm": [
+   30.0,
+   30.0
+  ],
+  "stage": 23
+ }
+]

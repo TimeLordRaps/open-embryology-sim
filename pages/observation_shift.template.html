@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the last scan · Open Embryology Sim</title>
+<style>
+*{box-sizing:border-box}body{background:#10232c;color:#eff6f4;font:16px/1.5 system-ui;margin:auto;padding:4vw;max-width:1140px}h1{font:clamp(34px,5vw,62px) Georgia;margin:14px 0}small,output,b{color:#80e7d2}main{display:grid;grid-template-columns:285px 1fr;gap:24px;margin:32px 0}section,aside{padding:22px;background:#19343e;border-radius:16px;min-width:0}label{display:block;margin-bottom:18px}output{float:right}input,select,button{width:100%;accent-color:#80e7d2}select,button{padding:9px;background:#10232c;color:white;border:1px solid #52757d;border-radius:7px;font:inherit}button{background:#80e7d2;color:#10232c;cursor:pointer}strong{font-size:42px}p{color:#bfd2d5}svg{width:100%}#summary{font-variant-numeric:tabular-nums}em{color:#ffb38a;font-style:normal}@media(max-width:760px){main{grid-template-columns:1fr}section,aside{padding:16px}}
+</style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<small>OPEN EMBRYOLOGY SIM &nbsp; / &nbsp; SYNTHETIC RESEARCH</small>
+<h1>Beyond the last scan</h1>
+<p>Week 36 head circumference · Hold the forecasts fixed and change growth after week 30. All lengths are in millimetres.</p>
+<main><aside>
+<label>Queue<select id="mode"><option value="same">Keep place</option><option value="rotate">Move to back</option><option value="once">Yield once</option></select></label>
+<label>Available readings<select id="group"><option value="all">All cases</option><option value="both">Weeks 24 and 30</option><option value="later">Week 30 only</option></select></label>
+<label>Persistence <output id="pv"></output><input id="p" type="range" min="-1" max="1" step=".05" value=".5"></label>
+<label>Variation multiplier <output id="sv"></output><input id="scale" type="range" min="0" max="2" step=".05" value="1"></label>
+<label>Group shift <output id="dv"></output><input id="shift" type="range" min="-25" max="25" value="0"></label>
+<button id="reset">Restore growth assumptions</button>
+</aside><section aria-live="polite"><small>OUTCOMES INSIDE THE 80% FORECAST INTERVAL</small>
+<div><strong id="coverage"></strong> &nbsp; <span id="baseline"></span></div>
+<p id="summary"></p>
+<svg viewBox="0 0 520 205" role="img" aria-label="Histogram of simulated outcome minus forecast mean, by interval inclusion" id="chart"></svg>
+<b>Inside interval</b> &nbsp; <em>Outside interval</em>
+<p id="tails"></p><p id="details"></p></section></main>
+<section style="margin-bottom:24px">
+<small>SEQUENTIAL REPLAY · FIRST SIGNAL</small>
+<h2>When does a change become visible?</h2>
+<p>Each cohort begins at baseline. The growth settings above take effect at the chosen case. The detector sees completed errors in report arrival order. The change marker is for scoring only.</p>
+<label>Cohort<select id="cohort"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>First changed case <output id="startLabel"></output><input id="startCase" type="range" min="1" max="211" value="81"></label>
+<label>Report delivery<select id="delivery"><option value="outage">Hospital outage and recovery</option><option selected value="instant">Immediate</option><option value="fixed">10 steps late</option><option value="jitter">0–20 steps late</option><option value="loss">0–20 steps late · 25% loss chance</option></select></label>
+<div id="outagePanel" hidden>
+<p>Cases alternate between simulated hospitals in this mode. Select no outage to compare with the same case order. In the original recovery model, affected sites share a queue and other sites report immediately. The three network policies below use a separate, matched budget across all hospitals.</p>
+<label>Affected hospitals<select id="sites"><option value="">No outage</option><option>19</option><option>20</option><option>21</option><option>22</option><option value="19,21">19 and 21</option><option value="19,20">19 and 20</option><option selected value="19,20,21,22">All four</option></select></label>
+<label>Outage starts <output id="outStartLabel"></output><input id="outStart" type="range" min="1" max="211" value="71"></label>
+<label>Duration in steps <output id="durationLabel"></output><input id="duration" type="range" min="1" max="80" value="40"></label>
+<label>Processing policy<select id="routing"><option value="legacy">Original recovery model</option><option value="local">Local only</option><option value="pooled">Pooled across all hospitals</option><option value="neighbors">Neighbor lending</option></select></label>
+<div id="network" hidden>
+<label>Disconnected hospitals<select id="isolated"><option value="">All connected</option><option>19</option><option>20</option><option>21</option><option>22</option><option value="19,20">19 and 20</option><option value="19,20,21,22">All four</option></select></label>
+<label>Link disruption starts <output id="linkStartLabel"></output><input type="range" id="linkStart" min="1" max="211" value="71"></label>
+<label>Link disruption duration <output id="linkLengthLabel"></output><input type="range" id="linkLength" min="1" max="211" value="60"></label>
+<label>Temporary reconnection<select id="period"><option value="0">None</option><option value="5">Every fifth step</option><option value="10">Every tenth step</option></select></label>
+<label>Upload capacity per connected site per step<select id="upload"><option>1</option><option>2</option><option selected>4</option></select></label>
+<label>Demand pattern<select id="cluster"><option value="">Alternate hospitals</option><option value="19">Cluster hospital 19</option><option value="20">Cluster hospital 20</option><option value="21">Cluster hospital 21</option><option value="22">Cluster hospital 22</option></select></label>
+<label>Cluster starts <output id="clusterLabel"></output><input id="clusterStart" type="range" min="1" max="164" value="73"></label>
+<p>Within 48 requests, the selected hospital goes first. Each hospital keeps its case order. The total remains one request per step. The change marker follows the new request order.</p>
+<label>Shared intake capacity<select id="intake"><option value="">Unlimited</option><option>2</option><option>8</option><option>16</option></select></label>
+<label>Hospital reservations for 8 or 16 intake places<select id="reserveMode"><option value="shared">Shared only</option><option value="one">One protected place per hospital</option><option value="equal">Equal protected shares</option><option value="oneLend">One place each · allow lending</option><option value="adaptive">Recent demand · allow lending</option><option value="equalLend">Equal shares · allow lending</option></select></label>
+<p id="reserveInfo"></p>
+<p>Recent demand gives each site one base place. It distributes the remaining places using the latest 16 requests, including the current one. The targets guide new admissions without removing work already in the queue.</p>
+<p>Protected places stay open for their hospital. With lending, hospitals below their share get priority at the next admission. Existing work keeps its place. Priority applies to intake only.</p>
+<label>Admission when capacity is limited<select id="admission"><option value="oldest">Oldest request first</option><option value="ready">Prefer requests with an available processor</option><option value="aged">Prefer available processors until 12 steps</option></select></label>
+<p>Hospitals retain requests outside the shared queue until a place opens. A processor may be eligible for several requests. The 12-step rule gives the oldest waiting request priority at the next opening and cannot guarantee a deadline.</p>
+<label>Intake wait target<select id="deadline"><option>12</option><option selected>24</option><option>48</option></select></label>
+<label>Long-wait priority<select id="guard"><option value="off">Off · keep admission rule</option><option value="on">At target · oldest eligible first</option></select></label>
+<p>Priority can override lendable shares at the next opening. Strict reservations still apply. The target concerns entry into the processing queue, measured in steps from request.</p>
+<p id="deadlineStats" aria-live="polite"></p>
+<p id="proof"></p><p><a style="color:#80e7d2" href="observation_capacity.html">Compare capacity upgrades</a> across the fixed 24-step study schedules.</p>
+<p id="intakeStats" aria-live="polite"></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:8px"><thead><tr><th>Site</th><th>Requested</th><th>Received</th><th>Longest intake wait</th><th>Longest total wait</th></tr></thead><tbody id="access"></tbody></table></div>
+<label>Completed reports per hospital<select id="storage"><option value="">Unlimited</option><option>2</option><option>8</option><option>16</option></select></label>
+<label>Upload order<select id="order"><option value="oldest">Oldest completion first</option><option value="newest">Newest completion first</option></select></label>
+<p>Full storage pauses new processing at that site until a later step. Unprocessed reports stay queued. Uploads happen after processing. The newest-first experiment can leave older reports waiting longer.</p>
+<p id="storageStats" aria-live="polite"></p>
+<p id="buffer" aria-live="polite"></p>
+<label>Minimum report age for remote processing<select id="handoff"><option value="0">Immediate</option><option value="3" selected>3 steps</option><option value="10">10 steps</option></select></label>
+<p>Slots rotate around hospitals 19 → 20 → 21 → 22 → 19. An offline hospital loses its slots. Pooled slots take the oldest eligible report. Neighbors serve local work first and lend unused slots to adjacent hospitals. Disconnected sites keep processing locally when slots are available. They cannot transfer or upload reports while disconnected.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:8px"><thead><tr><th>Policy</th><th>Waiting</th><th>Report-steps</th><th>Remote reports</th></tr></thead><tbody id="routes"></tbody></table></div>
+</div>
+<label>Scheduled slots per step<select id="capacity"><option value="1">1 report</option><option selected value="2">2 reports</option><option value="4">4 reports</option></select></label>
+<p id="backlog" aria-live="polite"></p></div>
+<label>Replay step <output id="releaseLabel"></output><input id="released" type="range" min="0" max="231" value="231"></label>
+<label>Signal threshold<select id="threshold"><option>4</option><option selected>6</option><option>8</option></select></label>
+<p id="flow"></p><p id="signal" aria-live="polite"></p>
+<svg id="trace" viewBox="0 0 540 150" role="img" aria-label="Accumulated error evidence by arrival step, with threshold and change marker"></svg>
+<p><b>Positive</b> · <em>Negative</em> · <span style="color:#c6aeff">Magnitude</span> · Values above 110% of the threshold are clipped. The dashed line marks the threshold. The vertical line marks the selected onset.</p>
+<p>One unit of error represents ten millimetres. Each step adds signed error minus 0.5 to the corresponding directional total and absolute error minus 1 to the magnitude total. Totals cannot fall below zero. Only the first crossing counts. One synthetic outcome occurs per step through step 211. Extra steps allow late reports to arrive. Ties follow case order. Report counts include the crossing. Steps have no assigned real duration. Loss and delay counts use the simulated schedule. This experiment has no clinical interpretation.</p>
+</section>
+<section>
+<small>LEARNING FROM EARLIER OUTCOMES · SEPARATE COMPARISON</small>
+<h2>Does the change persist?</h2>
+<p>Each of four paired experiments learns from one cohort’s completed synthetic outcomes and scores the next cohort. Queue and reading filters above select the evaluation cases. Learning uses both reading groups. Each pair starts afresh.</p>
+<label>Growth scenario across each pair<select id="regime"><option value="continued">Selected change continues</option><option value="ended">Selected change ends before evaluation</option><option value="started">Selected change begins at evaluation</option></select></label>
+<label>Earlier outcomes per pair<select id="count"><option>10</option><option>50</option><option selected>211</option></select></label>
+<label>New outcomes reserved for selection per pair<select id="review"><option value="0">None · use original</option><option>10</option><option>25</option><option>50</option></select></label>
+<label>Uncertainty penalty<select id="weight"><option value="1">One standard error</option><option value="2">Two standard errors</option><option value="3">Three standard errors</option></select></label>
+<label>Evaluation cases<select id="reserve"><option value="0">All remaining cases</option><option value="50">Fixed last 161 cases per pair</option></select></label>
+<p id="sample"></p><p id="decisions" aria-live="polite"></p>
+<p>Each pair reserves the first selected number of new cases across both reading groups before scoring the rest. The selector uses the largest average interval score improvement minus the selected multiple of its estimated standard error. It keeps the original if neither improvement clears that threshold or fewer than five usable outcomes are available. This is an experimental rule.</p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:10px"><thead><tr><th>Forecast</th><th>Coverage</th><th>Absolute error</th><th>Width</th><th>Interval score</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p>Gradual averages the means and interval endpoints. It gives more weight to corrections with larger, more consistent improvements on the review cases. The percentages below are weights, not probabilities.</p>
+<p id="shares"></p>
+<p>Shift only adds the earlier mean error to each forecast. Refit also replaces its half-width with an empirical 80% radius from the same earlier errors. Lower interval scores reward narrow intervals and penalize misses by ten times their distance outside. All averages except coverage are in millimetres.</p>
+<p>This experiment assumes exact earlier outcomes and simulated cohort order. It does not model delayed or noisy reports. The histogram above always shows the original forecast under the selected change.</p>
+</section>
+<p>Persistence ranges from reversal (−1) to full carryover (+1) of the preceding standardized growth deviation. Zero gives a fresh draw. The multiplier scales the final deviation around reference growth. The shift adds the same length to every final outcome.</p>
+<p>Five synthetic cohorts reuse the same 211 appointment histories. The 50 resamples per forecast estimate measurement reliability using other cases. These scenarios have no assigned disease meaning or clinical use.</p>
+<script>
+__FUNCTIONS__
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+function render(){
+ const args=[data.rows,el("mode").value,el("group").value];
+ const [p,s,d]=["p","scale","shift"].map(id=>+el(id).value);
+ const onset=+el("startCase").value,h=+el("threshold").value;
+ const offset=(+el("cohort").value-1)*211;
+ const outage=el("delivery").value==="outage";
+ el("outagePanel").hidden=!outage;
+ const raw=data.rows.slice(offset,offset+211);let cohort=outage?interleaveSites(raw):raw;
+ const sites=el("sites").value.split(",").filter(Boolean).map(Number);
+ const start=+el("outStart").value,duration=+el("duration").value;
+ el("outStartLabel").value=start;el("durationLabel").value=duration;
+ const routing=el("routing").value,network=outage&&routing!=="legacy";
+ el("network").hidden=!network;
+ const cluster=+el("cluster").value,clusterStart=+el("clusterStart").value;
+ el("clusterLabel").value=clusterStart;
+ el("clusterStart").disabled=!cluster;
+ if(network&&cluster)cohort=clusterRequests(cohort,cluster,clusterStart);
+ const policies={local:"Local",pooled:"Pooled",neighbors:"Neighbors"};
+ const link={isolated:el("isolated").value.split(",").filter(Boolean).map(Number),from:+el("linkStart").value,length:+el("linkLength").value,period:+el("period").value,upload:+el("upload").value,storage:el("storage").value?+el("storage").value:null,order:el("order").value,intake:el("intake").value?+el("intake").value:null,admission:el("admission").value};
+ el("linkStartLabel").value=link.from;
+ el("linkLengthLabel").value=link.length;
+ const reservation=el("reserveMode");
+ reservation.disabled=!(link.intake>=4);
+ if(reservation.disabled)reservation.value="shared";
+ link.reserve=reservation.value==="shared"?0:reservation.value.startsWith("one")?1:link.intake/4;
+ link.adaptive=reservation.value==="adaptive";
+ if(link.adaptive)link.reserve=1;
+ link.lend=link.adaptive||reservation.value.endsWith("Lend");
+ const deadline=+el("deadline").value;
+ link.guard=el("guard").value==="on"?deadline:null;
+ const plans=network?Object.fromEntries(Object.keys(policies).map(key=>[key,routeReports(cohort,sites,start,duration,+el("capacity").value,key,+el("handoff").value,link)])):{};
+ const plan=network?plans[routing]:outage?outageSchedule(cohort,sites,start,duration,+el("capacity").value):null;
+ const schedule=outage?plan.arrivals:scheduleReports(211,data.seeds[+el("cohort").value-1]+47,el("delivery").value);
+ const slider=el("released"),atEnd=slider.value===slider.max,horizon=network?Math.max(...Object.values(plans).map(v=>v.backlog.length-1)):outage?plan.backlog.length-1:231;
+ slider.max=horizon;
+ if(atEnd)slider.value=horizon;
+ const limit=+slider.value;
+ if(outage){
+   if(network){
+     const held=plan.buffered[limit]??0,waiting=plan.backlog[limit]??0;
+     const withheld=plan.withheld.slice(0,limit+1).reduce((a,b)=>a+b,0);
+     el("reserveInfo").textContent=link.adaptive?(limit?"Targets for 19 / 20 / 21 / 22 · "+plan.allocations[Math.min(limit,plan.allocations.length-1)].join(" / "):"No requests yet"):link.reserve+" per hospital · "+(link.intake===null?"Unlimited":link.intake-4*link.reserve)+" shared · "+withheld+" unused place-steps with requests waiting";
+     const proof=intakeBound(cohort,sites,start,duration,+el("capacity").value,routing,link,deadline,limit);
+     const waits=plan.admitted.slice(0,limit).map((t,i)=>Math.min(t,limit)-i-1);
+     el("deadlineStats").textContent="Intake waits above target "+waits.filter(w=>w>deadline).length+" · Longest so far "+Math.max(0,...waits)+" steps";
+     el("proof").textContent=proof?"Target impossible for all requests together. Requests "+proof.start+"–"+proof.through+" need at least "+proof.required+" intake places at step "+proof.by+" even with optimistic processing. Only "+link.intake+" are available.":link.intake===null?"Unlimited intake admits every request immediately.":"No capacity contradiction found through this step. Feasibility remains unknown unless the full replay meets the target.";
+     const outside=plan.deferred[limit]??0;
+     el("intakeStats").textContent="Outside intake "+outside+" · In queue "+(waiting-held-outside)+" · Deferred report-steps "+plan.deferred.slice(0,limit+1).reduce((a,b)=>a+b,0);
+     el("access").replaceChildren();
+     for(const site of [19,20,21,22]){
+       const ids=cohort.flatMap((row,i)=>row.site===site&&i<limit?[i]:[]);
+       const longest=times=>ids.length?Math.max(...ids.map(i=>Math.min(limit,times[i])-i-1)):"—";
+       const tr=el("access").insertRow();
+       for(const value of [site,ids.length,ids.filter(i=>plan.arrivals[i]<=limit).length,longest(plan.admitted),longest(plan.arrivals)])tr.insertCell().textContent=value;
+     }
+     const full=plan.fullSlots.slice(0,limit+1).reduce((a,b)=>a+b,0);
+     const worst=plan.arrivals.reduce((max,t,i)=>Math.max(max,Math.min(t,limit)-i-1),0);
+     el("storageStats").textContent="Peak stored at one hospital "+Math.max(...plan.peakBox.slice(0,limit+1))+" · Slots unavailable due to storage "+full+" · Longest wait so far "+worst+" steps";
+     el("buffer").textContent="Awaiting processing including deferred "+(waiting-held)+" · Awaiting upload "+held+" · Upload report-steps "+plan.buffered.slice(0,limit+1).reduce((a,b)=>a+b,0);
+   }
+   el("routes").replaceChildren();
+   for(const [key,v] of Object.entries(plans)){
+     const tr=el("routes").insertRow();
+     const total=values=>values.slice(0,limit+1).reduce((a,b)=>a+b,0);
+     for(const value of [policies[key],v.backlog[limit]??0,total(v.backlog),total(v.loans)])tr.insertCell().textContent=value;
+   }
+   const history=plan.backlog.slice(0,limit+1);
+   el("backlog").textContent="Waiting now "+history.at(-1)+" · Peak so far "+Math.max(...history)+" · Accumulated report-steps "+history.reduce((a,b)=>a+b,0)+(!network&&plan.cleared&&plan.cleared<=limit?" · Cleared at step "+plan.cleared:"");
+ }
+ const alarm=replayArrivals(cohort,args[1],args[2],[p,s,d],onset,h,limit,schedule);
+ el("startLabel").value=onset;el("releaseLabel").value=limit;
+ const messages={false:"False alarm",early:"Alarm before any changed report",mixed:"Older report triggered signal after changed reports",detected:"Signal after onset",pending:"No signal yet",quiet:"No false alarm",unobserved:"Insufficient observations",missed:"No signal after onset"};
+ el("signal").textContent=messages[alarm.status]+(alarm.position?" · "+alarm.channel+" at step "+alarm.arrival+" from case "+alarm.position:"")+(alarm.delay?" · "+alarm.delay+" changed reports · "+alarm.elapsed+" steps after onset":"")+" · "+alarm.trace.length+" scored · "+alarm.missing+" missing forecasts";
+ el("flow").textContent="All cases · "+alarm.received+" received · "+alarm.pending+" delayed · "+alarm.lost+" lost";
+ const xPos=i=>12+516*i/horizon, yPos=v=>126-110*Math.min(v/h,1.1)/1.1;
+ const lines=[["up","#80e7d2"],["down","#ffb38a"],["magnitude","#c6aeff"]];
+ el("trace").innerHTML='<path stroke="#839ba4" d="M12 126H528 M'+xPos(onset)+' 7V126"/><path stroke="white" stroke-dasharray="5 5" d="M12 '+yPos(h)+'H528"/>'+lines.map(([key,color])=>'<polyline fill="none" stroke="'+color+'" stroke-width="1.7" points="12,126 '+alarm.trace.map(t=>xPos(t.arrival)+","+yPos(t[key])).join(" ")+'"/>').join("")+[1,50,100,150,horizon].map(i=>'<text x="'+xPos(i)+'" y="146" text-anchor="middle" font-size="12" fill="#bfd2d5">'+i+'</text>').join("");
+
+ el("pv").value=p.toFixed(2);el("sv").value=s.toFixed(2)+"×";el("dv").value=d;
+ const r=summarize(...args,p,s,d),original=summarize(...args,.5,1,0);
+ const trial=transfer(data.rows,data.rows.length/data.seeds.length,args[1],args[2],[p,s,d],+el("count").value,el("regime").value,+el("review").value,+el("weight").value,Math.max(+el("review").value,+el("reserve").value));
+ el("sample").textContent=trial.original.n+" evaluated · "+trial.missing+" missing · Earlier mean errors by pair: "+trial.models.map(m=>m.correction.toFixed(2)).join(", ");
+ const labels={original:"Original",translated:"Shift only",refitted:"Refit"};
+ el("decisions").textContent="Selected by pair · "+trial.models.map(m=>labels[m.selection.choice]+" ("+m.selection.n+" checked)").join(" / ");
+ el("shares").textContent="Original / Shift only / Refit by pair · "+trial.models.map(m=>Object.values(m.shares).map(x=>(100*x).toFixed(1)+"%").join(" / ")).join(" · ");
+ el("comparison").replaceChildren();
+ for(const [key,label] of [["original","Original"],["translated","Shift only"],["refitted","Refit"],["selected","Selected"],["blended","Gradual"]]){
+   const v=trial[key],tr=el("comparison").insertRow();
+   for(const x of [label,(100*v.coverage).toFixed(2)+"%",v.absoluteError.toFixed(2),v.width.toFixed(2),v.intervalScore.toFixed(2)])tr.insertCell().textContent=x;
+ }
+ const pct=x=>(100*x).toFixed(2)+"%";
+ el("coverage").textContent=pct(r.coverage);
+ el("baseline").textContent="Baseline "+pct(original.coverage);
+ el("summary").textContent="Mean absolute error "+r.error.toFixed(2)+" · Mean signed error "+r.bias.toFixed(2);
+ el("tails").textContent=r.below+" below · "+(r.n-r.below-r.above)+" inside · "+r.above+" above";
+ el("details").textContent=r.n+" scored · "+r.missing+" missing. Horizontal axis shows outcome minus forecast mean. Each bar spans two millimetres. End bars include more extreme values.";
+ const bins=Array.from({length:41},()=>[0,0]);
+ for(const [x,l,h] of r.points)bins[Math.max(0,Math.min(40,20+Math.round(x/2)))][Number(x<l||x>h)]++;
+ const unit=158/Math.max(...bins.map(([a,b])=>a+b));
+ el("chart").innerHTML=bins.map(([a,b],i)=>'<g transform="translate('+(14+i*12)+' 170)"><rect y="'+(-a*unit)+'" width="10" height="'+a*unit+'" fill="#80e7d2"/><rect y="'+(-(a+b)*unit)+'" width="10" height="'+b*unit+'" fill="#ffb38a"/></g>').join("")+[-40,-20,0,20,40].map(x=>'<text x="'+(259+x*6)+'" y="194" fill="#bfd2d5" text-anchor="middle">'+x+'</text>').join("");
+}
+document.oninput=render;
+el("reset").onclick=()=>{el("p").value=.5;el("scale").value=1;el("shift").value=0;render()};
+render();
+</script></html>

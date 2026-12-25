@@ -1,0 +1,34 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {constrainBrainMap}=require("../src/brain_constrain");
+const at=(x,y,z)=>x+7*y+49*z;
+const mid=at(3,3,3);
+function trial(a,v,accepted){
+ const copy=a.slice(),b=a.slice();b[mid]=v;
+ const r=constrainBrainMap(a,b,7,7);
+ assert.deepEqual(a,copy);
+ assert.equal(r.changed,+accepted);
+ assert.equal(r.data[mid],accepted?v:a[mid]);
+}
+const a=new Uint8Array(343);
+trial(a,1,false);
+a[mid]=1;
+trial(a,0,false);
+a[mid-1]=1;
+trial(a,0,true);
+a[mid+1]=1;
+trial(a,0,false);
+a[mid]=0;
+trial(a,1,false);
+a[mid+1]=2;
+trial(a,1,false);
+a.fill(1);
+trial(a,0,false);
+a[mid]=0;
+trial(a,1,false);
+a[mid+1]=0;
+trial(a,1,true);
+a[mid-1]=0;
+trial(a,1,false);
+assert.throws(()=>constrainBrainMap(a,a,5,7));
+console.log("PASS singletons, splits, merges, face contacts, cavity creation, closure, separation and valid changes");

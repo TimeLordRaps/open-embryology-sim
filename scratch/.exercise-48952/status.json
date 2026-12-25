@@ -1,0 +1,17 @@
+{
+  "pid": 48952,
+  "digest": "c3b262ce3d0bee2cff48f33b66f47c2b838f029292e6dd24d486ff213115f187",
+  "passed": 1,
+  "state": "stopped",
+  "latest": {
+    "seed": 1,
+    "index": 0,
+    "name": "Aster",
+    "settings": {
+      "drift": -0.5,
+      "spread": 0,
+      "noise": 0,
+      "onset": 12
+    }
+  }
+}

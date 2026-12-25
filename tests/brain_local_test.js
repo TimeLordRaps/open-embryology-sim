@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {localAtlasPrediction}=require("../src/brain_points");
+const query={code:1,moved:[20,40,60],target:[1,2,3]};
+const near={code:2,moved:[21,40,60],target:[121,40,60]};
+const far={code:3,moved:[20,50,60],target:[20,51,60]};
+const run=radius=>localAtlasPrediction(query,[query,near,far],1,radius);
+const initial=run(0);
+query.target=[80,80,80];
+assert.deepEqual(run(0),initial);
+assert.ok(Math.abs(Math.hypot(...initial.map((v,i)=>v-query.moved[i]))-3)<1e-10);
+const excluded=run(10);
+assert.equal(excluded[0],20);
+assert.ok(excluded[1]>40);
+near.target=[0,0,0];
+assert.deepEqual(run(10),excluded);
+assert.equal(run(11),null);
+console.log("PASS target exclusion, displacement cap, radius boundary, no neighbours");

@@ -1,0 +1,231 @@
+{
+  "assessment_context": {
+    "prior_commitment": "",
+    "refutation_surface": {
+      "admissible_refutations": [
+        "A canonically intact receipt from a declared platform records a different declared result projection under the same non-platform binding."
+      ],
+      "excluded_claims": [
+        "BIOLOGICAL_VALIDATION",
+        "CLINICAL_VALIDATION",
+        "UNIVERSAL_CROSS_PLATFORM_COMPATIBILITY"
+      ],
+      "falsification_condition": "After every declared platform supplies one canonically intact receipt with an identical non-platform binding, any difference in the declared result projection yields CONFLICTED.",
+      "parent_process_observation": {
+        "claim_boundary": "Parent subprocess-interface observation only; this is not a whole HARNESS observation. The record binds launch arguments, parent-visible completion state, owned-tree cleanup state, return code when cleanup is confirmed, and captured stream bytes. Owned-tree cleanup covers only the owned Job Object or process group. It does not observe inherited environment or stdin, process identifiers or process trees, descendants, network activity, undeclared filesystem activity, or external effects. Bounded retention may preserve only a prefix even when the parent hashed a complete stream. Digests provide integrity bindings, not actor authentication.",
+        "inner_digest": "sha256:d7e86ab099d9fc2dc23f9500bfffa600d69d5b5d4fde47a930e0aee04cfb00a6",
+        "launch": {
+          "argv": [
+            "python",
+            "-B",
+            "vstd_capture.py",
+            "stage_pool_stdout.txt",
+            "--",
+            "node",
+            "tests/stage_pool_test.js"
+          ],
+          "capture_output": true,
+          "declared_cwd": ".",
+          "declared_cwd_portability": "PORTABLE_RELATIVE",
+          "launch_attempted": "YES",
+          "launch_identity": "a7062a391473a3caf63ff6651e8bc0bac5b27be965a40c361dab3ff7b5aef557",
+          "resolved_cwd_sha256": "sha256:a79367851cb89045f0c06237474d44aefe8a8eb8b2c6b4b518aea8de1bbc4c62",
+          "shell": false,
+          "stderr_retention_limit_bytes": 65536,
+          "stdout_retention_limit_bytes": 65536,
+          "timeout_seconds": 300
+        },
+        "result": {
+          "exception_phase": null,
+          "exception_type": null,
+          "outcome": "SUCCESS",
+          "owned_tree_cleanup": "CONFIRMED",
+          "process_started": "YES",
+          "returncode": 0,
+          "stderr": {
+            "availability": "OBSERVED",
+            "byte_count": 0,
+            "completeness": "COMPLETE",
+            "retained_base64": "",
+            "retention_limit_bytes": 65536,
+            "retention_truncated": false,
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "availability": "OBSERVED",
+            "byte_count": 1037,
+            "completeness": "COMPLETE",
+            "retained_base64": "UG9vbCBjaGVja3MgcGFzc2VkLiBGb3J3YXJkIEV1bGVyIGFic29sdXRlIGVycm9ycyBbDQogIDAuMDA3MDkzMTI5MjUwMDgxMTU0LA0KICAwLjAwMzUyMTc2NTI5MTUyMDkyODUsDQogIDAuMDAxNzU0NzU5NDgxMjU2MTk2MiwNCiAgMC4wMDA4NzU4NTgzODA5Nzk1MzI4DQpdDQpSZXBsZW5pc2htZW50IGNoZWNrcyBwYXNzZWQNCkZpbml0ZSByZXNlcnZlLCBjcm9zc2luZyBhbmQgY29uc2VydmF0aW9uIGNoZWNrcyBwYXNzZWQNCkNvbnRhY3QgbWlkcG9pbnQgbWF4aW11bSBlcnJvcnMgWw0KICAwLjAwMDAwNTUyMDk0NzEyODYzNDM3OSwNCiAgMC4wMDAwMDEzNzQ3OTkzNDAyNTkwODA4LA0KICAzLjQzMDIxNTc1ODY1OTY0OTNlLTcsDQogIDguNTY3MDcwMzQ3NTc1OTc4ZS04LA0KICAyLjE0MDcwOTQ3NjM1MDM2NjVlLTgsDQogIDUuMzUwNDUxMzU5NzQyNDM2ZS05LA0KICAxLjMzNzQ0ODgxODM2MTUwODVlLTkNCl0NCkRpc2Nvbm5lY3RlZCB1cHRha2Ugew0KICBjb3VudDogMiwNCiAgc3RlcHM6IDI1NiwNCiAgY2hhbmdlOiA3LjA1MjY4ODYxODY2OTQ3OGUtNywNCiAgcmVtYWluaW5nOiAwLjIzNDAwMDI2Mzg0MDUwMjI3LA0KICBjb25jZW50cmF0aW9uOiAwLjE1NTA3OTQwNjI2ODU3MDQsDQogIHNlbGVjdGVkOiAwLjQ5MzE2MzIxNDY5MzgyODcsDQogIHJlc2lkdWFsOiAwLA0KICBsb2NhbDogWyAwLjE4NDY5NTU5MDgxNjUwNjksIDAuMTM1MzM1MjgzMjM2NjEyNzMgXSwNCiAgZGVsdGE6IFsgNi43MjE5MjcwNzM4NDk0NDNlLTcsIDEuMTEwMjIzMDI0NjI1MTU2NWUtMTYgXSwNCiAgYmFzZWxpbmU6IHsgc3RlcHM6IDI1NiwgZWxpZ2libGU6IDIgfQ0KfSBleGFjdCBjb25jZW50cmF0aW9uIDAuMTU1MDc5MzE2NjQyNjA0MjENCkxvY2FsIG1hcCBvd25lcnNoaXAsIGFuY2hvcnMsIHZvbHVtZSBjb3ZlcmFnZSBhbmQgdW5yZXNvbHZlZCBwaWVjZXMgcGFzc2VkDQpTbWFsbCBjb21wYXJ0bWVudCBhbmQgZmFsc2UgYWdyZWVtZW50IGNoZWNrcyBwYXNzZWQNClNpbXVsdGFuZW91cyBleGNoYW5nZSBjaGVja3MgcGFzc2VkDQo=",
+            "retention_limit_bytes": 65536,
+            "retention_truncated": false,
+            "sha256": "sha256:9ee7ce4197a2bc95cd11846b49aa37d46472632d7931992f7bff799fa18208b4"
+          },
+          "streams_complete": "YES"
+        },
+        "schema_version": "verifier-parent-process-observation-2",
+        "unobserved": [
+          "inherited-environment",
+          "inherited-stdin",
+          "pid-and-process-tree",
+          "descendants",
+          "network",
+          "undeclared-filesystem",
+          "external-effects"
+        ]
+      },
+      "platform_comparability": {
+        "compatible_platforms": [
+          "Windows"
+        ],
+        "environment_binding": {
+          "binding_version": "verifier-platform-comparison-environment-1",
+          "platform_machine": "AMD64",
+          "python_implementation": "CPython"
+        },
+        "mechanism_id": "verifier-generic-embryology-stage-pool-1",
+        "result_surfaces": [
+          "execution",
+          "declared_outputs",
+          "stdio"
+        ]
+      }
+    },
+    "resource_bounds": {
+      "certificate_size_bound": 0,
+      "memory_bound": 0,
+      "verification_cost_bound": 0
+    },
+    "verifier": {
+      "certificate_format": "VSTD1-GENERIC-RUN",
+      "dependencies": [
+        "python-stdlib"
+      ],
+      "deterministic": true,
+      "format_fragment": "CAPTURE,VALIDATE,REPRODUCE",
+      "implementation_hash": "sha256:88501f0424bbfb8c535fe6a6c3e5f929b0210b3665e564d39656705cec12c52b",
+      "parser_hash": "sha256:a22723546e86076a4a853e9d742e01bb84a7a7afecd0bde98ad4c8722368878b",
+      "specification_hash": "sha256:a95c9d62d79ff426092b6d32c073a757abd193cffb7d7e7e3f01d4d9563eb820"
+    }
+  },
+  "canonical_digest": "4b500a78066219bb3fa3db551274a81d8ed5b012c7ca4d89cc01a54e91fc09e4",
+  "claim_limitations": [
+    "Synthetic fixtures only.",
+    "Convergence is demonstrated on the declared fixtures, not proven for arbitrary graphs."
+  ],
+  "claim_scope": "Bounded numerical checks on synthetic fixtures. Establishes internal consistency and convergence behaviour of the pool models on those fixtures only; no physiological interpretation is claimed.",
+  "claim_statement": "The recorded command ran node stage_pool_test.js, which checks forward-Euler convergence, replenishment, finite-reserve crossing and conservation, contact-midpoint convergence, disconnected uptake against an exact concentration, local map ownership and coverage, and simultaneous exchange; it printed its PASS lines. An explicit rerun can compare the captured stdout bytes.",
+  "claim_title": "Closed-pool, replenishment, finite-reserve, and simultaneous-exchange checks pass",
+  "claims": {
+    "all_declared_artifacts_present": true,
+    "evaluator_claims": [],
+    "execution_completed": true,
+    "external_evaluation": null,
+    "output_digests_recorded": true
+  },
+  "execution": {
+    "command": [
+      "python",
+      "-B",
+      "vstd_capture.py",
+      "stage_pool_stdout.txt",
+      "--",
+      "node",
+      "tests/stage_pool_test.js"
+    ],
+    "cwd": ".",
+    "determinism_declared": "UNKNOWN",
+    "elapsed_ms": 148.43329999712296,
+    "ended_at_utc": "2026-12-16T06:42:57.437037+00:00",
+    "exit_code": 0,
+    "outcome": "COMPLETED",
+    "platform_system": "Windows",
+    "python_version": "3.12.8",
+    "seed_declared": null,
+    "started_at_utc": "2026-12-16T06:42:57.288220+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_snippet": "",
+    "stdout_sha256": "9ee7ce4197a2bc95cd11846b49aa37d46472632d7931992f7bff799fa18208b4",
+    "stdout_snippet": "Pool checks passed. Forward Euler absolute errors [\r\n  0.007093129250081154,\r\n  0.0035217652915209285,\r\n  0.0017547594812561962,\r\n  0.0008758583809795328\r\n]\r\nReplenishment checks passed\r\nFinite reserve, crossing and conservation checks passed\r\nContact midpoint maximum errors [\r\n  0.000005520947128634379,\r\n  0.0000013747993402590808,\r\n  3.4302157586596493e-7,\r\n  8.567070347575978e-8,\r\n  2.1407094763503665e-8,\r\n  5.350451359742436e-9,\r\n  1.3374488183615085e-9\r\n]\r\nDisconnected uptake {\r\n  count: 2,\r\n  steps: 256,\r\n  change: 7.052688618669478e-7,\r\n  remaining: 0.23400026384050227,\r\n  concentration: 0.1550794062685704,\r\n  selected: 0.4931632146938287,\r\n  residual: 0,\r\n  local: [ 0.1846955908165069, 0.13533528323661273 ],\r\n  delta: [ 6.721927073849443e-7, 1.1102230246251565e-16 ],\r\n  baseline: { steps: 256, eligible: 2 }\r\n} exact concentration 0.15507931664260421\r\nLocal map ownership, anchors, volume coverage and unresolved pieces passed\r\nSmall compartment and false agreement checks passed\r\nSimultaneous exchange checks passed\r\n"
+  },
+  "falsification_condition": "A vstd reproduce --rerun stdout mismatch falsifies byte-identical reproducibility for that rerun. Any missing PASS line falsifies the recorded claim.",
+  "inputs": [
+    {
+      "byte_size": 8249,
+      "path": "tests/stage_pool_test.js",
+      "present": true,
+      "role": "entrypoint_source",
+      "sha256": "b72e40be4374c8943cc4ce32568848ecf1dd9a189429881be5b89090c90704b8"
+    },
+    {
+      "byte_size": 37877,
+      "path": "src/stage_network.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5"
+    },
+    {
+      "byte_size": 821,
+      "path": "vstd_capture.py",
+      "present": true,
+      "role": "entrypoint_source",
+      "sha256": "d117049185041af73160956f349d944f9ad49a64f1aae7c92d1badab33fb23b5"
+    },
+    {
+      "byte_size": 117357,
+      "path": "src/specimen3512.js",
+      "present": true,
+      "role": "primary_input",
+      "sha256": "542e5dcfaf06360161197aeda33eabc5c50329677cc88a4c0276d2168f04f5c7"
+    }
+  ],
+  "outputs": [
+    {
+      "byte_size": 1005,
+      "path": "stage_pool_stdout.txt",
+      "present": true,
+      "role": "primary_output",
+      "sha256": "004fcd72b8faaa4241dfa3609e074e7bd63dafc9b29bc2214b04d936a7223b44"
+    }
+  ],
+  "provenance_linkage": [],
+  "receipt_id": "EMBRYO-POOL-000001",
+  "receipt_kind": "generic_computational_run",
+  "reproducibility": {
+    "declared_ceiling": "CONTENT_IDENTICAL",
+    "highest_demonstrated_level": null,
+    "reproduction_command": "vstd reproduce <receipt-dir>",
+    "supported_levels": [
+      "CONTENT_IDENTICAL"
+    ]
+  },
+  "schema_version": "VSTD-1",
+  "source_state": {
+    "captured_at_utc": "2026-12-16T06:42:57.503946+00:00",
+    "command_executed": "python -B vstd_capture.py stage_pool_stdout.txt -- node tests/stage_pool_test.js",
+    "git": {
+      "branch": "UNKNOWN",
+      "commit_sha": "NOT_A_GIT_REPO",
+      "dirty_files": [],
+      "is_dirty": false,
+      "remote_origin": "",
+      "untracked_files": []
+    },
+    "local_repository_path": ".",
+    "portable_repository_id": "local/open-embryology-sim",
+    "runtime": {
+      "hostname_masked": "node-a17aea80229b",
+      "platform_machine": "AMD64",
+      "platform_release": "11",
+      "platform_system": "Windows",
+      "python_implementation": "CPython",
+      "python_version": "3.12.8"
+    },
+    "source_file_hashes": {
+      "open-embryology-sim/src/specimen3512.js": "542e5dcfaf06360161197aeda33eabc5c50329677cc88a4c0276d2168f04f5c7",
+      "open-embryology-sim/src/stage_network.js": "8332431476977eb034e6e5a3826115be6165a964e55c2d9cc753dcf9ccdd9bb5",
+      "open-embryology-sim/tests/stage_pool_test.js": "b72e40be4374c8943cc4ce32568848ecf1dd9a189429881be5b89090c90704b8",
+      "open-embryology-sim/vstd_capture.py": "d117049185041af73160956f349d944f9ad49a64f1aae7c92d1badab33fb23b5"
+    },
+    "target_name": "open-embryology-sim-stage-pool-test"
+  }
+}

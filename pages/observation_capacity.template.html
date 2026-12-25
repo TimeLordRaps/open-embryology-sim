@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capacity planner · Open Embryology Sim</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#10232c;color:#eef6f4;max-width:1120px;padding:4vw;font:16px/1.55 system-ui}h1{font:clamp(34px,5vw,60px) Georgia;margin:12px 0}small,b,a,strong{color:#80e7d2}p{color:#c2d5d9}section{background:#19343e;padding:22px;margin:16px 0;border-radius:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}select,button{background:#10232c;color:inherit;padding:9px;border:1px solid #577782;border-radius:8px;font:inherit;width:100%}button{cursor:pointer}button:hover{border-color:#80e7d2}input{accent-color:#80e7d2}label{display:block}strong{display:block;font-size:32px}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid #37535e}#proof{color:#ffbc87}#options{display:grid;gap:10px}#options button{text-align:left} @media(max-width:600px){section{padding:14px}}
+</style>
+<!-- clinical-notice:start (shared; edit tools/notice.html, then run python -B tools/apply_notice.py) -->
+<div id="clinical-notice" role="note" style="display:block;margin:0 0 14px;padding:9px 13px;border:2px solid #9a6b00;border-radius:6px;background:#fff4d6;color:#2b1f00;font:15px/1.45 system-ui,sans-serif;text-align:left"><b style="font:inherit;font-weight:700;color:inherit">Not for clinical use.</b> Research and teaching software that works on synthetic (invented) scenarios; it is not a medical device. Biological and clinical validation: NOT_ESTABLISHED. Physical validation: UNKNOWN. Nothing here should guide the care of a real patient.</div>
+<!-- clinical-notice:end -->
+<small>OPEN EMBRYOLOGY SIM · SYNTHETIC REPORT LOGISTICS</small>
+<h1>Capacity planner</h1>
+<p>Can every report enter processing and reach the detector within 24 steps of request? Compare 32 resource combinations across 144 schedules. Each schedule has 211 reports.</p>
+<section><b>Choose upgrades</b><div id="controls" class="grid"></div>
+<p>Baseline · 2 network processing slots per step, 2 completed reports stored per hospital, 1 upload per connected hospital per step. Equal intake shares can be lent. Uninterrupted links restore communication only.</p>
+<div class="grid" aria-live="polite"><div>Schedules meeting intake<strong id="entry"></strong></div><div>Meeting delivery<strong id="delivery"></strong></div><div>Delivery gains / losses<strong id="changes"></strong></div></div>
+<p>Gains and losses count schedules crossing the delivery target relative to baseline. These scenarios share case histories. Counts are not probabilities.</p></section>
+<section><b>Inspect one schedule</b><div class="grid">
+<label>Cluster hospital<select id="site"><option>19</option><option>20</option><option>21</option><option>22</option></select></label>
+<label>Cluster starts<select id="start"><option>49</option><option selected>73</option><option>97</option></select></label>
+<label>Processing<select id="policy"><option value="neighbors">Neighbors</option><option value="pooled">Pooled</option><option value="local">Local only</option></select></label>
+<label>Base intake places<select id="intake"><option>8</option><option>16</option></select></label>
+<label>Reconnection<select id="period"><option value="0">None</option><option value="5">Every fifth step</option></select></label></div>
+<p>Hospitals 19 and 20 lose processing at steps 71–110 and connectivity at steps 71–190 unless links are restored. The cluster hospital goes first within a 48-request window.</p>
+<div style="overflow:auto"><table><thead><tr><th>Measure</th><th>Baseline</th><th>Selected</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="proof"></p><h2>Smallest sufficient combinations</h2>
+<p>Each button meets the stated target in this schedule. Removing any subset of its upgrades loses that result. Costs are unknown. Select a button to inspect it across all schedules.</p>
+<div id="options"></div></section>
+<section>
+<small>BACKUP EXPERIMENT · 48 LOCAL-ONLY SCHEDULES</small>
+<h2>How late can a backup start?</h2>
+<p>This separate comparison uses the 48 local-only schedules that failed with all five upgrades above. Choose capacity and the delay from outage onset at step 71. All enabled backups activate together.</p>
+<div class="grid"><label>Resource level<select id="level"><option value="base">Baseline</option><option value="expanded">Expanded</option></select></label>
+<label>Activation delay in steps<select id="delay"><option>0</option><option>6</option><option>12</option><option selected>18</option><option>24</option><option>30</option><option>40</option></select></label></div>
+<p>Expanded doubles intake and uses four processing slots, 16 stored reports and four uploads per site per step. Connectivity is controlled separately. A backup processor restores scheduled slots at hospitals 19 and 20. A backup link restores their communication. Sharing permits adjacent hospitals to lend idle slots through step 190 when both endpoints are connected.</p>
+<p id="activation"></p>
+<div style="overflow:auto"><table><thead><tr><th>Backup combination</th><th>Schedules on time</th><th>Longest wait</th><th>Remote reports</th></tr></thead><tbody id="backups"></tbody></table></div>
+<p>On time means every report reached upload within 24 steps of request. The longest wait and total remote reports span all 48 schedules. Sharing temporarily changes the local-only rule. This table assumes successful activation.</p>
+<h2>What if backups fail?</h2>
+<p>Both standby processors and links are requested at the resource level and delay above. Compare the same schedules with and without temporary sharing. Each cell counts schedules where every upload meets the 24-step target.</p>
+<div style="overflow:auto"><table><thead><tr><th>Standby conditions</th><th>Local only</th><th>With sharing</th></tr></thead><tbody id="resilience"></tbody></table></div>
+<p>Shared failures affect hospitals 19 and 20. Repeated interruptions disable both backup links at steps 115–134 and 155–174. Primary links can still reconnect every fifth step in half the schedules. These are stress scenarios with no assigned likelihood.</p>
+<h2>What if failures are linked?</h2>
+<p>These hypothetical probabilities apply to each of two standby processors and two standby links. They are adjustable assumptions. This comparison uses the resource level and activation delay above and excludes repeated interruptions.</p>
+<div class="grid">
+<label>Processor failure<select id="processorRate"></select></label>
+<label>Link failure<select id="linkRate"></select></label>
+<label>Shared draw chance<select id="shareRate"></select></label>
+</div>
+<p>With a shared draw, one random number determines all four outcomes. Each backup fails if that number is below its failure probability. Otherwise each backup gets its own draw. Individual failure probabilities stay fixed.</p>
+<p id="joint" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Failure model</th><th>Sharing</th><th>All on time</th><th>Mean late reports</th><th>20 or more late</th></tr></thead><tbody id="risk"></tbody></table></div>
+<p>All 16 activation states are weighted analytically. Each of the 48 synthetic schedules receives equal weight. The final column shows the chance of at least 20 late reports out of 211. This illustrative cutoff has no clinical meaning.</p>
+<h2>Does a second backup help?</h2>
+<p>Each duplicate replaces a failed standby at the same activation step. It adds no processing or upload capacity. The selected failure rates and shared draw chance above apply within each set of backups.</p>
+<div class="grid"><label>Routing during recovery<select id="duplicateSharing"><option value="yes">Neighbor sharing</option><option value="no">Local only</option></select></label>
+<label>Chance the second set copies the first set’s failures<select id="coupling"><option value="0">0% · independent</option><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option><option value="100">100% · identical</option></select></label></div>
+<p>When failures are not copied, the two sets draw independently. The last row always shows independent duplicates for comparison.</p>
+<div style="overflow:auto"><table><thead><tr><th>Duplicate equipment</th><th>All on time</th><th>Mean wait</th><th>Worst 5% mean maximum</th><th>All four functions fail</th></tr></thead><tbody id="duplicates"></tbody></table></div>
+<p>Mean wait averages all reports. The tail measure averages the longest individual wait in each schedule over the worst 5% of probability mass, splitting ties at the cutoff. Both are in synthetic steps. Independence is assumed, not measured.</p>
+<h2>Where should limited duplicates go?</h2>
+<p>Set a maximum number of individual standby functions to duplicate across hospitals 19 and 20. Each counts as one unit regardless of price. The delay starts when the first standby set activates. Sharing, capacity and failure assumptions carry over from above.</p>
+<div class="grid">
+<label>Equipment limit<select id="budget"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Additional activation delay<select id="extra"><option value="0">Same step</option><option value="6" selected>6 steps</option><option value="18">18 steps</option></select></label></div>
+<p id="budgetSummary" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Duplicate placement</th><th>Units</th><th>All on time</th><th>Mean wait</th></tr></thead><tbody id="allocation"></tbody></table></div>
+<p>Ranked by the chance that all 211 reports meet the target, then by lower mean wait and fewer units. An unavailable function stays down until a working duplicate activates or primary service returns. Duplicates add no throughput. The results assume no recurring outages.</p>
+<h2>Cost and hospital access</h2>
+<p>Apply a relative cost limit alongside the equipment limit above. The example costs are hypothetical units per duplicate. They have no currency value.</p>
+<div class="grid" id="costControls"></div>
+<p id="costSummary" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Placement</th><th>Cost</th><th>All on time</th><th>Mean wait</th><th>Mean longest wait</th><th>Highest site mean</th><th>Frontier</th></tr></thead><tbody id="costRows"></tbody></table></div>
+<p>A frontier design has no affordable alternative that improves at least one of the five measures without worsening another. Mean longest wait averages each schedule’s slowest report. Highest site mean compares the four hospitals’ expected mean waits. All waits use synthetic steps.</p>
+<label>Inspect a placement<select id="inspect"></select></label>
+<p id="siteMeans"></p>
+<h2>Which designs hold up under stress?</h2>
+<p>Start with the affordable placements above. Increase all equipment prices together and test higher processor and link failure probabilities separately and together. Each demand group places one hospital first in the cluster and includes 12 schedules.</p>
+<div class="grid">
+<label>Cost increase<select id="premium"><option value="0">None</option><option value="10">10%</option><option selected value="25">25%</option><option value="50">50%</option></select></label>
+<label>Stress search<select id="searchMode"><option value="corners">Endpoints</option><option value="grid">Five levels per rate</option><option value="full">Five levels + vary dependence</option></select></label>
+<label>Failure increase<select id="increase"><option value="0">None</option><option value="5">5 percentage points</option><option selected value="10">10 percentage points</option><option value="20">20 percentage points</option></select></label>
+</div>
+<p id="stressSummary" aria-live="polite"></p>
+<div style="overflow:auto"><table><thead><tr><th>Placement</th><th>High cost</th><th>Fits</th><th>Base success</th><th>Lowest success</th><th>Limiting scenario</th></tr></thead><tbody id="stressRows"></tbody></table></div>
+<p>Base success averages the 48 schedules. Lowest success is the smallest chance of all reports arriving on time among the tested demand groups and failure settings. The final column shows the cluster hospital and processor and link failure percentages for one minimum. Failure probabilities stop at 100%. Affordable designs rank first by lowest success, then lower stressed cost. Five levels include both endpoints and three evenly spaced rates. Between sampled rates the minimum remains unknown. Vary dependence searches the full range of both sharing and copying probabilities at each rate pair. The final two percentages in that mode show sharing and copying at one minimum.</p>
+</section>
+<p>Steps have no assigned real duration. Report delivery ends at simulated upload. No physical supply or clinical decisions are modeled. <a href="observation_shift.html">Open the sequential replay</a></p>
+<script>
+__MINIMAL__
+const data=__DATA__;
+const backup=__BACKUP__;
+const resilience=__RESILIENCE__;
+__WEIGHTS__
+const probabilities=__PROBABILITIES__;
+const budgets=__BUDGET__;
+const el=id=>document.getElementById(id);
+const boxes=data.labels.map(name=>{
+ const label=document.createElement("label"),box=document.createElement("input");
+ box.type="checkbox";label.append(box," "+name);el("controls").append(label);return box;
+});
+for(const [id,value] of [["processorRate",10],["linkRate",20],["shareRate",50]]){
+ for(let n=0;n<=100;n++)el(id).add(new Option(n+"%",n));
+ el(id).value=value;
+}
+const parts=["Processor 19","Processor 20","Link 19","Link 20"];
+const describe=mask=>parts.filter((_,i)=>mask&(1<<i)).join(" + ")||"None";
+const costFields=[...parts,"Cost limit"].map((name,i)=>{
+ const label=document.createElement("label"),field=document.createElement("select");
+ field.id="cost"+i;
+ for(let n=0;n<=(i===4?40:10);n++)field.add(new Option(n,n));
+ field.value=[2,2,1,1,2][i];
+ label.append(name,field);el("costControls").append(label);
+ return field;
+});
+function render(){
+ const delay=+el("delay").value,expanded=el("level").value==="expanded";
+ el("activation").textContent="Activation at step "+(71+delay)+" · Local processing normally resumes at step 111.";
+ const [pr,lr,sr]=["processorRate","linkRate","shareRate"].map(id=>+el(id).value/100);
+ const pct=x=>(100*x).toFixed(2)+"%";
+ const independent=failureWeights(pr,lr,0),chosen=failureWeights(pr,lr,sr);
+ el("joint").textContent="All four backups fail · Independent "+pct(independent[15])+" · Selected "+pct(chosen[15]);
+ el("risk").replaceChildren();
+ for(const [label,weights] of [["Independent",independent],["Selected",chosen]])for(const sharing of [false,true]){
+   const {states}=probabilities.find(x=>x.expanded===expanded&&x.sharing===sharing&&x.delay===delay);
+   const r=expectation(states,weights),row=el("risk").insertRow();
+   for(const v of [label,sharing?"Yes":"No",pct(r.success),r.late.toFixed(2),pct(r.severe)])row.insertCell().textContent=v;
+ }
+ const coupling=+el("coupling").value/100;
+ const selectedStates=probabilities.find(x=>x.expanded===expanded&&x.delay===delay&&x.sharing===(el("duplicateSharing").value==="yes")).states;
+ const extra=+el("extra").value;
+ const budgetGroup=budgets.find(x=>x.expanded===expanded&&x.delay===delay&&x.sharing===(el("duplicateSharing").value==="yes"));
+ const layer=budgetGroup.scores[extra];
+ const ranked=rankBudget(layer,chosen,coupling,+el("budget").value);
+ el("budgetSummary").textContent=ranked.length+" eligible designs · Secondary activation at step "+(71+delay+extra);
+ const affordable=costFrontier(ranked,costFields.slice(0,4).map(x=>+x.value),+costFields[4].value);
+ el("costSummary").textContent=affordable.length+" affordable · "+affordable.filter(x=>x.frontier).length+" on the frontier";
+ const previous=el("inspect").value;
+ el("costRows").replaceChildren();el("inspect").replaceChildren();
+ for(const p of affordable){
+   const row=el("costRows").insertRow();
+   for(const v of [describe(p.mask),p.cost,pct(p.success),p.mean.toFixed(2),p.maximum.toFixed(2),p.worstSite.toFixed(2),p.frontier?"Yes":"No"])row.insertCell().textContent=v;
+   el("inspect").add(new Option(describe(p.mask),p.mask));
+ }
+ if(affordable.some(p=>String(p.mask)===previous))el("inspect").value=previous;
+ const inspected=affordable.find(p=>p.mask===+el("inspect").value);
+ el("siteMeans").textContent=inspected.sites.map((v,i)=>"Hospital "+(19+i)+" · "+v.toFixed(2)).join(" / ");
+ const stress=robustPlans(budgetGroup.demand[extra],affordable,{mode:el("searchMode").value,processor:pr,link:lr,shared:sr,copy:coupling,increase:+el("increase").value/100,premium:+el("premium").value,limit:+costFields[4].value});
+ el("stressSummary").textContent=stress.filter(x=>x.fits).length+" of "+stress.length+" remain affordable · "+stress[0].scenarios.length+" scenarios per placement";
+ el("stressRows").replaceChildren();
+ for(const x of stress){
+   const row=el("stressRows").insertRow(),w=x.worst;
+   for(const v of [describe(x.mask),x.highCost.toFixed(2),x.fits?"Yes":"No",pct(x.nominal),pct(w.success),"Hospital "+w.site+" · "+pct(w.p)+" / "+pct(w.l)+(el("searchMode").value==="full"?" · "+pct(w.shared)+" / "+pct(w.copy):"")])row.insertCell().textContent=v;
+ }
+ el("allocation").replaceChildren();
+ for(const design of ranked){
+   const placement=["Processor 19","Processor 20","Link 19","Link 20"].filter((_,i)=>design.mask&(1<<i)).join(" + ")||"None";
+   const row=el("allocation").insertRow();
+   for(const v of [placement,design.count,pct(design.success),design.mean.toFixed(2)])row.insertCell().textContent=v;
+ }
+ el("duplicates").replaceChildren();
+ for(const [name,mask,dependence] of [["None",0,0],["Processors",3,coupling],["Links",12,coupling],["Both",15,coupling],["Both · independent",15,0]]){
+   const weights=duplicateWeights(chosen,mask,dependence);
+   const stats=delaySummary(selectedStates,weights),row=el("duplicates").insertRow();
+   for(const value of [name,pct(stats.success),stats.mean.toFixed(2),stats.tail.toFixed(2),(100*weights[15]).toFixed(4)+"%"])row.insertCell().textContent=value;
+ }
+ el("resilience").replaceChildren();
+ const conditions={available:"All backups available",processor19:"Processor 19 fails",link19:"Link 19 fails",sharedProcessor:"Both processors fail",sharedLink:"Both links fail",repeated:"Repeated link interruptions",combined:"All backups fail"};
+ for(const [failure,label] of Object.entries(conditions)){
+   const row=el("resilience").insertRow();
+   row.insertCell().textContent=label;
+   for(const sharing of [false,true]){
+     const choice=resilience.results.find(r=>r.expanded===expanded&&r.delay===delay&&r.failure===failure&&r.sharing===sharing);
+     row.insertCell().textContent=choice.outcomes.filter(o=>o.late===0).length+" / 48";
+   }
+ }
+ el("backups").replaceChildren();
+ for(let m=0;m<8;m++){
+   const group=backup.map(c=>c.records.find(x=>x.mask===m&&x.delay===delay&&x.expanded===expanded));
+   const name=["Processor","Link","Sharing"].filter((_,i)=>m&(1<<i)).join(" + ")||"None";
+   const row=el("backups").insertRow();
+   for(const v of [name,group.filter(x=>!x.late).length+" / 48",Math.max(...group.map(x=>x.worst)),group.reduce((n,x)=>n+x.remote,0)])row.insertCell().textContent=v;
+ }
+ const mask=boxes.reduce((n,b,i)=>n+(b.checked?2**i:0),0);
+ const count=f=>data.cases.filter(c=>f(c.plans[mask],c.plans[0])).length;
+ el("entry").textContent=count(p=>!p.late)+" / 144";
+ el("delivery").textContent=count(p=>!p.deliveryLate)+" / 144";
+ el("changes").textContent=count((p,b)=>b.deliveryLate&&!p.deliveryLate)+" / "+count((p,b)=>!b.deliveryLate&&p.deliveryLate);
+ const c=data.cases.find(x=>["site","start","policy","intake","period"].every(k=>String(x[k])===el(k).value));
+ el("metrics").replaceChildren();
+ for(const [key,label] of Object.entries({late:"Late intake",deliveryLate:"Late delivery",intakeMax:"Longest intake wait",deliveryMax:"Longest delivery wait",waiting:"Total report-steps"})){
+   const tr=el("metrics").insertRow();
+   for(const v of [label,c.plans[0][key],c.plans[mask][key]])tr.insertCell().textContent=v;
+ }
+ const w=c.blocked;
+ el("proof").textContent=w?"Hospital "+w.site+" receives request "+w.request+", due by step "+w.due+". Local processing cannot resume before step "+w.earliest+". None of the five upgrades above changes that outage. See the backup comparison below.":"";
+ el("options").replaceChildren();
+ for(const key of ["late","deliveryLate"])for(const p of minimal(c.plans,key)){
+   const button=document.createElement("button");
+   button.textContent=(key==="late"?"Intake":"Delivery")+" · "+(data.labels.filter((_,i)=>p.mask&(1<<i)).join(" + ")||"Baseline sufficient");
+   button.onclick=()=>{boxes.forEach((b,i)=>b.checked=Boolean(p.mask&(1<<i)));render()};
+   el("options").append(button);
+ }
+}
+document.onchange=render;render();
+</script></html>

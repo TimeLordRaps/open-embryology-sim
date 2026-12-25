@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-embryology-sim"
+version = "0.3.0"
+description = "Multiscale computational simulation of human development from atlas specimens, with bounded numerical verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "TimeLordRaps / Open-X-Sims"}
+]
+# verifier-standard 2.x (which provides verifier.domains, used only by evidence.py)
+# is not on PyPI yet; PyPI stops at 1.5.0, so a hard dependency made the package
+# uninstallable. It lives in the "evidence" extra until 2.x is published.
+dependencies = []
+
+[project.optional-dependencies]
+evidence = [
+    "verifier-standard>=2.0.0,<3.0.0",
+]
+test = [
+    "numpy>=1.20.0",
+    "scipy>=1.7.0",
+    "playwright>=1.40.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/TimeLordRaps/open-embryology-sim"
+"Claim Garden" = "https://claimgarden.com"
+
+[project.scripts]
+open-embryology-sim-evidence = "evidence:main"
+
+[tool.setuptools]
+py-modules = ["evidence"]
