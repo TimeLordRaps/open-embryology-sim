@@ -7,7 +7,7 @@
 // this test is a SKIP ("not supplied"). Each check is also run on equations with one
 // coefficient changed, to show which copying slips it would catch.
 const assert=require("node:assert/strict");
-const {coefficients,build}=require("./crl_coefficients");
+const {coefficients,build}=require("./_crl_coefficients");
 const TABLE2=require("../src/derived").loadDerived("crl_table2.js").rows;
 assert.equal(JSON.stringify(TABLE2.map(r=>r[0])),"[9,10,11,12,13]","Table 2 rows are completed weeks 9 to 13");
 

@@ -45,9 +45,9 @@ function roundTrip(eq){
  }
  return worst;
 }
-const {coefficients,build}=require("./crl_coefficients");
+const {coefficients,build}=require("./_crl_coefficients");
 
-// The module's equations are the ones written out in tests/crl_coefficients.js.
+// The module's equations are the ones written out in tests/_crl_coefficients.js.
 const reference=build(coefficients);
 for(const name of Object.keys(crlEquations))
  for(const x of name.endsWith("Crl")?[58,70,84,105]:[15,40,70,95])
