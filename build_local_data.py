@@ -140,6 +140,7 @@ PLAN = [
     ("gestation_flow_comparison.js", "generate", "cited", ["src/gestation_flow_source.py", "--write"]),
     ("chn_ages.js", "transcribe", "chn", "CHN atlas paper, Supplementary table 6 (docs/obtaining_data.md)"),
     ("sarris_limits.js", "transcribe", "sarris", "Sarris et al. 2012, abstract (docs/obtaining_data.md)"),
+    ("crl_table2.js", "transcribe", "crl_paper", "Papageorghiou et al. 2014, Table 2 (docs/obtaining_data.md)"),
 ]
 
 

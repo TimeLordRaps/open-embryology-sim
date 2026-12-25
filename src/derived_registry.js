@@ -30,6 +30,7 @@ const derivedRegistry={"atlas_boundary.js":{"global":"atlasBoundary","sha256":"5
 "chn_ages.js":{"global":"chnAges","sha256":"c405c07198b00eecda4d072d694298878df647f69fd8b94e99f20c36a8c6ab0f","value":"4d4e472897e9a51f7b6bb9ab82fd008e6c8104e9b0488279ca76edb40363cfad","source":"chn"},
 "chn_grid.js":{"global":"chnGrid","sha256":"4cda86b1c5ab3489d516f3210e29bfb8aeb1b2397769341aaf0656bd7008da92","value":"65345e409c5270a6ae2474d6f5da2e26bb711d9e1e66c87956d4bd823beaf10a","source":"chn"},
 "contact_replay.js":{"global":"contactReplay","sha256":"82f2b88c6a7cdc76b366a1ca5d342c192bc30251e273cc04032db6165fbd118d","value":"4f80c1f0bfc28a9f32c43d1443b6a8850e11ffb69fbbb4e00dd95c7159fe1ebf","source":"atlas"},
+"crl_table2.js":{"global":"crlTable2","sha256":"f330c160b12207fea1e99fe6c829f2c69bd5d917c0476af1a4a2507bac637007","value":"29e83f8dda2752b2e8dd1b7965227d6087691ab8965ea7bab2489fabab391571","source":"crl_paper"},
 "gestation_flow_comparison.js":{"global":"flowComparisonData","sha256":"65bb432538e6310149b18b5925eab9df6a4eb574bcb6818e5a63a290862f37f3","value":"31b6538ccbb0b4d26f0ffa43bafe2015d3dd39b45b3854ccce7ba6f507f312d9","source":"cited"},
 "guided_catalog.js":{"global":"guidedCatalog","sha256":"2b956d00565f00e3b59b26f10768222753d9a0b754e6bfa3f806771497a3ee54","value":"2a4bbeedfdd7801373b35bff44e3fc4206b957729f43df687fa9a4331a4b8d99","source":"atlas"},
 "guided_middle.js":{"global":"guidedMiddle","sha256":"bd5101e7da37406c61fa3134b2ad85bfe2687250cad7cc7c79774f85ce93dd04","value":"a85125e45f71cda5b1d1a0b8199adf315e40213cb67e225c073d83a546007372","source":"atlas"},

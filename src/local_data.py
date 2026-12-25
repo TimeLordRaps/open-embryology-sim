@@ -95,7 +95,7 @@ def load(name: str):
 # tests/run_suite.py); a different one raises LocalDataMissing with another message (FAIL).
 DERIVED = DATA / "derived"
 BUILD = "python -B build_local_data.py"
-SHORT = {'atlas': 'the de Bakker et al. 2016 atlas', 'atlas+thesis': 'the de Bakker atlas and thesis supplement', 'thesis': 'the de Bakker thesis supplement', 'chn': 'the CHN fetal brain atlas', 'sarris': 'Sarris et al. 2012', 'cited': 'two studies quoted in Ozawa et al. 2023, Table 4'}
+SHORT = {'atlas': 'the de Bakker et al. 2016 atlas', 'atlas+thesis': 'the de Bakker atlas and thesis supplement', 'thesis': 'the de Bakker thesis supplement', 'chn': 'the CHN fetal brain atlas', 'sarris': 'Sarris et al. 2012', 'crl_paper': 'Papageorghiou et al. 2014, Table 2', 'cited': 'two studies quoted in Ozawa et al. 2023, Table 4'}
 _REGISTRY = None
 
 

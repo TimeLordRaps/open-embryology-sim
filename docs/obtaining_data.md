@@ -17,6 +17,7 @@ your own computer. `python -B build_local_data.py --no-atlas` does the same here
 | de Bakker, PhD thesis, chapter 2.2 and its supplement (University of Amsterdam, dare.uva.nl record cfb70f9b-ebc4-4dda-b1cf-421e78cbd612) | No licence stated (the page says only "Copyright UvA") | `thesis_volumes.js` (workbook cells), `table_s1.js` (Table S1); `atlas_convention.js`, `atlas_extension.js` and `atlas_boundary.js` combine both sources |
 | CHN fetal brain atlas (github.com/Thea-Eddie-Amy/CHN-fetal-brain-atlas) | No LICENSE file and no data-use terms in the repository | 14 `brain_*.js` files, `chn_ages.js` and `chn_grid.js` (the template grid size) |
 | Sarris et al. 2012, *Ultrasound Obstet Gynecol* 39:266-273 | Reuse terms unknown | `sarris_limits.js` |
+| Papageorghiou et al. 2014, *Ultrasound Obstet Gynecol* 44:641-8, Table 2 | CC BY-NC-ND 4.0: non-commercial, which this Apache-2.0 repository cannot promise | `crl_table2.js` (used only by `tests/crl_table2_test.js`) |
 | Bellotti et al. and Acharya et al., as quoted in Table 4 of Ozawa et al. 2023 | Ozawa et al. is CC BY 4.0; the two quoted studies' terms are unknown | `gestation_flow_comparison.js` |
 
 Every file is pinned: `src/derived_registry.js` holds the SHA-256 of its exact
@@ -32,7 +33,9 @@ that every computer builds the same bytes, and have new pins (see below). The 8
 new files (`atlas_codes.js`, `thesis_volumes.js`, `table_s1.js`,
 `sarris_limits.js`, `chn_ages.js`, `chn_grid.js`, `mesentery_components.js`,
 `stage_view_reference.js`) hold values that earlier releases had inside other
-modules or tests, in a new layout. Each
+modules or tests, in a new layout, and so does `crl_table2.js` (the paper's
+Table 2 weekly means, taken out of `tests/crl_dating_test.js` before v0.3.0 was
+published). Each
 page and test checks the file again when it loads it. A missing file shows a
 notice in the panel that needs it ("not included in this download"), and a test
 that needs it is reported as SKIP; a file that differs from its pin is not used
@@ -125,7 +128,7 @@ atlas files (`five_second_audit.json`, `envelope_large_five.json`,
 
 ## Type values from your own copy
 
-Three files have no openly licensed machine-readable source. Type them from
+Four files have no openly licensed machine-readable source. Type them from
 your own copy of the publication into a JSON file in `data/transcribed/`, then
 run `python -B build_local_data.py`. It sorts the keys, writes whole numbers
 without a decimal point and compares the result with the pinned SHA-256, so a
@@ -146,6 +149,26 @@ percent, intraobserver (`same`) and interobserver (`different`):
 
 Pinned SHA-256 of the built file `data/derived/sarris_limits.js`:
 `0a1a3f0b9a51f80899809f850aa11ac42bf64dd167147834ac2b833f077f0c2c`.
+
+### `data/transcribed/crl_table2.json`
+
+Papageorghiou AT, Kennedy SH, Salomon LJ, et al. International standards for
+early fetal size and pregnancy dating based on ultrasound measurement of
+crown-rump length in the first trimester of pregnancy. *Ultrasound Obstet
+Gynecol* 2014;44:641-8 (doi:10.1002/uog.13448; open at PMC4286014), Table 2:
+the crown-rump length mean and SD in millimetres of all scans in each completed
+week 9 to 13, as printed (two decimals):
+
+```
+{"columns": ["week", "mean_mm", "sd_mm"],
+ "rows": [[9, ..., ...], [10, ..., ...], [11, ..., ...], [12, ..., ...], [13, ..., ...]],
+ "source": "Papageorghiou AT et al. Ultrasound Obstet Gynecol 2014;44:641-8, Table 2",
+ "units": "millimetres"}
+```
+
+Pinned SHA-256 of `data/derived/crl_table2.js`:
+`f330c160b12207fea1e99fe6c829f2c69bd5d917c0476af1a4a2507bac637007`.
+`tests/crl_table2_test.js` then checks the four equations against the table.
 
 ### `data/transcribed/chn_ages.json`
 

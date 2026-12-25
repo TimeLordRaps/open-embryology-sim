@@ -17,10 +17,11 @@ const derivedSources={
  "thesis":"the supplement to the de Bakker PhD thesis, chapter 2.2 (University of Amsterdam; no licence is stated)",
  "chn":"the CHN fetal brain atlas (its repository has no licence file and no data-use terms)",
  "sarris":"Sarris et al. 2012, Ultrasound Obstet Gynecol 39:266-273 (reuse terms unknown)",
+ "crl_paper":"Table 2 of Papageorghiou et al. 2014, Ultrasound Obstet Gynecol 44:641-8 (CC BY-NC-ND 4.0: non-commercial, which this Apache-2.0 repository cannot promise)",
  "cited":"Bellotti et al. and Acharya et al., as quoted in Table 4 of Ozawa et al. 2023 (reuse terms of the two cited studies unknown)"
 };
 const derivedBuild="python -B build_local_data.py";
-const derivedShort={"atlas":"the de Bakker et al. 2016 atlas","atlas+thesis":"the de Bakker atlas and thesis supplement","thesis":"the de Bakker thesis supplement","chn":"the CHN fetal brain atlas","sarris":"Sarris et al. 2012","cited":"two studies quoted in Ozawa et al. 2023, Table 4"};
+const derivedShort={"atlas":"the de Bakker et al. 2016 atlas","atlas+thesis":"the de Bakker atlas and thesis supplement","thesis":"the de Bakker thesis supplement","chn":"the CHN fetal brain atlas","sarris":"Sarris et al. 2012","crl_paper":"Papageorghiou et al. 2014, Table 2","cited":"two studies quoted in Ozawa et al. 2023, Table 4"};
 
 function derivedSha256(bytes){
  // FIPS 180-4 SHA-256 of a Uint8Array, synchronous (file:// pages have no fetch of local files).

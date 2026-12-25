@@ -97,11 +97,13 @@ attribution.
 - **Cross-check (src/crl_dating.js):** first-trimester dating from
   crown-rump length, from Papageorghiou et al., Ultrasound Obstet Gynecol
   2014;44:641-8 (doi:10.1002/uog.13448, open access, CC BY-NC-ND), 58 to 105
-  days and 15 to 95 mm. The four equations are checked against the paper's
-  Table 2 weekly means (within 0.21 SD), against each other (the two SD
-  equations agree within 9%; the size and dating equations invert within
-  0.7 days), and one-coefficient copying slips of 1 to 2% in the mean and
-  dating equations are shown to be caught (`node tests/crl_dating_test.js`).
+  days and 15 to 95 mm. The four equations are checked against each other
+  (the two SD equations agree within 9%; the size and dating equations invert
+  within 0.7 days; `node tests/crl_dating_test.js`). The paper's Table 2 weekly
+  means are not in the repository (CC BY-NC-ND 4.0); typed locally into
+  `data/derived/crl_table2.js`, they check the equations (within 0.21 SD) and
+  show that one-coefficient copying slips of 1 to 2% in the mean and dating
+  equations are caught (`node tests/crl_table2_test.js`).
   The fitted centile chart is printed as an image and the Oxford online
   tables could not be read, so neither is checked. A dating error keeps its
   size in days, so `laterSizeZ` shows how one dating SD (about 3 days at
@@ -369,6 +371,7 @@ Licence statements checked on 2026-12-22:
 | Table S1 section counts, thickness, calculated depth and size (formerly in `src/specimen3512.js`, `src/middle_view.js`, `src/label_stack.js`, `src/stage_scale.js`, `src/stage_view.js`, `src/atlas_spacing.py` and three tests, now `table_s1.js`) | Same thesis chapter, Table S1 | No licence stated | **Not cleared**: moved to `data/derived/table_s1.js` (`src/table_s1.py`, or typed from the user's copy) |
 | Statistics derived from the fetal brain atlas label maps (formerly `src/brain_*_data.js` (band, bilateral, contact, exchange, octants, rotation, sectors, shape, ventricles), `brain_weeks.js`, `brain_stationary.js`, `brain_volume_pair.js`, `brain_centres.js`, `brain_overlap.js`) and 13 central ages from the atlas paper's Supplementary table 6 (formerly in `src/brain_atlas.js`, now `chn_ages.js`), and the template grid size (formerly written in the brain modules, tests and `pages/serial_growth.html`; now read from each map's header, and `chn_grid.js` for the panels that work before a map is loaded) | CHN fetal brain atlas at commit `6c5d0e34…`, weeks 23-38; label names from MIRTK DrawEM (`ALBERT`, commit `d2ff4e30…`) | None found (quoted above) | **Not cleared**: moved to `data/derived/`. The label maps themselves are still downloaded at run time by the page and by `src/brain_weeks.py` and `src/brain_overlap.py`, into memory only, never saved: the user obtaining the data |
 | Pairwise limits of agreement (formerly `src/repeat.js`) | Sarris et al. 2012 (§7) | UNKNOWN | **Not cleared**: moved to `data/derived/sarris_limits.js`, typed from the user's copy |
+| Table 2 weekly CRL means and SDs, weeks 9-13 (formerly in `tests/crl_dating_test.js`) | Papageorghiou et al., UOG 2014 | CC BY-NC-ND 4.0: non-commercial, which Apache-2.0 cannot promise | **Not cleared**: moved to `data/derived/crl_table2.js`, typed from the paper (`tests/crl_table2_test.js`) |
 | `src/crl_dating.js`, `src/embryo_reference.js`, `src/velocity.js`, `src/serial_growth.js`: regression coefficients | Papageorghiou et al., UOG 2014 (CRL dating); Rousian et al. 2010 and its 2012 corrigendum; Ohuma et al., PMC7858163 Table 6; "Correlation models for monitoring fetal growth", Table 5 | Papageorghiou UOG 2014: CC BY-NC-ND. Others: UNKNOWN | Stay: coefficients are cited as facts with their source |
 | `src/stage_scale.js` (also read by `src/stage_shares.js`): stage 23 liver volume 77.40 ± 31.30 mm³ and whole embryo 1458.40 mm³ | Kyoto collection: MHLW report 201113009A0028 p. 12, Anat Rec 295 (2012) Fig 7A | UNKNOWN (§5) | Stay: two single reported estimates cited with their source |
 | `src/label_stack.js`: specimen sizes (4 and 31 mm) and section thickness (15 and 12 µm) for specimens 836 and 9226 | *Developmental Stages in Human Embryos* (O'Rahilly & Müller 1987), Appendix 1, via UNSW Embryology | UNKNOWN | Stay: single reported facts cited with their source |
