@@ -4,9 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    # Full browser tier nightly (slow; keeps push/PR feedback fast).
-    - cron: "17 3 * * *"
+  # No nightly schedule: the browser and derived tiers run only when started by
+  # hand (workflow_dispatch), so no run starts without the maintainer's say.
   workflow_dispatch:
     inputs:
       tier:
@@ -105,7 +104,7 @@ jobs:
       # and switches the network off for the rest (tests/_offline_guard): a test
       # that reaches the network through src/ helpers, such as the pinned atlas
       # stacks or the Santos supplement, is reported SKIP here and runs in the
-      # nightly browser tier.
+      # browser tier (started by hand).
       - name: Offline suite (no browser, no network)
         env:
           SIM_REQUIRE_PACKAGES: verifier
