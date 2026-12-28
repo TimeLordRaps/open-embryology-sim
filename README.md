@@ -261,4 +261,5 @@ workflow.
 ## License
 
 Code: Apache-2.0 (see [LICENSE](LICENSE)). Atlas specimen data is not
-included and remains under its own CC BY-NC-ND 4.0 terms.
+included and remains under its own CC BY-NC-ND 4.0 terms; see the note on data in
+[DATA_NOTICE.md](DATA_NOTICE.md).
